@@ -228,7 +228,7 @@ the form to the conversation, by the surest way your client has:
 
 | Your client takes | The button | What happens |
 |---|---|---|
-| A message in your name | **Send to the conversation** | The form arrives as your message, and the agent creates the pull request |
+| A message in your name | **Send to the conversation** | The form arrives as your message, and the agent creates the pull request. Some clients put it in your message box for you to send |
 | Only context for the agent | **Add to chat context** | The form goes into the view's context, and you ask in the conversation to go on from it |
 | Neither | **Show as text** | The form appears as selected text, for you to paste into the conversation |
 
@@ -250,7 +250,7 @@ or **Save** fails, the form offers the same ways beside the error.
 | Lists fullscreen and refuses a view's request | **Expand** opens in place, and the view does not ask again |
 | Grants fullscreen | The button reads **Full screen** from then on, and **Exit full screen** leaves it |
 | Opens fullscreen with a control of its own | Draws its full page there, and leaves closing it to that control |
-| Takes context for the agent | **Add to chat context** says the lines were added, and not that the agent read them: name them when you ask, or use **Ask about this**, which sends them |
+| Takes context for the agent | **Add to chat context** says the lines were added, and not that the agent read them: name them when you ask, or use **Ask about this**, which puts them in a message: your client sends it, or leaves it in your message box for you to send |
 | Takes no context for the agent | Offers no **Add to chat context** |
 | Takes no messages | Offers no **Ask about this** |
 | Opens no links, or refuses one | Shows you the address to copy |

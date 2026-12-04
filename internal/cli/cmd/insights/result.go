@@ -36,7 +36,7 @@ type Annotation struct {
 	ExternalID string `json:"externalId,omitempty" jsonschema:"Reporter's own identifier, used to update or delete a single annotation."`
 	ReportKey  string `json:"reportKey,omitempty" jsonschema:"Report the annotation belongs to."`
 	Path       string `json:"path,omitempty" jsonschema:"File the finding is on."`
-	Line       int32  `json:"line,omitempty" jsonschema:"Line within that file. Zero means the annotation is on the file rather than a line."`
+	Line       int32  `json:"line,omitempty" jsonschema:"Line within that file. Absent when the annotation is on the file rather than a line."`
 	Message    string `json:"message,omitempty" jsonschema:"What the reporter found."`
 	Severity   string `json:"severity,omitempty" jsonschema:"LOW, MEDIUM or HIGH."`
 	Type       string `json:"type,omitempty" jsonschema:"VULNERABILITY, CODE_SMELL or BUG."`

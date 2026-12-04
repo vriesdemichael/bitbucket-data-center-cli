@@ -17,7 +17,9 @@ import (
 	openapigenerated "github.com/vriesdemichael/bitbucket-data-center-cli/internal/openapi/generated"
 	commentservice "github.com/vriesdemichael/bitbucket-data-center-cli/internal/services/comment"
 	"github.com/vriesdemichael/bitbucket-data-center-cli/internal/services/commentanchor"
+	pullrequestservice "github.com/vriesdemichael/bitbucket-data-center-cli/internal/services/pullrequest"
 	pullrequestactivityservice "github.com/vriesdemichael/bitbucket-data-center-cli/internal/services/pullrequestactivity"
+	"github.com/vriesdemichael/bitbucket-data-center-cli/internal/transport/httpclient"
 )
 
 func newPullRequestCommentCommand(deps Dependencies, repository *string) *cobra.Command {
@@ -584,7 +586,27 @@ appears in the pull request diff, so the line has to be inside a changed hunk an
 			}
 
 			service := commentservice.NewService(client)
-			err = service.ApplySuggestion(cmd.Context(), commentservice.RepositoryRef{ProjectKey: repo.ProjectKey, Slug: repo.Slug}, prID, commentID, req)
+			repositoryRef := commentservice.RepositoryRef{ProjectKey: repo.ProjectKey, Slug: repo.Slug}
+			// Bitbucket holds a suggestion to both versions and counts each from
+			// 0, so one the flags leave out is read, not sent as 0: that applied
+			// only to a comment and a pull request nobody had touched since.
+			if !cmd.Flags().Changed("pr-version") {
+				current, err := pullrequestservice.NewService(httpclient.NewFromConfig(cfg)).Get(cmd.Context(), repo, prID)
+				if err != nil {
+					return err
+				}
+				req.PullRequestVersion = int32(current.Version)
+			}
+			if !cmd.Flags().Changed("comment-version") {
+				current, err := service.Get(cmd.Context(), commentservice.Target{Repository: repositoryRef, PullRequestID: prID}, commentID)
+				if err != nil {
+					return err
+				}
+				if current.Version != nil {
+					req.CommentVersion = *current.Version
+				}
+			}
+			err = service.ApplySuggestion(cmd.Context(), repositoryRef, prID, commentID, req)
 			if err != nil {
 				return err
 			}
@@ -599,8 +621,8 @@ appears in the pull request diff, so the line has to be inside a changed hunk an
 	}
 	commentApplySuggestionCmd.Flags().StringVar(&commentSuggestionMsg, "commit-message", "", "Commit message for the applied suggestion (default: names the comment)")
 	commentApplySuggestionCmd.Flags().Int32Var(&commentSuggestionIdx, "index", 0, "Optional index of the suggestion in the comment (default 0)")
-	commentApplySuggestionCmd.Flags().Int32Var(&commentSuggestionCommentVer, "comment-version", 0, "Optional expected version of the comment")
-	commentApplySuggestionCmd.Flags().Int32Var(&commentSuggestionPrVer, "pr-version", 0, "Optional expected version of the pull request")
+	commentApplySuggestionCmd.Flags().Int32Var(&commentSuggestionCommentVer, "comment-version", 0, "Expected version of the comment; omit to act on whatever version is current")
+	commentApplySuggestionCmd.Flags().Int32Var(&commentSuggestionPrVer, "pr-version", 0, "Expected version of the pull request; omit to act on whatever version is current")
 	commentCmd.AddCommand(commentApplySuggestionCmd)
 	return commentCmd
 }
