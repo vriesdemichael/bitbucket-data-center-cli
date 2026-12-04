@@ -265,8 +265,12 @@ const (
 		"whether the credential works, what is exposed, whether confirmations can show, and the client's name, version and capabilities. " +
 		"Call it only when the person asks, such as why a tool does not work. It never returns a credential, a pull request, a person or " +
 		"Bitbucket's address, so its answer can be pasted into an issue."
-	diagnosePageWords = " In a client that displays MCP Apps views it also draws a page for the person, which measures what a view can do " +
-		"there and says what that means for bb's views. Where the client passes a view's calls to the server, the next call includes what the page measured."
+	diagnosePageWords = " In a client that displays MCP Apps views it also draws a page, which is there to tell you about the client you run in: " +
+		"it measures what a view can do there, so you know which parts of bb's views work and which do not. Most of its checks run when it " +
+		"opens. A few, such as opening a link, going fullscreen and sending a message, run only when the person presses them: ask the person " +
+		"to press each button under One press each and to answer what they saw. Then call diagnose again and read what the page measured " +
+		"yourself, under page_report, where the client passes a view's calls to the server; elsewhere it is in the view's context, or the " +
+		"person copies the report to you."
 )
 
 func specDiagnose() Spec {
@@ -568,9 +572,13 @@ func diagnoseText(out DiagnoseOutput, draws bool) string {
 	}
 	switch {
 	case out.PageReport != nil:
-		text.WriteString("\nThe page's last report is under page_report.")
+		text.WriteString("\nWhat the page measured in this client is under page_report: read it to tell which parts of bb's views work here. " +
+			"A check missing under presses waits for the person: ask them to press its button on the page and answer what they saw, then call diagnose again.")
 	case draws:
-		text.WriteString("\nThe page shows the person what a view can do in this client, with a report to copy, and offers it as the view's context. Where the client passes a view's calls to the server, the next diagnose includes it.")
+		text.WriteString("\nA page is being drawn that measures what a view can do in this client, so that you can tell which parts of bb's views work here. " +
+			"Some of its checks run only on a press: ask the person to press each button under One press each and to answer what they saw. " +
+			"Then call diagnose again: where the client passes a view's calls to the server, the answer has what the page measured under page_report, " +
+			"which you read yourself. Elsewhere it is in the view's context, or the person copies the report to you.")
 	}
 	return text.String()
 }

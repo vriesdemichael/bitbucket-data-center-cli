@@ -132,9 +132,13 @@ client. Ask the agent to run `diagnose`, which looks at both:
   whether confirmations are on and the client can show them, and the client's
   name, version and capabilities.
 - **In a client that renders views:** a page that measures what a view can do
-  there, and says what that means for bb's views. It runs most checks when it
-  opens. A few, such as opening a link or asking for fullscreen, wait for a press
-  each, because a client may need a gesture or open a popup.
+  there, and says what that means for bb's views. The page is drawn for the
+  agent as much as for you: it is how the agent learns which parts of bb's views
+  work in your client. It runs most checks when it opens. A few, such as opening
+  a link, asking for fullscreen or sending a message, wait under **One press
+  each**: a client acts on them only after a click, so press each one and answer
+  **Yes** or **No** where it asks what you saw. The agent cannot press them for
+  you.
 
 The report holds no credential, pull request or person, and not Bitbucket's
 address, only whether that is `http` or `https`, so you can paste it into an

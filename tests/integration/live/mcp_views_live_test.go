@@ -914,6 +914,74 @@ func TestLiveMCPShowsAPullRequestFormAndCreatesWhatItSends(t *testing.T) {
 	}, "ai", "mcp", "serve", "--allow-writes")
 }
 
+// TestLiveMCPSavesAPullRequestNobodyHasEdited: Bitbucket counts a pull
+// request's versions from 0, so one nobody has edited is at version 0.
+// get_pull_request and the edit form both say so, and the save that sends it
+// back is taken. Left out, the save was refused for a missing version.
+func TestLiveMCPSavesAPullRequestNobodyHasEdited(t *testing.T) {
+	t.Parallel()
+
+	harness := newLiveHarness(t)
+	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Minute)
+	defer cancel()
+
+	seeded, err := harness.seedIsolatedProject(ctx, 1, 1)
+	if err != nil {
+		t.Fatalf("seed project failed: %v", err)
+	}
+	repo := seeded.Repos[0]
+	configureLiveCLIEnv(t, harness, seeded.Key, repo.Slug)
+
+	branch := testsupport.UniqueName("feature/unedited-")
+	if err := harness.pushFileOnBranch(seeded.Key, repo.Slug, branch, "unedited.txt", "nobody has edited this\n"); err != nil {
+		t.Fatalf("push failed: %v", err)
+	}
+	created := extractPRData(decodeJSONMap(t, mustLiveCLI(t, "pr", "create",
+		"--from-ref", branch, "--to-ref", "refs/heads/master", "--title", testsupport.UniqueName("Unedited "),
+		"--no-default-reviewers", "--no-codeowners")))
+
+	capabilities := &mcp.ClientCapabilities{}
+	capabilities.AddExtension("io.modelcontextprotocol/ui", map[string]any{"mimeTypes": []string{"text/html;profile=mcp-app"}})
+	executeLiveMCPServerAs(t, &mcp.ClientOptions{Capabilities: capabilities}, func(session *mcp.ClientSession) {
+		call := func(name string, arguments map[string]any) *mcp.CallToolResult {
+			t.Helper()
+			result, err := session.CallTool(ctx, &mcp.CallToolParams{Name: name, Arguments: arguments})
+			if err != nil || result.IsError {
+				t.Fatalf("%s %v: %v %s", name, arguments, err, mcpResultText(result))
+			}
+			return result
+		}
+		readPullRequest := func() map[string]any {
+			t.Helper()
+			encoded, _ := json.Marshal(call("get_pull_request", map[string]any{"project": seeded.Key, "repo": repo.Slug, "pr_id": created["id"]}).StructuredContent)
+			var decoded map[string]any
+			_ = json.Unmarshal(encoded, &decoded)
+			pr, _ := decoded["pull_request"].(map[string]any)
+			return pr
+		}
+
+		if version, said := readPullRequest()["version"]; !said || version != float64(0) {
+			t.Fatalf("get_pull_request says version %v (said: %v), want 0 for a pull request nobody has edited", version, said)
+		}
+		edit := call("show", map[string]any{"kind": "pull_request_form", "project": seeded.Key, "repo": repo.Slug, "id": created["id"]})
+		payload, _ := edit.Meta[viewPayloadKey].(map[string]any)
+		form, _ := payload["form"].(map[string]any)
+		version, carried := form["version"]
+		if !carried || version != float64(0) {
+			t.Fatalf("the edit form carries version %v (carried: %v), want 0", version, carried)
+		}
+
+		// The person saves: the form calls update_pull_request with the
+		// version it carries, as the view does.
+		call("update_pull_request", map[string]any{"project": seeded.Key, "repo": repo.Slug, "pr_id": created["id"],
+			"version": version, "title": "Edited through the form", "description": "Saved from version 0."})
+		saved := readPullRequest()
+		if saved["title"] != "Edited through the form" || saved["version"] != float64(1) {
+			t.Errorf("Bitbucket holds title %v at version %v, want the saved title at version 1", saved["title"], saved["version"])
+		}
+	}, "ai", "mcp", "serve", "--allow-writes")
+}
+
 // TestLiveMCPShowsADiffHighlighted: code in a diff comes highlighted, keyed by
 // the file's place in the patch: ledger.go, and not the picture beside it.
 func TestLiveMCPShowsADiffHighlighted(t *testing.T) {

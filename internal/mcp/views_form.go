@@ -45,8 +45,10 @@ type viewForm struct {
 	Reviewers []string `json:"reviewers,omitempty"`
 	Draft     bool     `json:"draft,omitempty"`
 	// Version is the pull request's as the form read it, which an edit
-	// sends back so that it does not overwrite a change made since.
-	Version int `json:"version,omitempty"`
+	// sends back so that it does not overwrite a change made since. It is a
+	// pointer because Bitbucket counts from 0: a pull request nobody has
+	// edited is at version 0, which omitempty would leave out of the form.
+	Version *int `json:"version,omitempty"`
 	// DefaultBranch is the repository's, which a new pull request targets
 	// unless the person picks another.
 	DefaultBranch string `json:"default_branch,omitempty"`
@@ -132,7 +134,7 @@ func formForView(ctx context.Context, c Clients, in ShowInput) (viewForm, *viewP
 		Title:         pr.Title,
 		Description:   pr.Description,
 		Draft:         pr.Draft,
-		Version:       pr.Version,
+		Version:       &pr.Version,
 		People:        map[string]formPerson{},
 	}
 	slugs := map[string]string{}

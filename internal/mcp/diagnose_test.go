@@ -448,7 +448,7 @@ func TestDiagnoseWithoutViewsDrawsNoPage(t *testing.T) {
 	if _, carried := result.Meta[diagnosePayloadKey]; carried {
 		t.Error("diagnose carried the page's payload with views off")
 	}
-	if text := result.Content[0].(*mcp.TextContent).Text; strings.Contains(text, "The page shows") {
+	if text := result.Content[0].(*mcp.TextContent).Text; strings.Contains(text, "page") || !strings.Contains(text, "The client:") {
 		t.Errorf("diagnose speaks of a page with views off:\n%s", text)
 	}
 
@@ -629,7 +629,8 @@ func TestDiagnoseFindingsSayWhatToFix(t *testing.T) {
 		}
 	}
 	text := diagnoseText(DiagnoseOutput{Connection: diagnoseConnection{Reachable: true, BitbucketVersion: "10.5.1", Scheme: "https", Credential: "works"}, Exposure: diagnoseExposure{ReadOnly: true}}, true)
-	for _, want := range []string{"Bitbucket 10.5.1, over https: reached; the credential works", "read-only", "The page shows"} {
+	for _, want := range []string{"Bitbucket 10.5.1, over https: reached; the credential works", "read-only",
+		"so that you can tell which parts of bb's views work here", "ask the person to press each button", "which you read yourself"} {
 		if !strings.Contains(text, want) {
 			t.Errorf("the text does not say %q:\n%s", want, text)
 		}

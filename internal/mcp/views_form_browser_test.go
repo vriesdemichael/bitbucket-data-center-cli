@@ -385,10 +385,14 @@ func TestAFormChecksBeforeSendingAndTakesNoTypedReviewer(t *testing.T) {
 }
 
 // A pull request that exists is saved through update_pull_request, with the
-// version the form read, and a draft flag only when the person changed it.
+// version the form read, 0 included, and a draft flag only when the person
+// changed it.
 // Its reviewers show as chips it does not change.
 func TestAFormSavesAnExistingPullRequest(t *testing.T) {
-	form := viewForm{Mode: "edit", FromRef: "fix/rounding", ToRef: "master", Title: "Fix rounding", Description: "Old.", Version: 7,
+	// Version 0 is a pull request nobody has edited, which the form has to
+	// send like any other: the save is refused without it.
+	unedited := 0
+	form := viewForm{Mode: "edit", FromRef: "fix/rounding", ToRef: "master", Title: "Fix rounding", Description: "Old.", Version: &unedited,
 		Reviewers: []string{"bob", "carol"}, People: map[string]formPerson{"bob": {DisplayName: "Bob Chen"}, "carol": {DisplayName: "Carol Diaz"}},
 		RepositoryURL: "https://bitbucket.example.com/projects/PAY/repos/ledger"}
 	saved := refreshCardPayload("Fix rounding in refunds", "OPEN", time.Now(), "card")
@@ -413,7 +417,7 @@ func TestAFormSavesAnExistingPullRequest(t *testing.T) {
 	if len(calls) != 1 {
 		t.Fatalf("the form called update_pull_request %d times, want once: %v", len(calls), calls)
 	}
-	for key, want := range map[string]any{"project": "PAY", "repo": "ledger", "pr_id": float64(42), "version": float64(7), "title": "Fix rounding in refunds", "description": "Old."} {
+	for key, want := range map[string]any{"project": "PAY", "repo": "ledger", "pr_id": float64(42), "version": float64(0), "title": "Fix rounding in refunds", "description": "Old."} {
 		if calls[0][key] != want {
 			t.Errorf("the save sent %s = %v, want %v (all: %v)", key, calls[0][key], want, calls[0])
 		}

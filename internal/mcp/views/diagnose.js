@@ -510,6 +510,22 @@ function copyReport(box) {
   }
 }
 
+// reaches says how this page's report gets to the agent in this client, so the
+// person knows whether they have to carry it there themselves.
+function reaches() {
+  const capabilities = (report.initialize && report.initialize.host_capabilities) || {};
+  if (report.tools_call && report.tools_call.reached_server) {
+    return "The agent reads the report itself: ask it to run diagnose again when you are done here, and you need not paste anything.";
+  }
+  if (capabilities.updateModelContext) {
+    return "The report goes into this view's context for the agent, when you send your next message. If the agent says it cannot see it, copy the report below and paste it into the conversation.";
+  }
+  if (report.initialize) {
+    return "This client passes nothing from this page to the agent: copy the report below and paste it into the conversation.";
+  }
+  return null;
+}
+
 function render() {
   const app = document.getElementById("app");
   if (state.standalone) {
@@ -522,6 +538,9 @@ function render() {
   const network = report.network;
   app.replaceChildren(...[el("div", { class: "diagnose" },
     el("h1", {}, "What this client can do with bb's views"),
+    el("p", {}, "This page is drawn to help the agent find out about the client it runs in: it measures what this client lets a view do, so the agent can tell which parts of bb's views work here and which do not."),
+    el("p", {}, "Most checks ran when the page opened. A few wait for you under One press each: only a person's click triggers them, and the agent cannot press them for you."),
+    reaches() ? el("p", { "data-reaches": "agent" }, reaches()) : null,
     state.running ? el("p", { class: "faint", role: "status" }, "Checking…") : null,
     el("section", {},
       el("h2", {}, "What this means"),
@@ -537,7 +556,7 @@ function render() {
         state.copied ? el("span", { class: "faint", role: "status" }, state.copied) : null)),
     el("section", {},
       el("h2", {}, "One press each"),
-      el("p", { class: "faint" }, "A host may need a gesture for these, and some open a popup."),
+      el("p", { class: "faint" }, "Press each one to test it: a client acts on these only after a click, and some open a popup. Where a press asks what you saw, answer Yes or No, since nothing else can see it. Each answer goes into the report."),
       Object.keys(PRESSES).map(pressRow),
       plainLinkRow()),
     el("section", {},
