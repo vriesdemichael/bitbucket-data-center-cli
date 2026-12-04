@@ -6,7 +6,7 @@ toolchain go1.27.4
 
 require (
 	github.com/alecthomas/chroma/v2 v2.27.0
-	github.com/charmbracelet/lipgloss v1.1.0
+	github.com/charmbracelet/lipgloss v1.1.1
 	github.com/chromedp/cdproto v0.160.12
 	github.com/chromedp/chromedp v0.24.1
 	github.com/go-openapi/runtime v0.33.5
