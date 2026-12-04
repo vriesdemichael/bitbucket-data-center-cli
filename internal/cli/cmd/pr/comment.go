@@ -595,6 +595,8 @@ appears in the pull request diff, so the line has to be inside a changed hunk an
 				if err != nil {
 					return err
 				}
+				// #nosec G115 -- a version counts a pull request's edits, and
+				// Bitbucket itself holds it in 32 bits.
 				req.PullRequestVersion = int32(current.Version)
 			}
 			if !cmd.Flags().Changed("comment-version") {
