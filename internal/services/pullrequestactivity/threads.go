@@ -61,12 +61,14 @@ type Account struct {
 // openapigenerated.RestComment nests underneath (most notably the entire pull
 // request under anchor.pullRequest) is deliberately dropped.
 type Thread struct {
-	ID            int64   `json:"id"`
-	Kind          string  `json:"kind"`
-	State         string  `json:"state,omitempty"`
-	Resolved      bool    `json:"resolved"`
-	Author        string  `json:"author,omitempty"`
-	Version       int     `json:"version,omitempty"`
+	ID       int64  `json:"id"`
+	Kind     string `json:"kind"`
+	State    string `json:"state,omitempty"`
+	Resolved bool   `json:"resolved"`
+	Author   string `json:"author,omitempty"`
+	// Version is always written: Bitbucket counts from 0, so a comment nobody
+	// has edited is at version 0.
+	Version       int     `json:"version"`
 	CreatedDate   int64   `json:"created_date,omitempty"`
 	UpdatedDate   int64   `json:"updated_date,omitempty"`
 	Anchor        *Anchor `json:"anchor,omitempty"`
@@ -107,7 +109,7 @@ type Summary struct {
 	// ResolvedTasks is the subset of Resolved that Bitbucket tracks as tasks.
 	ResolvedTasks int `json:"resolved_tasks"`
 	// UnresolvedInline is the subset of Unresolved anchored to a file.
-	UnresolvedInline int `json:"unresolved_inline,omitempty"`
+	UnresolvedInline int `json:"unresolved_inline"`
 }
 
 // ThreadOptions controls how comments are projected onto threads.

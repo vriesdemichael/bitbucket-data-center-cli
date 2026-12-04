@@ -626,7 +626,7 @@ bb pr comment apply-suggestion 42 1389396 --repo PROJ/repo --index 1 \
 ```
 
 `--comment-version int32`
-:   Optional expected version of the comment
+:   Expected version of the comment; omit to act on whatever version is current
 
 `--commit-message string`
 :   Commit message for the applied suggestion (default: names the comment)
@@ -635,7 +635,7 @@ bb pr comment apply-suggestion 42 1389396 --repo PROJ/repo --index 1 \
 :   Optional index of the suggestion in the comment (default 0)
 
 `--pr-version int32`
-:   Optional expected version of the pull request
+:   Expected version of the pull request; omit to act on whatever version is current
 
 Inherited from [`bb pr`](#bb-pr):
 
@@ -841,87 +841,87 @@ Also takes the [global flags](global-flags.md).
 <details class="note" data-search-exclude>
 <summary>Output with <code>--json</code>, where <code>?</code> marks a field that can be absent</summary>
 <pre><code>data
-  repository           object
-    projectKey         string                     Project key the repository belongs to.
-    slug               string                     Repository slug.
-  pullRequestId        string                     Pull request the comments belong to.
-  source               string                     Which endpoint answered: activity for the timeline, path for the
-                                                  path-scoped endpoint, blocker for the task endpoint.
-  path?                string                     File the listing was scoped to, when --path was given.
-  state?               open|resolved|pending|all  State filter that was applied. --state unresolved is reported as open.
-  summary              object
-    totalThreads       integer                    unresolved + resolved + pending.
-    unresolved         integer                    Threads still waiting on someone, tasks included.
-    resolved           integer                    Threads that have been resolved.
-    pending            integer                    The author&#39;s own unpublished draft comments.
-    openTasks          integer                    The subset of unresolved that Bitbucket tracks as tasks.
-    resolvedTasks      integer                    The subset of resolved that Bitbucket tracks as tasks.
-    unresolvedInline?  integer                    The subset of unresolved anchored to a file.
-  threads              list of object or null     Comment threads, unresolved first.
-    id                 integer                    Comment identifier of the thread root, which resolve, reopen and react
-                                                  address.
-    kind               string                     comment for an ordinary thread, task for a blocker comment.
-    state?             OPEN|RESOLVED|PENDING
-    resolved           boolean                    Whether the thread has been resolved.
-    author?            string                     Who opened the thread.
-    version            integer                    Optimistic-locking version of the root comment.
-    createdDate?       integer                    When the thread was opened, in milliseconds since the epoch.
-    updatedDate?       integer                    When it last changed, in milliseconds since the epoch.
-    anchor?            object                     Where in the diff it is anchored.
-      path             string                     File the thread is anchored to.
-      line?            integer                    Line within that file.
-      lineType?        string                     ADDED, REMOVED or CONTEXT.
-      orphaned?        boolean                    Whether the anchored line no longer exists in the diff.
-    text?              string                     The thread&#39;s opening comment.
-    hasSuggestion?     boolean                    Whether the text carries a Bitbucket suggestion block, which bb pr
-                                                  comment apply-suggestion can apply.
-    replyCount         integer                    How many replies the thread has.
-    lastReply?         object                     The most recent reply, when there is one.
-      id               integer                    Comment identifier of the reply.
-      author?          string                     Who wrote it.
-      date?            integer                    When, in milliseconds since the epoch.
-      text?            string                     The reply text.
-    replies?           list of object             Every reply.
-      id               integer                    Comment identifier of the reply.
-      author?          string                     Who wrote it.
-      date?            integer                    When, in milliseconds since the epoch.
-      text?            string                     The reply text.
-    url?               string                     Link to the thread in the Bitbucket UI.
-  comments?            list of object             Every comment, ungrouped.
-    id?                integer                    Comment identifier.
-    version            integer                    Optimistic-locking version.
-    text?              string                     The comment text.
-    state?             OPEN|RESOLVED|PENDING
-    severity?          string                     NORMAL for an ordinary comment, BLOCKER for a task.
-    pending            boolean                    Whether this is an unpublished draft comment.
-    resolved           boolean                    Whether the thread this comment belongs to is resolved.
-    anchored           boolean                    Whether the comment is attached to a line rather than to the commit or
-                                                  pull request.
-    reply              boolean                    Whether this comment is a reply to another rather than the root of a
-                                                  thread.
-    parentId?          integer                    Comment this one replies to.
-    anchor?            object                     Where in the diff it sits.
-      path?            string                     File the comment is anchored to.
-      srcPath?         string                     Path before a rename, when the file was renamed.
-      line?            integer                    Line within that file.
-      lineType?        string                     ADDED, REMOVED or CONTEXT.
-      fileType?        string                     FROM or TO, which side of the diff the line is on.
-      diffType?        string                     COMMIT, EFFECTIVE or RANGE.
-      fromHash?        string                     Commit the diff was taken from.
-      toHash?          string                     Commit the diff was taken to.
-    author?            object                     Who wrote it.
-      id?              integer                    User identifier.
-      name?            string                     Username.
-      displayName?     string                     Human-readable name.
-      emailAddress?    string                     Email address, when the instance exposes it.
-      slug?            string                     URL-safe form of the username.
-      type?            string                     Account kind: NORMAL for a person, SERVICE for an integration account.
-      active           boolean                    Whether the account is enabled.
-    replyCount         integer                    Direct replies to this comment.
-    createdDate?       integer                    When it was written, in milliseconds since the epoch.
-    updatedDate?       integer                    When it last changed, in milliseconds since the epoch.
-    resolvedDate?      integer                    When it was resolved, in milliseconds since the epoch.
-    properties?        map of any                 Per-comment extras Bitbucket attaches, reactions among them.
+  repository          object
+    projectKey        string                     Project key the repository belongs to.
+    slug              string                     Repository slug.
+  pullRequestId       string                     Pull request the comments belong to.
+  source              string                     Which endpoint answered: activity for the timeline, path for the
+                                                 path-scoped endpoint, blocker for the task endpoint.
+  path?               string                     File the listing was scoped to, when --path was given.
+  state?              open|resolved|pending|all  State filter that was applied. --state unresolved is reported as open.
+  summary             object
+    totalThreads      integer                    unresolved + resolved + pending.
+    unresolved        integer                    Threads still waiting on someone, tasks included.
+    resolved          integer                    Threads that have been resolved.
+    pending           integer                    The author&#39;s own unpublished draft comments.
+    openTasks         integer                    The subset of unresolved that Bitbucket tracks as tasks.
+    resolvedTasks     integer                    The subset of resolved that Bitbucket tracks as tasks.
+    unresolvedInline  integer                    The subset of unresolved anchored to a file.
+  threads             list of object or null     Comment threads, unresolved first.
+    id                integer                    Comment identifier of the thread root, which resolve, reopen and react
+                                                 address.
+    kind              string                     comment for an ordinary thread, task for a blocker comment.
+    state?            OPEN|RESOLVED|PENDING
+    resolved          boolean                    Whether the thread has been resolved.
+    author?           string                     Who opened the thread.
+    version           integer                    Optimistic-locking version of the root comment.
+    createdDate?      integer                    When the thread was opened, in milliseconds since the epoch.
+    updatedDate?      integer                    When it last changed, in milliseconds since the epoch.
+    anchor?           object                     Where in the diff it is anchored.
+      path            string                     File the thread is anchored to.
+      line?           integer                    Line within that file.
+      lineType?       string                     ADDED, REMOVED or CONTEXT.
+      orphaned?       boolean                    Whether the anchored line no longer exists in the diff.
+    text?             string                     The thread&#39;s opening comment.
+    hasSuggestion?    boolean                    Whether the text carries a Bitbucket suggestion block, which bb pr
+                                                 comment apply-suggestion can apply.
+    replyCount        integer                    How many replies the thread has.
+    lastReply?        object                     The most recent reply, when there is one.
+      id              integer                    Comment identifier of the reply.
+      author?         string                     Who wrote it.
+      date?           integer                    When, in milliseconds since the epoch.
+      text?           string                     The reply text.
+    replies?          list of object             Every reply.
+      id              integer                    Comment identifier of the reply.
+      author?         string                     Who wrote it.
+      date?           integer                    When, in milliseconds since the epoch.
+      text?           string                     The reply text.
+    url?              string                     Link to the thread in the Bitbucket UI.
+  comments?           list of object             Every comment, ungrouped.
+    id?               integer                    Comment identifier.
+    version           integer                    Optimistic-locking version.
+    text?             string                     The comment text.
+    state?            OPEN|RESOLVED|PENDING
+    severity?         string                     NORMAL for an ordinary comment, BLOCKER for a task.
+    pending           boolean                    Whether this is an unpublished draft comment.
+    resolved          boolean                    Whether the thread this comment belongs to is resolved.
+    anchored          boolean                    Whether the comment is attached to a line rather than to the commit or
+                                                 pull request.
+    reply             boolean                    Whether this comment is a reply to another rather than the root of a
+                                                 thread.
+    parentId?         integer                    Comment this one replies to.
+    anchor?           object                     Where in the diff it sits.
+      path?           string                     File the comment is anchored to.
+      srcPath?        string                     Path before a rename, when the file was renamed.
+      line?           integer                    Line within that file.
+      lineType?       string                     ADDED, REMOVED or CONTEXT.
+      fileType?       string                     FROM or TO, which side of the diff the line is on.
+      diffType?       string                     COMMIT, EFFECTIVE or RANGE.
+      fromHash?       string                     Commit the diff was taken from.
+      toHash?         string                     Commit the diff was taken to.
+    author?           object                     Who wrote it.
+      id?             integer                    User identifier.
+      name?           string                     Username.
+      displayName?    string                     Human-readable name.
+      emailAddress?   string                     Email address, when the instance exposes it.
+      slug?           string                     URL-safe form of the username.
+      type?           string                     Account kind: NORMAL for a person, SERVICE for an integration account.
+      active          boolean                    Whether the account is enabled.
+    replyCount        integer                    Direct replies to this comment.
+    createdDate?      integer                    When it was written, in milliseconds since the epoch.
+    updatedDate?      integer                    When it last changed, in milliseconds since the epoch.
+    resolvedDate?     integer                    When it was resolved, in milliseconds since the epoch.
+    properties?       map of any                 Per-comment extras Bitbucket attaches, reactions among them.
 </code></pre>
 </details>
 

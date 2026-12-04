@@ -532,6 +532,28 @@ func TestLivePullRequestApplySuggestion(t *testing.T) {
 	}
 	prReviewAssertAnchor(t, stored, fileName, 1, "ADDED")
 
+	// Bitbucket holds a suggestion to the comment's version and the pull
+	// request's, and counts both from 0. Both are moved on first, so applying
+	// without naming either only works if bb reads them: sent as 0, Bitbucket
+	// answers that the comment has been edited.
+	mustLiveCLI(t, "pr", "comment", "resolve", pullRequestID, commentID)
+	mustLiveCLI(t, "pr", "comment", "reopen", pullRequestID, commentID)
+	mustLiveCLI(t, "pr", "update", pullRequestID, "--title", prReviewHarnessTitle+", edited")
+	if version, _ := prReviewComment(t, pullRequestID, commentID)["version"].(float64); version == 0 {
+		t.Fatalf("the comment is still at version 0 after a resolve and a reopen, so this would not show a version read")
+	}
+	if version, _ := prReviewPullRequest(t, pullRequestID)["version"].(float64); version == 0 {
+		t.Fatalf("the pull request is still at version 0 after an update, so this would not show a version read")
+	}
+	// What bb reads has to be there: a pull request or a comment that is not
+	// says so, before anything is applied.
+	if output, err := executeLiveCLI(t, "pr", "comment", "apply-suggestion", "999999", commentID); err == nil || !strings.Contains(output+err.Error(), "999999") {
+		t.Errorf("applying to a pull request that is not there: %v, %s; want an error naming it", err, output)
+	}
+	if output, err := executeLiveCLI(t, "pr", "comment", "apply-suggestion", pullRequestID, "999999999"); err == nil {
+		t.Errorf("applying a comment that is not there succeeded: %s", output)
+	}
+
 	const commitMessage = "apply suggestion from the live suite"
 	applyOutput, err := executeLiveCLI(t, "--json", "pr", "comment", "apply-suggestion", pullRequestID, commentID,
 		"--commit-message", commitMessage)

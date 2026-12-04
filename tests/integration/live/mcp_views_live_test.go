@@ -971,6 +971,24 @@ func TestLiveMCPSavesAPullRequestNobodyHasEdited(t *testing.T) {
 			t.Fatalf("the edit form carries version %v (carried: %v), want 0", version, carried)
 		}
 
+		// A comment nobody has edited is at version 0 too, and a pull request
+		// with no inline thread open has 0 of them: both are said, not left out.
+		mustLiveCLI(t, "pr", "comment", "add", fmt.Sprint(created["id"]), "--text", "nobody has edited this either")
+		encoded, _ := json.Marshal(call("list_pr_comments", map[string]any{"project": seeded.Key, "repo": repo.Slug, "pr_id": created["id"]}).StructuredContent)
+		var listed struct {
+			Threads []map[string]any `json:"threads"`
+			Summary map[string]any   `json:"summary"`
+		}
+		if err := json.Unmarshal(encoded, &listed); err != nil || len(listed.Threads) != 1 {
+			t.Fatalf("list_pr_comments answered %s (%v), want the one thread", encoded, err)
+		}
+		if threadVersion, said := listed.Threads[0]["version"]; !said || threadVersion != float64(0) {
+			t.Errorf("the thread says version %v (said: %v), want 0: %v", threadVersion, said, listed.Threads[0])
+		}
+		if inline, said := listed.Summary["unresolved_inline"]; !said || inline != float64(0) {
+			t.Errorf("the summary says %v unresolved inline threads (said: %v), want 0: %v", inline, said, listed.Summary)
+		}
+
 		// The person saves: the form calls update_pull_request with the
 		// version it carries, as the view does.
 		call("update_pull_request", map[string]any{"project": seeded.Key, "repo": repo.Slug, "pr_id": created["id"],

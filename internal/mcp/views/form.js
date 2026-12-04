@@ -843,7 +843,7 @@ async function handOverForm(payload, view) {
   render();
   const text = formText(payload, draft);
   const routes = [];
-  if (view.sendsMessages) routes.push({ send: () => view.bridge.sendMessage(text), said: "Sent to the conversation." });
+  if (view.sendsMessages) routes.push({ send: () => view.bridge.sendMessage(text), said: "Sent to the conversation. If it is waiting in your message box, send it from there." });
   if (view.tellsModel) routes.push({ send: () => view.bridge.updateModelContext(text), said: "Added to this view's context. Ask in the conversation to go on from this form." });
   for (const route of routes) {
     try {

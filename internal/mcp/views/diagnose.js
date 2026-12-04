@@ -418,7 +418,7 @@ const PRESSES = {
   },
   message: {
     label: () => "ui/message, a labelled test sentence",
-    asks: "Did it arrive in the conversation?",
+    asks: "Did it arrive in the conversation, or in your message box for you to send?",
     run: () => outcome(bridge.sendMessage(TEST_MESSAGE)),
   },
 };

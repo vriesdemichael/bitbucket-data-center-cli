@@ -80,7 +80,7 @@ type ThreadSummary struct {
 	Pending          int `json:"pending" jsonschema:"The author's own unpublished draft comments."`
 	OpenTasks        int `json:"openTasks" jsonschema:"The subset of unresolved that Bitbucket tracks as tasks."`
 	ResolvedTasks    int `json:"resolvedTasks" jsonschema:"The subset of resolved that Bitbucket tracks as tasks."`
-	UnresolvedInline int `json:"unresolvedInline,omitempty" jsonschema:"The subset of unresolved anchored to a file."`
+	UnresolvedInline int `json:"unresolvedInline" jsonschema:"The subset of unresolved anchored to a file."`
 }
 
 // Change is one file changed in a pull request.
