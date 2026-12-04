@@ -92,3 +92,26 @@ func TestSuggestFormValuesNeedsBothBranches(t *testing.T) {
 		}
 	}
 }
+
+// Bitbucket counts a pull request's versions from 0, so a form that edits one
+// nobody has edited carries version 0, which the save sends back. A form for a
+// new pull request has no version to carry.
+func TestAnEditFormCarriesVersionZero(t *testing.T) {
+	t.Parallel()
+
+	unedited := 0
+	edit, err := json.Marshal(viewForm{Mode: "edit", Version: &unedited})
+	if err != nil {
+		t.Fatalf("encode the edit form: %v", err)
+	}
+	if !strings.Contains(string(edit), `"version":0`) {
+		t.Errorf("the edit form is %s, want version 0 in it", edit)
+	}
+	create, err := json.Marshal(viewForm{Mode: "create"})
+	if err != nil {
+		t.Fatalf("encode the create form: %v", err)
+	}
+	if strings.Contains(string(create), `"version"`) {
+		t.Errorf("the create form is %s, want no version", create)
+	}
+}

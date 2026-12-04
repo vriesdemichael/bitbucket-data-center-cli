@@ -67,9 +67,11 @@ type PullRequest struct {
 	// only way to tell a fork pull request from a same-repository one, and the
 	// thing that decides where a checkout has to fetch from.
 	SourceRepository *RepositoryRef `json:"source_repository,omitempty"`
-	Version          int            `json:"version,omitempty"`
-	Author           string         `json:"author,omitempty"`
-	AuthorUsername   string         `json:"author_username,omitempty"`
+	// Version is always written: Bitbucket counts from 0, so a pull request
+	// nobody has edited is at version 0, and update_pull_request needs it.
+	Version        int    `json:"version"`
+	Author         string `json:"author,omitempty"`
+	AuthorUsername string `json:"author_username,omitempty"`
 	// AuthorSlug is the author's URL slug, which Bitbucket addresses a user's
 	// avatar by. It is not part of any output: an MCP view fetches avatars
 	// through bb with it (ADR-101).
