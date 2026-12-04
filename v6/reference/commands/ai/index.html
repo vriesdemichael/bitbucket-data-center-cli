@@ -2463,6 +2463,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../mcp-compared/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    bb's MCP Server and Atlassian's
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../adr/" class="md-nav__link">
         
   
@@ -2703,9 +2730,9 @@
 </code></pre></div>
 <p>Every MCP client has that block: Claude Code and Claude Desktop (.mcp.json, claude_desktop_config.json), VS Code, Codex ([mcp_servers.bb.env] in config.toml, or codex mcp add --env) and Antigravity (mcp_config.json). The ${VAR} form keeps the agent on a PAT of its own, which can be read-only while yours can write, and writes neither into the file. No flag takes a token: a flag's value is readable in the process list for as long as the server runs.</p>
 <p>Your MCP client decides whether a call runs, through its own prompts, rules or auto mode. What holds whatever it decides is Bitbucket's: its merge checks, the version a merge or an update names, and the token's permissions. --elicitation-opt-in, or mcp_elicitation_opt_in in your configuration file, makes the tools that decide whether or when a pull request merges also ask you in the client before each call: merging, enabling or disabling auto-merge, reporting a build status, creating a tag, and changing a pull request's draft flag. A client that cannot ask is then refused those tools with error -32021. It is a convenience in a client that shows the question, not a control: a client can answer it without you. bb ai mcp tools lists which tools ask.</p>
-<p>The server offers only the tools that read unless --allow-writes, or mcp_allow_writes: true in your configuration file, lets it make changes in Bitbucket: you decide once, when you configure it, whether this server may write. Administrative policy can keep it read-only whatever those say. --tools exposes only the tools you name, and --exclude leaves tools out; neither brings back a tool that a read-only server or a scope withholds. refresh_view and suggest_form_values, which only the views of show call, go with show.</p>
+<p>The server offers only the tools that read unless --allow-writes, or mcp_allow_writes: true in your configuration file, lets it make changes in Bitbucket: you decide once, when you configure it, whether this server may write. Administrative policy can keep it read-only whatever those say. --tools exposes only the tools you name, and --exclude leaves tools out; neither brings back a tool that a read-only server or a scope withholds. refresh_view and suggest_form_values, which only the views of show call, go with show, and diagnose_check, which only the page of diagnose calls, goes with diagnose.</p>
 <p>--project or --repo confines the server to one project or repository, and a call aimed elsewhere is refused. Build statuses, which hang off a commit rather than a project, are withheld while a scope is set. The server is never scoped by the directory it starts in. --host is required when more than one Bitbucket instance is configured.</p>
-<p>A view is drawn from show's result and has no network of its own: its buttons call this server's tools through the client, with their confirmations, the scope and the audit trail. Views highlight code, but of a Svelte, ERB, PHTML, Go HTML or Jinja template only the markup, because a crafted file can keep the lexers for the code in it busy for seconds. --highlight-templates highlights that code too.</p>
+<p>A view is drawn from show's result and has no network of its own: its buttons call this server's tools through the client, with their confirmations, the scope and the audit trail. Views highlight code, but of a Svelte, ERB, PHTML, Go HTML or Jinja template only the markup, because a crafted file can keep the lexers for the code in it busy for seconds. --highlight-templates highlights that code too. When a view or a tool does not work, ask the agent to run diagnose: it checks this server as the client started it, and its page, alone among bb's, declares Bitbucket's address, to measure what gets through.</p>
 <p>--audit-file records every tool call as JSON Lines, to a path or to stderr for a log collector that reads the process streams. When a record cannot be written the call is refused; --audit-failure=warn relaxes that. The trail covers this server only: an agent that can run shell commands can run bb directly. What holds either way is the token, so give this server a narrower PAT than your own.</p>
 <div class="highlight"><pre><span></span><code><span class="c1"># Serve the tools that read over stdio, for an MCP client to launch</span>
 bb<span class="w"> </span>ai<span class="w"> </span>mcp<span class="w"> </span>serve
@@ -2718,19 +2745,19 @@ bb<span class="w"> </span>ai<span class="w"> </span>mcp<span class="w"> </span>s
 <span class="w">  </span>--audit-file<span class="w"> </span>/var/log/bb/mcp-audit.jsonl
 </code></pre></div>
 <dl>
-<dt><code>--ai-disclosure</code></dt>
+<dt><code>--ai-disclosure[=true|false]</code></dt>
 <dd>End the comments, pull request descriptions and tag messages the agent writes with a line saying an AI agent wrote them; with --ai-disclosure=false the server offers no tool that publishes them under your name at once (default true)</dd>
-<dt><code>--allow-writes</code></dt>
+<dt><code>--allow-writes[=true|false]</code></dt>
 <dd>Expose the tools that change Bitbucket too; without it the server offers only the tools that read</dd>
 <dt><code>--audit-failure string</code></dt>
 <dd>What to do when an audit record cannot be written (one of: deny, warn) (default "deny")</dd>
 <dt><code>--audit-file string</code></dt>
 <dd>Append a JSON Lines audit record per tool call to this path, or to 'stderr'</dd>
-<dt><code>--elicitation-opt-in</code></dt>
+<dt><code>--elicitation-opt-in[=true|false]</code></dt>
 <dd>Ask the person in the MCP client before each call of a tool that decides a merge; a client that cannot ask is refused those tools</dd>
 <dt><code>--exclude string</code></dt>
 <dd>Comma-separated denylist of tool names to suppress</dd>
-<dt><code>--highlight-templates</code></dt>
+<dt><code>--highlight-templates[=true|false]</code></dt>
 <dd>In views, highlight the code inside templates too, not only their markup</dd>
 <dt><code>--host string</code></dt>
 <dd>Target Bitbucket instance URL; required when multiple instances are configured</dd>
@@ -2764,9 +2791,9 @@ bb<span class="w"> </span>ai<span class="w"> </span>mcp<span class="w"> </span>t
 bb<span class="w"> </span>ai<span class="w"> </span>mcp<span class="w"> </span>tools<span class="w"> </span>--allow-writes
 </code></pre></div>
 <dl>
-<dt><code>--ai-disclosure</code></dt>
+<dt><code>--ai-disclosure[=true|false]</code></dt>
 <dd>List the tools a server with this --ai-disclosure exposes; false leaves out the ones that publish what the agent writes under your name at once (default true)</dd>
-<dt><code>--allow-writes</code></dt>
+<dt><code>--allow-writes[=true|false]</code></dt>
 <dd>List the tools 'bb ai mcp serve --allow-writes' exposes, which change Bitbucket too</dd>
 </dl>
 <p>Also takes the <a href="../global-flags/">global flags</a>.</p>
@@ -2815,7 +2842,7 @@ bb<span class="w"> </span>ai<span class="w"> </span>skill<span class="w"> </span
 bb<span class="w"> </span>ai<span class="w"> </span>skill<span class="w"> </span>install<span class="w"> </span>--global
 </code></pre></div>
 <dl>
-<dt><code>--global</code></dt>
+<dt><code>--global[=true|false]</code></dt>
 <dd>Install for every project of yours (~/.agents/skills and ~/.claude/skills)</dd>
 </dl>
 <p>Also takes the <a href="../global-flags/">global flags</a>.</p>
@@ -2844,9 +2871,9 @@ bb<span class="w"> </span>ai<span class="w"> </span>skill<span class="w"> </span
 bb<span class="w"> </span>ai<span class="w"> </span>skill<span class="w"> </span>remove<span class="w"> </span>--global<span class="w"> </span>--yes
 </code></pre></div>
 <dl>
-<dt><code>--global</code></dt>
+<dt><code>--global[=true|false]</code></dt>
 <dd>Remove from every project of yours (~/.agents/skills and ~/.claude/skills)</dd>
-<dt><code>-y, --yes</code></dt>
+<dt><code>-y, --yes[=true|false]</code></dt>
 <dd>Confirm without being asked</dd>
 </dl>
 <p>Also takes the <a href="../global-flags/">global flags</a>.</p>

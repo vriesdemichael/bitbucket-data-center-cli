@@ -2938,6 +2938,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../mcp-compared/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    bb's MCP Server and Atlassian's
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../adr/" class="md-nav__link">
         
   
@@ -3696,7 +3723,7 @@
 bb<span class="w"> </span>pr<span class="w"> </span>activity<span class="w"> </span>list<span class="w"> </span><span class="m">42</span><span class="w"> </span>--repo<span class="w"> </span>PROJ/repo<span class="w"> </span>--all
 </code></pre></div>
 <dl>
-<dt><code>--all</code></dt>
+<dt><code>--all[=true|false]</code></dt>
 <dd>Return every result rather than the first --limit</dd>
 <dt><code>--limit int</code></dt>
 <dd>Maximum number of results to return (default 25)</dd>
@@ -3877,7 +3904,7 @@ bb<span class="w"> </span>pr<span class="w"> </span>build<span class="w"> </span
 bb<span class="w"> </span>pr<span class="w"> </span>build<span class="w"> </span>status<span class="w"> </span><span class="m">42</span><span class="w"> </span>--repo<span class="w"> </span>PROJ/repo<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>bb<span class="w"> </span>pr<span class="w"> </span>merge<span class="w"> </span><span class="m">42</span><span class="w"> </span>--repo<span class="w"> </span>PROJ/repo
 </code></pre></div>
 <dl>
-<dt><code>--all</code></dt>
+<dt><code>--all[=true|false]</code></dt>
 <dd>Return every result rather than the first --limit</dd>
 <dt><code>--limit int</code></dt>
 <dd>Maximum number of results to return (default 25)</dd>
@@ -3923,9 +3950,9 @@ bb<span class="w"> </span>pr<span class="w"> </span>checkout<span class="w"> </s
 <dl>
 <dt><code>--branch string</code></dt>
 <dd>Local branch name to use (defaults to the pull request source branch)</dd>
-<dt><code>--detach</code></dt>
+<dt><code>--detach[=true|false]</code></dt>
 <dd>Check out the source commit without creating or moving a local branch</dd>
-<dt><code>--force</code></dt>
+<dt><code>--force[=true|false]</code></dt>
 <dd>Check out even when tracked files have uncommitted changes, discarding them</dd>
 </dl>
 <p>Inherited from <a href="#bb-pr"><code>bb pr</code></a>:</p>
@@ -3963,7 +3990,7 @@ bb<span class="w"> </span>pr<span class="w"> </span>checks<span class="w"> </spa
 bb<span class="w"> </span>pr<span class="w"> </span>checks<span class="w"> </span><span class="m">42</span><span class="w"> </span>--repo<span class="w"> </span>PROJ/repo<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>bb<span class="w"> </span>pr<span class="w"> </span>merge<span class="w"> </span><span class="m">42</span><span class="w"> </span>--repo<span class="w"> </span>PROJ/repo
 </code></pre></div>
 <dl>
-<dt><code>--all</code></dt>
+<dt><code>--all[=true|false]</code></dt>
 <dd>Return every result rather than the first --limit</dd>
 <dt><code>--limit int</code></dt>
 <dd>Maximum number of results to return (default 25)</dd>
@@ -4006,9 +4033,9 @@ bb<span class="w"> </span>pr<span class="w"> </span>checks<span class="w"> </spa
 <dt><a href="#bb-pr-comment-react"><code>react</code></a></dt>
 <dd>Add or remove a reaction on a pull request comment</dd>
 <dt><a href="#bb-pr-comment-reopen"><code>reopen</code></a></dt>
-<dd>Reopen a resolved pull request comment</dd>
+<dd>Reopen a resolved pull request comment thread</dd>
 <dt><a href="#bb-pr-comment-resolve"><code>resolve</code></a></dt>
-<dd>Resolve a pull request comment, closing it as a task</dd>
+<dd>Resolve a pull request comment, closing its thread</dd>
 </dl>
 <h3 id="bb-pr-comment-add"><code>bb pr comment add</code><a class="headerlink" href="#bb-pr-comment-add" title="Permanent link">&para;</a></h3>
 <p>Add a comment to a pull request</p>
@@ -4036,7 +4063,7 @@ bb<span class="w"> </span>pr<span class="w"> </span>comment<span class="w"> </sp
 bb<span class="w"> </span>pr<span class="w"> </span>comment<span class="w"> </span>add<span class="w"> </span><span class="m">49</span><span class="w"> </span>--repo<span class="w"> </span>PROJ/repo<span class="w"> </span>--pending<span class="w"> </span>--text<span class="w"> </span><span class="s2">&quot;Naming: prefer retryCount.&quot;</span>
 </code></pre></div>
 <dl>
-<dt><code>--blocker</code></dt>
+<dt><code>--blocker[=true|false]</code></dt>
 <dd>Mark the comment as a blocker</dd>
 <dt><code>--line int</code></dt>
 <dd>Line number for an inline comment</dd>
@@ -4046,7 +4073,7 @@ bb<span class="w"> </span>pr<span class="w"> </span>comment<span class="w"> </sp
 <dd>Parent comment ID to reply to</dd>
 <dt><code>--path string</code></dt>
 <dd>File path for an inline comment</dd>
-<dt><code>--pending</code></dt>
+<dt><code>--pending[=true|false]</code></dt>
 <dd>Mark the comment as pending (draft)</dd>
 <dt><code>--text string</code></dt>
 <dd>Comment text</dd>
@@ -4121,13 +4148,13 @@ bb<span class="w"> </span>pr<span class="w"> </span>comment<span class="w"> </sp
 </code></pre></div>
 <dl>
 <dt><code>--comment-version int32</code></dt>
-<dd>Optional expected version of the comment</dd>
+<dd>Expected version of the comment; omit to act on whatever version is current</dd>
 <dt><code>--commit-message string</code></dt>
 <dd>Commit message for the applied suggestion (default: names the comment)</dd>
 <dt><code>--index int32</code></dt>
 <dd>Optional index of the suggestion in the comment (default 0)</dd>
 <dt><code>--pr-version int32</code></dt>
-<dd>Optional expected version of the pull request</dd>
+<dd>Expected version of the pull request; omit to act on whatever version is current</dd>
 </dl>
 <p>Inherited from <a href="#bb-pr"><code>bb pr</code></a>:</p>
 <dl>
@@ -4163,7 +4190,7 @@ bb<span class="w"> </span>pr<span class="w"> </span>comment<span class="w"> </sp
 <dl>
 <dt><code>--version int32</code></dt>
 <dd>Expected comment version; a comment that changed since is refused</dd>
-<dt><code>-y, --yes</code></dt>
+<dt><code>-y, --yes[=true|false]</code></dt>
 <dd>Confirm without being asked; applies only when the target is named with --repo PROJECT/slug</dd>
 </dl>
 <p>Inherited from <a href="#bb-pr"><code>bb pr</code></a>:</p>
@@ -4265,11 +4292,11 @@ bb<span class="w"> </span>pr<span class="w"> </span>comment<span class="w"> </sp
 bb<span class="w"> </span>pr<span class="w"> </span>comment<span class="w"> </span>list<span class="w"> </span><span class="m">42</span><span class="w"> </span>--repo<span class="w"> </span>PROJ/repo<span class="w"> </span>--path<span class="w"> </span>src/main.go<span class="w"> </span>--with-replies
 </code></pre></div>
 <dl>
-<dt><code>--all</code></dt>
+<dt><code>--all[=true|false]</code></dt>
 <dd>Return every result rather than the first --limit</dd>
-<dt><code>--blocker</code></dt>
+<dt><code>--blocker[=true|false]</code></dt>
 <dd>List pull request blocker comments</dd>
-<dt><code>--full</code></dt>
+<dt><code>--full[=true|false]</code></dt>
 <dd>Add every comment ungrouped, alongside the thread view</dd>
 <dt><code>--limit int</code></dt>
 <dd>Maximum number of results to return (default 25)</dd>
@@ -4277,11 +4304,11 @@ bb<span class="w"> </span>pr<span class="w"> </span>comment<span class="w"> </sp
 <dd>Optional file path for path-scoped pull request comment listing</dd>
 <dt><code>--state string</code></dt>
 <dd>Filter threads by resolution state (one of: open, unresolved, resolved, pending, all) (default "all")</dd>
-<dt><code>--tasks-only</code></dt>
+<dt><code>--tasks-only[=true|false]</code></dt>
 <dd>Show only threads Bitbucket tracks as tasks (blocker comments)</dd>
-<dt><code>--unresolved</code></dt>
+<dt><code>--unresolved[=true|false]</code></dt>
 <dd>Show only unresolved threads (shorthand for --state open)</dd>
-<dt><code>--with-replies</code></dt>
+<dt><code>--with-replies[=true|false]</code></dt>
 <dd>Include the full text of every reply instead of only the most recent one</dd>
 </dl>
 <p>Inherited from <a href="#bb-pr"><code>bb pr</code></a>:</p>
@@ -4294,87 +4321,87 @@ bb<span class="w"> </span>pr<span class="w"> </span>comment<span class="w"> </sp
 <details class="note" data-search-exclude>
 <summary>Output with <code>--json</code>, where <code>?</code> marks a field that can be absent</summary>
 <pre><code>data
-  repository           object
-    projectKey         string                     Project key the repository belongs to.
-    slug               string                     Repository slug.
-  pullRequestId        string                     Pull request the comments belong to.
-  source               string                     Which endpoint answered: activity for the timeline, path for the
-                                                  path-scoped endpoint, blocker for the task endpoint.
-  path?                string                     File the listing was scoped to, when --path was given.
-  state?               open|resolved|pending|all  State filter that was applied. --state unresolved is reported as open.
-  summary              object
-    totalThreads       integer                    unresolved + resolved + pending.
-    unresolved         integer                    Threads still waiting on someone, tasks included.
-    resolved           integer                    Threads that have been resolved.
-    pending            integer                    The author&#39;s own unpublished draft comments.
-    openTasks          integer                    The subset of unresolved that Bitbucket tracks as tasks.
-    resolvedTasks      integer                    The subset of resolved that Bitbucket tracks as tasks.
-    unresolvedInline?  integer                    The subset of unresolved anchored to a file.
-  threads              list of object or null     Comment threads, unresolved first.
-    id                 integer                    Comment identifier of the thread root, which resolve, reopen and react
-                                                  address.
-    kind               string                     comment for an ordinary thread, task for a blocker comment.
-    state?             OPEN|RESOLVED|PENDING
-    resolved           boolean                    Whether the thread has been resolved.
-    author?            string                     Who opened the thread.
-    version            integer                    Optimistic-locking version of the root comment.
-    createdDate?       integer                    When the thread was opened, in milliseconds since the epoch.
-    updatedDate?       integer                    When it last changed, in milliseconds since the epoch.
-    anchor?            object                     Where in the diff it is anchored.
-      path             string                     File the thread is anchored to.
-      line?            integer                    Line within that file.
-      lineType?        string                     ADDED, REMOVED or CONTEXT.
-      orphaned?        boolean                    Whether the anchored line no longer exists in the diff.
-    text?              string                     The thread&#39;s opening comment.
-    hasSuggestion?     boolean                    Whether the text carries a Bitbucket suggestion block, which bb pr
-                                                  comment apply-suggestion can apply.
-    replyCount         integer                    How many replies the thread has.
-    lastReply?         object                     The most recent reply, when there is one.
-      id               integer                    Comment identifier of the reply.
-      author?          string                     Who wrote it.
-      date?            integer                    When, in milliseconds since the epoch.
-      text?            string                     The reply text.
-    replies?           list of object             Every reply.
-      id               integer                    Comment identifier of the reply.
-      author?          string                     Who wrote it.
-      date?            integer                    When, in milliseconds since the epoch.
-      text?            string                     The reply text.
-    url?               string                     Link to the thread in the Bitbucket UI.
-  comments?            list of object             Every comment, ungrouped.
-    id?                integer                    Comment identifier.
-    version            integer                    Optimistic-locking version.
-    text?              string                     The comment text.
-    state?             OPEN|RESOLVED|PENDING
-    severity?          string                     NORMAL for an ordinary comment, BLOCKER for a task.
-    pending            boolean                    Whether this is an unpublished draft comment.
-    resolved           boolean                    Whether the thread this comment belongs to is resolved.
-    anchored           boolean                    Whether the comment is attached to a line rather than to the commit or
-                                                  pull request.
-    reply              boolean                    Whether this comment is a reply to another rather than the root of a
-                                                  thread.
-    parentId?          integer                    Comment this one replies to.
-    anchor?            object                     Where in the diff it sits.
-      path?            string                     File the comment is anchored to.
-      srcPath?         string                     Path before a rename, when the file was renamed.
-      line?            integer                    Line within that file.
-      lineType?        string                     ADDED, REMOVED or CONTEXT.
-      fileType?        string                     FROM or TO, which side of the diff the line is on.
-      diffType?        string                     COMMIT, EFFECTIVE or RANGE.
-      fromHash?        string                     Commit the diff was taken from.
-      toHash?          string                     Commit the diff was taken to.
-    author?            object                     Who wrote it.
-      id?              integer                    User identifier.
-      name?            string                     Username.
-      displayName?     string                     Human-readable name.
-      emailAddress?    string                     Email address, when the instance exposes it.
-      slug?            string                     URL-safe form of the username.
-      type?            string                     Account kind: NORMAL for a person, SERVICE for an integration account.
-      active           boolean                    Whether the account is enabled.
-    replyCount         integer                    Direct replies to this comment.
-    createdDate?       integer                    When it was written, in milliseconds since the epoch.
-    updatedDate?       integer                    When it last changed, in milliseconds since the epoch.
-    resolvedDate?      integer                    When it was resolved, in milliseconds since the epoch.
-    properties?        map of any                 Per-comment extras Bitbucket attaches, reactions among them.
+  repository          object
+    projectKey        string                     Project key the repository belongs to.
+    slug              string                     Repository slug.
+  pullRequestId       string                     Pull request the comments belong to.
+  source              string                     Which endpoint answered: activity for the timeline, path for the
+                                                 path-scoped endpoint, blocker for the task endpoint.
+  path?               string                     File the listing was scoped to, when --path was given.
+  state?              open|resolved|pending|all  State filter that was applied. --state unresolved is reported as open.
+  summary             object
+    totalThreads      integer                    unresolved + resolved + pending.
+    unresolved        integer                    Threads still waiting on someone, tasks included.
+    resolved          integer                    Threads that have been resolved.
+    pending           integer                    The author&#39;s own unpublished draft comments.
+    openTasks         integer                    The subset of unresolved that Bitbucket tracks as tasks.
+    resolvedTasks     integer                    The subset of resolved that Bitbucket tracks as tasks.
+    unresolvedInline  integer                    The subset of unresolved anchored to a file.
+  threads             list of object or null     Comment threads, unresolved first.
+    id                integer                    Comment identifier of the thread root, which resolve, reopen and react
+                                                 address.
+    kind              string                     comment for an ordinary thread, task for a blocker comment.
+    state?            OPEN|RESOLVED|PENDING
+    resolved          boolean                    Whether the thread has been resolved.
+    author?           string                     Who opened the thread.
+    version           integer                    Optimistic-locking version of the root comment.
+    createdDate?      integer                    When the thread was opened, in milliseconds since the epoch.
+    updatedDate?      integer                    When it last changed, in milliseconds since the epoch.
+    anchor?           object                     Where in the diff it is anchored.
+      path            string                     File the thread is anchored to.
+      line?           integer                    Line within that file.
+      lineType?       string                     ADDED, REMOVED or CONTEXT.
+      orphaned?       boolean                    Whether the anchored line no longer exists in the diff.
+    text?             string                     The thread&#39;s opening comment.
+    hasSuggestion?    boolean                    Whether the text carries a Bitbucket suggestion block, which bb pr
+                                                 comment apply-suggestion can apply.
+    replyCount        integer                    How many replies the thread has.
+    lastReply?        object                     The most recent reply, when there is one.
+      id              integer                    Comment identifier of the reply.
+      author?         string                     Who wrote it.
+      date?           integer                    When, in milliseconds since the epoch.
+      text?           string                     The reply text.
+    replies?          list of object             Every reply.
+      id              integer                    Comment identifier of the reply.
+      author?         string                     Who wrote it.
+      date?           integer                    When, in milliseconds since the epoch.
+      text?           string                     The reply text.
+    url?              string                     Link to the thread in the Bitbucket UI.
+  comments?           list of object             Every comment, ungrouped.
+    id?               integer                    Comment identifier.
+    version           integer                    Optimistic-locking version.
+    text?             string                     The comment text.
+    state?            OPEN|RESOLVED|PENDING
+    severity?         string                     NORMAL for an ordinary comment, BLOCKER for a task.
+    pending           boolean                    Whether this is an unpublished draft comment.
+    resolved          boolean                    Whether the thread this comment belongs to is resolved.
+    anchored          boolean                    Whether the comment is attached to a line rather than to the commit or
+                                                 pull request.
+    reply             boolean                    Whether this comment is a reply to another rather than the root of a
+                                                 thread.
+    parentId?         integer                    Comment this one replies to.
+    anchor?           object                     Where in the diff it sits.
+      path?           string                     File the comment is anchored to.
+      srcPath?        string                     Path before a rename, when the file was renamed.
+      line?           integer                    Line within that file.
+      lineType?       string                     ADDED, REMOVED or CONTEXT.
+      fileType?       string                     FROM or TO, which side of the diff the line is on.
+      diffType?       string                     COMMIT, EFFECTIVE or RANGE.
+      fromHash?       string                     Commit the diff was taken from.
+      toHash?         string                     Commit the diff was taken to.
+    author?           object                     Who wrote it.
+      id?             integer                    User identifier.
+      name?           string                     Username.
+      displayName?    string                     Human-readable name.
+      emailAddress?   string                     Email address, when the instance exposes it.
+      slug?           string                     URL-safe form of the username.
+      type?           string                     Account kind: NORMAL for a person, SERVICE for an integration account.
+      active          boolean                    Whether the account is enabled.
+    replyCount        integer                    Direct replies to this comment.
+    createdDate?      integer                    When it was written, in milliseconds since the epoch.
+    updatedDate?      integer                    When it last changed, in milliseconds since the epoch.
+    resolvedDate?     integer                    When it was resolved, in milliseconds since the epoch.
+    properties?       map of any                 Per-comment extras Bitbucket attaches, reactions among them.
 </code></pre>
 </details>
 
@@ -4389,7 +4416,7 @@ bb<span class="w"> </span>pr<span class="w"> </span>comment<span class="w"> </sp
 bb<span class="w"> </span>pr<span class="w"> </span>comment<span class="w"> </span>react<span class="w"> </span><span class="m">42</span><span class="w"> </span><span class="m">1389396</span><span class="w"> </span>thumbsup<span class="w"> </span>--repo<span class="w"> </span>PROJ/repo<span class="w"> </span>--remove
 </code></pre></div>
 <dl>
-<dt><code>--remove</code></dt>
+<dt><code>--remove[=true|false]</code></dt>
 <dd>Remove the reaction instead of adding it</dd>
 </dl>
 <p>Inherited from <a href="#bb-pr"><code>bb pr</code></a>:</p>
@@ -4414,10 +4441,10 @@ bb<span class="w"> </span>pr<span class="w"> </span>comment<span class="w"> </sp
 </details>
 
 <h3 id="bb-pr-comment-reopen"><code>bb pr comment reopen</code><a class="headerlink" href="#bb-pr-comment-reopen" title="Permanent link">&para;</a></h3>
-<p>Reopen a resolved pull request comment</p>
+<p>Reopen a resolved pull request comment thread</p>
 <div class="highlight"><pre><span></span><code>bb pr comment reopen &lt;pr-id&gt; &lt;comment-id&gt;
 </code></pre></div>
-<div class="highlight"><pre><span></span><code><span class="c1"># Reopen a comment that was resolved</span>
+<div class="highlight"><pre><span></span><code><span class="c1"># Reopen a comment thread that was resolved</span>
 bb<span class="w"> </span>pr<span class="w"> </span>comment<span class="w"> </span>reopen<span class="w"> </span><span class="m">42</span><span class="w"> </span><span class="m">1389396</span><span class="w"> </span>--repo<span class="w"> </span>PROJ/repo
 </code></pre></div>
 <p>Inherited from <a href="#bb-pr"><code>bb pr</code></a>:</p>
@@ -4472,10 +4499,10 @@ bb<span class="w"> </span>pr<span class="w"> </span>comment<span class="w"> </sp
 </details>
 
 <h3 id="bb-pr-comment-resolve"><code>bb pr comment resolve</code><a class="headerlink" href="#bb-pr-comment-resolve" title="Permanent link">&para;</a></h3>
-<p>Resolve a pull request comment, closing it as a task</p>
+<p>Resolve a pull request comment, closing its thread</p>
 <div class="highlight"><pre><span></span><code>bb pr comment resolve &lt;pr-id&gt; &lt;comment-id&gt;
 </code></pre></div>
-<div class="highlight"><pre><span></span><code><span class="c1"># Mark a comment or task as dealt with</span>
+<div class="highlight"><pre><span></span><code><span class="c1"># Close a review thread (and any task state on it)</span>
 bb<span class="w"> </span>pr<span class="w"> </span>comment<span class="w"> </span>resolve<span class="w"> </span><span class="m">42</span><span class="w"> </span><span class="m">1389396</span><span class="w"> </span>--repo<span class="w"> </span>PROJ/repo
 </code></pre></div>
 <p>Inherited from <a href="#bb-pr"><code>bb pr</code></a>:</p>
@@ -4537,7 +4564,7 @@ bb<span class="w"> </span>pr<span class="w"> </span>comment<span class="w"> </sp
 bb<span class="w"> </span>pr<span class="w"> </span>commits<span class="w"> </span><span class="m">42</span><span class="w"> </span>--repo<span class="w"> </span>PROJ/repo
 </code></pre></div>
 <dl>
-<dt><code>--all</code></dt>
+<dt><code>--all[=true|false]</code></dt>
 <dd>Return every result rather than the first --limit</dd>
 <dt><code>--limit int</code></dt>
 <dd>Maximum number of results to return (default 25)</dd>
@@ -4604,21 +4631,21 @@ bb<span class="w"> </span>pr<span class="w"> </span>create<span class="w"> </spa
 <span class="w">  </span>--to-ref<span class="w"> </span>main<span class="w"> </span>--title<span class="w"> </span><span class="s2">&quot;My change&quot;</span>
 </code></pre></div>
 <dl>
-<dt><code>--codeowners</code></dt>
+<dt><code>--codeowners[=true|false]</code></dt>
 <dd>Assign the code owners Bitbucket reports for the change, the same ones the web interface offers; the CODEOWNERS syntax and its meaning are the server's (default true)</dd>
-<dt><code>--default-reviewers</code></dt>
+<dt><code>--default-reviewers[=true|false]</code></dt>
 <dd>Include default reviewers configured on repository/project; a failed lookup warns, unless this flag is passed explicitly, which makes it fatal (default true)</dd>
 <dt><code>--description string</code></dt>
 <dd>Pull request description</dd>
-<dt><code>--draft</code></dt>
+<dt><code>--draft[=true|false]</code></dt>
 <dd>Create as a draft pull request</dd>
 <dt><code>--from-ref string</code></dt>
 <dd>Source branch (name or refs/heads/name); in a checkout, the checked-out branch</dd>
 <dt><code>--from-repo string</code></dt>
 <dd>Repository holding --from-ref as PROJECT/slug, for a fork to upstream pull request (defaults to --repo)</dd>
-<dt><code>--no-codeowners</code></dt>
+<dt><code>--no-codeowners[=true|false]</code></dt>
 <dd>Do not assign code owners</dd>
-<dt><code>--no-default-reviewers</code></dt>
+<dt><code>--no-default-reviewers[=true|false]</code></dt>
 <dd>Do not include default reviewers</dd>
 <dt><code>--reviewer-group strings</code></dt>
 <dd>Reviewer group name(s) to expand and add (repeatable or comma-separated; a leading @ and a reviewer-group/ prefix are both accepted; alias --reviewer-groups)</dd>
@@ -4850,11 +4877,11 @@ bb<span class="w"> </span>pr<span class="w"> </span>diff<span class="w"> </span>
 bb<span class="w"> </span>pr<span class="w"> </span>diff<span class="w"> </span><span class="m">42</span><span class="w"> </span>--repo<span class="w"> </span>PROJ/repo<span class="w"> </span>--patch<span class="w"> </span>&gt;<span class="w"> </span>pr-42.patch
 </code></pre></div>
 <dl>
-<dt><code>--name-only</code></dt>
+<dt><code>--name-only[=true|false]</code></dt>
 <dd>Output only changed file names</dd>
-<dt><code>--patch</code></dt>
+<dt><code>--patch[=true|false]</code></dt>
 <dd>Output unified patch stream</dd>
-<dt><code>--stat</code></dt>
+<dt><code>--stat[=true|false]</code></dt>
 <dd>Output structured diff stats</dd>
 </dl>
 <p>Inherited from <a href="#bb-pr"><code>bb pr</code></a>:</p>
@@ -4886,7 +4913,7 @@ bb<span class="w"> </span>pr<span class="w"> </span>diff<span class="w"> </span>
 bb<span class="w"> </span>pr<span class="w"> </span>files<span class="w"> </span><span class="m">42</span><span class="w"> </span>--repo<span class="w"> </span>PROJ/repo
 </code></pre></div>
 <dl>
-<dt><code>--all</code></dt>
+<dt><code>--all[=true|false]</code></dt>
 <dd>Return every result rather than the first --limit</dd>
 <dt><code>--limit int</code></dt>
 <dd>Maximum number of results to return (default 25)</dd>
@@ -4933,7 +4960,7 @@ bb<span class="w"> </span>pr<span class="w"> </span>view
 bb<span class="w"> </span>pr<span class="w"> </span>get<span class="w"> </span><span class="m">42</span><span class="w"> </span>--repo<span class="w"> </span>PROJ/repo<span class="w"> </span>--no-review-summary
 </code></pre></div>
 <dl>
-<dt><code>--no-review-summary</code></dt>
+<dt><code>--no-review-summary[=true|false]</code></dt>
 <dd>Skip the paged activity timeline walk; the summary still carries the open task tally, which costs one request</dd>
 </dl>
 <p>Inherited from <a href="#bb-pr"><code>bb pr</code></a>:</p>
@@ -5064,7 +5091,7 @@ bb<span class="w"> </span>pr<span class="w"> </span>list<span class="w"> </span>
 bb<span class="w"> </span>pr<span class="w"> </span>list<span class="w"> </span>--repo<span class="w"> </span>PROJ/repo<span class="w"> </span>--with-review-status
 </code></pre></div>
 <dl>
-<dt><code>--all</code></dt>
+<dt><code>--all[=true|false]</code></dt>
 <dd>Return every result rather than the first --limit</dd>
 <dt><code>--limit int</code></dt>
 <dd>Maximum number of results to return (default 25)</dd>
@@ -5076,7 +5103,7 @@ bb<span class="w"> </span>pr<span class="w"> </span>list<span class="w"> </span>
 <dd>Pull request state filter (one of: open, merged, declined, closed, all) (default "open")</dd>
 <dt><code>--target-branch string</code></dt>
 <dd>Optional target branch filter</dd>
-<dt><code>--with-review-status</code></dt>
+<dt><code>--with-review-status[=true|false]</code></dt>
 <dd>Resolve unresolved comment threads per pull request (walks each activity timeline; slower)</dd>
 </dl>
 <p>Inherited from <a href="#bb-pr"><code>bb pr</code></a>:</p>
@@ -5329,7 +5356,7 @@ bb<span class="w"> </span>pr<span class="w"> </span>ready<span class="w"> </span
 bb<span class="w"> </span>pr<span class="w"> </span>ready<span class="w"> </span><span class="m">42</span><span class="w"> </span>--repo<span class="w"> </span>PROJ/repo<span class="w"> </span>--undo
 </code></pre></div>
 <dl>
-<dt><code>--undo</code></dt>
+<dt><code>--undo[=true|false]</code></dt>
 <dd>Turn the pull request back into a draft instead</dd>
 </dl>
 <p>Inherited from <a href="#bb-pr"><code>bb pr</code></a>:</p>
@@ -5731,9 +5758,9 @@ bb<span class="w"> </span>pr<span class="w"> </span>review<span class="w"> </spa
 bb<span class="w"> </span>pr<span class="w"> </span>review<span class="w"> </span>reviewer<span class="w"> </span>add<span class="w"> </span><span class="m">42</span><span class="w"> </span>--repo<span class="w"> </span>PROJ/repo<span class="w"> </span>--codeowners
 </code></pre></div>
 <dl>
-<dt><code>--codeowners</code></dt>
+<dt><code>--codeowners[=true|false]</code></dt>
 <dd>Assign the code owners Bitbucket reports for the change, the same ones the web interface offers; the CODEOWNERS syntax and its meaning are the server's</dd>
-<dt><code>--default-reviewers</code></dt>
+<dt><code>--default-reviewers[=true|false]</code></dt>
 <dd>Assign default reviewers configured on repository/project for this pull request</dd>
 <dt><code>--reviewer-group strings</code></dt>
 <dd>Reviewer group name(s) to expand and add (repeatable or comma-separated; a leading @ and a reviewer-group/ prefix are both accepted; alias --reviewer-groups)</dd>
@@ -5814,7 +5841,7 @@ bb<span class="w"> </span>pr<span class="w"> </span>review<span class="w"> </spa
 <dl>
 <dt><code>--user string</code></dt>
 <dd>Reviewer username</dd>
-<dt><code>-y, --yes</code></dt>
+<dt><code>-y, --yes[=true|false]</code></dt>
 <dd>Confirm without being asked; applies only when the target is named with --repo PROJECT/slug</dd>
 </dl>
 <p>Inherited from <a href="#bb-pr"><code>bb pr</code></a>:</p>
@@ -6030,7 +6057,7 @@ bb<span class="w"> </span>pr<span class="w"> </span>review<span class="w"> </spa
 bb<span class="w"> </span>pr<span class="w"> </span>status
 </code></pre></div>
 <dl>
-<dt><code>--all</code></dt>
+<dt><code>--all[=true|false]</code></dt>
 <dd>Return every result rather than the first --limit</dd>
 <dt><code>--limit int</code></dt>
 <dd>Maximum number of results to return (default 25)</dd>
@@ -6237,7 +6264,7 @@ bb<span class="w"> </span>pr<span class="w"> </span>update<span class="w"> </spa
 <dl>
 <dt><code>--description string</code></dt>
 <dd>Updated pull request description</dd>
-<dt><code>--draft</code></dt>
+<dt><code>--draft[=true|false]</code></dt>
 <dd>Set draft state: --draft to mark as draft, --draft=false to mark as ready for review</dd>
 <dt><code>--reviewers strings</code></dt>
 <dd>Replace the reviewers (repeatable or comma-separated, accepts @group syntax); omit to keep the current reviewers, pass "" to clear them</dd>

@@ -2407,6 +2407,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../mcp-compared/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    bb's MCP Server and Atlassian's
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../adr/" class="md-nav__link">
         
   
@@ -2585,7 +2612,7 @@ bb<span class="w"> </span>search<span class="w"> </span>commits<span class="w"> 
 bb<span class="w"> </span>search<span class="w"> </span>commits<span class="w"> </span>--repo<span class="w"> </span>PROJ/repo<span class="w"> </span>--path<span class="w"> </span>src/main.go
 </code></pre></div>
 <dl>
-<dt><code>--all</code></dt>
+<dt><code>--all[=true|false]</code></dt>
 <dd>Return every result rather than the first --limit</dd>
 <dt><code>--limit int</code></dt>
 <dd>Maximum number of results to return (default 25)</dd>
@@ -2647,7 +2674,7 @@ bb<span class="w"> </span>search<span class="w"> </span>prs<span class="w"> </sp
 bb<span class="w"> </span>search<span class="w"> </span>prs<span class="w"> </span>--repo<span class="w"> </span>PROJ/repo<span class="w"> </span>--state<span class="w"> </span>merged<span class="w"> </span>--date-field<span class="w"> </span>closed<span class="w"> </span>--since<span class="w"> </span><span class="m">2026</span>-09-01
 </code></pre></div>
 <dl>
-<dt><code>--all</code></dt>
+<dt><code>--all[=true|false]</code></dt>
 <dd>Return every result rather than the first --limit</dd>
 <dt><code>--date-field string</code></dt>
 <dd>Which date --since and --until apply to (one of: created, updated, closed) (default "created")</dd>
@@ -2731,7 +2758,7 @@ bb<span class="w"> </span>search<span class="w"> </span>repos<span class="w"> </
 bb<span class="w"> </span>search<span class="w"> </span>repos<span class="w"> </span>billing<span class="w"> </span>--project<span class="w"> </span>PROJ
 </code></pre></div>
 <dl>
-<dt><code>--all</code></dt>
+<dt><code>--all[=true|false]</code></dt>
 <dd>Return every result rather than the first --limit</dd>
 <dt><code>--limit int</code></dt>
 <dd>Maximum number of results to return (default 25)</dd>

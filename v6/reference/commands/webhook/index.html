@@ -2451,6 +2451,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../mcp-compared/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    bb's MCP Server and Atlassian's
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../adr/" class="md-nav__link">
         
   
@@ -2680,15 +2707,15 @@ bb<span class="w"> </span>webhook<span class="w"> </span>create<span class="w"> 
 <span class="w">  </span>--event<span class="w"> </span>pr:opened<span class="w"> </span>--event<span class="w"> </span>pr:merged<span class="w"> </span>--secret-stdin
 </code></pre></div>
 <dl>
-<dt><code>--active</code></dt>
+<dt><code>--active[=true|false]</code></dt>
 <dd>Whether the new webhook is active (default true)</dd>
-<dt><code>--credentials-password-stdin</code></dt>
+<dt><code>--credentials-password-stdin[=true|false]</code></dt>
 <dd>Read the endpoint password from stdin (or set BB_WEBHOOK_PASSWORD)</dd>
 <dt><code>--credentials-username string</code></dt>
 <dd>Username Bitbucket authenticates to the endpoint with</dd>
 <dt><code>--event strings</code></dt>
 <dd>Webhook event(s) to subscribe to (default [repo:refs_changed])</dd>
-<dt><code>--secret-stdin</code></dt>
+<dt><code>--secret-stdin[=true|false]</code></dt>
 <dd>Read the shared secret from stdin (or set BB_WEBHOOK_SECRET)</dd>
 <dt><code>--ssl-verification string</code></dt>
 <dd>Whether Bitbucket verifies the endpoint's TLS certificate, left as the server has it when omitted (one of: true, false)</dd>
@@ -2730,7 +2757,7 @@ bb<span class="w"> </span>webhook<span class="w"> </span>create<span class="w"> 
 bb<span class="w"> </span>webhook<span class="w"> </span>delete<span class="w"> </span><span class="m">12</span><span class="w"> </span>--repo<span class="w"> </span>PROJ/repo
 </code></pre></div>
 <dl>
-<dt><code>-y, --yes</code></dt>
+<dt><code>-y, --yes[=true|false]</code></dt>
 <dd>Confirm without being asked; applies only when the target is named with --repo PROJECT/slug</dd>
 </dl>
 <p>Inherited from <a href="#bb-webhook"><code>bb webhook</code></a>:</p>
@@ -2759,7 +2786,7 @@ bb<span class="w"> </span>webhook<span class="w"> </span>delete<span class="w"> 
 bb<span class="w"> </span>webhook<span class="w"> </span>get<span class="w"> </span><span class="m">12</span><span class="w"> </span>--repo<span class="w"> </span>PROJ/repo
 </code></pre></div>
 <dl>
-<dt><code>--reveal-secret</code></dt>
+<dt><code>--reveal-secret[=true|false]</code></dt>
 <dd>Print the webhook's shared secret instead of redacting it</dd>
 </dl>
 <p>Inherited from <a href="#bb-webhook"><code>bb webhook</code></a>:</p>
@@ -2794,7 +2821,7 @@ bb<span class="w"> </span>webhook<span class="w"> </span>get<span class="w"> </s
 bb<span class="w"> </span>webhook<span class="w"> </span>list<span class="w"> </span>--repo<span class="w"> </span>PROJ/repo
 </code></pre></div>
 <dl>
-<dt><code>--all</code></dt>
+<dt><code>--all[=true|false]</code></dt>
 <dd>Return every result rather than the first --limit</dd>
 <dt><code>--limit int</code></dt>
 <dd>Maximum number of results to return (default 25)</dd>
@@ -2837,7 +2864,7 @@ bb<span class="w"> </span>webhook<span class="w"> </span>stats<span class="w"> <
 bb<span class="w"> </span>webhook<span class="w"> </span>stats<span class="w"> </span><span class="m">12</span><span class="w"> </span>--repo<span class="w"> </span>PROJ/repo<span class="w"> </span>--summary
 </code></pre></div>
 <dl>
-<dt><code>--summary</code></dt>
+<dt><code>--summary[=true|false]</code></dt>
 <dd>Get statistics summary instead of detailed stats</dd>
 </dl>
 <p>Inherited from <a href="#bb-webhook"><code>bb webhook</code></a>:</p>
@@ -2859,7 +2886,7 @@ bb<span class="w"> </span>webhook<span class="w"> </span><span class="nb">test</
 bb<span class="w"> </span>webhook<span class="w"> </span><span class="nb">test</span><span class="w"> </span><span class="m">12</span><span class="w"> </span>--repo<span class="w"> </span>PROJ/repo<span class="w"> </span>--url<span class="w"> </span>https://ci.example.com/hooks/new
 </code></pre></div>
 <dl>
-<dt><code>--reveal-secret</code></dt>
+<dt><code>--reveal-secret[=true|false]</code></dt>
 <dd>Print the endpoint credentials Bitbucket sent instead of redacting it</dd>
 <dt><code>--url string</code></dt>
 <dd>Test this URL instead of the webhook's configured one</dd>
@@ -2892,7 +2919,7 @@ bb<span class="w"> </span>webhook<span class="w"> </span>update<span class="w"> 
 <dl>
 <dt><code>--active string</code></dt>
 <dd>Active status, unchanged when omitted (one of: true, false)</dd>
-<dt><code>--credentials-password-stdin</code></dt>
+<dt><code>--credentials-password-stdin[=true|false]</code></dt>
 <dd>Read the endpoint password from stdin (or set BB_WEBHOOK_PASSWORD)</dd>
 <dt><code>--credentials-username string</code></dt>
 <dd>Username Bitbucket authenticates to the endpoint with</dd>
@@ -2900,11 +2927,11 @@ bb<span class="w"> </span>webhook<span class="w"> </span>update<span class="w"> 
 <dd>New list of webhook events to subscribe to</dd>
 <dt><code>--name string</code></dt>
 <dd>New name of the webhook</dd>
-<dt><code>--no-credentials</code></dt>
+<dt><code>--no-credentials[=true|false]</code></dt>
 <dd>Remove the endpoint credentials from the webhook</dd>
-<dt><code>--no-secret</code></dt>
+<dt><code>--no-secret[=true|false]</code></dt>
 <dd>Remove the shared secret from the webhook</dd>
-<dt><code>--secret-stdin</code></dt>
+<dt><code>--secret-stdin[=true|false]</code></dt>
 <dd>Read the shared secret from stdin (or set BB_WEBHOOK_SECRET)</dd>
 <dt><code>--ssl-verification string</code></dt>
 <dd>Whether Bitbucket verifies the endpoint's TLS certificate, left as the server has it when omitted (one of: true, false)</dd>

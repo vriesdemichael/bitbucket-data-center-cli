@@ -16,7 +16,7 @@
         <link rel="prev" href="../advanced/webhook-secrets/">
       
       
-        <link rel="next" href="../adr/">
+        <link rel="next" href="../mcp-compared/">
       
       
         
@@ -2390,6 +2390,56 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#when-your-client-does-less" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When your client does less
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="When your client does less">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#a-client-that-passes-a-view-no-tool-calls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A client that passes a view no tool calls
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-pull-request-form-that-cannot-submit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A pull request form that cannot submit
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#other-differences" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Other differences
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#what-a-tool-returns" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2453,6 +2503,33 @@
   
 </nav>
       
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mcp-compared/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    bb's MCP Server and Atlassian's
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -2595,6 +2672,56 @@
       
     </span>
   </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#when-your-client-does-less" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When your client does less
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="When your client does less">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#a-client-that-passes-a-view-no-tool-calls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A client that passes a view no tool calls
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-pull-request-form-that-cannot-submit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A pull request form that cannot submit
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#other-differences" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Other differences
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
         
@@ -2809,7 +2936,8 @@ request you ask for is opened; the form is for when you want a say in it first.<
 agent uses, through your client: <strong>Reply</strong> calls <code>add_pr_comment</code>, which adds the
 reply to your review, <strong>Approve</strong> calls <code>prepare_pr_review</code>, which links to that
 review in Bitbucket for you to publish, <strong>Create</strong> calls <code>create_pull_request</code>. <a href="../advanced/mcp-governance/#views-stay-inside-the-mcp-server">How views work</a>
-shows the whole path.</p>
+shows the whole path. A client may not pass those calls on, and
+<a href="#when-your-client-does-less">what a view does then</a> is its own section.</p>
 <h3 id="views-in-your-agent">Views in your agent<a class="headerlink" href="#views-in-your-agent" title="Permanent link">&para;</a></h3>
 <p>Ask about a pull request, and in a client that renders MCP Apps the answer comes
 with the pull request itself, laid out as Bitbucket lays it out. There is
@@ -2863,11 +2991,12 @@ and draft state are edited the same way.</p>
 <ul>
 <li>A view carries what it draws. It renders again when you come back to the
   conversation, even without bb running, and it says when it was read.</li>
-<li>While a view is on screen, it keeps itself current: a build that finishes or
-  a new comment appears in place, and the model is told. It asks bb every 15
-  seconds while a build runs, less often the longer nothing changes, and not at
-  all off screen. A changed diff is offered rather than swapped in while you
-  read it. <code>--exclude refresh_view</code> keeps views as they were drawn.</li>
+<li>While a view is on screen, it keeps itself current, where your client lets it:
+  a build that finishes or a new comment appears in place, and the model is told.
+  It asks bb every 15 seconds while a build runs, less often the longer nothing
+  changes, and not at all off screen. A changed diff is offered rather than
+  swapped in while you read it. <code>--exclude refresh_view</code> keeps views as they were
+  drawn.</li>
 <li>A count is Bitbucket's count of the whole, and a view that lists fewer says
   so. A failed build or a request for changes is never behind a click.</li>
 <li>Code is highlighted as far as bb gets before a deadline, and the rest drawn
@@ -2878,9 +3007,131 @@ and draft state are edited the same way.</p>
 <li>A link opens in Bitbucket, in your browser, through the client; a client that
   will not open links shows you the address to copy. A button, such as
   <strong>Reply</strong> or <strong>Approve</strong>, calls a tool, as the agent does.</li>
+<li>Clients differ in what they let a view do, as
+  <a href="#when-your-client-does-less">When your client does less</a> sets out.</li>
 <li>bb reads everything a view shows, avatars included, with its own credentials:
   the client never contacts Bitbucket.</li>
 </ul>
+<h3 id="when-your-client-does-less">When your client does less<a class="headerlink" href="#when-your-client-does-less" title="Permanent link">&para;</a></h3>
+<p>MCP Apps, the standard bb's views are drawn with, lets a client do several things
+for a view: pass on what it draws, pass its tool calls to bb, go fullscreen, open
+links, and hand what the view says to the agent. Clients differ in which of these
+they do, and bb's server cannot tell, because a client answers that to the view
+and not to the server. So each view goes by what your client declares, says what
+it cannot do there, and leads you to what works. A view never offers what the
+server itself leaves out: on a read-only server there is no <strong>Add a comment</strong>,
+whatever the client does.</p>
+<p>Ask the agent to run <code>diagnose</code>, and it
+<a href="../troubleshooting/#a-view-or-a-tool-does-not-work">measures what your client does</a>.</p>
+<h4 id="a-client-that-passes-a-view-no-tool-calls">A client that passes a view no tool calls<a class="headerlink" href="#a-client-that-passes-a-view-no-tool-calls" title="Permanent link">&para;</a></h4>
+<p>Tool calls are how a view reads itself again and acts. Without them:</p>
+<ul>
+<li><strong>It stays as it was drawn.</strong> It says when it was read and that it does not
+  update in this client. Ask the agent to show it again to bring it up to date.
+  With a build running or auto-merge on, it also says that may have finished,
+  beside <strong>Open in Bitbucket</strong>.</li>
+<li><strong>Its buttons open Bitbucket.</strong> <strong>Diff</strong>, <strong>Overview</strong>, a comment's file,
+  <strong>Approve</strong>, <strong>Request changes</strong>, <strong>Add a comment</strong>, <strong>Reply</strong> and <strong>Comment</strong> on
+  selected lines each open the same place there, and one line under the view
+  says why.</li>
+<li><strong>A list shows one state and role,</strong> and says which. Ask the agent for another.</li>
+</ul>
+<p><img alt="A pull request card in a client that passes a view no tool calls: a note that the running build may have finished, Overview beside Diff and Open in Bitbucket, the time it was read with &quot;does not update in this client&quot;, and a line saying that these open Bitbucket" src="../assets/views/card-no-calls-light.webp#only-light" />
+<img alt="A pull request card in a client that passes a view no tool calls: a note that the running build may have finished, Overview beside Diff and Open in Bitbucket, the time it was read with &quot;does not update in this client&quot;, and a line saying that these open Bitbucket" src="../assets/views/card-no-calls-dark.webp#only-dark" /></p>
+<h4 id="a-pull-request-form-that-cannot-submit">A pull request form that cannot submit<a class="headerlink" href="#a-pull-request-form-that-cannot-submit" title="Permanent link">&para;</a></h4>
+<p>In the same clients a form says at its top that it cannot be submitted, before
+you write in it. The branches and reviewers show as the agent drafted them. The
+title, description and draft flag are yours to change, and you can take a
+reviewer off or add back the default reviewers and code owners. One button hands
+the form to the conversation, by the surest way your client has:</p>
+<table>
+<thead>
+<tr>
+<th>Your client takes</th>
+<th>The button</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A message in your name</td>
+<td><strong>Send to the conversation</strong></td>
+<td>The form arrives as your message, and the agent creates the pull request. Some clients put it in your message box for you to send</td>
+</tr>
+<tr>
+<td>Only context for the agent</td>
+<td><strong>Add to chat context</strong></td>
+<td>The form goes into the view's context, and you ask in the conversation to go on from it</td>
+</tr>
+<tr>
+<td>Neither</td>
+<td><strong>Show as text</strong></td>
+<td>The form appears as selected text, for you to paste into the conversation</td>
+</tr>
+</tbody>
+</table>
+<p>A way your client refuses falls through to the next, so what you wrote is not
+lost. <strong>Open Bitbucket's create page</strong> opens with the same branches. That page
+takes nothing else from its address, so your title, description and reviewers
+stay in the form. A client may declare tool calls and fail them: where <strong>Create</strong>
+or <strong>Save</strong> fails, the form offers the same ways beside the error.</p>
+<p><img alt="A pull request form in a client that passes a view no tool calls: a notice at its top that it cannot be submitted, the branches and reviewers as the agent drafted them, and Send to the conversation beside Open Bitbucket's create page" src="../assets/views/form-no-calls-light.webp#only-light" />
+<img alt="A pull request form in a client that passes a view no tool calls: a notice at its top that it cannot be submitted, the branches and reviewers as the agent drafted them, and Send to the conversation beside Open Bitbucket's create page" src="../assets/views/form-no-calls-dark.webp#only-dark" /></p>
+<h4 id="other-differences">Other differences<a class="headerlink" href="#other-differences" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Your client</th>
+<th>What a view does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Passes <code>show</code>'s answer on without what the view draws</td>
+<td>Reads it with a tool call of its own, and where it cannot, says so: ask for it in the conversation instead</td>
+</tr>
+<tr>
+<td>Has no fullscreen</td>
+<td>Opens the overview and each file in place, and grows a step at a time</td>
+</tr>
+<tr>
+<td>Lists fullscreen and refuses a view's request</td>
+<td><strong>Expand</strong> opens in place, and the view does not ask again</td>
+</tr>
+<tr>
+<td>Grants fullscreen</td>
+<td>The button reads <strong>Full screen</strong> from then on, and <strong>Exit full screen</strong> leaves it</td>
+</tr>
+<tr>
+<td>Opens fullscreen with a control of its own</td>
+<td>Draws its full page there, and leaves closing it to that control</td>
+</tr>
+<tr>
+<td>Takes context for the agent</td>
+<td><strong>Add to chat context</strong> says the lines were added, and not that the agent read them: name them when you ask, or use <strong>Ask about this</strong>, which puts them in a message: your client sends it, or leaves it in your message box for you to send</td>
+</tr>
+<tr>
+<td>Takes no context for the agent</td>
+<td>Offers no <strong>Add to chat context</strong></td>
+</tr>
+<tr>
+<td>Takes no messages</td>
+<td>Offers no <strong>Ask about this</strong></td>
+</tr>
+<tr>
+<td>Opens no links, or refuses one</td>
+<td>Shows you the address to copy</td>
+</tr>
+<tr>
+<td>Caps a view's height</td>
+<td>Scrolls inside its frame, with a scrollbar</td>
+</tr>
+<tr>
+<td>Keeps a page for a whole session</td>
+<td>Says of a view from another version of bb to ask for it again, and if that message comes back, to start a new conversation</td>
+</tr>
+</tbody>
+</table>
 <h3 id="what-a-tool-returns">What a tool returns<a class="headerlink" href="#what-a-tool-returns" title="Permanent link">&para;</a></h3>
 <p>A tool answers as if the client had nothing but MCP: no file system, no shell
 and no <code>bb</code>. What a model needs comes back as text or as an image, converted on

@@ -2416,6 +2416,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../../mcp-compared/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    bb's MCP Server and Atlassian's
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../adr/" class="md-nav__link">
         
   
@@ -2582,10 +2609,11 @@
 
 <h1 id="mcp-tools-resources-and-prompts">MCP Tools, Resources and Prompts<a class="headerlink" href="#mcp-tools-resources-and-prompts" title="Permanent link">&para;</a></h1>
 <p>This page is generated from the server's registries by <code>task docs:export-mcp-tools</code>. Do not edit manually.</p>
-<p><code>bb ai mcp serve</code> registers 27 tools. It exposes the 19 that only read, and with <code>--allow-writes</code> every one, unless <code>--tools</code>, <code>--exclude</code> or a scope withholds it. On a server started with <code>--elicitation-opt-in</code>, 6 ask the person to confirm a call in the MCP client before they run.</p>
+<p><code>bb ai mcp serve</code> registers 29 tools. It exposes the 21 that only read, and with <code>--allow-writes</code> every one, unless <code>--tools</code>, <code>--exclude</code> or a scope withholds it. On a server started with <code>--elicitation-opt-in</code>, 6 ask the person to confirm a call in the MCP client before they run.</p>
 <p>The <a href="../../ai-and-llms/#the-mcp-server">MCP server guide</a> wires it into a client, with examples of the <a href="../../ai-and-llms/#views-in-your-agent">views</a> <code>show</code> puts in front of you.</p>
 <p>The tools answer the agent, and <code>show</code> is for the person: an agent uses the tools to find, read and change things, and <code>show</code> for someone who is there to see the result, never when it works on its own. <a href="../../ai-and-llms/#tools-and-views">Tools and views</a> says which for what.</p>
 <p><code>refresh_view</code> and <code>suggest_form_values</code> are for those views: MCP Apps offers them to views and not to the model, and they go with <code>show</code> whether or not <code>--tools</code> names them. A click in a view is a call of a tool, through the client, never a connection to Bitbucket (<a href="../../advanced/mcp-governance/#views-stay-inside-the-mcp-server">how views work</a>).</p>
+<p><code>diagnose</code> checks the server as the client started it, and what the client can do with a view, when a view or a tool does not work (<a href="../../troubleshooting/#a-view-or-a-tool-does-not-work">troubleshooting</a>). <code>diagnose_check</code> goes with it, for its page alone.</p>
 <table>
 <thead>
 <tr>
@@ -2619,6 +2647,18 @@
 <td>Create tag</td>
 <td>writes</td>
 <td>always</td>
+</tr>
+<tr>
+<td><code>diagnose</code></td>
+<td>Diagnose</td>
+<td>read-only</td>
+<td>never</td>
+</tr>
+<tr>
+<td><code>diagnose_check</code></td>
+<td>Diagnose check</td>
+<td>read-only</td>
+<td>never</td>
 </tr>
 <tr>
 <td><code>disable_auto_merge</code></td>
@@ -2772,6 +2812,10 @@
 <dd>Create a new pull request. When the person asks for one, create it, filling in what they left to you. bb ends the description with a line saying an AI agent wrote it for the person; do not add one yourself.</dd>
 <dt><code>create_tag</code></dt>
 <dd>Create a tag on a specific commit or ref. Use for release tagging after a PR is merged.</dd>
+<dt><code>diagnose</code></dt>
+<dd>Check how this server is set up: the build, the configuration the client started it with, the way to Bitbucket and whether the credential works, what is exposed, whether confirmations can show, and the client's name, version and capabilities. Call it only when the person asks, such as why a tool does not work. It never returns a credential, a pull request, a person or Bitbucket's address, so its answer can be pasted into an issue. In a client that displays MCP Apps views it also draws a page, which is there to tell you about the client you run in: it measures what a view can do there, so you know which parts of bb's views work and which do not. Most of its checks run when it opens. A few, such as opening a link, going fullscreen and sending a message, run only when the person presses them: ask the person to press each button under One press each and to answer what they saw. Then call diagnose again and read what the page measured yourself, under page_report, where the client passes a view's calls to the server; elsewhere it is in the view's context, or the person copies the report to you.</dd>
+<dt><code>diagnose_check</code></dt>
+<dd>Called by bb's diagnose page, not by the model: answers a read-only call, with filler of the size asked for, so the page can tell what reaches it, and keeps the page's report for the next diagnose.</dd>
 <dt><code>disable_auto_merge</code></dt>
 <dd>Disable auto-merge on a pull request. The PR will no longer be merged automatically.</dd>
 <dt><code>enable_auto_merge</code></dt>
@@ -2805,7 +2849,7 @@
 <dt><code>prepare_pr_review</code></dt>
 <dd>Hand a review to the person to publish. The comments added with add_pr_comment wait in their draft review; this returns the pull request's URL, how many comments the draft holds, and the status you suggest. Nothing is approved or published here: the person publishes the review in Bitbucket with Finish review, and approves or requests changes. Tell them where it waits and what you suggest.</dd>
 <dt><code>refresh_view</code></dt>
-<dd>Called by bb's views, not by the model: reads what a view shows, for a view to open it or to keep current. With since, the fingerprint of the data a view draws, it answers with the data only when that differs.</dd>
+<dd>Called by bb's views, not by the model: reads what a view shows, for a view to open it, to keep it current, or to draw it when the client passed show's answer on without it. With since, the fingerprint of the data a view draws, it answers with the data only when that differs.</dd>
 <dt><code>resolve_ref</code></dt>
 <dd>Resolve a branch or tag name to its tip commit SHA. Use as a cheap existence check before cloning or creating a pull request.</dd>
 <dt><code>search_repositories</code></dt>
@@ -2813,7 +2857,7 @@
 <dt><code>set_build_status</code></dt>
 <dd>Report a build/CI status for a commit back to Bitbucket. Use this when running CI pipelines that should surface results in PR views.</dd>
 <dt><code>show</code></dt>
-<dd>Show the person a pull request, a list of pull requests or a pull request's diff as an interactive view, in clients that display MCP Apps views, or a pull request form for them to finish and submit. It is for the person, not for you: its answer says what was shown, not the data, so read with the other tools. Call it only when a person is there to see it, never when you work on your own, as in a scheduled, background or batch task; and once, after you have what you need and before your answer. Kind pull_request, for a pull request the person asked about or should watch, takes project, repo and id; its view keeps its builds and reviews current, and its overview has its comments and activity. Kind diff takes the same, for changes the person cannot open in their own editor, such as another repository's, and draws the comments on their lines. Kind pull_requests, for what needs the person, takes the filters list_pull_requests takes. Kind pull_request_form is for a person who wants a say in a pull request before it exists, being particular about its description or reviewers or asking to see the draft; for a clear request to open one, call create_pull_request instead. It takes project, repo, from_ref and what you drafted (title, description, to_ref, reviewers, draft), or an id to edit that pull request; nothing is created or changed until the person submits it. In a client that displays no views, it shows nothing and says so.</dd>
+<dd>Show the person a pull request, a list of pull requests or a pull request's diff as an interactive view, in clients that display MCP Apps views, or a pull request form for them to finish and submit. It is for the person, not for you: its answer says what was shown, not the data, so read with the other tools. Call it only when a person is there to see it, never when you work on your own, as in a scheduled, background or batch task; and once, after you have what you need and before your answer. Kind pull_request, for a pull request the person asked about or should watch, takes project, repo and id; its overview has its comments and activity. Kind diff takes project, repo and id, for changes the person cannot open in their own editor, such as another repository's, and draws the comments on their lines. Kind pull_requests, for what needs the person, takes the filters list_pull_requests takes. Kind pull_request_form is for a person who wants a say in a pull request before it exists, being particular about its description or reviewers or asking to see the draft; for a clear request to open one, call create_pull_request instead. It takes project, repo, from_ref and what you drafted (title, description, to_ref, reviewers, draft), or an id to edit that pull request; nothing is created or changed until the person submits it. A view keeps itself current where the client lets it; to bring one up to date, show it again. In a client that displays no views, it shows nothing and says so.</dd>
 <dt><code>suggest_form_values</code></dt>
 <dd>Called by bb's pull request form, not by the model: suggests the repository's branches, or the people who can read it as reviewers, matching what the person typed, and names the default reviewers and code owners for the branches they picked.</dd>
 <dt><code>update_pull_request</code></dt>

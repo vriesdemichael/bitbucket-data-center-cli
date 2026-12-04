@@ -642,6 +642,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#a-view-or-a-tool-does-not-work" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A view or a tool does not work
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#git-asks-for-a-password-on-push-or-pull" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2596,6 +2607,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../mcp-compared/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    bb's MCP Server and Atlassian's
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../adr/" class="md-nav__link">
         
   
@@ -2743,6 +2781,17 @@
         
       </ul>
     </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-view-or-a-tool-does-not-work" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A view or a tool does not work
+      
+    </span>
+  </a>
   
 </li>
       
@@ -3029,6 +3078,64 @@ Under <code>--json</code>, a run with issues prints the failure envelope instead
 report: <code>error.message</code> summarises the issues, and <code>error.details</code> names each
 one under its own key, such as <code>violation/system/policies/require_keyrng</code> or
 <code>setting/retry_count</code>.</p>
+<h2 id="a-view-or-a-tool-does-not-work">A view or a tool does not work<a class="headerlink" href="#a-view-or-a-tool-does-not-work" title="Permanent link">&para;</a></h2>
+<p><code>bb doctor</code> runs in your shell. The MCP server runs in the environment your MCP
+client gives it, and what a view can do is settled between the view and the
+client. Ask the agent to run <code>diagnose</code>, which looks at both:</p>
+<ul>
+<li><strong>From inside the server:</strong> the build, the configuration the client started it
+  with, the way to Bitbucket and whether the credential works, what is exposed,
+  whether confirmations are on and the client can show them, and the client's
+  name, version and capabilities.</li>
+<li><strong>In a client that renders views:</strong> a page that measures what a view can do
+  there, and says what that means for bb's views. The page is drawn for the
+  agent as much as for you: it is how the agent learns which parts of bb's views
+  work in your client. It runs most checks when it opens. A few, such as opening
+  a link, asking for fullscreen or sending a message, wait under <strong>One press
+  each</strong>: a client acts on them only after a click, so press each one and answer
+  <strong>Yes</strong> or <strong>No</strong> where it asks what you saw. The agent cannot press them for
+  you.</li>
+</ul>
+<p>The report holds no credential, pull request or person, and not Bitbucket's
+address, only whether that is <code>http</code> or <code>https</code>, so you can paste it into an
+issue. <strong>Copy</strong> on the page takes it, or it selects it where the client refuses
+the clipboard. The agent can read it too where the client gives it the view's
+context, and where the client passes a view's calls to the server, the next
+<code>diagnose</code> includes it.</p>
+<table>
+<thead>
+<tr>
+<th>The report says</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The host declares no <code>serverTools</code></td>
+<td>Views say they do not update, their tabs and actions open Bitbucket, and a pull request form hands what you wrote to the conversation</td>
+</tr>
+<tr>
+<td>The host lists fullscreen and refused it</td>
+<td><strong>Expand</strong> opens a view in place</td>
+</tr>
+<tr>
+<td>The host takes a view's context</td>
+<td>Whether the model reads it is not known, so name the lines you ask about</td>
+</tr>
+<tr>
+<td>The page is older than the bb that is running</td>
+<td>The client kept the page: start a new conversation</td>
+</tr>
+<tr>
+<td>A result's <code>_meta</code> did not arrive</td>
+<td>A view cannot draw from <code>show</code>'s answer alone, so it reads what it draws with a call of its own: the report says whether that works</td>
+</tr>
+</tbody>
+</table>
+<p><a href="../ai-and-llms/#when-your-client-does-less">When your client does less</a> says what
+a view does in each case, and what you can do instead.</p>
+<p>Nothing the server or the page can see says whether the model reads a result's
+<code>_meta</code> or <code>structuredContent</code>, or where a client stores a result on disk.</p>
 <h2 id="git-asks-for-a-password-on-push-or-pull">Git asks for a password on push or pull<a class="headerlink" href="#git-asks-for-a-password-on-push-or-pull" title="Permanent link">&para;</a></h2>
 <p><code>bb</code> installs itself as a git credential helper for one host, matched exactly —
 scheme and port included. A remote on a different spelling gets no answer.</p>

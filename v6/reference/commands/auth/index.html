@@ -2684,6 +2684,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../mcp-compared/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    bb's MCP Server and Atlassian's
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../adr/" class="md-nav__link">
         
   
@@ -3189,7 +3216,7 @@ bb<span class="w"> </span>auth<span class="w"> </span><span class="nb">alias</sp
 <dl>
 <dt><code>--host string</code></dt>
 <dd>Bitbucket host URL</dd>
-<dt><code>--replace</code></dt>
+<dt><code>--replace[=true|false]</code></dt>
 <dd>Store only the discovered aliases, dropping any others</dd>
 </dl>
 <p>Also takes the <a href="../global-flags/">global flags</a>.</p>
@@ -3237,7 +3264,7 @@ bb<span class="w"> </span>auth<span class="w"> </span><span class="nb">alias</sp
 <dl>
 <dt><code>--host string</code></dt>
 <dd>Bitbucket host URL</dd>
-<dt><code>-y, --yes</code></dt>
+<dt><code>-y, --yes[=true|false]</code></dt>
 <dd>Confirm without being asked</dd>
 </dl>
 <p>Also takes the <a href="../global-flags/">global flags</a>.</p>
@@ -3312,7 +3339,7 @@ bb<span class="w"> </span>auth<span class="w"> </span>gpg-key<span class="w"> </
 bb<span class="w"> </span>auth<span class="w"> </span>gpg-key<span class="w"> </span>clear
 </code></pre></div>
 <dl>
-<dt><code>-y, --yes</code></dt>
+<dt><code>-y, --yes[=true|false]</code></dt>
 <dd>Confirm clearing of all GPG keys</dd>
 </dl>
 <p>Also takes the <a href="../global-flags/">global flags</a>.</p>
@@ -3332,7 +3359,7 @@ bb<span class="w"> </span>auth<span class="w"> </span>gpg-key<span class="w"> </
 bb<span class="w"> </span>auth<span class="w"> </span>gpg-key<span class="w"> </span>list
 </code></pre></div>
 <dl>
-<dt><code>--all</code></dt>
+<dt><code>--all[=true|false]</code></dt>
 <dd>Return every result rather than the first --limit</dd>
 <dt><code>--limit int</code></dt>
 <dd>Maximum number of results to return (default 25)</dd>
@@ -3361,7 +3388,7 @@ bb<span class="w"> </span>auth<span class="w"> </span>gpg-key<span class="w"> </
 bb<span class="w"> </span>auth<span class="w"> </span>gpg-key<span class="w"> </span>remove<span class="w"> </span>3AA5C34371567BD2
 </code></pre></div>
 <dl>
-<dt><code>-y, --yes</code></dt>
+<dt><code>-y, --yes[=true|false]</code></dt>
 <dd>Confirm without being asked</dd>
 </dl>
 <p>Also takes the <a href="../global-flags/">global flags</a>.</p>
@@ -3430,21 +3457,21 @@ bb<span class="w"> </span>auth<span class="w"> </span>identity<span class="w"> <
 <span class="w">  </span>--token-stdin<span class="w"> </span>--allow-insecure-storage
 </code></pre></div>
 <dl>
-<dt><code>--allow-insecure-storage</code></dt>
+<dt><code>--allow-insecure-storage[=true|false]</code></dt>
 <dd>Where the OS keyring is unavailable, store the credential in the config file in plaintext instead of failing</dd>
 <dt><code>--client-cert string</code></dt>
 <dd>Path to PEM client certificate for mTLS</dd>
 <dt><code>--client-key string</code></dt>
 <dd>Path to PEM client key for mTLS</dd>
-<dt><code>--discover-aliases</code></dt>
+<dt><code>--discover-aliases[=true|false]</code></dt>
 <dd>Discover host aliases from the first accessible repository clone links (default true)</dd>
-<dt><code>--password-stdin</code></dt>
+<dt><code>--password-stdin[=true|false]</code></dt>
 <dd>Read the basic-auth password from stdin</dd>
-<dt><code>--require-keyring</code></dt>
+<dt><code>--require-keyring[=true|false]</code></dt>
 <dd>Fail if the OS keyring is unavailable instead of storing credentials in plaintext</dd>
-<dt><code>--set-default</code></dt>
+<dt><code>--set-default[=true|false]</code></dt>
 <dd>Set host as default target (default true)</dd>
-<dt><code>--token-stdin</code></dt>
+<dt><code>--token-stdin[=true|false]</code></dt>
 <dd>Read the access token from stdin</dd>
 <dt><code>--username string</code></dt>
 <dd>Username for basic auth</dd>
@@ -3551,9 +3578,9 @@ bb<span class="w"> </span>auth<span class="w"> </span>setup-git<span class="w"> 
 bb<span class="w"> </span>auth<span class="w"> </span>setup-git<span class="w"> </span>--force
 </code></pre></div>
 <dl>
-<dt><code>--force</code></dt>
+<dt><code>--force[=true|false]</code></dt>
 <dd>Overwrite an existing credential helper for this host</dd>
-<dt><code>--global</code></dt>
+<dt><code>--global[=true|false]</code></dt>
 <dd>Write to global git config rather than the current repository (default true)</dd>
 <dt><code>--host string</code></dt>
 <dd>Bitbucket host URL (defaults to the configured host)</dd>
@@ -3586,7 +3613,7 @@ bb<span class="w"> </span>auth<span class="w"> </span>status
 bb<span class="w"> </span>auth<span class="w"> </span>status<span class="w"> </span>--check
 </code></pre></div>
 <dl>
-<dt><code>--check</code></dt>
+<dt><code>--check[=true|false]</code></dt>
 <dd>Exit non-zero when a check fails (for CI)</dd>
 <dt><code>--host string</code></dt>
 <dd>Bitbucket host URL (defaults to the configured host)</dd>
@@ -3713,7 +3740,7 @@ bb<span class="w"> </span>auth<span class="w"> </span>token<span class="w"> </sp
 bb<span class="w"> </span>auth<span class="w"> </span>token<span class="w"> </span>list<span class="w"> </span>--user<span class="w"> </span>alice
 </code></pre></div>
 <dl>
-<dt><code>--all</code></dt>
+<dt><code>--all[=true|false]</code></dt>
 <dd>Return every result rather than the first --limit</dd>
 <dt><code>--limit int</code></dt>
 <dd>Maximum number of results to return (default 25)</dd>
@@ -3746,7 +3773,7 @@ bb<span class="w"> </span>auth<span class="w"> </span>token<span class="w"> </sp
 bb<span class="w"> </span>auth<span class="w"> </span>token<span class="w"> </span>revoke<span class="w"> </span><span class="m">1827364510</span>
 </code></pre></div>
 <dl>
-<dt><code>-y, --yes</code></dt>
+<dt><code>-y, --yes[=true|false]</code></dt>
 <dd>Confirm without being asked</dd>
 </dl>
 <p>Inherited from <a href="#bb-auth-token"><code>bb auth token</code></a>:</p>

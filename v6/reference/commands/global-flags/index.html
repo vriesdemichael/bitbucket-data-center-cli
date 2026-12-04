@@ -2337,6 +2337,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../mcp-compared/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    bb's MCP Server and Atlassian's
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../adr/" class="md-nav__link">
         
   
@@ -2458,23 +2485,23 @@
 <dd>Path to PEM client certificate for mTLS</dd>
 <dt><code>--client-key string</code></dt>
 <dd>Path to PEM client key for mTLS</dd>
-<dt><code>--describe</code></dt>
+<dt><code>--describe[=true|false]</code></dt>
 <dd>Say what this command's --json output looks like, for a run and for --dry-run, instead of running it</dd>
-<dt><code>--dry-run</code></dt>
+<dt><code>--dry-run[=true|false]</code></dt>
 <dd>Say what the real run would do, without doing it; each command's help says what it checks</dd>
-<dt><code>--full-error-body</code></dt>
+<dt><code>--full-error-body[=true|false]</code></dt>
 <dd>Print the whole upstream response body in an error instead of a summary</dd>
-<dt><code>--insecure-skip-verify</code></dt>
+<dt><code>--insecure-skip-verify[=true|false]</code></dt>
 <dd>Disable TLS certificate verification (unsafe; local/dev only)</dd>
-<dt><code>--json</code></dt>
+<dt><code>--json[=true|false]</code></dt>
 <dd>Print the output as one JSON document</dd>
 <dt><code>--log-format string</code></dt>
 <dd>Diagnostics format: text or jsonl</dd>
 <dt><code>--log-level string</code></dt>
 <dd>Diagnostics verbosity: error, warn, info, debug</dd>
-<dt><code>--no-color</code></dt>
+<dt><code>--no-color[=true|false]</code></dt>
 <dd>Disable colored output</dd>
-<dt><code>--no-input</code></dt>
+<dt><code>--no-input[=true|false]</code></dt>
 <dd>Never prompt; fail instead when a value is missing</dd>
 <dt><code>--request-timeout string</code></dt>
 <dd>HTTP request timeout (Go duration, e.g. 20s)</dd>
@@ -2482,7 +2509,7 @@
 <dd>Base retry backoff duration (e.g. 250ms)</dd>
 <dt><code>--retry-count int</code></dt>
 <dd>HTTP retry attempts for transient errors (default -1)</dd>
-<dt><code>--yaml</code></dt>
+<dt><code>--yaml[=true|false]</code></dt>
 <dd>Print the output as one YAML document: the same document as --json</dd>
 </dl>
 

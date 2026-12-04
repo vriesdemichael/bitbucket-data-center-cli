@@ -3349,6 +3349,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../mcp-compared/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    bb's MCP Server and Atlassian's
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../adr/" class="md-nav__link">
         
   
@@ -4520,7 +4547,7 @@ bb<span class="w"> </span>repo<span class="w"> </span>admin<span class="w"> </sp
 <dd>Repository default branch</dd>
 <dt><code>--description string</code></dt>
 <dd>Repository description</dd>
-<dt><code>--forkable</code></dt>
+<dt><code>--forkable[=true|false]</code></dt>
 <dd>Repository forkable (default true)</dd>
 <dt><code>--name string</code></dt>
 <dd>Repository name</dd>
@@ -4571,7 +4598,7 @@ bb<span class="w"> </span>repo<span class="w"> </span>admin<span class="w"> </sp
 bb<span class="w"> </span>repo<span class="w"> </span>admin<span class="w"> </span>delete<span class="w"> </span>PROJ/repo<span class="w"> </span>--yes
 </code></pre></div>
 <dl>
-<dt><code>--yes</code></dt>
+<dt><code>--yes[=true|false]</code></dt>
 <dd>Skip the confirmation. Only applies when the repository is named explicitly.</dd>
 </dl>
 <p>Inherited from <a href="#bb-repo-admin"><code>bb repo admin</code></a>:</p>
@@ -4815,7 +4842,7 @@ bb<span class="w"> </span>repo<span class="w"> </span>browse<span class="w"> </s
 bb<span class="w"> </span>repo<span class="w"> </span>browse<span class="w"> </span><span class="nb">history</span><span class="w"> </span>src/main.go<span class="w"> </span>--repo<span class="w"> </span>PROJ/repo
 </code></pre></div>
 <dl>
-<dt><code>--all</code></dt>
+<dt><code>--all[=true|false]</code></dt>
 <dd>Return every result rather than the first --limit</dd>
 <dt><code>--limit int</code></dt>
 <dd>Maximum number of results to return (default 25)</dd>
@@ -4895,7 +4922,7 @@ bb<span class="w"> </span>repo<span class="w"> </span>browse<span class="w"> </s
 bb<span class="w"> </span>repo<span class="w"> </span>browse<span class="w"> </span>tree<span class="w"> </span>src<span class="w"> </span>--repo<span class="w"> </span>PROJ/repo<span class="w"> </span>--at<span class="w"> </span>v1.2.0
 </code></pre></div>
 <dl>
-<dt><code>--all</code></dt>
+<dt><code>--all[=true|false]</code></dt>
 <dd>Return every result rather than the first --limit</dd>
 <dt><code>--at string</code></dt>
 <dd>Commit ID or ref to browse</dd>
@@ -4967,11 +4994,11 @@ bb<span class="w"> </span>repo<span class="w"> </span>clone<span class="w"> </sp
 bb<span class="w"> </span>repo<span class="w"> </span>clone<span class="w"> </span>PROJ/repo<span class="w"> </span>--https<span class="w"> </span>--<span class="w"> </span>--depth<span class="w"> </span><span class="m">1</span>
 </code></pre></div>
 <dl>
-<dt><code>--https</code></dt>
+<dt><code>--https[=true|false]</code></dt>
 <dd>Use HTTPS only and skip the SSH clone attempt</dd>
-<dt><code>--no-upstream</code></dt>
+<dt><code>--no-upstream[=true|false]</code></dt>
 <dd>Do not add an upstream remote when cloning a fork</dd>
-<dt><code>--ssh</code></dt>
+<dt><code>--ssh[=true|false]</code></dt>
 <dd>Use SSH only and disable HTTPS fallback</dd>
 <dt><code>-u, --upstream-remote-name string</code></dt>
 <dd>Upstream remote name when cloning a fork (default "upstream")</dd>
@@ -5104,7 +5131,7 @@ bb<span class="w"> </span>repo<span class="w"> </span>comment<span class="w"> </
 <dd>Comment ID</dd>
 <dt><code>--version int32</code></dt>
 <dd>Expected comment version</dd>
-<dt><code>-y, --yes</code></dt>
+<dt><code>-y, --yes[=true|false]</code></dt>
 <dd>Confirm without being asked; applies only when the target is named with --repo PROJECT/slug</dd>
 </dl>
 <p>Inherited from <a href="#bb-repo-comment"><code>bb repo comment</code></a>:</p>
@@ -5145,7 +5172,7 @@ bb<span class="w"> </span>repo<span class="w"> </span>comment<span class="w"> </
 bb<span class="w"> </span>repo<span class="w"> </span>comment<span class="w"> </span>list<span class="w"> </span>--pr<span class="w"> </span><span class="m">42</span><span class="w"> </span>--path<span class="w"> </span>src/main.go<span class="w"> </span>--repo<span class="w"> </span>PROJ/repo
 </code></pre></div>
 <dl>
-<dt><code>--all</code></dt>
+<dt><code>--all[=true|false]</code></dt>
 <dd>Return every result rather than the first --limit</dd>
 <dt><code>--limit int</code></dt>
 <dd>Maximum number of results to return (default 25)</dd>
@@ -5297,7 +5324,7 @@ bb<span class="w"> </span>repo<span class="w"> </span>compare<span class="w"> </
 bb<span class="w"> </span>repo<span class="w"> </span>compare<span class="w"> </span>feature/x<span class="w"> </span>main<span class="w"> </span>--repo<span class="w"> </span>PROJ/repo<span class="w"> </span>--diff
 </code></pre></div>
 <dl>
-<dt><code>--diff</code></dt>
+<dt><code>--diff[=true|false]</code></dt>
 <dd>Show the unified diff of the changes</dd>
 <dt><code>--repo string</code></dt>
 <dd>Repository as PROJECT/slug (defaults to the repository of the git checkout you are in, then BITBUCKET_PROJECT_KEY + BITBUCKET_REPO_SLUG)</dd>
@@ -5339,7 +5366,7 @@ bb<span class="w"> </span>repo<span class="w"> </span>create<span class="w"> </s
 <dd>Repository default branch</dd>
 <dt><code>--description string</code></dt>
 <dd>Repository description</dd>
-<dt><code>--forkable</code></dt>
+<dt><code>--forkable[=true|false]</code></dt>
 <dd>Repository forkable (default true)</dd>
 <dt><code>--name string</code></dt>
 <dd>Repository name</dd>
@@ -5455,7 +5482,7 @@ bb<span class="w"> </span>repo<span class="w"> </span>default-task<span class="w
 bb<span class="w"> </span>repo<span class="w"> </span>default-task<span class="w"> </span>delete<span class="w"> </span><span class="m">3</span><span class="w"> </span>--repo<span class="w"> </span>PROJ/repo
 </code></pre></div>
 <dl>
-<dt><code>-y, --yes</code></dt>
+<dt><code>-y, --yes[=true|false]</code></dt>
 <dd>Confirm without being asked; applies only when the target is named with --repo PROJECT/slug</dd>
 </dl>
 <p>Inherited from <a href="#bb-repo-default-task"><code>bb repo default-task</code></a>:</p>
@@ -5603,7 +5630,7 @@ bb<span class="w"> </span>repo<span class="w"> </span>delete<span class="w"> </s
 <dl>
 <dt><code>--repo string</code></dt>
 <dd>Repository as PROJECT/slug (defaults to the repository of the git checkout you are in, then BITBUCKET_PROJECT_KEY + BITBUCKET_REPO_SLUG)</dd>
-<dt><code>--yes</code></dt>
+<dt><code>--yes[=true|false]</code></dt>
 <dd>Skip the confirmation. Only applies when the repository is named explicitly.</dd>
 </dl>
 <p>Also takes the <a href="../global-flags/">global flags</a>.</p>
@@ -5733,7 +5760,7 @@ bb<span class="w"> </span>repo<span class="w"> </span>get<span class="w"> </span
 bb<span class="w"> </span>repo<span class="w"> </span>get<span class="w"> </span>--repo<span class="w"> </span>PROJ/repo<span class="w"> </span>--readme<span class="o">=</span><span class="nb">false</span>
 </code></pre></div>
 <dl>
-<dt><code>--readme</code></dt>
+<dt><code>--readme[=true|false]</code></dt>
 <dd>Include the README; --readme=false leaves it out (default true)</dd>
 <dt><code>--repo string</code></dt>
 <dd>Repository as PROJECT/slug (defaults to the repository of the git checkout you are in, then BITBUCKET_PROJECT_KEY + BITBUCKET_REPO_SLUG)</dd>
@@ -5840,7 +5867,7 @@ bb<span class="w"> </span>repo<span class="w"> </span>label<span class="w"> </sp
 bb<span class="w"> </span>repo<span class="w"> </span>label<span class="w"> </span>remove<span class="w"> </span>backend<span class="w"> </span>--repo<span class="w"> </span>PROJ/repo
 </code></pre></div>
 <dl>
-<dt><code>-y, --yes</code></dt>
+<dt><code>-y, --yes[=true|false]</code></dt>
 <dd>Confirm without being asked; applies only when the target is named with --repo PROJECT/slug</dd>
 </dl>
 <p>Inherited from <a href="#bb-repo-label"><code>bb repo label</code></a>:</p>
@@ -5872,7 +5899,7 @@ bb<span class="w"> </span>repo<span class="w"> </span>list
 bb<span class="w"> </span>repo<span class="w"> </span>list<span class="w"> </span>--project<span class="w"> </span>PROJ<span class="w"> </span>--all
 </code></pre></div>
 <dl>
-<dt><code>--all</code></dt>
+<dt><code>--all[=true|false]</code></dt>
 <dd>Return every result rather than the first --limit</dd>
 <dt><code>--limit int</code></dt>
 <dd>Maximum number of results to return (default 25)</dd>
@@ -5918,7 +5945,7 @@ bb<span class="w"> </span>repo<span class="w"> </span>permissions<span class="w"
 bb<span class="w"> </span>repo<span class="w"> </span>permissions<span class="w"> </span>grant<span class="w"> </span>backend-team<span class="w"> </span>REPO_WRITE<span class="w"> </span>--group<span class="w"> </span>--repo<span class="w"> </span>PROJ/repo
 </code></pre></div>
 <dl>
-<dt><code>--group</code></dt>
+<dt><code>--group[=true|false]</code></dt>
 <dd>Treat the argument as a group rather than a user</dd>
 </dl>
 <p>Inherited from <a href="#bb-repo-permissions"><code>bb repo permissions</code></a>:</p>
@@ -5954,9 +5981,9 @@ bb<span class="w"> </span>repo<span class="w"> </span>permissions<span class="w"
 bb<span class="w"> </span>repo<span class="w"> </span>permissions<span class="w"> </span>list<span class="w"> </span>--group<span class="w"> </span>--repo<span class="w"> </span>PROJ/repo
 </code></pre></div>
 <dl>
-<dt><code>--all</code></dt>
+<dt><code>--all[=true|false]</code></dt>
 <dd>Return every result rather than the first --limit</dd>
-<dt><code>--group</code></dt>
+<dt><code>--group[=true|false]</code></dt>
 <dd>List groups instead of users</dd>
 <dt><code>--limit int</code></dt>
 <dd>Maximum number of results to return (default 100)</dd>
@@ -5995,9 +6022,9 @@ bb<span class="w"> </span>repo<span class="w"> </span>permissions<span class="w"
 bb<span class="w"> </span>repo<span class="w"> </span>permissions<span class="w"> </span>revoke<span class="w"> </span>backend-team<span class="w"> </span>--group<span class="w"> </span>--repo<span class="w"> </span>PROJ/repo
 </code></pre></div>
 <dl>
-<dt><code>--group</code></dt>
+<dt><code>--group[=true|false]</code></dt>
 <dd>Treat the argument as a group rather than a user</dd>
-<dt><code>-y, --yes</code></dt>
+<dt><code>-y, --yes[=true|false]</code></dt>
 <dd>Confirm without being asked; applies only when the target is named with --repo PROJECT/slug</dd>
 </dl>
 <p>Inherited from <a href="#bb-repo-permissions"><code>bb repo permissions</code></a>:</p>
@@ -6099,7 +6126,7 @@ bb<span class="w"> </span>repo<span class="w"> </span>permissions<span class="w"
 bb<span class="w"> </span>repo<span class="w"> </span>settings<span class="w"> </span>auto-decline<span class="w"> </span>delete<span class="w"> </span>--repo<span class="w"> </span>PROJ/repo
 </code></pre></div>
 <dl>
-<dt><code>-y, --yes</code></dt>
+<dt><code>-y, --yes[=true|false]</code></dt>
 <dd>Confirm without being asked; applies only when the target is named with --repo PROJECT/slug</dd>
 </dl>
 <p>Inherited from <a href="#bb-repo-settings-auto-decline"><code>bb repo settings auto-decline</code></a>:</p>
@@ -6156,7 +6183,7 @@ bb<span class="w"> </span>repo<span class="w"> </span>settings<span class="w"> <
 bb<span class="w"> </span>repo<span class="w"> </span>settings<span class="w"> </span>auto-decline<span class="w"> </span><span class="nb">set</span><span class="w"> </span>--enabled<span class="o">=</span><span class="nb">false</span><span class="w"> </span>--repo<span class="w"> </span>PROJ/repo
 </code></pre></div>
 <dl>
-<dt><code>--enabled</code></dt>
+<dt><code>--enabled[=true|false]</code></dt>
 <dd>Enable or disable auto-decline</dd>
 <dt><code>--inactivity-weeks int32</code></dt>
 <dd>Number of inactivity weeks before auto-decline</dd>
@@ -6189,7 +6216,7 @@ bb<span class="w"> </span>repo<span class="w"> </span>settings<span class="w"> <
 bb<span class="w"> </span>repo<span class="w"> </span>settings<span class="w"> </span>auto-merge<span class="w"> </span>delete<span class="w"> </span>--repo<span class="w"> </span>PROJ/repo
 </code></pre></div>
 <dl>
-<dt><code>-y, --yes</code></dt>
+<dt><code>-y, --yes[=true|false]</code></dt>
 <dd>Confirm without being asked; applies only when the target is named with --repo PROJECT/slug</dd>
 </dl>
 <p>Inherited from <a href="#bb-repo-settings-auto-merge"><code>bb repo settings auto-merge</code></a>:</p>
@@ -6244,7 +6271,7 @@ bb<span class="w"> </span>repo<span class="w"> </span>settings<span class="w"> <
 bb<span class="w"> </span>repo<span class="w"> </span>settings<span class="w"> </span>auto-merge<span class="w"> </span><span class="nb">set</span><span class="w"> </span>--enabled<span class="w"> </span>--repo<span class="w"> </span>PROJ/repo
 </code></pre></div>
 <dl>
-<dt><code>--enabled</code></dt>
+<dt><code>--enabled[=true|false]</code></dt>
 <dd>Enable or disable auto-merge</dd>
 </dl>
 <p>Inherited from <a href="#bb-repo-settings-auto-merge"><code>bb repo settings auto-merge</code></a>:</p>
@@ -6391,7 +6418,7 @@ bb<span class="w"> </span>repo<span class="w"> </span>settings<span class="w"> <
 bb<span class="w"> </span>repo<span class="w"> </span>settings<span class="w"> </span>pull-requests<span class="w"> </span>update<span class="w"> </span>--required-all-tasks-complete<span class="w"> </span>--repo<span class="w"> </span>PROJ/repo
 </code></pre></div>
 <dl>
-<dt><code>--required-all-tasks-complete</code></dt>
+<dt><code>--required-all-tasks-complete[=true|false]</code></dt>
 <dd>Require all pull-request tasks to be completed before merge</dd>
 </dl>
 <p>Inherited from <a href="#bb-repo-settings"><code>bb repo settings</code></a>:</p>
@@ -6498,7 +6525,7 @@ bb<span class="w"> </span>repo<span class="w"> </span>settings<span class="w"> <
 bb<span class="w"> </span>repo<span class="w"> </span>settings<span class="w"> </span>security<span class="w"> </span>permissions<span class="w"> </span>groups<span class="w"> </span>list<span class="w"> </span>--repo<span class="w"> </span>PROJ/repo
 </code></pre></div>
 <dl>
-<dt><code>--all</code></dt>
+<dt><code>--all[=true|false]</code></dt>
 <dd>Return every result rather than the first --limit</dd>
 <dt><code>--limit int</code></dt>
 <dd>Maximum number of results to return (default 100)</dd>
@@ -6533,7 +6560,7 @@ bb<span class="w"> </span>repo<span class="w"> </span>settings<span class="w"> <
 bb<span class="w"> </span>repo<span class="w"> </span>settings<span class="w"> </span>security<span class="w"> </span>permissions<span class="w"> </span>groups<span class="w"> </span>revoke<span class="w"> </span>backend-team<span class="w"> </span>--repo<span class="w"> </span>PROJ/repo
 </code></pre></div>
 <dl>
-<dt><code>-y, --yes</code></dt>
+<dt><code>-y, --yes[=true|false]</code></dt>
 <dd>Confirm without being asked; applies only when the target is named with --repo PROJECT/slug</dd>
 </dl>
 <p>Inherited from <a href="#bb-repo-settings"><code>bb repo settings</code></a>:</p>
@@ -6594,7 +6621,7 @@ bb<span class="w"> </span>repo<span class="w"> </span>settings<span class="w"> <
 bb<span class="w"> </span>repo<span class="w"> </span>settings<span class="w"> </span>security<span class="w"> </span>permissions<span class="w"> </span>users<span class="w"> </span>list<span class="w"> </span>--repo<span class="w"> </span>PROJ/repo
 </code></pre></div>
 <dl>
-<dt><code>--all</code></dt>
+<dt><code>--all[=true|false]</code></dt>
 <dd>Return every result rather than the first --limit</dd>
 <dt><code>--limit int</code></dt>
 <dd>Maximum number of results to return (default 100)</dd>
@@ -6629,7 +6656,7 @@ bb<span class="w"> </span>repo<span class="w"> </span>settings<span class="w"> <
 bb<span class="w"> </span>repo<span class="w"> </span>settings<span class="w"> </span>security<span class="w"> </span>permissions<span class="w"> </span>users<span class="w"> </span>revoke<span class="w"> </span>alice<span class="w"> </span>--repo<span class="w"> </span>PROJ/repo
 </code></pre></div>
 <dl>
-<dt><code>-y, --yes</code></dt>
+<dt><code>-y, --yes[=true|false]</code></dt>
 <dd>Confirm without being asked; applies only when the target is named with --repo PROJECT/slug</dd>
 </dl>
 <p>Inherited from <a href="#bb-repo-settings"><code>bb repo settings</code></a>:</p>
@@ -6669,15 +6696,15 @@ bb<span class="w"> </span>repo<span class="w"> </span>settings<span class="w"> <
 <span class="w">  </span>--event<span class="w"> </span>pr:opened<span class="w"> </span>--event<span class="w"> </span>pr:merged<span class="w"> </span>--secret-stdin
 </code></pre></div>
 <dl>
-<dt><code>--active</code></dt>
+<dt><code>--active[=true|false]</code></dt>
 <dd>Whether the webhook is active (default true)</dd>
-<dt><code>--credentials-password-stdin</code></dt>
+<dt><code>--credentials-password-stdin[=true|false]</code></dt>
 <dd>Read the endpoint password from stdin (or set BB_WEBHOOK_PASSWORD)</dd>
 <dt><code>--credentials-username string</code></dt>
 <dd>Username Bitbucket authenticates to the endpoint with</dd>
 <dt><code>--event strings</code></dt>
 <dd>Webhook event(s) to subscribe to (default [repo:refs_changed])</dd>
-<dt><code>--secret-stdin</code></dt>
+<dt><code>--secret-stdin[=true|false]</code></dt>
 <dd>Read the shared secret from stdin (or set BB_WEBHOOK_SECRET)</dd>
 <dt><code>--ssl-verification string</code></dt>
 <dd>Whether Bitbucket verifies the endpoint's TLS certificate, left as the server has it when omitted (one of: true, false)</dd>
@@ -6719,7 +6746,7 @@ bb<span class="w"> </span>repo<span class="w"> </span>settings<span class="w"> <
 bb<span class="w"> </span>repo<span class="w"> </span>settings<span class="w"> </span>workflow<span class="w"> </span>webhooks<span class="w"> </span>delete<span class="w"> </span><span class="m">12</span><span class="w"> </span>--repo<span class="w"> </span>PROJ/repo
 </code></pre></div>
 <dl>
-<dt><code>-y, --yes</code></dt>
+<dt><code>-y, --yes[=true|false]</code></dt>
 <dd>Confirm without being asked; applies only when the target is named with --repo PROJECT/slug</dd>
 </dl>
 <p>Inherited from <a href="#bb-repo-settings"><code>bb repo settings</code></a>:</p>
@@ -6801,9 +6828,9 @@ bb<span class="w"> </span>repo<span class="w"> </span>ssh-key<span class="w"> </
 <dd>Label/comment for the SSH key</dd>
 <dt><code>--permission string</code></dt>
 <dd>Permission level (one of: read-only, read-write) (default "read-only")</dd>
-<dt><code>--read-only</code></dt>
+<dt><code>--read-only[=true|false]</code></dt>
 <dd>Add as read-only access key</dd>
-<dt><code>--read-write</code></dt>
+<dt><code>--read-write[=true|false]</code></dt>
 <dd>Add as read-write access key</dd>
 </dl>
 <p>Inherited from <a href="#bb-repo-ssh-key"><code>bb repo ssh-key</code></a>:</p>
@@ -6838,7 +6865,7 @@ bb<span class="w"> </span>repo<span class="w"> </span>ssh-key<span class="w"> </
 bb<span class="w"> </span>repo<span class="w"> </span>ssh-key<span class="w"> </span>list<span class="w"> </span>--project<span class="w"> </span>PROJ
 </code></pre></div>
 <dl>
-<dt><code>--all</code></dt>
+<dt><code>--all[=true|false]</code></dt>
 <dd>Return every result rather than the first --limit</dd>
 <dt><code>--limit int</code></dt>
 <dd>Maximum number of results to return (default 25)</dd>
@@ -6872,7 +6899,7 @@ bb<span class="w"> </span>repo<span class="w"> </span>ssh-key<span class="w"> </
 bb<span class="w"> </span>repo<span class="w"> </span>ssh-key<span class="w"> </span>remove<span class="w"> </span><span class="m">31</span><span class="w"> </span>--repo<span class="w"> </span>PROJ/repo
 </code></pre></div>
 <dl>
-<dt><code>-y, --yes</code></dt>
+<dt><code>-y, --yes[=true|false]</code></dt>
 <dd>Confirm without being asked; applies only when the target is named with --repo PROJECT/slug or --project</dd>
 </dl>
 <p>Inherited from <a href="#bb-repo-ssh-key"><code>bb repo ssh-key</code></a>:</p>

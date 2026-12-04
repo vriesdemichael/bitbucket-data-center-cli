@@ -2557,6 +2557,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../mcp-compared/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    bb's MCP Server and Atlassian's
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../adr/" class="md-nav__link">
         
   
@@ -2982,7 +3009,7 @@ bb<span class="w"> </span>branch<span class="w"> </span>delete<span class="w"> <
 <dl>
 <dt><code>--end-point string</code></dt>
 <dd>Expected commit at branch tip</dd>
-<dt><code>-y, --yes</code></dt>
+<dt><code>-y, --yes[=true|false]</code></dt>
 <dd>Confirm without being asked; applies only when the target is named with --repo PROJECT/slug</dd>
 </dl>
 <p>Inherited from <a href="#bb-branch"><code>bb branch</code></a>:</p>
@@ -3024,11 +3051,11 @@ bb<span class="w"> </span>branch<span class="w"> </span>list<span class="w"> </s
 bb<span class="w"> </span>branch<span class="w"> </span>list<span class="w"> </span>--repo<span class="w"> </span>PROJ/repo<span class="w"> </span>--base<span class="w"> </span>release/2.4
 </code></pre></div>
 <dl>
-<dt><code>--all</code></dt>
+<dt><code>--all[=true|false]</code></dt>
 <dd>Return every result rather than the first --limit</dd>
 <dt><code>--base string</code></dt>
 <dd>Branch, tag or commit the ahead and behind counts are measured against (defaults to the default branch); implies --details</dd>
-<dt><code>--details</code></dt>
+<dt><code>--details[=true|false]</code></dt>
 <dd>Show what Bitbucket's branch list shows beside each branch: how far it is ahead of and behind --base, its last commit, its builds and its pull requests</dd>
 <dt><code>--filter string</code></dt>
 <dd>Filter text for branch names</dd>
@@ -3107,7 +3134,7 @@ bb<span class="w"> </span>branch<span class="w"> </span>list<span class="w"> </s
 bb<span class="w"> </span>branch<span class="w"> </span>model<span class="w"> </span>inspect<span class="w"> </span>a1b2c3d<span class="w"> </span>--repo<span class="w"> </span>PROJ/repo
 </code></pre></div>
 <dl>
-<dt><code>--all</code></dt>
+<dt><code>--all[=true|false]</code></dt>
 <dd>Return every result rather than the first --limit</dd>
 <dt><code>--limit int</code></dt>
 <dd>Maximum number of results to return (default 25)</dd>
@@ -3262,7 +3289,7 @@ bb<span class="w"> </span>branch<span class="w"> </span>restriction<span class="
 bb<span class="w"> </span>branch<span class="w"> </span>restriction<span class="w"> </span>delete<span class="w"> </span><span class="m">7</span><span class="w"> </span>--repo<span class="w"> </span>PROJ/repo
 </code></pre></div>
 <dl>
-<dt><code>-y, --yes</code></dt>
+<dt><code>-y, --yes[=true|false]</code></dt>
 <dd>Confirm without being asked; applies only when the target is named with --repo PROJECT/slug</dd>
 </dl>
 <p>Inherited from <a href="#bb-branch"><code>bb branch</code></a>:</p>
@@ -3351,7 +3378,7 @@ bb<span class="w"> </span>branch<span class="w"> </span>restriction<span class="
 bb<span class="w"> </span>branch<span class="w"> </span>restriction<span class="w"> </span>list<span class="w"> </span>--repo<span class="w"> </span>PROJ/repo<span class="w"> </span>--type<span class="w"> </span>pull-request-only
 </code></pre></div>
 <dl>
-<dt><code>--all</code></dt>
+<dt><code>--all[=true|false]</code></dt>
 <dd>Return every result rather than the first --limit</dd>
 <dt><code>--limit int</code></dt>
 <dd>Maximum number of results to return (default 25)</dd>

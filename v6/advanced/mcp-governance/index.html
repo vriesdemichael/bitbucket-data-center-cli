@@ -2484,6 +2484,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../../mcp-compared/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    bb's MCP Server and Atlassian's
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../adr/" class="md-nav__link">
         
   
@@ -2804,8 +2831,9 @@ client to this server (<a href="../../adr/101-mcp-server-adopts-mcp-apps/">ADR-1
 <ul>
 <li><strong>Drawn from a result.</strong> The client reads the one page every view renders in, <code>ui://bb/view</code>, from bb as an MCP resource, and draws it in a sandboxed frame. The page holds no Bitbucket data. What a view shows arrives inside the result of the <code>show</code> call that asked for it, which bb read from Bitbucket with its own token, CA bundle, client certificate and proxy, avatars included.</li>
 <li><strong>No network.</strong> The page declares no domains, so the client gives its frame no network at all. It cannot reach Bitbucket, a CDN or anything else, and it never holds a token.</li>
-<li><strong>Clicks are tool calls.</strong> <strong>Approve</strong>, <strong>Request changes</strong>, <strong>Reply</strong>, <strong>Comment</strong> and <strong>Create</strong> call the model's own tools, <code>prepare_pr_review</code>, <code>add_pr_comment</code>, <code>create_pull_request</code> and <code>update_pull_request</code>, through the client, as the model's calls go. A comment goes into the person's review, and Approve and Request changes link to that review in Bitbucket, where the person publishes it. The token's permissions, the scope, the audit record and the confirmation of a tool that asks apply to them as to the model. Keeping a view current calls <code>refresh_view</code>, and the form's suggestions call <code>suggest_form_values</code>: both read only, and offered to views and not to the model.</li>
+<li><strong>Clicks are tool calls.</strong> <strong>Approve</strong>, <strong>Request changes</strong>, <strong>Reply</strong>, <strong>Comment</strong> and <strong>Create</strong> call the model's own tools, <code>prepare_pr_review</code>, <code>add_pr_comment</code>, <code>create_pull_request</code> and <code>update_pull_request</code>, through the client, as the model's calls go. A comment goes into the person's review, and Approve and Request changes link to that review in Bitbucket, where the person publishes it. The token's permissions, the scope, the audit record and the confirmation of a tool that asks apply to them as to the model. Keeping a view current calls <code>refresh_view</code>, and the form's suggestions call <code>suggest_form_values</code>: both read only, and offered to views and not to the model. A client that passes a view no tool calls gets no call from it: these buttons open Bitbucket instead, and a form hands what the person wrote to the conversation for the model to act on.</li>
 <li><strong>Links leave through the client.</strong> A link opens in the person's browser, where Bitbucket's own login and permissions apply.</li>
+<li><strong>One exception: the page of <code>diagnose</code>.</strong> <code>ui://bb/diagnose</code> draws nothing from Bitbucket and measures what the client lets a view do. It declares Bitbucket's address to see what gets through, sends no credential there, and reports only the outcome.</li>
 </ul>
 <pre class="mermaid"><code>sequenceDiagram
     participant Person

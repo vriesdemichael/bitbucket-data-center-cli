@@ -2396,6 +2396,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../mcp-compared/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    bb's MCP Server and Atlassian's
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../adr/" class="md-nav__link">
         
   
@@ -2572,7 +2599,7 @@ powershell  the all-users profile of each PowerShell
 <p>Without --shell it sets up the shell bb was started from. Running it again changes nothing, and bb completion remove takes it out.</p>
 <p>Windows PowerShell 5.1 runs no profile script under its default execution policy, Restricted. bb then says so rather than write a profile that would not run.</p>
 <dl>
-<dt><code>--all-users</code></dt>
+<dt><code>--all-users[=true|false]</code></dt>
 <dd>For everyone on this machine rather than you; needs an administrator</dd>
 <dt><code>--shell string</code></dt>
 <dd>Shell to install completion for (default: the shell bb was started from) (one of: bash, zsh, fish, powershell)</dd>
@@ -2603,11 +2630,11 @@ powershell  the all-users profile of each PowerShell
 <p>Take out what bb completion install set up: its file, or its block in a file it shares with you. Nothing else in a shared file is touched.</p>
 <p>A script saved from bb completion &lt;shell&gt; where install puts its file is bb's too, and is removed with it. A file bb did not write is left alone, and so is a script a package linked where --all-users writes.</p>
 <dl>
-<dt><code>--all-users</code></dt>
+<dt><code>--all-users[=true|false]</code></dt>
 <dd>For everyone on this machine rather than you; needs an administrator</dd>
 <dt><code>--shell string</code></dt>
 <dd>Shell to remove completion for (default: the shell bb was started from) (one of: bash, zsh, fish, powershell)</dd>
-<dt><code>-y, --yes</code></dt>
+<dt><code>-y, --yes[=true|false]</code></dt>
 <dd>Confirm without being asked</dd>
 </dl>
 <p>Also takes the <a href="../global-flags/">global flags</a>.</p>

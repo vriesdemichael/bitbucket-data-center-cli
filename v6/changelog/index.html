@@ -2321,6 +2321,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../mcp-compared/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    bb's MCP Server and Atlassian's
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../adr/" class="md-nav__link">
         
   
@@ -2433,6 +2460,17 @@
       Table of contents
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#v620" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        v6.2.0
+      
+    </span>
+  </a>
+  
+</li>
       
         <li class="md-nav__item">
   <a href="#v610" class="md-nav__link">
@@ -3789,6 +3827,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#v620" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        v6.2.0
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#v610" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5129,6 +5178,144 @@
 
 
 <h1 id="changelog">Changelog<a class="headerlink" href="#changelog" title="Permanent link">&para;</a></h1>
+<h2 id="v620"><a href="https://github.com/vriesdemichael/bitbucket-data-center-cli/releases/tag/v6.2.0">v6.2.0</a><a class="headerlink" href="#v620" title="Permanent link">&para;</a></h2>
+<p>Published: 2026-12-04</p>
+<p>bb v6.2.0 makes the MCP server's views hold up in clients that do less than MCP Apps allows, adds a <code>diagnose</code> tool that measures what your client does, and makes <code>bb pr comment resolve</code> close the thread you see in Bitbucket.</p>
+<p>It is a minor release with no breaking changes. It is built with Go 1.27.4, which fixes a vulnerability in the standard library's HTTP client (GO-2026-6859) that every request bb makes went through.</p>
+<p><strong>New in the MCP server</strong></p>
+<ul>
+<li><strong><code>diagnose</code> measures what your client lets a view do (<a href="https://github.com/vriesdemichael/bitbucket-data-center-cli/issues/843">#843</a>):</strong></li>
+</ul>
+<p>When a view misbehaved, nothing could say why: <code>bb doctor</code> runs from a shell, so it does not see the environment your MCP client starts the server with, and most of what goes wrong happens between the view and the client. Ask the agent to run <code>diagnose</code>. It reports the build, the configuration, whether Bitbucket is reachable and the credential works, and what your client declares. In a client that draws views, a page of its own measures the rest, such as whether the view's data arrives, whether its tool calls are passed on, and whether links and fullscreen work, and says what each answer means for bb's views. The report holds no credential, pull request or person, and not Bitbucket's address, so you can paste it into an issue. <a href="https://vriesdemichael.github.io/bitbucket-data-center-cli/latest/troubleshooting/#a-view-or-a-tool-does-not-work">Troubleshooting</a> has the steps.</p>
+<ul>
+<li><strong>A page comparing bb's MCP server with Atlassian's:</strong> Bitbucket Data Center bundles an MCP server of its own from 10.5. <a href="https://vriesdemichael.github.io/bitbucket-data-center-cli/latest/mcp-compared/">The comparison</a> sets out what each offers, for choosing between them or running both.</li>
+</ul>
+<p><strong>Fixes worth knowing</strong></p>
+<ul>
+<li><strong>A view says what it cannot do in your client, and leads to what works (<a href="https://github.com/vriesdemichael/bitbucket-data-center-cli/issues/836">#836</a> to <a href="https://github.com/vriesdemichael/bitbucket-data-center-cli/issues/842">#842</a>):</strong></li>
+</ul>
+<p>A view assumed its client did everything MCP Apps lets one do. In a client that passes a view no tool calls, it dropped tabs, filters and review buttons without a word, kept showing a running build long after it finished, and offered a pull request form that could not be submitted. Now:</p>
+<ul>
+<li>A view says when it was read and that it does not update in this client.</li>
+<li>Its buttons open the same place in Bitbucket instead of disappearing.</li>
+<li>A pull request form says at its top that it cannot submit, before you write in it, and one button hands what you wrote to the conversation.</li>
+<li>A read-only server no longer describes a pull request form it does not offer.</li>
+</ul>
+<p><a href="https://vriesdemichael.github.io/bitbucket-data-center-cli/latest/ai-and-llms/#when-your-client-does-less">When your client does less</a> describes each case.</p>
+<ul>
+<li><strong>A view draws in a client that drops its data (<a href="https://github.com/vriesdemichael/bitbucket-data-center-cli/issues/830">#830</a>):</strong></li>
+</ul>
+<p>VS Code's agent window passed <code>show</code>'s answer to the view without the part the view draws from, so you saw the text meant for the model instead of the view. The view now reads its data itself where the client passes its tool calls, and otherwise says that the client did not pass the data on.</p>
+<ul>
+<li><strong><code>bb pr comment resolve</code> and <code>reopen</code> close and open the thread in Bitbucket's web interface (<a href="https://github.com/vriesdemichael/bitbucket-data-center-cli/pull/862">#862</a>):</strong></li>
+</ul>
+<p>Bitbucket keeps two resolution flags on a pull request comment, and bb wrote one. A comment you resolved read as resolved everywhere bb looks, while the page kept the conversation open. bb now writes both, the dry run reports both, and a thread resolved on the page is offered to <code>reopen</code> in shell completion.</p>
+<div class="highlight"><pre><span></span><code>bb<span class="w"> </span>pr<span class="w"> </span>comment<span class="w"> </span>resolve<span class="w"> </span><span class="m">42</span><span class="w"> </span><span class="m">1389396</span>
+</code></pre></div>
+<ul>
+<li><strong>An inline comment keeps its file and line where Bitbucket reports them beside the comment (<a href="https://github.com/vriesdemichael/bitbucket-data-center-cli/pull/861">#861</a>):</strong></li>
+</ul>
+<p>Some Bitbucket releases older than the ones bb is tested against, 8.14 among them, put an inline comment's anchor beside the comment on the activity timeline. bb read it only from the comment, so every inline thread there read as a pull-request-level one, and <code>bb pr comment get</code> answered with no file or line. Both places are read now.</p>
+<ul>
+<li>
+<p><strong><code>--help</code> shows on/off flags as <code>--flag[=true|false]</code>:</strong> this comes with an update of the flag library, and the command reference shows the same. How flags are read is unchanged: <code>--flag</code> and <code>--flag=false</code> work as before.</p>
+</li>
+<li>
+<p><strong>The pull request form saves a pull request nobody has edited:</strong></p>
+</li>
+</ul>
+<p>Bitbucket counts a pull request's versions from 0, and bb left a version of 0 out. So <code>get_pull_request</code> gave an agent no version to send for a pull request that had never been edited, and saving one from the form in an MCP client was refused for a missing <code>version</code>. Both carry it now.</p>
+<ul>
+<li><strong><code>bb pr comment apply-suggestion</code> works on a comment or a pull request that has been edited:</strong></li>
+</ul>
+<p>Bitbucket holds a suggestion to the version of the comment and of the pull request. Without <code>--comment-version</code> and <code>--pr-version</code>, bb sent both as 0, so Bitbucket refused once either had changed. bb now reads the versions you leave out.</p>
+<div class="highlight"><pre><span></span><code>bb<span class="w"> </span>pr<span class="w"> </span>comment<span class="w"> </span>apply-suggestion<span class="w"> </span><span class="m">42</span><span class="w"> </span><span class="m">1389396</span>
+</code></pre></div>
+<p>Changes since v6.1.0.</p>
+<p>Compare: <a href="https://github.com/vriesdemichael/bitbucket-data-center-cli/compare/v6.1.0...v6.2.0">v6.1.0...v6.2.0</a></p>
+<details>
+<summary>All 68 changes</summary>
+
+**Features**
+- mcp: a diagnose tool that measures what a client's views can do ([25bea4c](https://github.com/vriesdemichael/bitbucket-data-center-cli/commit/25bea4c))
+
+**Fixes**
+- pr: say why a pull request's version fits in 32 bits ([8c79847](https://github.com/vriesdemichael/bitbucket-data-center-cli/commit/8c79847))
+- read the versions apply-suggestion is not given, and say 0 where it is the answer ([4fe7211](https://github.com/vriesdemichael/bitbucket-data-center-cli/commit/4fe7211))
+- mcp: save a pull request nobody has edited, and say what diagnose's page is for ([66b8c43](https://github.com/vriesdemichael/bitbucket-data-center-cli/commit/66b8c43))
+- pr: read an inline comment's anchor from beside it on the activity ([2f4bf0f](https://github.com/vriesdemichael/bitbucket-data-center-cli/commit/2f4bf0f))
+- comment: resolve pull request comment threads by writing both resolution flags ([403fd67](https://github.com/vriesdemichael/bitbucket-data-center-cli/commit/403fd67))
+- deps: build with Go 1.27.4 ([fdc5964](https://github.com/vriesdemichael/bitbucket-data-center-cli/commit/fdc5964))
+- mcp: diagnose says what a view does about a dropped answer ([0b90f75](https://github.com/vriesdemichael/bitbucket-data-center-cli/commit/0b90f75))
+- mcp: a view that lost its data says what works ([e494d52](https://github.com/vriesdemichael/bitbucket-data-center-cli/commit/e494d52))
+- mcp: hold what diagnose reports to what it knows ([eeb8871](https://github.com/vriesdemichael/bitbucket-data-center-cli/commit/eeb8871))
+- mcp: draw a view whose client dropped show's _meta ([f3fb676](https://github.com/vriesdemichael/bitbucket-data-center-cli/commit/f3fb676))
+- mcp: keep what a person wrote, and say why a call lost its data ([b824d7c](https://github.com/vriesdemichael/bitbucket-data-center-cli/commit/b824d7c))
+- mcp: say what a view cannot do where its host does less ([642b7a9](https://github.com/vriesdemichael/bitbucket-data-center-cli/commit/642b7a9))
+- mcp: show describes only what the server offers ([cbd0761](https://github.com/vriesdemichael/bitbucket-data-center-cli/commit/cbd0761))
+
+**Docs**
+- release: note the version 0 fix in the v6.2.0 notes ([38b37a4](https://github.com/vriesdemichael/bitbucket-data-center-cli/commit/38b37a4))
+- release: write the v6.2.0 notes for the upgrader ([abf2159](https://github.com/vriesdemichael/bitbucket-data-center-cli/commit/abf2159))
+- mcp: compare bb's MCP server with Atlassian's ([2d53ea4](https://github.com/vriesdemichael/bitbucket-data-center-cli/commit/2d53ea4))
+- reference: show on/off flags the way pflag 1.1 prints them ([3af0644](https://github.com/vriesdemichael/bitbucket-data-center-cli/commit/3af0644))
+- mcp: name a dropped answer and diagnose where fallback is described ([b9b7fe2](https://github.com/vriesdemichael/bitbucket-data-center-cli/commit/b9b7fe2))
+- mcp: point diagnose at what a view does when a client does less ([6cbd487](https://github.com/vriesdemichael/bitbucket-data-center-cli/commit/6cbd487))
+- mcp: say what a view does when a client does less ([6203111](https://github.com/vriesdemichael/bitbucket-data-center-cli/commit/6203111))
+
+**Tests**
+- mcp: read from the wire what bb relies on go-sdk 1.9.0 for ([94bb384](https://github.com/vriesdemichael/bitbucket-data-center-cli/commit/94bb384))
+- live: end the window of releases tested with 10.5.3 ([3bd4a27](https://github.com/vriesdemichael/bitbucket-data-center-cli/commit/3bd4a27))
+- pr: reach the graft's null and unreadable shapes ([a753527](https://github.com/vriesdemichael/bitbucket-data-center-cli/commit/a753527))
+- live: read the aggregate listing's threads where decodeJSONMap puts them ([fb85025](https://github.com/vriesdemichael/bitbucket-data-center-cli/commit/fb85025))
+- comment: pin the resolution fields live, not against a mocked server ([52ebda0](https://github.com/vriesdemichael/bitbucket-data-center-cli/commit/52ebda0))
+- live: pin what a dry run of resolve and reopen predicts ([f95ac78](https://github.com/vriesdemichael/bitbucket-data-center-cli/commit/f95ac78))
+- live: read the thread flag as pr comment get reports it ([5734a53](https://github.com/vriesdemichael/bitbucket-data-center-cli/commit/5734a53))
+- live: end the window of releases tested with 10.5.2 ([148c304](https://github.com/vriesdemichael/bitbucket-data-center-cli/commit/148c304))
+- mcp: call diagnose in the live tool sweep ([844e354](https://github.com/vriesdemichael/bitbucket-data-center-cli/commit/844e354))
+- mcp: let the view host read resources and enforce a policy ([6ffa3a9](https://github.com/vriesdemichael/bitbucket-data-center-cli/commit/6ffa3a9))
+- mcp: let the view host do less, as real hosts do ([4e0ea17](https://github.com/vriesdemichael/bitbucket-data-center-cli/commit/4e0ea17))
+
+**Chores**
+- deps: Bump atlassian/bitbucket in /docker/harness ([fe2195e](https://github.com/vriesdemichael/bitbucket-data-center-cli/commit/fe2195e))
+- deps: Bump github.com/charmbracelet/lipgloss ([8aa85de](https://github.com/vriesdemichael/bitbucket-data-center-cli/commit/8aa85de))
+- deps: Bump the gomod-minor-patch group with 2 updates ([0df4109](https://github.com/vriesdemichael/bitbucket-data-center-cli/commit/0df4109))
+- deps: Bump github.com/go-openapi/spec ([dc7e8ae](https://github.com/vriesdemichael/bitbucket-data-center-cli/commit/dc7e8ae))
+- deps: Bump the gomod-minor-patch group with 3 updates ([8558022](https://github.com/vriesdemichael/bitbucket-data-center-cli/commit/8558022))
+- deps: Bump the gomod-minor-patch group with 5 updates ([1bdfcc8](https://github.com/vriesdemichael/bitbucket-data-center-cli/commit/1bdfcc8))
+- deps: Bump sigstore/cosign-installer from 4.1.3 to 4.1.4 ([f20d843](https://github.com/vriesdemichael/bitbucket-data-center-cli/commit/f20d843))
+- deps: Bump anchore/sbom-action from 0.24.3 to 0.24.4 ([5aa63e0](https://github.com/vriesdemichael/bitbucket-data-center-cli/commit/5aa63e0))
+- deps: Bump the gomod-minor-patch group with 5 updates ([ce05bfa](https://github.com/vriesdemichael/bitbucket-data-center-cli/commit/ce05bfa))
+- deps: Bump github.com/chromedp/cdproto ([23f83c6](https://github.com/vriesdemichael/bitbucket-data-center-cli/commit/23f83c6))
+- deps: Bump the gomod-minor-patch group with 5 updates ([0a4ef0b](https://github.com/vriesdemichael/bitbucket-data-center-cli/commit/0a4ef0b))
+- deps: Bump the gomod-minor-patch group with 11 updates ([18b03a4](https://github.com/vriesdemichael/bitbucket-data-center-cli/commit/18b03a4))
+- deps: Bump actions/create-github-app-token from 3.3.0 to 3.4.0 ([cecb57d](https://github.com/vriesdemichael/bitbucket-data-center-cli/commit/cecb57d))
+- deps: Bump astral-sh/setup-uv from 10.3.3 to 10.4.0 ([7619b09](https://github.com/vriesdemichael/bitbucket-data-center-cli/commit/7619b09))
+- deps: Bump the gomod-minor-patch group with 6 updates ([838d623](https://github.com/vriesdemichael/bitbucket-data-center-cli/commit/838d623))
+- deps: Bump actions/setup-go from 7.0.0 to 7.1.0 ([e622bb5](https://github.com/vriesdemichael/bitbucket-data-center-cli/commit/e622bb5))
+- deps: Bump github.com/chromedp/cdproto ([d98bc70](https://github.com/vriesdemichael/bitbucket-data-center-cli/commit/d98bc70))
+- deps: Bump the gomod-minor-patch group with 2 updates ([ab55028](https://github.com/vriesdemichael/bitbucket-data-center-cli/commit/ab55028))
+- deps: Bump github.com/chromedp/chromedp ([aecc0ed](https://github.com/vriesdemichael/bitbucket-data-center-cli/commit/aecc0ed))
+- deps: Bump the gomod-minor-patch group across 1 directory with 4 updates ([4939858](https://github.com/vriesdemichael/bitbucket-data-center-cli/commit/4939858))
+- deps: hold spf13/pflag at 1.0.10 and sigstore/rekor at 1.5.5 ([a9cd31f](https://github.com/vriesdemichael/bitbucket-data-center-cli/commit/a9cd31f))
+- deps: Bump atlassian/bitbucket in /docker/harness ([0228d2e](https://github.com/vriesdemichael/bitbucket-data-center-cli/commit/0228d2e))
+- deps: Bump sigstore/cosign-installer from 4.1.2 to 4.1.3 ([e20a715](https://github.com/vriesdemichael/bitbucket-data-center-cli/commit/e20a715))
+- deps: Bump github.com/go-json-experiment/json ([6abb4e0](https://github.com/vriesdemichael/bitbucket-data-center-cli/commit/6abb4e0))
+- deps: Bump the gomod-minor-patch group across 1 directory with 17 updates ([afe89af](https://github.com/vriesdemichael/bitbucket-data-center-cli/commit/afe89af))
+- deps: Bump github.com/chromedp/chromedp ([52f59c4](https://github.com/vriesdemichael/bitbucket-data-center-cli/commit/52f59c4))
+- deps: Bump github.com/chromedp/cdproto ([9ca92dc](https://github.com/vriesdemichael/bitbucket-data-center-cli/commit/9ca92dc))
+- deps: Bump the gomod-minor-patch group with 2 updates ([88807a6](https://github.com/vriesdemichael/bitbucket-data-center-cli/commit/88807a6))
+- deps: Bump the gomod-minor-patch group with 12 updates ([3ec95de](https://github.com/vriesdemichael/bitbucket-data-center-cli/commit/3ec95de))
+- deps: Bump astral-sh/setup-uv from 10.3.2 to 10.3.3 ([4afa4d1](https://github.com/vriesdemichael/bitbucket-data-center-cli/commit/4afa4d1))
+- quality: record the operation diagnose reads ([e91ef3d](https://github.com/vriesdemichael/bitbucket-data-center-cli/commit/e91ef3d))
+- view-preview: draw views as a client without tool calls ([cab02eb](https://github.com/vriesdemichael/bitbucket-data-center-cli/commit/cab02eb))
+- deps: Bump the gomod-minor-patch group with 2 updates ([cab4770](https://github.com/vriesdemichael/bitbucket-data-center-cli/commit/cab4770))
+- deps: Bump the gomod-minor-patch group with 2 updates ([34ab280](https://github.com/vriesdemichael/bitbucket-data-center-cli/commit/34ab280))
+- deps: Bump github.com/dlclark/regexp2/v2 ([eb75b31](https://github.com/vriesdemichael/bitbucket-data-center-cli/commit/eb75b31))
+- deps: Bump github.com/oapi-codegen/runtime ([58b6235](https://github.com/vriesdemichael/bitbucket-data-center-cli/commit/58b6235))
+
+</details>
+
 <h2 id="v610"><a href="https://github.com/vriesdemichael/bitbucket-data-center-cli/releases/tag/v6.1.0">v6.1.0</a><a class="headerlink" href="#v610" title="Permanent link">&para;</a></h2>
 <p>Published: 2026-10-26</p>
 <p>bb v6.1.0 gives administrators who set bb's policy through Group Policy a template to do it with, and sets up shell completion for Windows PowerShell 5.1 when you run the setup from PowerShell 7.</p>

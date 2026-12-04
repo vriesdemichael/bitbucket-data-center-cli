@@ -2806,6 +2806,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../mcp-compared/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    bb's MCP Server and Atlassian's
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../adr/" class="md-nav__link">
         
   
@@ -3476,7 +3503,7 @@ bb<span class="w"> </span>project<span class="w"> </span>branch-restriction<span
 bb<span class="w"> </span>project<span class="w"> </span>branch-restriction<span class="w"> </span>delete<span class="w"> </span>PROJ<span class="w"> </span><span class="m">7</span>
 </code></pre></div>
 <dl>
-<dt><code>-y, --yes</code></dt>
+<dt><code>-y, --yes[=true|false]</code></dt>
 <dd>Confirm without being asked</dd>
 </dl>
 <p>Also takes the <a href="../global-flags/">global flags</a>.</p>
@@ -3763,7 +3790,7 @@ bb<span class="w"> </span>project<span class="w"> </span>default-task<span class
 bb<span class="w"> </span>project<span class="w"> </span>default-task<span class="w"> </span>delete<span class="w"> </span>PROJ<span class="w"> </span><span class="m">3</span>
 </code></pre></div>
 <dl>
-<dt><code>-y, --yes</code></dt>
+<dt><code>-y, --yes[=true|false]</code></dt>
 <dd>Confirm without being asked</dd>
 </dl>
 <p>Also takes the <a href="../global-flags/">global flags</a>.</p>
@@ -3875,7 +3902,7 @@ bb<span class="w"> </span>project<span class="w"> </span>default-task<span class
 bb<span class="w"> </span>project<span class="w"> </span>delete<span class="w"> </span>PROJ
 </code></pre></div>
 <dl>
-<dt><code>-y, --yes</code></dt>
+<dt><code>-y, --yes[=true|false]</code></dt>
 <dd>Confirm without being asked</dd>
 </dl>
 <p>Also takes the <a href="../global-flags/">global flags</a>.</p>
@@ -3922,7 +3949,7 @@ bb<span class="w"> </span>project<span class="w"> </span>list
 bb<span class="w"> </span>project<span class="w"> </span>list<span class="w"> </span>--name<span class="w"> </span>pay
 </code></pre></div>
 <dl>
-<dt><code>--all</code></dt>
+<dt><code>--all[=true|false]</code></dt>
 <dd>Return every result rather than the first --limit</dd>
 <dt><code>--limit int</code></dt>
 <dd>Maximum number of results to return (default 25)</dd>
@@ -3984,7 +4011,7 @@ bb<span class="w"> </span>project<span class="w"> </span>permissions<span class=
 bb<span class="w"> </span>project<span class="w"> </span>permissions<span class="w"> </span>grant<span class="w"> </span>PROJ<span class="w"> </span>backend-team<span class="w"> </span>PROJECT_WRITE<span class="w"> </span>--group
 </code></pre></div>
 <dl>
-<dt><code>--group</code></dt>
+<dt><code>--group[=true|false]</code></dt>
 <dd>Treat the argument as a group rather than a user</dd>
 </dl>
 <p>Also takes the <a href="../global-flags/">global flags</a>.</p>
@@ -4032,7 +4059,7 @@ bb<span class="w"> </span>project<span class="w"> </span>permissions<span class=
 bb<span class="w"> </span>project<span class="w"> </span>permissions<span class="w"> </span>groups<span class="w"> </span>list<span class="w"> </span>PROJ
 </code></pre></div>
 <dl>
-<dt><code>--all</code></dt>
+<dt><code>--all[=true|false]</code></dt>
 <dd>Return every result rather than the first --limit</dd>
 <dt><code>--limit int</code></dt>
 <dd>Maximum number of results to return (default 100)</dd>
@@ -4060,7 +4087,7 @@ bb<span class="w"> </span>project<span class="w"> </span>permissions<span class=
 bb<span class="w"> </span>project<span class="w"> </span>permissions<span class="w"> </span>groups<span class="w"> </span>revoke<span class="w"> </span>PROJ<span class="w"> </span>backend-team
 </code></pre></div>
 <dl>
-<dt><code>-y, --yes</code></dt>
+<dt><code>-y, --yes[=true|false]</code></dt>
 <dd>Confirm without being asked</dd>
 </dl>
 <p>Also takes the <a href="../global-flags/">global flags</a>.</p>
@@ -4088,9 +4115,9 @@ bb<span class="w"> </span>project<span class="w"> </span>permissions<span class=
 bb<span class="w"> </span>project<span class="w"> </span>permissions<span class="w"> </span>list<span class="w"> </span>PROJ<span class="w"> </span>--group
 </code></pre></div>
 <dl>
-<dt><code>--all</code></dt>
+<dt><code>--all[=true|false]</code></dt>
 <dd>Return every result rather than the first --limit</dd>
-<dt><code>--group</code></dt>
+<dt><code>--group[=true|false]</code></dt>
 <dd>List groups instead of users</dd>
 <dt><code>--limit int</code></dt>
 <dd>Maximum number of results to return (default 100)</dd>
@@ -4122,9 +4149,9 @@ bb<span class="w"> </span>project<span class="w"> </span>permissions<span class=
 bb<span class="w"> </span>project<span class="w"> </span>permissions<span class="w"> </span>revoke<span class="w"> </span>PROJ<span class="w"> </span>backend-team<span class="w"> </span>--group
 </code></pre></div>
 <dl>
-<dt><code>--group</code></dt>
+<dt><code>--group[=true|false]</code></dt>
 <dd>Treat the argument as a group rather than a user</dd>
-<dt><code>-y, --yes</code></dt>
+<dt><code>-y, --yes[=true|false]</code></dt>
 <dd>Confirm without being asked</dd>
 </dl>
 <p>Also takes the <a href="../global-flags/">global flags</a>.</p>
@@ -4191,7 +4218,7 @@ bb<span class="w"> </span>project<span class="w"> </span>permissions<span class=
 bb<span class="w"> </span>project<span class="w"> </span>permissions<span class="w"> </span>users<span class="w"> </span>list<span class="w"> </span>PROJ
 </code></pre></div>
 <dl>
-<dt><code>--all</code></dt>
+<dt><code>--all[=true|false]</code></dt>
 <dd>Return every result rather than the first --limit</dd>
 <dt><code>--limit int</code></dt>
 <dd>Maximum number of results to return (default 100)</dd>
@@ -4219,7 +4246,7 @@ bb<span class="w"> </span>project<span class="w"> </span>permissions<span class=
 bb<span class="w"> </span>project<span class="w"> </span>permissions<span class="w"> </span>users<span class="w"> </span>revoke<span class="w"> </span>PROJ<span class="w"> </span>alice
 </code></pre></div>
 <dl>
-<dt><code>-y, --yes</code></dt>
+<dt><code>-y, --yes[=true|false]</code></dt>
 <dd>Confirm without being asked</dd>
 </dl>
 <p>Also takes the <a href="../global-flags/">global flags</a>.</p>
@@ -4291,15 +4318,15 @@ bb<span class="w"> </span>project<span class="w"> </span>webhook<span class="w">
 <span class="w">  </span>https://ci.example.com/hooks/reviews<span class="w"> </span>--event<span class="w"> </span>pr:opened<span class="w"> </span>--event<span class="w"> </span>pr:merged<span class="w"> </span>--secret-stdin
 </code></pre></div>
 <dl>
-<dt><code>--active</code></dt>
+<dt><code>--active[=true|false]</code></dt>
 <dd>Whether the webhook is active (default true)</dd>
-<dt><code>--credentials-password-stdin</code></dt>
+<dt><code>--credentials-password-stdin[=true|false]</code></dt>
 <dd>Read the endpoint password from stdin (or set BB_WEBHOOK_PASSWORD)</dd>
 <dt><code>--credentials-username string</code></dt>
 <dd>Username Bitbucket authenticates to the endpoint with</dd>
 <dt><code>--event strings</code></dt>
 <dd>Webhook events to subscribe to (default [repo:refs_changed])</dd>
-<dt><code>--secret-stdin</code></dt>
+<dt><code>--secret-stdin[=true|false]</code></dt>
 <dd>Read the shared secret from stdin (or set BB_WEBHOOK_SECRET)</dd>
 <dt><code>--ssl-verification string</code></dt>
 <dd>Whether Bitbucket verifies the endpoint's TLS certificate, left as the server has it when omitted (one of: true, false)</dd>
@@ -4334,7 +4361,7 @@ bb<span class="w"> </span>project<span class="w"> </span>webhook<span class="w">
 bb<span class="w"> </span>project<span class="w"> </span>webhook<span class="w"> </span>delete<span class="w"> </span>PROJ<span class="w"> </span><span class="m">12</span>
 </code></pre></div>
 <dl>
-<dt><code>-y, --yes</code></dt>
+<dt><code>-y, --yes[=true|false]</code></dt>
 <dd>Confirm without being asked</dd>
 </dl>
 <p>Also takes the <a href="../global-flags/">global flags</a>.</p>
@@ -4356,7 +4383,7 @@ bb<span class="w"> </span>project<span class="w"> </span>webhook<span class="w">
 bb<span class="w"> </span>project<span class="w"> </span>webhook<span class="w"> </span>list<span class="w"> </span>PROJ
 </code></pre></div>
 <dl>
-<dt><code>--all</code></dt>
+<dt><code>--all[=true|false]</code></dt>
 <dd>Return every result rather than the first --limit</dd>
 <dt><code>--limit int</code></dt>
 <dd>Maximum number of results to return (default 25)</dd>
@@ -4395,7 +4422,7 @@ bb<span class="w"> </span>project<span class="w"> </span>webhook<span class="w">
 bb<span class="w"> </span>project<span class="w"> </span>webhook<span class="w"> </span>stats<span class="w"> </span>PROJ<span class="w"> </span><span class="m">12</span><span class="w"> </span>--summary
 </code></pre></div>
 <dl>
-<dt><code>--summary</code></dt>
+<dt><code>--summary[=true|false]</code></dt>
 <dd>Get statistics summary instead of detailed logs</dd>
 </dl>
 <p>Also takes the <a href="../global-flags/">global flags</a>.</p>
@@ -4412,7 +4439,7 @@ bb<span class="w"> </span>project<span class="w"> </span>webhook<span class="w">
 bb<span class="w"> </span>project<span class="w"> </span>webhook<span class="w"> </span><span class="nb">test</span><span class="w"> </span>PROJ<span class="w"> </span><span class="m">12</span><span class="w"> </span>--url<span class="w"> </span>https://ci.example.com/hooks/new
 </code></pre></div>
 <dl>
-<dt><code>--reveal-secret</code></dt>
+<dt><code>--reveal-secret[=true|false]</code></dt>
 <dd>Print the endpoint credentials Bitbucket sent instead of redacting it</dd>
 <dt><code>--url string</code></dt>
 <dd>Test this URL instead of the webhook's configured one</dd>
@@ -4440,7 +4467,7 @@ bb<span class="w"> </span>project<span class="w"> </span>webhook<span class="w">
 <dl>
 <dt><code>--active string</code></dt>
 <dd>Active status (one of: true, false)</dd>
-<dt><code>--credentials-password-stdin</code></dt>
+<dt><code>--credentials-password-stdin[=true|false]</code></dt>
 <dd>Read the endpoint password from stdin (or set BB_WEBHOOK_PASSWORD)</dd>
 <dt><code>--credentials-username string</code></dt>
 <dd>Username Bitbucket authenticates to the endpoint with</dd>
@@ -4448,11 +4475,11 @@ bb<span class="w"> </span>project<span class="w"> </span>webhook<span class="w">
 <dd>New list of webhook events</dd>
 <dt><code>--name string</code></dt>
 <dd>New name</dd>
-<dt><code>--no-credentials</code></dt>
+<dt><code>--no-credentials[=true|false]</code></dt>
 <dd>Remove the endpoint credentials from the webhook</dd>
-<dt><code>--no-secret</code></dt>
+<dt><code>--no-secret[=true|false]</code></dt>
 <dd>Remove the shared secret from the webhook</dd>
-<dt><code>--secret-stdin</code></dt>
+<dt><code>--secret-stdin[=true|false]</code></dt>
 <dd>Read the shared secret from stdin (or set BB_WEBHOOK_SECRET)</dd>
 <dt><code>--ssl-verification string</code></dt>
 <dd>Whether Bitbucket verifies the endpoint's TLS certificate, left as the server has it when omitted (one of: true, false)</dd>
