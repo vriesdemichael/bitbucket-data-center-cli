@@ -198,7 +198,7 @@ it cannot do there, and leads you to what works. A view never offers what the
 server itself leaves out: on a read-only server there is no **Add a comment**,
 whatever the client does.
 
-Ask the agent to run `diagnose`, and it
+Ask the agent what your app can do with views, and `check_views`
 [measures what your client does](troubleshooting.md#a-view-or-a-tool-does-not-work).
 
 #### A client that passes a view no tool calls

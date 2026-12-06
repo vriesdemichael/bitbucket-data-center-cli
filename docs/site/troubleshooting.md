@@ -125,35 +125,40 @@ one under its own key, such as `violation/system/policies/require_keyrng` or
 
 `bb doctor` runs in your shell. The MCP server runs in the environment your MCP
 client gives it, and what a view can do is settled between the view and the
-client. Ask the agent to run `diagnose`, which looks at both:
+client. The agent has a tool for each.
 
-- **From inside the server:** the build, the configuration the client started it
-  with, the way to Bitbucket and whether the credential works, what is exposed,
-  whether confirmations are on and the client can show them, and the client's
-  name, version and capabilities.
-- **In a client that renders views:** a page that measures what a view can do
-  there, and says what that means for bb's views. The page is drawn for the
-  agent as much as for you: it is how the agent learns which parts of bb's views
-  work in your client. It runs most checks when it opens. A few, such as opening
-  a link, asking for fullscreen or sending a message, wait under **One press
-  each**: a client acts on them only after a click, so press each one and answer
-  **Yes** or **No** where it asks what you saw. The agent cannot press them for
-  you.
+**When a tool does not work**, ask the agent to run `diagnose`. From inside the
+server, it reports the build, the configuration the client started it with, the
+way to Bitbucket and whether the credential works, what is exposed, whether
+confirmations are on and the client can show them, and the client's name,
+version and capabilities.
 
-The report holds no credential, pull request or person, and not Bitbucket's
-address, only whether that is `http` or `https`, so you can paste it into an
-issue. **Copy** on the page takes it, or it selects it where the client refuses
-the clipboard. The agent can read it too where the client gives it the view's
-context, and where the client passes a view's calls to the server, the next
-`diagnose` includes it.
+**When a view lacks something**, such as buttons, links or full screen, ask the
+agent what your app can do with views. It runs `check_views`, which shows a check
+that tries each thing from inside a view, in your app, at your version. The check
+is there for the agent as much as for you: it is how the agent learns which parts
+of bb's views work in your client.
 
-| The report says | What it means |
+It opens with a tile for each thing you would notice: **Buttons**, **Links**,
+**Full screen** and **Ask in chat**. Each says **Works**, **Not here** or **Press to
+try**. A link, full screen and sending to the chat are tried only on your press,
+since an app acts on those only after a click, so press each tile that says
+**Press to try**. The agent cannot press them for you. A tile that says **Not
+here** opens to what you get instead, with a picture of a view where it works
+beside one as it looks in your app.
+
+Under the tiles, **Technical details** holds every measurement and a report to
+paste into an issue. The report holds no credential, pull request or person, and
+not Bitbucket's address, and it names your app and bb's release. **Copy** takes
+it, or selects it where the app refuses the clipboard. The agent reads it too
+where the app gives it the view's context, and where the app passes a view's
+calls to the server, the next `diagnose` includes it.
+
+| The check says | What it means |
 |---|---|
-| The host declares no `serverTools` | Views say they do not update, their tabs and actions open Bitbucket, and a pull request form hands what you wrote to the conversation |
-| The host lists fullscreen and refused it | **Expand** opens a view in place |
-| The host takes a view's context | Whether the model reads it is not known, so name the lines you ask about |
-| The page is older than the bb that is running | The client kept the page: start a new conversation |
-| A result's `_meta` did not arrive | A view cannot draw from `show`'s answer alone, so it reads what it draws with a call of its own: the report says whether that works |
+| This page and the answer come from two builds of bb | The app kept a page or an answer from before bb was updated: ask for the check again, in a new conversation if it says this again |
+| The answer never reached this page | A view draws what `show` answers, so no view draws here until it does |
+| The app passed the answer on without the data a view draws from | A view reads it with a call of its own where the app passes those; the check says whether that works |
 
 [When your client does less](ai-and-llms.md#when-your-client-does-less) says what
 a view does in each case, and what you can do instead.
