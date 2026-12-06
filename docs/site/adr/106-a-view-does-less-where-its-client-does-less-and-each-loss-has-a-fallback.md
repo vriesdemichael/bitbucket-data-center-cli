@@ -9,8 +9,8 @@ bb's views work in every client that renders MCP Apps, however little it passes 
 
 | What a view asks of its host | What the person gets from it | Without it |
 |---|---|---|
-| **Its data**, in the result's `_meta` | The view, drawn from show's answer | The view reads it with a call of its own; without calls, it says it cannot be drawn, and the model answers in words |
-| **Buttons**, calls to bb's tools | A view stays current, opens a pull request's other views and lists in place, and acts through the model's own tools; a form suggests branches and reviewers and is submitted | The view says when it was read and that it does not update, what the server offers opens Bitbucket, and a form hands what the person wrote to the conversation |
+| **Drawing**, from the data in the result's `_meta` | The view, drawn from show's answer | The view reads its data with a call of its own; where that is refused or loses it, it says it cannot be drawn, and the model answers in words |
+| **Updates and actions**, calls to bb's tools | A view stays current, opens a pull request's other views and lists in place, and acts through the model's own tools; a form suggests branches and reviewers and is submitted | The view says when it was read and that it does not update, what the server offers opens Bitbucket, and a form hands what the person wrote to the conversation |
 | **Links**, opened by the host | A link opens in the person's browser | The view shows the address, with Copy |
 | **Full screen**, as a display mode | Expand opens over the whole window, where a diff is Bitbucket's diff page, one file at a time | Expand opens the view in place |
 | **Ask in chat**, a message | Ask about this sends the lines picked in a diff, or a form's draft, to the conversation | No Ask about this; a form hands its draft over through the view's context, or as text to select |

@@ -78,13 +78,19 @@ const state = {
   open: null, details: false, ownFullscreen: false, fullscreen: false,
 };
 
-// The tiles: what a person notices a view do or not do, each a row of ADR-106's
-// table, with what they get where it works and what they get without it.
+// The tiles: what a person notices bb's views do or not do, each a row of
+// ADR-106's table, with what they get where it works and what they get without
+// it. They follow what bb's views ask of a host, not another server's.
 const TILES = {
-  buttons: {
-    name: "Buttons",
-    works: "A view stays current while you watch it, opens a pull request's other tabs and lists in place, and a pull request form suggests branches and reviewers and is submitted from the view.",
-    without: "A view says when it was read and does not update. Its tabs and actions open Bitbucket, and a pull request form hands what you wrote to the conversation.",
+  drawing: {
+    name: "Drawing",
+    works: "A view draws what the agent shows you as soon as the answer arrives.",
+    without: "A view says it cannot be drawn, and the agent answers in words.",
+  },
+  updates: {
+    name: "Updates and actions",
+    works: "A view stays current while you watch it, opens a pull request's other tabs and lists in place, approves and comments where bb lets the agent, and a pull request form suggests branches and reviewers and is submitted from the view.",
+    without: "A view says when it was read and that it does not update. Its tabs and actions open Bitbucket, and a pull request form hands what you wrote to the conversation.",
   },
   links: {
     name: "Links",
@@ -102,12 +108,13 @@ const TILES = {
     name: "Ask in chat",
     press: "message",
     works: "Ask about this puts lines you picked in a diff into the conversation, and a pull request form can hand what you wrote to it.",
-    without: "A view offers no Ask about this. A pull request form hands what you wrote over through the view's context, or as text to copy.",
+    without: "A view offers no Ask about this. A pull request form hands what you wrote over through the view's context, or as text to select.",
   },
 };
 
 const STATE_WORDS = {
   works: "Works",
+  partly: "Partly",
   not_here: "Not here",
   press_to_try: "Press to try",
   checking: "Checking",
@@ -115,6 +122,7 @@ const STATE_WORDS = {
 
 const STATE_ICONS = {
   works: "buildSuccessful",
+  partly: "buildUnknown",
   not_here: "buildCancelled",
   press_to_try: "arrow",
   checking: "buildInProgress",
@@ -138,10 +146,12 @@ function tileState(name) {
   if (!report.initialize) return "checking";
   const declared = capabilities();
   switch (name) {
-    case "buttons":
+    case "drawing":
+      return drawing(declared);
+    case "updates":
       if (!declared.serverTools) return "not_here";
       if (!report.tools_call) return "checking";
-      return report.tools_call.answered && !report.tools_call.is_error ? "works" : "not_here";
+      return callsWork() ? "works" : "not_here";
     case "links":
       return tried("link", Boolean(declared.openLinks));
     case "fullscreen":
@@ -150,6 +160,25 @@ function tileState(name) {
       return tried("message", Boolean(declared.message));
   }
   return "checking";
+}
+
+function callsWork() {
+  return Boolean(report.tools_call && report.tools_call.answered && !report.tools_call.is_error);
+}
+
+// drawing is whether a view gets what it draws: in show's answer, or failing
+// that through a call of its own, which a host may hold to a size.
+function drawing(declared) {
+  if (!report.tool_result.arrived) return state.waited ? "not_here" : "checking";
+  const server = report.server || {};
+  if (server.shown === false) return "not_here";
+  if (report.tool_result.meta) return "works";
+  if (!declared.serverTools) return "not_here";
+  if (!report.tools_call) return "checking";
+  if (!callsWork()) return "not_here";
+  const sizes = report.meta_size;
+  if (sizes.view_call_failed_at_kib === undefined) return state.running ? "checking" : "works";
+  return sizes.view_call_largest_kib ? "partly" : "not_here";
 }
 
 // tried is a thing the host only vouches for: press to try until a press worked
@@ -172,7 +201,7 @@ function appName() {
 function headline(states) {
   const values = Object.values(states);
   if (state.running || values.includes("checking")) return "Checking what " + appName() + " lets bb's views do…";
-  if (values.includes("not_here")) return "In " + appName() + ", bb's views do less than they can. Press a tile that says Not here to see what you get instead.";
+  if (values.includes("not_here") || values.includes("partly")) return "In " + appName() + ", bb's views do less than they can. Press a tile that says Not here or Partly to see what you get instead.";
   if (values.includes("press_to_try")) return "Nothing was found missing so far. Press each tile that says Press to try: only your press tries it.";
   return "In " + appName() + ", bb's views can do everything checked here.";
 }
@@ -185,14 +214,9 @@ function warnings() {
     out.push("This page and check_views' answer come from two builds of bb. The app may have kept the page from before bb was updated, or drawn an answer it kept in the page of the bb it runs now. Ask for check_views again; if this stays, in a new conversation.");
   }
   if (state.waited && !report.tool_result.arrived) {
-    out.push("check_views' answer never reached this page, and a view draws what show answers. The tiles say what a view could do once it has drawn.");
-  } else if (report.tool_result.arrived && !report.tool_result.meta) {
-    const server = report.server || {};
-    if (server.shown === false) {
-      out.push("This app draws this page and told bb it displays no views, so show shows nothing in it.");
-    } else {
-      out.push("This app passed check_views' answer on without the data a view draws from." + droppedRead(capabilities()));
-    }
+    out.push("check_views' answer never reached this page, and a view draws what show answers. The other tiles say what a view could do once it has drawn.");
+  } else if (report.server && report.server.shown === false) {
+    out.push("This app draws this page and told bb it displays no views, so show shows nothing in it.");
   }
   return out;
 }
@@ -221,6 +245,9 @@ function effects() {
   }
   if (initialized && !declared.openLinks) {
     out.push("The host declares no openLinks: a link in a view is shown to copy.");
+  }
+  if (report.tool_result.arrived && !report.tool_result.meta && !(report.server && report.server.shown === false)) {
+    out.push("The host passed check_views' answer on without the data a view draws from." + droppedRead(declared));
   }
   if (report.passed_undeclared.length > 0) {
     out.push("The host passed on what it did not declare (" + report.passed_undeclared.join(", ") + "). bb's views go by what it declares, and do not use it.");
@@ -683,14 +710,24 @@ function miniSelection(asks, adds) {
     fake("Clear", "ghost"));
 }
 
+function miniTabs() {
+  return el("div", { class: "mini-tabs" }, el("span", { class: "mini-tab on" }, "Overview"), el("span", { class: "mini-tab" }, "Diff"), el("span", { class: "mini-tab" }, "Commits"));
+}
+
+// The views' own words, as they say them where a host does less.
 const PICTURES = {
-  buttons: {
-    works: () => miniCard(
-      el("div", { class: "mini-tabs" }, el("span", { class: "mini-tab on" }, "Overview"), el("span", { class: "mini-tab" }, "Diff"), el("span", { class: "mini-tab" }, "Commits")),
-      el("div", { class: "mini-stamp" }, icon("refresh"), "Updated just now")),
-    here: () => miniCard(
-      el("div", { class: "mini-stamp faint" }, "Read at 10:02. It does not update here."),
-      el("span", { class: "text-link" }, icon("external"), "Open in Bitbucket")),
+  drawing: {
+    works: () => miniCard(miniTabs(), el("div", { class: "mini-stamp faint" }, "As of 10:02")),
+    here: () => el("div", { class: "notice" }, "This client passed bb's answer on without what the view draws, so it cannot be drawn here. Ask for it in the conversation instead."),
+  },
+  updates: {
+    works: () => miniCard(miniTabs(),
+      el("div", { class: "mini-actions" }, fake("Approve"), fake("Request changes", "ghost")),
+      el("div", { class: "mini-stamp faint" }, "As of 10:02", icon("refresh"))),
+    here: () => miniCard(miniTabs(),
+      el("div", { class: "mini-actions" }, fake("Approve"), fake("Request changes", "ghost")),
+      el("div", { class: "mini-stamp faint" }, "This client does not let a view act, so these open Bitbucket."),
+      el("div", { class: "mini-stamp faint" }, "As of 10:02 · does not update in this client")),
   },
   links: {
     works: () => el("div", { class: "mini-window" },
@@ -736,6 +773,28 @@ function tileButton(name, tileState) {
   el("span", { class: "tile-state" }, icon(busy ? "buildInProgress" : STATE_ICONS[tileState]), busy ? "Trying…" : STATE_WORDS[tileState]));
 }
 
+// whyNot says what was found, in this app, for a tile that is not here.
+function whyNot(name, done) {
+  if (done) return appName() + " did not take the press. It may have asked you first, or turn it down for now: you can try again.";
+  const declared = capabilities();
+  const neverAsked = appName() + " does not say it does this, so bb's views never ask it.";
+  switch (name) {
+    case "drawing": {
+      if (!report.tool_result.arrived) return "check_views' answer never reached this page.";
+      if (report.server && report.server.shown === false) return appName() + " told bb it displays no views.";
+      const dropped = appName() + " passes the answer on without what a view draws";
+      if (!declared.serverTools) return dropped + ", and does not let a view read it again.";
+      if (!callsWork()) return dropped + ", and refused the view's call to read it again.";
+      return dropped + ", and lost it from the view's own call too.";
+    }
+    case "updates":
+      return declared.serverTools ? appName() + " says it does this, and refused the check's call." : neverAsked;
+    case "fullscreen":
+      return appName() + " lists its display modes without full screen, so bb's views never ask for it.";
+  }
+  return neverAsked;
+}
+
 // panel is what a tile means, opened under the tiles.
 function panel(name, tileState) {
   const tile = TILES[name];
@@ -746,12 +805,17 @@ function panel(name, tileState) {
     parts.push(el("p", {}, "Still checking."));
   } else if (tileState === "works") {
     parts.push(el("p", {}, tile.works));
+    if (name === "drawing" && !report.tool_result.meta) {
+      parts.push(el("p", { class: "faint" }, appName() + " passes the answer on without what a view draws, so a view reads it with a call of its own and draws a moment later."));
+    }
   } else if (tileState === "press_to_try") {
     parts.push(el("p", {}, tile.works), el("p", { class: "faint" }, appName() + " says it does this. Press the tile to try it."));
+  } else if (tileState === "partly") {
+    parts.push(el("p", {}, appName() + " passes the answer on without what a view draws, so a view reads it with a call of its own, which kept up to " +
+      report.meta_size.view_call_largest_kib + " KiB here. A larger view, such as a long diff, says it cannot be drawn, and the agent answers in words."));
+    parts.push(pictures(name));
   } else {
-    parts.push(el("p", {}, done
-      ? appName() + " did not take the press. It may have asked you first, or turn it down for now: you can try again."
-      : appName() + " does not say it does this, so bb's views never ask it."));
+    parts.push(el("p", {}, whyNot(name, done)));
     parts.push(el("p", {}, "Instead: " + tile.without));
     parts.push(pictures(name));
   }

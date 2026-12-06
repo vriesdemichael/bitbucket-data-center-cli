@@ -139,13 +139,15 @@ that tries each thing from inside a view, in your app, at your version. The chec
 is there for the agent as much as for you: it is how the agent learns which parts
 of bb's views work in your client.
 
-It opens with a tile for each thing you would notice: **Buttons**, **Links**,
-**Full screen** and **Ask in chat**. Each says **Works**, **Not here** or **Press to
-try**. A link, full screen and sending to the chat are tried only on your press,
+It opens with a tile for each thing you would notice: **Drawing**, **Updates and
+actions**, **Links**, **Full screen** and **Ask in chat**. Each says **Works**,
+**Partly**, **Not here** or **Press to try**. **Drawing** is **Partly** where a view
+can draw only up to a size, so a long diff says it cannot be drawn. A link, full
+screen and sending to the chat are tried only on your press,
 since an app acts on those only after a click, so press each tile that says
 **Press to try**. The agent cannot press them for you. A tile that says **Not
-here** opens to what you get instead, with a picture of a view where it works
-beside one as it looks in your app.
+here** or **Partly** opens to what you get instead, with a picture of a view where
+it works beside one as it looks in your app.
 
 Under the tiles, **Technical details** holds every measurement and a report to
 paste into an issue. The report holds no credential, pull request or person, and
@@ -158,7 +160,7 @@ calls to the server, the next `diagnose` includes it.
 |---|---|
 | This page and the answer come from two builds of bb | The app kept a page or an answer from before bb was updated: ask for the check again, in a new conversation if it says this again |
 | The answer never reached this page | A view draws what `show` answers, so no view draws here until it does |
-| The app passed the answer on without the data a view draws from | A view reads it with a call of its own where the app passes those; the check says whether that works |
+| The app told bb it displays no views | `show` shows nothing in it, and the agent answers in words |
 
 [When your client does less](ai-and-llms.md#when-your-client-does-less) says what
 a view does in each case, and what you can do instead.

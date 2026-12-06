@@ -218,7 +218,7 @@ func TestTheCheckReportsAHostThatDoesEverything(t *testing.T) {
 
 	// The tiles say what was found, and what a host only vouches for waits for a
 	// press: the line above them says nothing is missing so far, not that nothing is.
-	if got := tiles(t, ctx, 0); got["buttons"] != "works" || got["links"] != "press_to_try" || got["fullscreen"] != "press_to_try" || got["chat"] != "press_to_try" {
+	if got := tiles(t, ctx, 0); got["drawing"] != "works" || got["updates"] != "works" || got["links"] != "press_to_try" || got["fullscreen"] != "press_to_try" || got["chat"] != "press_to_try" {
 		t.Errorf("tiles = %v", got)
 	}
 	text := frameText(t, ctx, 0)
@@ -278,6 +278,7 @@ func TestTheCheckSaysWhatEachLimitMeansForViews(t *testing.T) {
 		droppedMeta
 		droppedNoCalls
 		droppedOwnCallsToo
+		droppedPastASize
 		onlyStructured
 		otherBuild
 		saysNoViews
@@ -292,6 +293,10 @@ func TestTheCheckSaysWhatEachLimitMeansForViews(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
+	// A view's own calls keep their data to 256 KiB, as a host that caps what it
+	// passes on: the plain try, 64 and 256 arrive, 1024 does not.
+	withMeta := checkAnswers(t)["view_check"][0]
+	upTo256 := map[string][]json.RawMessage{"view_check": {withMeta, withMeta, withMeta, checkWithoutMeta}}
 	notShown, err := json.Marshal(map[string]any{"content": []map[string]any{{"type": "text", "text": noViewsToCheck}}, "structuredContent": CheckViewsOutput{Version: "1.2.3", Page: viewsBuildID(), Next: noViewsToCheck}})
 	if err != nil {
 		t.Fatal(err)
@@ -307,11 +312,12 @@ func TestTheCheckSaysWhatEachLimitMeansForViews(t *testing.T) {
 		droppedNoCalls: {Title: "_meta dropped, no serverTools", Mode: "inline", Result: dropped, ResourceResults: checkResources(t)},
 		droppedOwnCallsToo: {Title: "_meta dropped from a view's own calls too", Mode: "inline", Result: dropped,
 			ToolResults: map[string][]json.RawMessage{"view_check": {checkWithoutMeta}}},
-		onlyStructured:  {Title: "text dropped", Mode: "inline", Result: checkResult(t, false, true, false, viewsBuildID()), ToolResults: checkAnswers(t)},
-		otherBuild:      {Title: "a page and an answer from two builds", Mode: "inline", Result: checkResult(t, true, true, true, "another-build"), ToolResults: checkAnswers(t)},
-		saysNoViews:     {Title: "draws the page, told the server it displays no views", Mode: "inline", ToolResults: checkAnswers(t), Result: notShown},
-		listsOnlyInline: {Title: "lists inline alone", Mode: "inline", Result: everything, ToolResults: checkAnswers(t)},
-		listsNoModes:    {Title: "lists no display modes", Mode: "inline", Fullscreen: true, HideDisplayModes: true, Result: everything, ToolResults: checkAnswers(t)},
+		droppedPastASize: {Title: "_meta dropped, a view's own calls keep it to 256 KiB", Mode: "inline", Result: dropped, ToolResults: upTo256},
+		onlyStructured:   {Title: "text dropped", Mode: "inline", Result: checkResult(t, false, true, false, viewsBuildID()), ToolResults: checkAnswers(t)},
+		otherBuild:       {Title: "a page and an answer from two builds", Mode: "inline", Result: checkResult(t, true, true, true, "another-build"), ToolResults: checkAnswers(t)},
+		saysNoViews:      {Title: "draws the page, told the server it displays no views", Mode: "inline", ToolResults: checkAnswers(t), Result: notShown},
+		listsOnlyInline:  {Title: "lists inline alone", Mode: "inline", Result: everything, ToolResults: checkAnswers(t)},
+		listsNoModes:     {Title: "lists no display modes", Mode: "inline", Fullscreen: true, HideDisplayModes: true, Result: everything, ToolResults: checkAnswers(t)},
 	})
 
 	for frame, want := range map[int]string{
@@ -331,7 +337,7 @@ func TestTheCheckSaysWhatEachLimitMeansForViews(t *testing.T) {
 		}
 	}
 	// What stops every view is said above the tiles, where the person reads it.
-	for _, frame := range []int{droppedMeta, otherBuild, saysNoViews} {
+	for _, frame := range []int{otherBuild, saysNoViews} {
 		var warned bool
 		inFrame(t, ctx, frame, `return d.querySelectorAll(".warning-notice").length > 0;`, &warned)
 		if !warned {
@@ -354,9 +360,15 @@ func TestTheCheckSaysWhatEachLimitMeansForViews(t *testing.T) {
 		frame       int
 		tile, state string
 	}{
-		{noCalls, "buttons", "not_here"},
-		{refusesCalls, "buttons", "not_here"},
-		{noResources, "buttons", "works"},
+		{noCalls, "updates", "not_here"},
+		{refusesCalls, "updates", "not_here"},
+		{noResources, "updates", "works"},
+		{droppedMeta, "drawing", "works"},
+		{droppedNoCalls, "drawing", "not_here"},
+		{droppedOwnCallsToo, "drawing", "not_here"},
+		{droppedPastASize, "drawing", "partly"},
+		{saysNoViews, "drawing", "not_here"},
+		{noCalls, "drawing", "works"},
 		{noLinks, "links", "not_here"},
 		{noMessage, "chat", "not_here"},
 		{listsOnlyInline, "fullscreen", "not_here"},
@@ -367,27 +379,39 @@ func TestTheCheckSaysWhatEachLimitMeansForViews(t *testing.T) {
 		}
 	}
 	if text := frameText(t, ctx, noCalls); !strings.Contains(text, "do less than they can") {
-		t.Errorf("a host without buttons reads:\n%s", text)
+		t.Errorf("a host without calls reads:\n%s", text)
+	}
+	// A host whose data reaches a view only up to a size draws what fits, and the
+	// tile says how far.
+	click(t, ctx, droppedPastASize, `[data-tile="drawing"]`)
+	waitInFrame(t, ctx, droppedPastASize, `d.querySelector('[data-panel="drawing"]')`, "the tile did not open")
+	var partly string
+	inFrame(t, ctx, droppedPastASize, `return d.querySelector('[data-panel="drawing"]').innerText;`, &partly)
+	for _, want := range []string{"kept up to 256 KiB here", "a long diff, says it cannot be drawn", "cannot be drawn here. Ask for it in the conversation instead."} {
+		if !strings.Contains(partly, want) {
+			t.Errorf("a partly drawing tile does not say %q:\n%s", want, partly)
+		}
 	}
 
 	// A tile that is not here opens to what the person gets instead, with two
 	// pictures that cannot be pressed, and a second press closes it.
-	click(t, ctx, noCalls, `[data-tile="buttons"]`)
-	waitInFrame(t, ctx, noCalls, `d.querySelector('[data-panel="buttons"]')`, "the tile did not open")
+	click(t, ctx, noCalls, `[data-tile="updates"]`)
+	waitInFrame(t, ctx, noCalls, `d.querySelector('[data-panel="updates"]')`, "the tile did not open")
 	var opened map[string]any
-	inFrame(t, ctx, noCalls, `const p = d.querySelector('[data-panel="buttons"]'); const pictures = p.querySelector(".pictures");
+	inFrame(t, ctx, noCalls, `const p = d.querySelector('[data-panel="updates"]'); const pictures = p.querySelector(".pictures");
 		return { text: p.innerText, figures: p.querySelectorAll("figure").length, inert: pictures.inert, hidden: pictures.getAttribute("aria-hidden"),
-			buttons: p.querySelectorAll(".pictures button, .pictures a").length, expanded: d.querySelector('[data-tile="buttons"]').getAttribute("aria-expanded") };`, &opened)
+			buttons: p.querySelectorAll(".pictures button, .pictures a").length, expanded: d.querySelector('[data-tile="updates"]').getAttribute("aria-expanded") };`, &opened)
 	if opened["figures"] != float64(2) || opened["inert"] != true || opened["hidden"] != "true" || opened["buttons"] != float64(0) || opened["expanded"] != "true" {
 		t.Errorf("the open tile = %v", opened)
 	}
-	for _, want := range []string{"does not say it does this", "Instead: A view says when it was read and does not update", "Where it works", "Read at 10:02. It does not update here."} {
+	for _, want := range []string{"does not say it does this", "Instead: A view says when it was read and that it does not update", "Where it works",
+		"This client does not let a view act, so these open Bitbucket.", "does not update in this client"} {
 		if !strings.Contains(fmt.Sprint(opened["text"]), want) {
 			t.Errorf("the open tile does not say %q:\n%s", want, opened["text"])
 		}
 	}
-	click(t, ctx, noCalls, `[data-tile="buttons"]`)
-	waitInFrame(t, ctx, noCalls, `!d.querySelector('[data-panel="buttons"]')`, "a second press did not close the tile")
+	click(t, ctx, noCalls, `[data-tile="updates"]`)
+	waitInFrame(t, ctx, noCalls, `!d.querySelector('[data-panel="updates"]')`, "a second press did not close the tile")
 
 	// A tile the host left out opens without asking it anything.
 	click(t, ctx, listsOnlyInline, `[data-tile="fullscreen"]`)
@@ -520,14 +544,15 @@ func TestTheCheckSeesWhatAPolicyStops(t *testing.T) {
 func TestTheCheckNeedsNothingOfWhatItMeasures(t *testing.T) {
 	ctx := openCheck(t, []viewhost.Frame{{
 		Title: "gives a view nothing", Mode: "inline", OpensNoLinks: true, Without: []string{"updateModelContext", "message"},
-		Result: checkResult(t, true, true, true, viewsBuildID()),
+		Result: checkResult(t, true, true, false, viewsBuildID()),
 		Policy: "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'",
 	}})
 
-	if got := tiles(t, ctx, 0); got["buttons"] != "not_here" || got["links"] != "not_here" || got["fullscreen"] != "not_here" || got["chat"] != "not_here" {
-		t.Errorf("tiles = %v, want every one not here", got)
-	}
-	for _, name := range []string{"buttons", "links", "fullscreen", "chat"} {
+	got := tiles(t, ctx, 0)
+	for _, name := range []string{"drawing", "updates", "links", "fullscreen", "chat"} {
+		if got[name] != "not_here" {
+			t.Errorf("the %s tile says %s, want not here", name, got[name])
+		}
 		click(t, ctx, 0, `[data-tile="`+name+`"]`)
 		var figures int
 		inFrame(t, ctx, 0, `const p = d.querySelector('[data-panel="`+name+`"]'); return p ? p.querySelectorAll("figure").length : -1;`, &figures)
