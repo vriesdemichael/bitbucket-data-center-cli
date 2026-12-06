@@ -95,3 +95,5 @@ How this project is built and worked on, one rule to a record. Each record says 
 - [ADR-103: MCP tools ask the person only on a server that opts in](103-mcp-tools-ask-the-person-only-on-a-server-that-opts-in.md)
 - [ADR-104: What passes for the person's own is marked as the agent's, or left to them](104-what-passes-for-the-persons-own-is-marked-as-the-agents-or-left-to-them.md)
 - [ADR-105: Text an agent writes through MCP says an AI agent wrote it](105-text-an-agent-writes-through-mcp-says-an-ai-agent-wrote-it.md)
+- [ADR-106: A view does less where its client does less, and each loss has a fallback](106-a-view-does-less-where-its-client-does-less-and-each-loss-has-a-fallback.md)
+- [ADR-107: What a client lets a view do is measured in a view, and shown as a person notices it](107-what-a-client-lets-a-view-do-is-measured-in-a-view-and-shown-as-a-person-notices-it.md)

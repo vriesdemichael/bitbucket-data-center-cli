@@ -313,10 +313,12 @@ func AllSpecs() []Spec {
 		// Offered to views, not to the model: the pull request form's
 		// suggestions for branches and reviewers.
 		specSuggestFormValues(),
-		// What the server and the client's views can do, when the person asks.
+		// How the server is set up, when the person asks.
 		specDiagnose(),
-		// Offered to its page, not to the model.
-		specDiagnoseCheck(),
+		// What this client lets a view do, when the person asks (ADR-107).
+		specCheckViews(),
+		// Offered to the check's page, not to the model.
+		specViewCheck(),
 	}
 }
 
@@ -379,8 +381,8 @@ type ServerOptions struct {
 	// does, for diagnose. Optional.
 	Configuration func() config.Diagnosis
 
-	// checks is what has reached this server of diagnose's page.
-	checks *diagnoseLog
+	// checks is what has reached this server of the views and the client check.
+	checks *viewChecks
 }
 
 // NewServer creates a configured MCP server.
@@ -393,7 +395,7 @@ type ServerOptions struct {
 // it does not depend on whether a client can confirm a call: a tool that asks
 // is listed to every client and refuses the call where it cannot ask.
 func NewServer(opts ServerOptions) *mcp.Server {
-	opts.checks = &diagnoseLog{}
+	opts.checks = &viewChecks{}
 	tools := exposedSpecs(opts)
 	exposed := make(map[string]bool, len(tools))
 	for _, spec := range tools {
@@ -414,8 +416,8 @@ func NewServer(opts ServerOptions) *mcp.Server {
 	var complete func(context.Context, *mcp.CompleteRequest) (*mcp.CompleteResult, error)
 	// The views need the page they render in, which is a resource, and the
 	// MCP Apps extension, which tells a client that renders views that this
-	// server offers them (ADR-101). Diagnose draws a page of its own while they
-	// are on.
+	// server offers them (ADR-101). The client check draws a page of its own
+	// while they are on.
 	views := exposed["show"]
 	if len(resources) > 0 || views {
 		capabilities.Resources = &mcp.ResourceCapabilities{}
@@ -448,8 +450,8 @@ func NewServer(opts ServerOptions) *mcp.Server {
 	if views {
 		server.AddResource(viewResource(), readViewResource(opts.checks))
 	}
-	if views && exposed["diagnose"] {
-		addDiagnoseResources(server, opts)
+	if exposed["check_views"] {
+		addCheckResources(server, opts)
 	}
 	for _, spec := range resources {
 		server.AddResourceTemplate(spec.Template, resourceHandler(spec, opts.Clients))
@@ -605,7 +607,11 @@ func instructions(opts ServerOptions) string {
 			"background or batch task, and never to read data, which its answer does not carry.")
 	}
 	if exposed["diagnose"] {
-		paragraphs = append(paragraphs, "When the person asks why a view or a tool does not work, diagnose checks the setup and what this client's views can do. Call it only when they ask.")
+		paragraphs = append(paragraphs, "When the person asks why a tool does not work, diagnose checks the setup. Call it only when they ask.")
+	}
+	if exposed["check_views"] {
+		paragraphs = append(paragraphs, "When the person asks what their client can do with views, or why a view has no buttons, does not update or "+
+			"opens no links, check_views shows them a check that measures it. Call it only when they ask.")
 	}
 
 	return strings.Join(paragraphs, "\n\n")

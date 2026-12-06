@@ -1,0 +1,80 @@
+/* The client check: a line, a row of tiles that open on a press, and the
+   measurements closed under Technical details. It measures whether a scrollbar
+   stays, and a host that holds it to a height leaves what a press opens under
+   the fold, so it leaves the viewport's scrollbars to the browser. */
+
+:root, :root:not([data-mode="fullscreen"]):not(.capped) { scrollbar-width: auto; }
+
+.check { display: grid; gap: 12px; }
+.check h1 { margin: 0; font-size: var(--bb-heading); font-weight: var(--font-weight-semibold, 600); }
+.check h2 { margin: 12px 0 6px; font-size: var(--bb-text-sm); font-weight: var(--font-weight-semibold, 600); }
+.check p { margin: 0; }
+.check .headline { font-weight: var(--font-weight-semibold, 600); }
+.check .warning-notice { border-color: var(--bb-warning); background: var(--bb-warning-bg); }
+.check .identity { font-size: var(--bb-text-xs); overflow-wrap: anywhere; }
+
+/* The tiles: a mark and a word each, never colour alone. */
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; }
+.tile {
+  display: grid; gap: 4px; justify-items: start; padding: 10px 12px; text-align: left;
+  font: inherit; color: var(--bb-text); background: var(--bb-bg-subtle);
+  border: 1px solid var(--bb-border); border-radius: var(--bb-radius); cursor: pointer;
+}
+.tile:hover { border-color: var(--bb-border-strong); }
+.tile:focus-visible { outline: 2px solid var(--bb-info); outline-offset: 2px; }
+.tile[aria-expanded="true"] { border-color: var(--bb-info); }
+.tile[aria-busy="true"] { cursor: progress; }
+.tile-name { font-weight: var(--font-weight-semibold, 600); }
+.tile-state { display: inline-flex; align-items: center; gap: 4px; font-size: var(--bb-text-xs); }
+.tile[data-state="works"] .tile-state { color: var(--bb-success); }
+.tile[data-state="not_here"] .tile-state { color: var(--bb-danger); }
+.tile[data-state="press_to_try"] .tile-state { color: var(--bb-info); }
+.tile[data-state="checking"] .tile-state { color: var(--bb-text-faint); }
+
+.tile-panel { display: grid; gap: 8px; padding: 10px 12px; border: 1px solid var(--bb-border); border-radius: var(--bb-radius); }
+.tile-panel .form-actions { margin: 0; }
+
+/* The pictures: plainly examples, drawn with the views' own styles. */
+.pictures { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+.picture { margin: 0; display: grid; gap: 4px; align-content: start; }
+.picture figcaption { font-size: var(--bb-text-xs); }
+.picture > :not(figcaption) { pointer-events: none; user-select: none; }
+.picture .button.fake { cursor: default; }
+.mini-card, .mini-window, .mini-screen, .mini-chat {
+  display: grid; gap: 6px; padding: 8px 10px; font-size: var(--bb-text-xs);
+  border: 1px solid var(--bb-border); border-radius: var(--bb-radius-sm); background: var(--bb-bg);
+}
+.mini-title { display: flex; align-items: center; gap: 6px; font-weight: var(--font-weight-semibold, 600); }
+.mini-meta { font-size: var(--bb-text-xs); }
+.mini-tabs { display: flex; gap: 10px; border-bottom: 1px solid var(--bb-border); }
+.mini-tab { padding-bottom: 3px; color: var(--bb-text-muted); }
+.mini-tab.on { color: var(--bb-info); border-bottom: 2px solid var(--bb-info); }
+.mini-stamp { display: flex; align-items: center; gap: 4px; }
+.mini-window { padding: 0; overflow: hidden; }
+.mini-window .mini-title { padding: 6px 10px 8px; }
+.mini-bar { padding: 4px 10px; background: var(--bb-bg-subtle); border-bottom: 1px solid var(--bb-border); color: var(--bb-text-muted); }
+.mini-screen { min-height: 110px; }
+.mini-chat { background: var(--bb-bg-subtle); }
+.mini-bubble { height: 10px; width: 70%; border-radius: var(--bb-radius-full); background: var(--bb-border); }
+.mini-bubble.short { width: 40%; justify-self: end; }
+.mini-diff { display: grid; font-size: var(--bb-text-xs); border: 1px solid var(--bb-border); border-radius: var(--bb-radius-sm); overflow: hidden; }
+.mini-line { display: flex; gap: 6px; padding: 0 6px; white-space: pre; overflow: hidden; text-overflow: ellipsis; }
+.mini-line.added { background: var(--bb-success-bg); }
+.mini-line.removed { background: var(--bb-danger-bg); }
+.mini-line.selected { box-shadow: inset 3px 0 0 var(--bb-info); }
+.mini-sign { width: 1ch; color: var(--bb-text-faint); }
+.mini-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 6px; }
+
+/* Technical details. */
+.details-toggle { display: inline-flex; align-items: center; gap: 4px; }
+.check-details { display: grid; gap: 4px; }
+.check-details[hidden] { display: none; }
+.check .effects { margin: 0; padding-left: 18px; }
+.check .effects li + li { margin-top: 4px; }
+.check .checks { margin: 0; }
+.check .check-row { display: grid; grid-template-columns: minmax(120px, 200px) minmax(0, 1fr); gap: 2px 10px; padding: 3px 0; }
+.check .check-row dt { color: var(--bb-text-muted); }
+.check .check-row dd { margin: 0; min-width: 0; overflow-wrap: anywhere; font-size: var(--bb-text-xs); }
+.check .press-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.check .press-row .mono { min-width: 0; overflow-wrap: anywhere; font-size: var(--bb-text-xs); }
+.check .report-text { display: block; width: 100%; margin-bottom: 6px; font-family: var(--bb-mono); font-size: var(--bb-text-xs); }

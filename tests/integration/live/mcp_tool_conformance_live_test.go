@@ -363,7 +363,8 @@ func seedMCPToolArguments(t *testing.T, ctx context.Context, harness *liveHarnes
 		"refresh_view":         repoArgs(map[string]any{"kind": "pull_request", "id": liveID(t, fixture.mainPR)}),
 		"suggest_form_values":  repoArgs(map[string]any{"field": "branch", "text": "feature"}),
 		"diagnose":             {},
-		"diagnose_check":       {},
+		"check_views":          {},
+		"view_check":           {},
 	}
 
 	return fixture
@@ -443,9 +444,14 @@ func assertMCPToolAnswer(t *testing.T, fixture mcpToolFixture, name string, answ
 		if connection["reachable"] != true || connection["credential"] != "works" {
 			t.Errorf("diagnose answered with the connection %v, want reached with a credential that works", connection)
 		}
-	case "diagnose_check":
+	case "check_views":
+		// The sweep's client renders views, so the check was shown.
+		if answer["shown"] != true || asString(answer["page"]) == "" {
+			t.Errorf("check_views answered shown=%v, page %v, want the check shown", answer["shown"], answer["page"])
+		}
+	case "view_check":
 		if calls, _ := answer["calls"].(float64); calls < 1 {
-			t.Errorf("diagnose_check counted %v calls, want at least its own", answer["calls"])
+			t.Errorf("view_check counted %v calls, want at least its own", answer["calls"])
 		}
 	}
 }

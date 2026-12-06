@@ -36,11 +36,12 @@ type diagnoseOutput struct {
 		DisplaysViews bool   `json:"displays_views"`
 	} `json:"client"`
 	Pages struct {
-		DiagnosePageReads int `json:"diagnose_page_reads"`
-		CheckReads        int `json:"check_reads"`
-		CheckCalls        int `json:"check_calls"`
+		CheckPageReads int `json:"check_page_reads"`
+		CheckReads     int `json:"check_reads"`
+		CheckCalls     int `json:"check_calls"`
 	} `json:"pages"`
-	Findings []string `json:"findings"`
+	Findings    []string       `json:"findings"`
+	CheckReport map[string]any `json:"check_report"`
 }
 
 // liveViewClient is a client that renders views, as a host declares it.
@@ -115,9 +116,21 @@ func TestLiveMCPDiagnoseGoesTheWayAToolGoes(t *testing.T) {
 			t.Errorf("a sound setup has findings: %v", out.Findings)
 		}
 
-		// A host reads the page and passes the check's calls: the next diagnose
+		// diagnose draws no page; check_views does.
+		const payloadKey = "io.github.vriesdemichael.bb/check"
+		for tool, wantPayload := range map[string]bool{"diagnose": false, "check_views": true} {
+			result, err := session.CallTool(context.Background(), &mcp.CallToolParams{Name: tool})
+			if err != nil || result.IsError {
+				t.Fatalf("%s: %v %s", tool, err, mcpResultText(result))
+			}
+			if _, carried := result.Meta[payloadKey]; carried != wantPayload {
+				t.Errorf("%s carried the check's payload: %t, want %t", tool, carried, wantPayload)
+			}
+		}
+
+		// A host reads the check's page and passes its calls: the next diagnose
 		// counts what reached the server, and the page declares this instance.
-		read, err := session.ReadResource(context.Background(), &mcp.ReadResourceParams{URI: "ui://bb/diagnose"})
+		read, err := session.ReadResource(context.Background(), &mcp.ReadResourceParams{URI: "ui://bb/check"})
 		if err != nil {
 			t.Fatalf("read the page: %v", err)
 		}
@@ -128,21 +141,21 @@ func TestLiveMCPDiagnoseGoesTheWayAToolGoes(t *testing.T) {
 		if !strings.Contains(string(declared), base.Scheme+"://"+base.Host) {
 			t.Errorf("the page declares %s, want this instance", declared)
 		}
-		if _, err := session.ReadResource(context.Background(), &mcp.ReadResourceParams{URI: "ui://bb/diagnose/fixture.png"}); err != nil {
+		if _, err := session.ReadResource(context.Background(), &mcp.ReadResourceParams{URI: "ui://bb/check/fixture.png"}); err != nil {
 			t.Fatalf("read a fixture: %v", err)
 		}
-		if result, err := session.CallTool(context.Background(), &mcp.CallToolParams{Name: "diagnose_check", Arguments: map[string]any{"report": map[string]any{"host": harness.config.BitbucketURL}}}); err != nil || result.IsError {
-			t.Fatalf("diagnose_check: %v %s", err, mcpResultText(result))
+		if result, err := session.CallTool(context.Background(), &mcp.CallToolParams{Name: "view_check", Arguments: map[string]any{"report": map[string]any{"host": harness.config.BitbucketURL}}}); err != nil || result.IsError {
+			t.Fatalf("view_check: %v %s", err, mcpResultText(result))
 		}
 		again, answer := callLiveDiagnose(t, session)
-		if again.Pages.DiagnosePageReads != 1 || again.Pages.CheckReads != 1 || again.Pages.CheckCalls != 1 {
+		if again.Pages.CheckPageReads != 1 || again.Pages.CheckReads != 1 || again.Pages.CheckCalls != 1 {
 			t.Errorf("pages = %+v, want the page read, a fixture read and a call", again.Pages)
 		}
 		if strings.Contains(answer, base.Host) {
-			t.Errorf("the page's report, read back, names the instance:\n%s", answer)
+			t.Errorf("the check's report, read back, names the instance:\n%s", answer)
 		}
-		if !strings.Contains(answer, "\\u003cbitbucket\\u003e") && !strings.Contains(answer, "<bitbucket>") {
-			t.Errorf("the page's report did not come back:\n%s", answer)
+		if host := asString(again.CheckReport["host"]); host != "<bitbucket>" {
+			t.Errorf("the check's report came back with host %q, want the address taken out:\n%s", host, answer)
 		}
 	}, "ai", "mcp", "serve")
 }
