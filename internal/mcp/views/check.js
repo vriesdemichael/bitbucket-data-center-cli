@@ -44,6 +44,9 @@ const bridge = createBridge({ name: "bb-check", version: "1" });
 // The report, as far as it has got.
 const report = {
   bb: { version: SETTINGS.version || null, page_build: SETTINGS.build || null, answer_version: null, answer_build: null, builds_differ: null },
+  // Which running bb answered the agent's call, and which a view's own: a host
+  // may pass a view's calls to another bb than the one the agent talks to.
+  instances: { answer: null, view_call: null, same: null },
   tiles: {},
   headline: null,
   warnings: [],
@@ -249,6 +252,13 @@ function effects() {
   if (report.tool_result.arrived && !report.tool_result.meta && !(report.server && report.server.shown === false)) {
     out.push("The host passed check_views' answer on without the data a view draws from." + droppedRead(declared));
   }
+  if (report.instances.same === false) {
+    out.push("The host passes a view's calls to another running bb than the one the agent talks to. What reaches bb from a view is in that bb, so diagnose's counts of a view's reads and calls stay at nothing; this report is what says what a view can do.");
+  }
+  const caller = report.tools_call && report.tools_call.caller;
+  if (caller && caller.displays_views === false) {
+    out.push("A view's calls arrive declaring no views: a server that refuses such calls refuses this view's.");
+  }
   if (report.passed_undeclared.length > 0) {
     out.push("The host passed on what it did not declare (" + report.passed_undeclared.join(", ") + "). bb's views go by what it declares, and do not use it.");
   }
@@ -362,7 +372,10 @@ function noteResult(result) {
     structured_content: Boolean(structured),
     meta: Boolean(payload),
   };
-  if (structured) report.server = Object.assign({}, structured);
+  if (structured) {
+    report.server = Object.assign({}, structured);
+    noteInstance("answer", structured.instance);
+  }
   // The answer's build against this page's. A host may keep a page for a session,
   // or draw a kept answer in the page of the bb it starts later, so either may be
   // the older: a build says only that the two differ.
@@ -394,10 +407,19 @@ async function checkResources() {
   }
 }
 
+function noteInstance(which, instance) {
+  if (!instance) return;
+  report.instances[which] = instance;
+  const { answer, view_call: viewCall } = report.instances;
+  if (answer && viewCall) report.instances.same = answer === viewCall;
+}
+
 async function checkToolCall() {
-  report.tools_call = await outcome(bridge.callTool(CHECK_TOOL, {}, CHECK_TIMEOUT_MS), (result) => ({
-    reached_server: Boolean(result && result.structuredContent),
-  }));
+  report.tools_call = await outcome(bridge.callTool(CHECK_TOOL, {}, CHECK_TIMEOUT_MS), (result) => {
+    const answered = (result && result.structuredContent) || {};
+    return { reached_server: Boolean(result && result.structuredContent), caller: answered.caller || null, instance: answered.instance || null };
+  });
+  noteInstance("view_call", report.tools_call.instance);
   if (!report.tools_call.answered || report.tools_call.is_error) return;
   if (!capabilities().serverTools) report.passed_undeclared.push("serverTools");
   render();
@@ -957,6 +979,7 @@ function details() {
         checkRow("Size of _meta", report.meta_size),
         checkRow("resources/read", report.resources_read),
         checkRow("tools/call", report.tools_call),
+        checkRow("Which bb answered", report.instances),
         checkRow("Passed on undeclared", report.passed_undeclared),
         checkRow("data: image draws", report.data_image),
         checkRow("Network", report.network),
