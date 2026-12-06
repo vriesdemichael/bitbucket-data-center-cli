@@ -7,7 +7,7 @@ search:
 
 This page is generated from the server's registries by `task docs:export-mcp-tools`. Do not edit manually.
 
-`bb ai mcp serve` registers 29 tools. It exposes the 21 that only read, and with `--allow-writes` every one, unless `--tools`, `--exclude` or a scope withholds it. On a server started with `--elicitation-opt-in`, 6 ask the person to confirm a call in the MCP client before they run.
+`bb ai mcp serve` registers 30 tools. It exposes the 22 that only read, and with `--allow-writes` every one, unless `--tools`, `--exclude` or a scope withholds it. On a server started with `--elicitation-opt-in`, 6 ask the person to confirm a call in the MCP client before they run.
 
 The [MCP server guide](../ai-and-llms.md#the-mcp-server) wires it into a client, with examples of the [views](../ai-and-llms.md#views-in-your-agent) `show` puts in front of you.
 
@@ -15,16 +15,16 @@ The tools answer the agent, and `show` is for the person: an agent uses the tool
 
 `refresh_view` and `suggest_form_values` are for those views: MCP Apps offers them to views and not to the model, and they go with `show` whether or not `--tools` names them. A click in a view is a call of a tool, through the client, never a connection to Bitbucket ([how views work](../advanced/mcp-governance.md#views-stay-inside-the-mcp-server)).
 
-`diagnose` checks the server as the client started it, and what the client can do with a view, when a view or a tool does not work ([troubleshooting](../troubleshooting.md#a-view-or-a-tool-does-not-work)). `diagnose_check` goes with it, for its page alone.
+`diagnose` checks the server as the client started it, when a tool does not work, and `check_views` what the client lets a view do, when a view lacks something ([troubleshooting](../troubleshooting.md#a-view-or-a-tool-does-not-work)). `view_check` goes with `check_views`, for its page alone.
 
 | Tool | What it does | Access | Asks |
 |---|---|---|---|
 | `add_pr_comment` | Comment on pull request | writes | never |
+| `check_views` | Check this client's views | read-only | never |
 | `compare_refs` | Compare refs | read-only | never |
 | `create_pull_request` | Create pull request | writes | never |
 | `create_tag` | Create tag | writes | always |
 | `diagnose` | Diagnose | read-only | never |
-| `diagnose_check` | Diagnose check | read-only | never |
 | `disable_auto_merge` | Disable auto-merge | writes | always |
 | `enable_auto_merge` | Enable auto-merge | writes | always |
 | `get_build_status` | Get build status | read-only | never |
@@ -48,6 +48,7 @@ The tools answer the agent, and `show` is for the person: an agent uses the tool
 | `show` | Show a view | read-only | never |
 | `suggest_form_values` | Suggest form values | read-only | never |
 | `update_pull_request` | Update pull request | writes | when-setting-draft |
+| `view_check` | View check | read-only | never |
 
 ??? note "What each tool tells the model"
 
@@ -55,6 +56,9 @@ The tools answer the agent, and `show` is for the person: an agent uses the tool
 
     `add_pr_comment`
     :   Add a comment to the person's review of a pull request. It stays pending, seen only by the person, until they publish the review in Bitbucket with Finish review; prepare_pr_review says where. Provide path and line to create an inline comment on a specific file line. Provide parent_id to reply to an existing comment. bb ends the text with a line saying an AI agent wrote it for the person; do not add one yourself.
+
+    `check_views`
+    :   Measure what this MCP client lets bb's views do: it shows the person a check, as a view, that tries calling bb's tools, reading resources, reaching the network, opening a link, going fullscreen and sending to the chat, and says what each means for bb's views. Call it when the person asks what their client can do with views, or why a view has no buttons, does not update, or opens no links; call it only when they are there to see it. A few of its checks run only when the person presses: ask them to press each tile that says Press to try. Its report holds no credential, pull request or person, and not Bitbucket's address. In a client that displays no views it shows nothing, and says so.
 
     `compare_refs`
     :   List the commits reachable from 'from' but not from 'to': what one ref has that the other lacks. For the commits a feature branch adds, pass from=feature and to=main.
@@ -66,10 +70,7 @@ The tools answer the agent, and `show` is for the person: an agent uses the tool
     :   Create a tag on a specific commit or ref. Use for release tagging after a PR is merged.
 
     `diagnose`
-    :   Check how this server is set up: the build, the configuration the client started it with, the way to Bitbucket and whether the credential works, what is exposed, whether confirmations can show, and the client's name, version and capabilities. Call it only when the person asks, such as why a tool does not work. It never returns a credential, a pull request, a person or Bitbucket's address, so its answer can be pasted into an issue. In a client that displays MCP Apps views it also draws a page, which is there to tell you about the client you run in: it measures what a view can do there, so you know which parts of bb's views work and which do not. Most of its checks run when it opens. A few, such as opening a link, going fullscreen and sending a message, run only when the person presses them: ask the person to press each button under One press each and to answer what they saw. Then call diagnose again and read what the page measured yourself, under page_report, where the client passes a view's calls to the server; elsewhere it is in the view's context, or the person copies the report to you.
-
-    `diagnose_check`
-    :   Called by bb's diagnose page, not by the model: answers a read-only call, with filler of the size asked for, so the page can tell what reaches it, and keeps the page's report for the next diagnose.
+    :   Check how this server is set up: the build, the configuration the client started it with, the way to Bitbucket and whether the credential works, what is exposed, whether confirmations can show, and the client's name, version and capabilities. Call it only when the person asks, such as why a tool does not work. It never returns a credential, a pull request, a person or Bitbucket's address, so its answer can be pasted into an issue. What a view can do in this client is not among it: check_views measures that. Where the client passes a view's calls to the server, diagnose gives back what the check last reported, under check_report.
 
     `disable_auto_merge`
     :   Disable auto-merge on a pull request. The PR will no longer be merged automatically.
@@ -139,6 +140,9 @@ The tools answer the agent, and `show` is for the person: an agent uses the tool
 
     `update_pull_request`
     :   Update a pull request's title, description, or draft state. Use draft=false to mark a draft pull request ready for review. Requires the current version from get_pull_request for optimistic locking; a stale version is rejected rather than overwriting someone else's edit. bb ends a description it sends with a line saying an AI agent wrote it for the person, once; do not add one yourself.
+
+    `view_check`
+    :   Called by bb's client check, not by the model: answers a read-only call, with filler of the size asked for, so the check can tell what reaches it, and keeps the check's report for the next diagnose.
 
 
 ## Tools that ask

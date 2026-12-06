@@ -369,7 +369,7 @@ func viewResource() *mcp.Resource {
 
 // readViewResource serves the page, and notes the read for diagnose: a host may
 // keep what it read for a whole session.
-func readViewResource(checks *diagnoseLog) mcp.ResourceHandler {
+func readViewResource(checks *viewChecks) mcp.ResourceHandler {
 	return func(_ context.Context, req *mcp.ReadResourceRequest) (*mcp.ReadResourceResult, error) {
 		checks.readView()
 		return &mcp.ReadResourceResult{Contents: []*mcp.ResourceContents{{
@@ -1461,7 +1461,7 @@ func avatarDataURI(data []byte) (string, error) {
 // self-contained document the first time a client reads it: no build step, no
 // package manager, and a `go build` that always includes the views.
 
-//go:embed views/page.html views/view.css views/diagnose.css views/*.js
+//go:embed views/page.html views/view.css views/check.css views/*.js
 var viewAssets embed.FS
 
 // viewScripts are the page's scripts, in the order they are concatenated into

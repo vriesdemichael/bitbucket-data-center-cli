@@ -152,9 +152,11 @@ var scopeRules = map[string]scopeRule{
 	"refresh_view": scopeOptionalProjectRepo,
 	// Suggests a repository's branches and the people who can read it.
 	"suggest_form_values": scopeProjectRepo,
-	// Say how the server is set up, and read nothing from a repository.
-	"diagnose":       scopeNothingToBound,
-	"diagnose_check": scopeNothingToBound,
+	// Say how the server is set up, or measure what a client lets a view do,
+	// and read nothing from a repository.
+	"diagnose":    scopeNothingToBound,
+	"check_views": scopeNothingToBound,
+	"view_check":  scopeNothingToBound,
 }
 
 // withheldUnderScope reports whether a scope removes a tool altogether.
