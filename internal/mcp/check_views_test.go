@@ -432,4 +432,7 @@ func TestViewCheckNamesItsCallerAndItsServer(t *testing.T) {
 	if other.Caller.DisplaysViews {
 		t.Errorf("a client that declared no views is reported as displaying them: %+v", other.Caller)
 	}
+	if none := callerOf(nil); none != (viewCaller{}) {
+		t.Errorf("no request is reported as %+v", none)
+	}
 }

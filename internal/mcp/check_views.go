@@ -306,13 +306,7 @@ func callerOf(req *mcp.CallToolRequest) viewCaller {
 // serverInstance identifies this running bb. A host may answer a view's calls
 // from another bb than the one the model talks to, as Claude's desktop app may,
 // and only the check can tell, by comparing what each answer names.
-var serverInstance = sync.OnceValue(func() string {
-	var id [8]byte
-	if _, err := rand.Read(id[:]); err != nil {
-		panic(fmt.Sprintf("naming this server: %v", err))
-	}
-	return hex.EncodeToString(id[:])
-})
+var serverInstance = sync.OnceValue(rand.Text)
 
 func specViewCheck() Spec {
 	tool := &mcp.Tool{
