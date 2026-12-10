@@ -2,6 +2,7 @@ package mcp
 
 import (
 	"context"
+	"crypto/rand"
 	"crypto/sha256"
 	_ "embed"
 	"encoding/base64"
@@ -173,6 +174,7 @@ type CheckViewsOutput struct {
 	Version     string `json:"version" jsonschema:"bb's version, which the check names"`
 	Page        string `json:"page" jsonschema:"Identifies the pages this bb serves, which the check compares with its own"`
 	MetaKiBSent int    `json:"meta_kib_sent" jsonschema:"How many KiB of filler this answer carries in its _meta for the check; none where nothing was shown"`
+	Instance    string `json:"instance" jsonschema:"Identifies the running bb that answered, which the check compares with the one that answers its own calls"`
 	Next        string `json:"next" jsonschema:"What was shown, and how its report reaches you"`
 }
 
@@ -232,7 +234,7 @@ func checkViewsHandler(opts ServerOptions) mcp.ToolHandlerFor[CheckViewsInput, C
 		if err != nil {
 			return nil, CheckViewsOutput{}, err
 		}
-		out := CheckViewsOutput{Version: opts.Version, Page: viewsBuildID()}
+		out := CheckViewsOutput{Version: opts.Version, Page: viewsBuildID(), Instance: serverInstance()}
 		// Nothing is carried for a client that draws no page.
 		if !clientDisplaysViews(req) {
 			out.Next = noViewsToCheck
@@ -272,10 +274,39 @@ type ViewCheckInput struct {
 
 // ViewCheckOutput says what has reached the server of the check.
 type ViewCheckOutput struct {
-	Reads  int  `json:"reads" jsonschema:"How many of the check's resource reads have reached the server"`
-	Calls  int  `json:"calls" jsonschema:"How many of the check's tool calls have reached the server"`
-	Stored bool `json:"stored" jsonschema:"Whether the report was kept for the next diagnose"`
+	Reads    int        `json:"reads" jsonschema:"How many of the check's resource reads have reached this server"`
+	Calls    int        `json:"calls" jsonschema:"How many of the check's tool calls have reached this server"`
+	Stored   bool       `json:"stored" jsonschema:"Whether the report was kept for the next diagnose"`
+	Instance string     `json:"instance" jsonschema:"Identifies the running bb that answered, which the check compares with the one that answered check_views"`
+	Caller   viewCaller `json:"caller" jsonschema:"What the request that made this call declared"`
 }
+
+// viewCaller is what a view's call declared about its client. A host may pass a
+// view's calls on through a connection of its own, which declares otherwise than
+// the one the model's calls come through.
+type viewCaller struct {
+	Name            string `json:"name,omitempty" jsonschema:"The client's name"`
+	Version         string `json:"version,omitempty" jsonschema:"The client's version"`
+	ProtocolVersion string `json:"protocol_version,omitempty" jsonschema:"The MCP version it speaks"`
+	DisplaysViews   bool   `json:"displays_views" jsonschema:"Whether the request declared that it displays MCP Apps views"`
+}
+
+// callerOf is what a request declared about its client.
+func callerOf(req *mcp.CallToolRequest) viewCaller {
+	if req == nil {
+		return viewCaller{}
+	}
+	out := viewCaller{ProtocolVersion: req.ProtocolVersion(), DisplaysViews: clientDisplaysViews(req)}
+	if info := req.ClientInfo(); info != nil {
+		out.Name, out.Version = info.Name, info.Version
+	}
+	return out
+}
+
+// serverInstance identifies this running bb. A host may answer a view's calls
+// from another bb than the one the model talks to, as Claude's desktop app may,
+// and only the check can tell, by comparing what each answer names.
+var serverInstance = sync.OnceValue(rand.Text)
 
 func specViewCheck() Spec {
 	tool := &mcp.Tool{
@@ -303,7 +334,7 @@ func specViewCheck() Spec {
 }
 
 func viewCheckHandler(opts ServerOptions) mcp.ToolHandlerFor[ViewCheckInput, ViewCheckOutput] {
-	return func(_ context.Context, _ *mcp.CallToolRequest, in ViewCheckInput) (*mcp.CallToolResult, ViewCheckOutput, error) {
+	return func(_ context.Context, req *mcp.CallToolRequest, in ViewCheckInput) (*mcp.CallToolResult, ViewCheckOutput, error) {
 		if in.MetaKiB < 0 || in.MetaKiB > checkMaxMetaKiB {
 			return nil, ViewCheckOutput{}, fmt.Errorf("meta_kib must be between 1 and %d", checkMaxMetaKiB)
 		}
@@ -312,6 +343,7 @@ func viewCheckHandler(opts ServerOptions) mcp.ToolHandlerFor[ViewCheckInput, Vie
 			return nil, ViewCheckOutput{}, err
 		}
 		out := opts.checks.called(report)
+		out.Instance, out.Caller = serverInstance(), callerOf(req)
 		result := &mcp.CallToolResult{Content: []mcp.Content{&mcp.TextContent{Text: fmt.Sprintf("%d reads and %d calls of the check reached the server.", out.Reads, out.Calls)}}}
 		if in.MetaKiB > 0 {
 			result.Meta = mcp.Meta{checkPayloadKey: checkPayload(in.MetaKiB, opts.Version)}

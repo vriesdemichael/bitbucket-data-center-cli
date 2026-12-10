@@ -690,3 +690,55 @@ func TestATilePressTriesWhatTheHostOnlyVouchesFor(t *testing.T) {
 		t.Errorf("Copy said it selected the report and left %v of it selected", left)
 	}
 }
+
+// A host may pass a view's calls to another running bb than the one the agent
+// talks to, declaring otherwise than the agent's client. The check says so, since
+// diagnose, asked of the agent's bb, counts nothing of the view.
+func TestTheCheckSaysWhichBbAnsweredAView(t *testing.T) {
+	answer := func(instance string, displaysViews bool) map[string][]json.RawMessage {
+		t.Helper()
+		encoded, err := json.Marshal(&mcp.CallToolResult{
+			Content:           []mcp.Content{&mcp.TextContent{Text: "1 reads and 1 calls"}},
+			StructuredContent: ViewCheckOutput{Reads: 1, Calls: 1, Instance: instance, Caller: viewCaller{Name: "a-host-bridge", DisplaysViews: displaysViews}},
+			Meta:              mcp.Meta{checkPayloadKey: map[string]any{"build": viewsBuildID(), "meta_kib": 1, "filler": "x"}},
+		})
+		if err != nil {
+			t.Fatal(err)
+		}
+		return map[string][]json.RawMessage{"view_check": {encoded}}
+	}
+	result := func(instance string) json.RawMessage {
+		t.Helper()
+		encoded, err := json.Marshal(map[string]any{
+			"content":           []map[string]any{{"type": "text", "text": checkShown}},
+			"structuredContent": CheckViewsOutput{Shown: true, Version: "1.2.3", Page: viewsBuildID(), Instance: instance, Next: checkShown},
+			"_meta":             map[string]any{checkPayloadKey: map[string]any{"build": viewsBuildID(), "version": "1.2.3", "meta_kib": 1024, "filler": "x"}},
+		})
+		if err != nil {
+			t.Fatal(err)
+		}
+		return encoded
+	}
+	ctx := openCheck(t, []viewhost.Frame{
+		{Title: "one bb", Mode: "inline", Result: result("aaaa"), ToolResults: answer("aaaa", true)},
+		{Title: "another bb, declaring no views", Mode: "inline", Result: result("aaaa"), ToolResults: answer("bbbb", false)},
+	})
+
+	same := checkReport(t, ctx, 0)
+	if fieldOf(same, "instances", "same") != true || fieldOf(same, "tools_call", "caller", "name") != "a-host-bridge" {
+		t.Errorf("one bb: instances %v, caller %v", fieldOf(same, "instances"), fieldOf(same, "tools_call", "caller"))
+	}
+	if effects := effectsOf(t, ctx, 0); strings.Contains(effects, "another running bb") || strings.Contains(effects, "declaring no views") {
+		t.Errorf("one bb reads:\n%s", effects)
+	}
+	split := checkReport(t, ctx, 1)
+	if fieldOf(split, "instances", "same") != false {
+		t.Errorf("another bb: instances %v", fieldOf(split, "instances"))
+	}
+	effects := effectsOf(t, ctx, 1)
+	for _, want := range []string{"passes a view's calls to another running bb", "arrive declaring no views"} {
+		if !strings.Contains(effects, want) {
+			t.Errorf("another bb does not say %q:\n%s", want, effects)
+		}
+	}
+}

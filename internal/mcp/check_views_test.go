@@ -410,3 +410,29 @@ func TestAddressForms(t *testing.T) {
 		t.Errorf("a server with no address declares domains: %v", meta)
 	}
 }
+
+// view_check says which running bb answered and what the calling request
+// declared, and check_views names the same bb: the check compares the two to
+// see whether a host passes a view's calls to another bb.
+func TestViewCheckNamesItsCallerAndItsServer(t *testing.T) {
+	t.Parallel()
+
+	session := connectAs(t, diagnoseServer(t), viewClient())
+	_, shown := callDiagnose[CheckViewsOutput](t, session, "check_views", nil)
+	_, answered := callDiagnose[ViewCheckOutput](t, session, "view_check", nil)
+	if shown.Instance == "" || answered.Instance != shown.Instance {
+		t.Errorf("check_views named %q and view_check %q, want the same running bb", shown.Instance, answered.Instance)
+	}
+	if answered.Caller.Name != "a-client" || answered.Caller.Version != "9.9" || !answered.Caller.DisplaysViews || answered.Caller.ProtocolVersion == "" {
+		t.Errorf("caller = %+v", answered.Caller)
+	}
+
+	// Another server is another bb, however alike.
+	_, other := callDiagnose[ViewCheckOutput](t, connectAs(t, diagnoseServer(t), nil), "view_check", nil)
+	if other.Caller.DisplaysViews {
+		t.Errorf("a client that declared no views is reported as displaying them: %+v", other.Caller)
+	}
+	if none := callerOf(nil); none != (viewCaller{}) {
+		t.Errorf("no request is reported as %+v", none)
+	}
+}
