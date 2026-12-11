@@ -9,10 +9,10 @@ require (
 	github.com/charmbracelet/lipgloss v1.1.1
 	github.com/chromedp/cdproto v0.161.2
 	github.com/chromedp/chromedp v0.24.6
-	github.com/go-openapi/runtime v0.33.5
+	github.com/go-openapi/runtime v0.33.6
 	github.com/google/jsonschema-go v0.4.3
 	github.com/joho/godotenv v1.5.1
-	github.com/modelcontextprotocol/go-sdk v1.9.0
+	github.com/modelcontextprotocol/go-sdk v1.9.1
 	github.com/muesli/termenv v0.16.0
 	github.com/oapi-codegen/runtime v1.10.0
 	github.com/santhosh-tekuri/jsonschema/v6 v6.0.3
@@ -80,7 +80,7 @@ require (
 	github.com/in-toto/attestation v1.2.0 // indirect
 	github.com/in-toto/in-toto-golang v0.11.0 // indirect
 	github.com/inconshreveable/mousetrap v1.1.0 // indirect
-	github.com/jedisct1/go-minisign v0.3.0 // indirect
+	github.com/jedisct1/go-minisign v0.3.2 // indirect
 	github.com/lucasb-eyer/go-colorful v1.4.1 // indirect
 	github.com/mattn/go-isatty v0.0.24 // indirect
 	github.com/mattn/go-runewidth v0.0.31 // indirect
