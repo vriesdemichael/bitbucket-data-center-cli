@@ -5,12 +5,21 @@
 # installs a development licence itself, so BITBUCKET_LICENSE_KEY is not used
 # anywhere in this stack.
 #
-# Two flags are load-bearing:
+# Three flags are load-bearing:
 #
-#   --version        read from the image so it always matches the base image tag
-#   -Dcontext.path=  serve at / rather than /bitbucket
+#   --version                 read from the image so it always matches the base
+#                             image tag
+#   -Dbitbucket.data.version  the home the instance starts from, the same release
+#   -Dcontext.path=           serve at / rather than /bitbucket
 #
-# On the second: AMPS documents `--context-path ROOT` for root serving, but that
+# On the second: AMPS restores a home -- database included -- from Atlassian's
+# bitbucket-it-resources for the data version, which the scaffolded project sets
+# to the release its archetype was written for. An instance can upgrade an older
+# home but not open a newer one: with a 10.2.3 home, 9.3 stopped at startup on
+# "Schema-validation: missing column". Atlassian publishes the home of every
+# release, so each release starts from its own.
+#
+# On the third: AMPS documents `--context-path ROOT` for root serving, but that
 # is a Tomcat-era convention. Bitbucket 10 runs on Spring Boot's embedded server,
 # which rejects it with "ContextPath must start with '/' and not end with '/'".
 # An empty context path is the value that works, and it matters because the live
@@ -55,4 +64,5 @@ retire_after="${BB_LICENCE_RETIRE_SECONDS:?set in docker/harness/Dockerfile}"
 exec atlas-run \
     --product bitbucket \
     --version "${BB_VERSION}" \
+    -Dbitbucket.data.version="${BB_VERSION}" \
     -Dcontext.path=
