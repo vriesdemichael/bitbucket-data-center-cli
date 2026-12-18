@@ -1666,3 +1666,69 @@ fixes:
       commands:
         - go test ./internal/services/comment -run TestSetStateCarriesTheThreadFlagOnAPullRequestComment -count=1
         - go test -tags=live ./tests/integration/live -run 'TestLiveSetStateCarriesBothResolutionFlags|TestLivePullRequestCommentResolveReopen' -count=1
+
+  - id: OPENAPI-039
+    area: spec-schema-field-types
+    source: server-contradicts-published-spec
+    status: active
+    status_evidence: >
+      Re-probed on 10.5.3 with no workaround in the path: a personal key and a repository access
+      key, each used once for git ls-remote over SSH, then read with GET /ssh/latest/keys and
+      GET /keys/latest/projects/{projectKey}/repos/{repositorySlug}/ssh, answered
+      "lastAuthenticated":1797634090094 and "lastAuthenticated":1797634125846, numbers, where the
+      raw spec declares a string.
+    description: >
+      Decode an SSH key's lastAuthenticated as epoch milliseconds. The spec declares it a string,
+      and the server sends a number.
+    reference:
+      type: schema
+      value: RestSshKey.lastAuthenticated and RestSshAccessKey.key.lastAuthenticated
+      upstream_issue: >
+        Both declarations read {"type": "string", "example": "1630041546434"}: the example is the
+        number the server sends, in quotes. bb decoded the field into a string, so a listing failed
+        with "json: cannot unmarshal number into Go struct field .values.0.key.lastAuthenticated of
+        type string" as soon as one of its keys had been used. A key nobody has used carries no
+        lastAuthenticated, which is why the lifecycle tests, which never log in with their keys,
+        stayed green. Three commands were broken by it:
+          - bb ssh-key list                    (RestSshKey.lastAuthenticated)
+          - bb repo ssh-key list --repo        (RestSshAccessKey.key.lastAuthenticated)
+          - bb repo ssh-key list --project     (the same schema)
+        Shell completion of bb ssh-key remove and bb repo ssh-key remove lists keys the same way,
+        and offered no key once one had been used.
+
+        The server does not write a login down when it happens. It keeps logins in memory and
+        persists them on a schedule, every 60 seconds unless plugin.ssh.last.authenticated.interval
+        says otherwise, so a key read straight after a login has no lastAuthenticated yet.
+
+        HTTP access tokens carry lastAuthenticated too, also as a number, but RestAccessToken does
+        not declare it, so the generated client ignores it and bb auth token list is not affected.
+    change:
+      files:
+        - tools/openapi-sanitize/main.go
+        - tools/openapi-sanitize/main_test.go
+        - internal/services/sshkey/service.go
+        - internal/cli/cmd/sshkey/result.go
+        - internal/cli/cmd/repo/result.go
+        - internal/cli/cmd/repo/convert.go
+        - scripts/stack.sh
+        - tests/integration/live/ssh_key_last_authenticated_live_test.go
+      detail: >
+        lastAuthenticated joins createdDate and lastSync (OPENAPI-011) in the sanitizer's field
+        names, with a rewrite guarded on its shape: a string with no format becomes integer/int64,
+        and its quoted example is dropped. The hand-written anonymous structs in the SSH key
+        service mirror the new generated shape.
+
+        bb ssh-key list reports lastAuthenticated in milliseconds since the epoch, as it reports
+        createdDate, where it had declared a string it could never fill. bb repo ssh-key list
+        reports it for the first time.
+
+        The live test logs in over SSH with each kind of key, waits for the server to persist the
+        login, and compares the number bb reports with the one Bitbucket sends. scripts/stack.sh
+        records the instance's SSH port, which in a linked worktree is not the 7999 Bitbucket
+        advertises.
+    verification:
+      commands:
+        - task models:generate
+        - task client:generate
+        - go test ./tools/openapi-sanitize -run TestFixEpochMillisFieldsRewritesAPlainStringLastAuthenticated -count=1
+        - go test -tags=live ./tests/integration/live -run TestLiveSSHKeyListingsReportTheLastAuthentication -count=1

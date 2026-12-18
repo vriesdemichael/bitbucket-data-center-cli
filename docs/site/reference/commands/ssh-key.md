@@ -49,7 +49,7 @@ Also takes the [global flags](global-flags.md).
   bitLength?          integer  Key length in bits.
   createdDate?        integer  When the key was added, in milliseconds since the epoch.
   expiryDays?         integer  Days until the key expires, when the instance enforces expiry.
-  lastAuthenticated?  string   When the key was last used to authenticate, when the instance records it.
+  lastAuthenticated?  integer  When the key last authenticated, in milliseconds since the epoch.
   warning?            string   A warning from Bitbucket about the key, for example that its algorithm is deprecated.
   text?               string   The public key itself.
 </code></pre>
@@ -91,7 +91,7 @@ Also takes the [global flags](global-flags.md).
   bitLength?          integer         Key length in bits.
   createdDate?        integer         When the key was added, in milliseconds since the epoch.
   expiryDays?         integer         Days until the key expires, when the instance enforces expiry.
-  lastAuthenticated?  string          When the key was last used to authenticate, when the instance records it.
+  lastAuthenticated?  integer         When the key last authenticated, in milliseconds since the epoch.
   warning?            string          A warning from Bitbucket about the key, for example that its algorithm is
                                       deprecated.
   text?               string          The public key itself.

@@ -178,9 +178,14 @@ func sanitize(inputPath, outputPath string) error {
 // it as a bare number, and bb decoded it as one for a year. A float32 mantissa
 // is 24 bits, so an epoch millisecond quantises to 131072 ms steps -- every fork
 // sync time bb reported was up to a minute out, and nothing said so.
+//
+// lastAuthenticated, an SSH key's last use, is declared a plain string whose
+// example is an epoch millisecond in quotes. The server sends the number, so a
+// listing failed to decode as soon as one of its keys had been used (OPENAPI-039).
 var epochMillisFieldNames = map[string]struct{}{
-	"createdDate": {},
-	"lastSync":    {},
+	"createdDate":       {},
+	"lastAuthenticated": {},
+	"lastSync":          {},
 }
 
 // fixEpochMillisFields rewrites the listed properties to integer/int64 so the
@@ -212,6 +217,15 @@ func fixEpochMillisFields(node any) int {
 						property["type"] = "integer"
 						property["format"] = "int64"
 						property["description"] = "Epoch milliseconds. Upstream spec declares a bare number, which does not survive a float32 round trip."
+						fixed++
+					case property["type"] == "string" && property["format"] == nil:
+						// A plain string fails to decode the number the
+						// server sends. Its example is the number in quotes,
+						// which an integer no longer matches.
+						property["type"] = "integer"
+						property["format"] = "int64"
+						property["description"] = "Epoch milliseconds. Upstream spec declares a string; the server returns a number."
+						delete(property, "example")
 						fixed++
 					}
 				}

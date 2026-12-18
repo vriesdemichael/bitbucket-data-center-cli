@@ -249,6 +249,36 @@ func TestFixEpochMillisFieldsRewritesNestedAndArrayShapes(t *testing.T) {
 	}
 }
 
+func TestFixEpochMillisFieldsRewritesAPlainStringLastAuthenticated(t *testing.T) {
+	t.Parallel()
+
+	// The spec's declaration, verbatim: a string, with the number in quotes as
+	// its example.
+	lastAuthenticated := map[string]any{"type": "string", "example": "1630041546434", "readOnly": true}
+	spec := map[string]any{
+		"RestSshKey": map[string]any{
+			"properties": map[string]any{"lastAuthenticated": lastAuthenticated},
+		},
+		// Another field declared a plain string is out of scope.
+		"RestOther": map[string]any{
+			"properties": map[string]any{"label": map[string]any{"type": "string"}},
+		},
+	}
+
+	if fixed := fixEpochMillisFields(spec); fixed != 1 {
+		t.Fatalf("expected 1 rewrite, got %d", fixed)
+	}
+	if lastAuthenticated["type"] != "integer" || lastAuthenticated["format"] != "int64" {
+		t.Fatalf("lastAuthenticated = %v, want integer/int64", lastAuthenticated)
+	}
+	if _, kept := lastAuthenticated["example"]; kept {
+		t.Fatalf("the quoted example was kept on an integer: %v", lastAuthenticated)
+	}
+	if lastAuthenticated["readOnly"] != true {
+		t.Fatalf("readOnly was lost: %v", lastAuthenticated)
+	}
+}
+
 func TestFixEpochMillisFieldsLeavesCorrectDeclarationsAlone(t *testing.T) {
 	t.Parallel()
 

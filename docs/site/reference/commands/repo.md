@@ -2972,12 +2972,13 @@ Also takes the [global flags](global-flags.md).
 <details class="note" data-search-exclude>
 <summary>Output with <code>--json</code>, where <code>?</code> marks a field that can be absent</summary>
 <pre><code>data
-  key             object
-    id?           integer               Key identifier, which remove takes.
-    label?        string                Label the key was registered under.
-    fingerprint?  string                Fingerprint of the public key.
-    text?         string                The public key itself.
-    permission?   REPO_READ|REPO_WRITE  REPO_READ or REPO_WRITE, the access the key is granted.
+  key                   object
+    id?                 integer               Key identifier, which remove takes.
+    label?              string                Label the key was registered under.
+    fingerprint?        string                Fingerprint of the public key.
+    lastAuthenticated?  integer               When the key last authenticated, in milliseconds since the epoch.
+    text?               string                The public key itself.
+    permission?         REPO_READ|REPO_WRITE  REPO_READ or REPO_WRITE, the access the key is granted.
 </code></pre>
 </details>
 
@@ -3018,12 +3019,13 @@ Also takes the [global flags](global-flags.md).
 <details class="note" data-search-exclude>
 <summary>Output with <code>--json</code>, where <code>?</code> marks a field that can be absent</summary>
 <pre><code>data
-  keys            list of object or null  Access keys in scope.
-    id?           integer                 Key identifier, which remove takes.
-    label?        string                  Label the key was registered under.
-    fingerprint?  string                  Fingerprint of the public key.
-    text?         string                  The public key itself.
-    permission?   REPO_READ|REPO_WRITE    REPO_READ or REPO_WRITE, the access the key is granted.
+  keys                  list of object or null  Access keys in scope.
+    id?                 integer                 Key identifier, which remove takes.
+    label?              string                  Label the key was registered under.
+    fingerprint?        string                  Fingerprint of the public key.
+    lastAuthenticated?  integer                 When the key last authenticated, in milliseconds since the epoch.
+    text?               string                  The public key itself.
+    permission?         REPO_READ|REPO_WRITE    REPO_READ or REPO_WRITE, the access the key is granted.
 </code></pre>
 </details>
 

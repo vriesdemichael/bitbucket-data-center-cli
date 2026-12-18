@@ -306,11 +306,12 @@ type Archive struct {
 
 // SSHKey is one SSH key granted access to a repository or project.
 type SSHKey struct {
-	ID          int32  `json:"id,omitempty" jsonschema:"Key identifier, which remove takes."`
-	Label       string `json:"label,omitempty" jsonschema:"Label the key was registered under."`
-	Fingerprint string `json:"fingerprint,omitempty" jsonschema:"Fingerprint of the public key."`
-	Text        string `json:"text,omitempty" jsonschema:"The public key itself."`
-	Permission  string `json:"permission,omitempty" jsonschema:"REPO_READ or REPO_WRITE, the access the key is granted."`
+	ID                int32  `json:"id,omitempty" jsonschema:"Key identifier, which remove takes."`
+	Label             string `json:"label,omitempty" jsonschema:"Label the key was registered under."`
+	Fingerprint       string `json:"fingerprint,omitempty" jsonschema:"Fingerprint of the public key."`
+	LastAuthenticated int64  `json:"lastAuthenticated,omitempty" jsonschema:"When the key last authenticated, in milliseconds since the epoch. Absent for a key not used yet."`
+	Text              string `json:"text,omitempty" jsonschema:"The public key itself."`
+	Permission        string `json:"permission,omitempty" jsonschema:"REPO_READ or REPO_WRITE, the access the key is granted."`
 }
 
 // SSHKeys is what `bb repo ssh-key list` returns.

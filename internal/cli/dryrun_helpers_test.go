@@ -26,7 +26,7 @@ func TestBranchRestrictionDryRunHelpers(t *testing.T) {
 		Fingerprint       *string `json:"fingerprint,omitempty"`
 		Id                *int32  `json:"id,omitempty"`
 		Label             *string `json:"label,omitempty"`
-		LastAuthenticated *string `json:"lastAuthenticated,omitempty"`
+		LastAuthenticated *int64  `json:"lastAuthenticated,omitempty"`
 		Text              *string `json:"text,omitempty"`
 		Warning           *string `json:"warning,omitempty"`
 	}{Id: &keyID}

@@ -27,6 +27,7 @@ func stackInstanceFile() string {
 const (
 	stackInstanceURLVariable       = "BB_STACK_URL"
 	stackInstanceContainerVariable = "BB_STACK_CONTAINER"
+	stackInstanceSSHVariable       = "BB_STACK_SSH_URL"
 )
 
 // stackReleaseVariable names the release a run is pointed at, when it is not
@@ -49,6 +50,7 @@ func applyStackInstanceToProcess() {
 	}
 	_ = os.Setenv(stackInstanceURLVariable, instance["BITBUCKET_URL"])
 	_ = os.Setenv(stackInstanceContainerVariable, instance["BB_STACK_CONTAINER"])
+	_ = os.Setenv(stackInstanceSSHVariable, instance["BITBUCKET_SSH_URL"])
 }
 
 // readStackInstance reads the instance file from the repository root, found by
