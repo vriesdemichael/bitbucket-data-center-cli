@@ -736,7 +736,9 @@ func TestTheCheckSaysWhichBbAnsweredAView(t *testing.T) {
 		t.Errorf("another bb: instances %v", fieldOf(split, "instances"))
 	}
 	effects := effectsOf(t, ctx, 1)
-	for _, want := range []string{"passes a view's calls to another running bb", "arrive declaring no views"} {
+	// A kept answer from a bb that has stopped differs the same way, so the
+	// check names both causes and how to tell them apart.
+	for _, want := range []string{"passes a view's calls to another running bb", "a bb that has since stopped", "Ask for check_views again", "arrive declaring no views"} {
 		if !strings.Contains(effects, want) {
 			t.Errorf("another bb does not say %q:\n%s", want, effects)
 		}
