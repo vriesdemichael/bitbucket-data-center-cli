@@ -169,8 +169,7 @@ func rawMessagePtr(value string) *json.RawMessage {
 // The distinction is what an agent does next: a truncated response is worth
 // retrying and a malformed one is not. This case used to sit in the status
 // table as "invalid json", where it was the odd one out -- the others go
-// through our mapper and this one never reaches it, because the generated
-// client fails to parse before we see a page at all.
+// through our mapper, and this one is told apart before the page is decoded.
 //
 // mock-inventory: transport-fault — a body cut short mid-object, which is what a connection dropped mid-response looks like and not something a server can be asked for.
 func TestListReportsATruncatedBodyAsTransient(t *testing.T) {

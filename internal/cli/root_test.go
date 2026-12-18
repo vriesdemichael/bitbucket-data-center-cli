@@ -1337,7 +1337,7 @@ func TestCommentHelpersAndSafeHelpers(t *testing.T) {
 	}
 
 	var detailedComment openapigenerated.RestComment
-	if err := json.Unmarshal([]byte(`{"id":42,"version":3,"text":" hello ","state":"OPEN","author":{"name":"octocat","displayName":"Octo Cat"},"anchor":{"path":{"parent":"src","name":"main.go"}}}`), &detailedComment); err != nil {
+	if err := json.Unmarshal([]byte(`{"id":42,"version":3,"text":" hello ","state":"OPEN","author":{"name":"octocat","displayName":"Octo Cat"},"anchor":{"path":"src/main.go"}}`), &detailedComment); err != nil {
 		t.Fatalf("unmarshal detailed comment: %v", err)
 	}
 	detail := formatCommentDetail(detailedComment)
@@ -1352,14 +1352,14 @@ func TestCommentHelpersAndSafeHelpers(t *testing.T) {
 	}
 
 	detailedComment = openapigenerated.RestComment{}
-	if err := json.Unmarshal([]byte(`{"author":{"name":"octocat"},"anchor":{"path":{"name":"main.go"}}}`), &detailedComment); err != nil {
+	if err := json.Unmarshal([]byte(`{"author":{"name":"octocat"},"anchor":{"path":" main.go "}}`), &detailedComment); err != nil {
 		t.Fatalf("unmarshal fallback comment: %v", err)
 	}
 	if commentAuthorName(detailedComment) != "octocat" {
 		t.Fatalf("expected fallback author name, got: %s", commentAuthorName(detailedComment))
 	}
 	if commentAnchorPath(detailedComment) != "main.go" {
-		t.Fatalf("expected filename anchor path, got: %s", commentAnchorPath(detailedComment))
+		t.Fatalf("expected the trimmed anchor path, got: %s", commentAnchorPath(detailedComment))
 	}
 
 	detailedComment = openapigenerated.RestComment{}
@@ -1369,17 +1369,11 @@ func TestCommentHelpersAndSafeHelpers(t *testing.T) {
 	if commentAnchorPath(detailedComment) != "" {
 		t.Fatalf("expected empty anchor path for nil anchor, got: %s", commentAnchorPath(detailedComment))
 	}
-	if err := json.Unmarshal([]byte(`{"anchor":{"path":{"parent":"src","name":""}}}`), &detailedComment); err != nil {
-		t.Fatalf("unmarshal empty-name comment: %v", err)
+	if err := json.Unmarshal([]byte(`{"anchor":{"line":3}}`), &detailedComment); err != nil {
+		t.Fatalf("unmarshal pathless comment: %v", err)
 	}
-	if commentAnchorPath(detailedComment) != "src" {
-		t.Fatalf("expected parent-only anchor path, got: %s", commentAnchorPath(detailedComment))
-	}
-	if err := json.Unmarshal([]byte(`{"anchor":{"path":{"parent":"","name":"main.go"}}}`), &detailedComment); err != nil {
-		t.Fatalf("unmarshal empty-parent comment: %v", err)
-	}
-	if commentAnchorPath(detailedComment) != "main.go" {
-		t.Fatalf("expected child-only anchor path, got: %s", commentAnchorPath(detailedComment))
+	if commentAnchorPath(detailedComment) != "" {
+		t.Fatalf("expected empty anchor path for an anchor without one, got: %s", commentAnchorPath(detailedComment))
 	}
 }
 

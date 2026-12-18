@@ -48,7 +48,7 @@ func RepositoryDetailFrom(upstream openapigenerated.RestRepository) RepositoryDe
 		converted.ID = *upstream.Id
 	}
 	if upstream.Project != nil {
-		converted.ProjectKey = upstream.Project.Key
+		converted.ProjectKey = safederef.String(upstream.Project.Key)
 	}
 	if upstream.Public != nil {
 		converted.Public = *upstream.Public
@@ -65,7 +65,7 @@ func RepositoryDetailFrom(upstream openapigenerated.RestRepository) RepositoryDe
 	if upstream.Origin != nil {
 		origin := Repository{Slug: safederef.String(upstream.Origin.Slug)}
 		if upstream.Origin.Project != nil {
-			origin.ProjectKey = upstream.Origin.Project.Key
+			origin.ProjectKey = safederef.String(upstream.Origin.Project.Key)
 		}
 		converted.Origin = &origin
 	}

@@ -58,9 +58,9 @@ func inferRefMatcher(ref *string) (id string, typeID string, typeName string) {
 
 // NewDefaultTaskSourceMatcher builds the sourceMatcher for the given ref. A nil
 // or empty ref means "any ref".
-func NewDefaultTaskSourceMatcher(ref *string) *DefaultTaskSourceMatcher {
+func NewDefaultTaskSourceMatcher(ref *string) DefaultTaskSourceMatcher {
 	id, typeID, typeName := inferRefMatcher(ref)
-	return &DefaultTaskSourceMatcher{
+	return DefaultTaskSourceMatcher{
 		Id:        &id,
 		DisplayId: &id,
 		Type: &struct {
@@ -75,9 +75,9 @@ func NewDefaultTaskSourceMatcher(ref *string) *DefaultTaskSourceMatcher {
 
 // NewDefaultTaskTargetMatcher builds the targetMatcher for the given ref. A nil
 // or empty ref means "any ref".
-func NewDefaultTaskTargetMatcher(ref *string) *DefaultTaskTargetMatcher {
+func NewDefaultTaskTargetMatcher(ref *string) DefaultTaskTargetMatcher {
 	id, typeID, typeName := inferRefMatcher(ref)
-	return &DefaultTaskTargetMatcher{
+	return DefaultTaskTargetMatcher{
 		Id:        &id,
 		DisplayId: &id,
 		Type: &struct {

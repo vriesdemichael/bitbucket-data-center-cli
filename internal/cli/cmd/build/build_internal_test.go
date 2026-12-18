@@ -128,7 +128,7 @@ type mockBuildPermChecker struct {
 	projectErr error
 }
 
-func (m *mockBuildPermChecker) CheckRepoPermission(ctx context.Context, projectKey, repoSlug string, permission openapigenerated.GetRepositories1ParamsPermission) error {
+func (m *mockBuildPermChecker) CheckRepoPermission(ctx context.Context, projectKey, repoSlug string, permission openapigenerated.SearchRepositoriesParamsPermission) error {
 	return m.repoErr
 }
 

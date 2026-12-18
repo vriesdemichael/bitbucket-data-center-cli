@@ -11,6 +11,8 @@ import (
 	"github.com/spf13/cobra"
 	"github.com/vriesdemichael/bitbucket-data-center-cli/internal/cli/result"
 	"github.com/vriesdemichael/bitbucket-data-center-cli/internal/cli/style"
+	"github.com/vriesdemichael/bitbucket-data-center-cli/internal/openapi"
+	"github.com/vriesdemichael/bitbucket-data-center-cli/internal/safederef"
 	repositoryservice "github.com/vriesdemichael/bitbucket-data-center-cli/internal/services/repository"
 )
 
@@ -88,21 +90,18 @@ func newRepoGetCommand(deps Dependencies) *cobra.Command {
 
 // cloneURLsFrom reads the clone links, which the specification types as an
 // open map: links.clone is a list of {href, name}.
-func cloneURLsFrom(links *map[string]interface{}) []CloneURL {
+func cloneURLsFrom(links *openapi.Links) []CloneURL {
 	urls := []CloneURL{}
-	if links == nil {
+	if links == nil || links.Clone == nil {
 		return urls
 	}
 
-	entries, _ := (*links)["clone"].([]any)
-	for _, entry := range entries {
-		link, _ := entry.(map[string]any)
-		href, _ := link["href"].(string)
+	for _, link := range *links.Clone {
+		href := safederef.String(link.Href)
 		if strings.TrimSpace(href) == "" {
 			continue
 		}
-		name, _ := link["name"].(string)
-		urls = append(urls, CloneURL{Name: name, URL: href})
+		urls = append(urls, CloneURL{Name: safederef.String(link.Name), URL: href})
 	}
 
 	return urls

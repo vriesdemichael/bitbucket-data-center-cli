@@ -15,10 +15,9 @@ import (
 // hold a comment of theirs still pending. A pending reply comes back inside the
 // published thread it answers.
 //
-// The review endpoint serialises an inline draft's anchor path as a plain
-// string, as the timeline does, so the body is decoded here with the paths
-// rewritten first. The generated client decodes it as the spec says and
-// refused the whole review for one inline draft.
+// The body is decoded here, its anchor paths repaired first, as every comment
+// read is (ADR-077): one inline draft whose path came in a shape the generated
+// model does not hold once made the whole review fail to decode.
 func (service *Service) Review(ctx context.Context, repository RepositoryRef, pullRequestID string, options ListOptions) ([]openapigenerated.RestComment, error) {
 	if err := validateRepositoryRef(repository); err != nil {
 		return nil, err

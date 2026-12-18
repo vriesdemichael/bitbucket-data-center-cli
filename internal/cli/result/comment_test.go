@@ -163,22 +163,21 @@ func TestFlattenCommentsSurvivesACycle(t *testing.T) {
 
 // TestCommentFromReadsAnAnchor covers the fields that locate an inline comment.
 //
-// joinCommentPath had no coverage at all, which is how the anchor handling
-// stayed broken end to end: nothing ran an anchored comment through the
-// converter, and the listings that would have hit it could not decode one.
+// Nothing ran an anchored comment through the converter once, which is how the
+// anchor handling stayed broken end to end: the listings that would have hit it
+// could not decode one.
 func TestCommentFromReadsAnAnchor(t *testing.T) {
 	t.Parallel()
 
-	// The object form, which is what reaches the converter once the response
-	// has been repaired.
+	// The paths as plain strings, which is how Bitbucket sends them.
 	var upstream openapigenerated.RestComment
 	if err := json.Unmarshal([]byte(`{
 		"id": 5, "version": 2, "text": "handle nil here", "state": "OPEN",
 		"anchor": {
 			"line": 42, "lineType": "ADDED", "fileType": "TO", "diffType": "EFFECTIVE",
 			"fromHash": "aaa", "toHash": "bbb",
-			"path": {"components": ["internal", "cli", "root.go"], "name": "root.go", "parent": "internal/cli"},
-			"srcPath": {"components": ["internal", "cli", "old.go"], "name": "old.go", "parent": "internal/cli"}
+			"path": "internal/cli/root.go",
+			"srcPath": "internal/cli/old.go"
 		}
 	}`), &upstream); err != nil {
 		t.Fatalf("decode fixture: %v", err)
@@ -189,7 +188,7 @@ func TestCommentFromReadsAnAnchor(t *testing.T) {
 		t.Fatal("an anchored comment reported no anchor")
 	}
 	if converted.Anchor.Path != "internal/cli/root.go" {
-		t.Errorf("path = %q, want the components joined", converted.Anchor.Path)
+		t.Errorf("path = %q", converted.Anchor.Path)
 	}
 	if converted.Anchor.SrcPath != "internal/cli/old.go" {
 		t.Errorf("srcPath = %q", converted.Anchor.SrcPath)
@@ -205,25 +204,22 @@ func TestCommentFromReadsAnAnchor(t *testing.T) {
 	}
 }
 
-// TestCommentFromLeavesAPathEmptyRatherThanGuessing covers the anchor shapes
-// that carry no components.
-//
-// The object also has name and parent, and a bare name is a file name rather
-// than a repository-relative path. Publishing one under a key a caller reads as
-// a path would be wrong where an absent path is merely unhelpful.
+// TestCommentFromLeavesAPathEmptyRatherThanGuessing covers an anchor that
+// carries no path, which is what commentanchor leaves of an object path that
+// does not say the whole of it.
 func TestCommentFromLeavesAPathEmptyRatherThanGuessing(t *testing.T) {
 	t.Parallel()
 
-	var nameOnly openapigenerated.RestComment
-	if err := json.Unmarshal([]byte(`{"id":6,"anchor":{"line":1,"path":{"name":"root.go"}}}`), &nameOnly); err != nil {
+	var pathless openapigenerated.RestComment
+	if err := json.Unmarshal([]byte(`{"id":6,"anchor":{"line":1}}`), &pathless); err != nil {
 		t.Fatalf("decode fixture: %v", err)
 	}
-	converted := CommentFrom(nameOnly)
+	converted := CommentFrom(pathless)
 	if converted.Anchor == nil {
 		t.Fatal("the anchor was dropped entirely")
 	}
 	if converted.Anchor.Path != "" {
-		t.Errorf("path = %q, want empty rather than a bare file name", converted.Anchor.Path)
+		t.Errorf("path = %q, want empty", converted.Anchor.Path)
 	}
 
 	// No anchor at all is a comment on the pull request or commit itself.
@@ -260,7 +256,7 @@ func TestCommentFromReportsADraftAndAnAnchorWithoutTheirFlags(t *testing.T) {
 		t.Errorf("a PENDING comment = pending %v, anchored %v; want pending and unanchored", draft.Pending, draft.Anchored)
 	}
 	inline := convert(`{"id": 2, "text": "on a line", "state": "OPEN",
-		"anchor": {"line": 1, "lineType": "ADDED", "path": {"components": ["a.txt"]}}}`)
+		"anchor": {"line": 1, "lineType": "ADDED", "path": "a.txt"}}`)
 	if inline.Pending || !inline.Anchored {
 		t.Errorf("an OPEN comment with an anchor = pending %v, anchored %v; want anchored and not pending", inline.Pending, inline.Anchored)
 	}
@@ -293,7 +289,7 @@ func TestCommentFromCarriesEveryPublishedField(t *testing.T) {
 		"comments": [{"id": 92, "text": "a reply"}],
 		"anchor": {"line": 42, "lineType": "ADDED", "fileType": "TO", "diffType": "EFFECTIVE",
 		           "fromHash": "aaa", "toHash": "bbb",
-		           "path": {"components": ["a", "b.go"]}, "srcPath": {"components": ["a", "old.go"]}}
+		           "path": "a/b.go", "srcPath": "a/old.go"}
 	}`), &upstream); err != nil {
 		t.Fatalf("decode fixture: %v", err)
 	}

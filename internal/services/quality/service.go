@@ -495,7 +495,7 @@ func (service *Service) ListAnnotations(ctx context.Context, repo RepositoryRef,
 		return nil, apperrors.New(apperrors.KindValidation, "report key is required", nil)
 	}
 
-	response, err := service.client.GetAnnotationsWithResponse(ctx, repo.ProjectKey, repo.Slug, trimmedCommitID, trimmedKey)
+	response, err := service.client.GetCodeInsightsAnnotationsForReportWithResponse(ctx, repo.ProjectKey, repo.Slug, trimmedCommitID, trimmedKey)
 	if err != nil {
 		return nil, apperrors.Transport("failed to list code insights annotations", err)
 	}
@@ -759,7 +759,7 @@ func (service *Service) CreateOrUpdateDeployment(ctx context.Context, repo Repos
 	return openapigenerated.RestDeployment{}, nil
 }
 
-func (service *Service) GetDeployment(ctx context.Context, repo RepositoryRef, commitID string, params openapigenerated.GetParams) (openapigenerated.RestDeployment, error) {
+func (service *Service) GetDeployment(ctx context.Context, repo RepositoryRef, commitID string, params openapigenerated.GetDeploymentParams) (openapigenerated.RestDeployment, error) {
 	if err := validateRepositoryRef(repo); err != nil {
 		return openapigenerated.RestDeployment{}, err
 	}
@@ -768,7 +768,7 @@ func (service *Service) GetDeployment(ctx context.Context, repo RepositoryRef, c
 		return openapigenerated.RestDeployment{}, apperrors.New(apperrors.KindValidation, "commit id is required", nil)
 	}
 
-	response, err := service.client.GetWithResponse(ctx, repo.ProjectKey, repo.Slug, trimmedCommitID, &params)
+	response, err := service.client.GetDeploymentWithResponse(ctx, repo.ProjectKey, repo.Slug, trimmedCommitID, &params)
 	if err != nil {
 		return openapigenerated.RestDeployment{}, apperrors.Transport("failed to get deployment", err)
 	}
@@ -783,7 +783,7 @@ func (service *Service) GetDeployment(ctx context.Context, repo RepositoryRef, c
 	return openapigenerated.RestDeployment{}, nil
 }
 
-func (service *Service) DeleteDeployment(ctx context.Context, repo RepositoryRef, commitID string, params openapigenerated.DeleteParams) error {
+func (service *Service) DeleteDeployment(ctx context.Context, repo RepositoryRef, commitID string, params openapigenerated.DeleteDeploymentParams) error {
 	if err := validateRepositoryRef(repo); err != nil {
 		return err
 	}
@@ -792,7 +792,7 @@ func (service *Service) DeleteDeployment(ctx context.Context, repo RepositoryRef
 		return apperrors.New(apperrors.KindValidation, "commit id is required", nil)
 	}
 
-	response, err := service.client.DeleteWithResponse(ctx, repo.ProjectKey, repo.Slug, trimmedCommitID, &params)
+	response, err := service.client.DeleteDeploymentWithResponse(ctx, repo.ProjectKey, repo.Slug, trimmedCommitID, &params)
 	if err != nil {
 		return apperrors.Transport("failed to delete deployment", err)
 	}
@@ -835,7 +835,7 @@ func (service *Service) SetAnnotation(ctx context.Context, repo RepositoryRef, c
 	return result, nil
 }
 
-func (service *Service) ListCommitAnnotations(ctx context.Context, repo RepositoryRef, commitID string, params openapigenerated.GetAnnotations1Params) ([]openapigenerated.RestInsightAnnotation, error) {
+func (service *Service) ListCommitAnnotations(ctx context.Context, repo RepositoryRef, commitID string, params openapigenerated.GetCodeInsightsAnnotationsForCommitParams) ([]openapigenerated.RestInsightAnnotation, error) {
 	if err := validateRepositoryRef(repo); err != nil {
 		return nil, err
 	}
@@ -844,7 +844,7 @@ func (service *Service) ListCommitAnnotations(ctx context.Context, repo Reposito
 		return nil, apperrors.New(apperrors.KindValidation, "commit id is required", nil)
 	}
 
-	response, err := service.client.GetAnnotations1WithResponse(ctx, repo.ProjectKey, repo.Slug, trimmedCommitID, &params)
+	response, err := service.client.GetCodeInsightsAnnotationsForCommitWithResponse(ctx, repo.ProjectKey, repo.Slug, trimmedCommitID, &params)
 	if err != nil {
 		return nil, apperrors.Transport("failed to list commit annotations", err)
 	}

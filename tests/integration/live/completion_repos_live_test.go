@@ -10,6 +10,7 @@ import (
 
 	"github.com/spf13/cobra"
 	openapigenerated "github.com/vriesdemichael/bitbucket-data-center-cli/internal/openapi/generated"
+	"github.com/vriesdemichael/bitbucket-data-center-cli/internal/safederef"
 	repositoryservice "github.com/vriesdemichael/bitbucket-data-center-cli/internal/services/repository"
 	"github.com/vriesdemichael/bitbucket-data-center-cli/internal/transport/httpclient"
 )
@@ -173,7 +174,7 @@ func TestLiveCompletionReposFiltersOnTheServer(t *testing.T) {
 
 		slugs := map[string]bool{}
 		for _, repository := range listed {
-			if repository.Project == nil || repository.Project.Key != projectKey {
+			if repository.Project == nil || safederef.String(repository.Project.Key) != projectKey {
 				t.Fatalf("a repository from project %v came back from a listing scoped to %s",
 					repository.Project, projectKey)
 			}
@@ -287,12 +288,12 @@ func listRepositoriesLive(
 	t.Helper()
 
 	limit := float32(25)
-	params := &openapigenerated.GetRepositories1Params{Limit: &limit, Projectkey: &projectKey}
+	params := &openapigenerated.SearchRepositoriesParams{Limit: &limit, Projectkey: &projectKey}
 	if strings.TrimSpace(name) != "" {
 		params.Name = &name
 	}
 
-	response, err := harness.client.GetRepositories1WithResponse(ctx, params)
+	response, err := harness.client.SearchRepositoriesWithResponse(ctx, params)
 	if err != nil {
 		t.Fatalf("list repositories: %v", err)
 	}

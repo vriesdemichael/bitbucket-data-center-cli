@@ -1,5 +1,5 @@
 version: 1
-updated_at: "2026-10-02"
+updated_at: "2026-12-19"
 source_openapi: docs/reference/atlassian/bitbucket-openapi.json
 
 # What belongs here: a place where the published specification is wrong about the
@@ -137,9 +137,10 @@ fixes:
   - id: OPENAPI-001
     area: spec-path-parameters
     source: published-spec-self-contradiction
-    status: active
+    status: dormant
     status_evidence: >
-      Re-probed on 10.4: the sanitizer still injects a missing path parameter.
+      The 11.0 document declares every path parameter its routes name: the sanitizer injects none
+      ("fixed operations=0"), where it injected five into the 10.5 document. Kept as a guard.
     description: Add missing path parameter declarations required by oapi-codegen.
     reference:
       type: endpoint
@@ -162,7 +163,8 @@ fixes:
     status: active
     status_evidence: >
       Re-probed on 10.4: three operationIds are still reused across unrelated endpoints, which OpenAPI
-      3.0 forbids.
+      3.0 forbids. The 11.0 document gives most operations a descriptive id of their own; two, getStatus
+      and authenticate, are still reused, and the sanitizer suffixes one of each ("renamed operationIds=2").
     description: Normalize and de-duplicate operationIds to keep generated symbols deterministic and unique.
     reference:
       type: generation
@@ -269,9 +271,12 @@ fixes:
         - internal/services/pullrequestactivity/service.go
         - tests/integration/live/repo_cli_live_test.go
       detail: >
-        The client keeps using the generated activities endpoint, but decodes the raw response body into
-        an internal activity adapter so nested comment objects and anchors remain available for aggregate
-        pull request comment listing and AI/debug activity inspection.
+        The activities endpoint is called with the raw client method and the response body is decoded into
+        an internal activity adapter, so nested comment objects and anchors remain available for aggregate
+        pull request comment listing and AI/debug activity inspection. The raw method rather than its
+        WithResponse wrapper, because the 11.0 document types an activity page's values, and the wrapper
+        would fail the whole page on one activity the generated model cannot hold before the adapter saw
+        it. A body that is not whole JSON is still reported as transient.
     verification:
       commands:
         - go test ./internal/services/pullrequestactivity ./internal/cli ./internal/mcp
@@ -280,11 +285,12 @@ fixes:
   - id: OPENAPI-007
     area: pull-request-activities-anchor-path
     source: server-contradicts-published-spec
-    status: active-not-reprobed
+    status: dormant
     status_evidence: >
-      Exercised by its live test on 10.4.2. Whether the server still serialises anchor.path as a
-      string was not re-probed unmitigated.
-    description: Accept string anchor paths on pull request activity comments, which the spec models as an object.
+      The 11.0 document types anchor.path and anchor.srcPath as strings, which is what the server sends,
+      so the generated model holds them as they arrive. The repair now turns an object path into that
+      string and leaves a string alone; no endpoint is known to send the object, so it is kept as a guard.
+    description: Accept anchor paths on pull request activity comments in either shape, string or object.
     reference:
       type: endpoint
       value: /api/latest/projects/{projectKey}/repos/{repositorySlug}/pull-requests/{pullRequestId}/activities
@@ -295,16 +301,19 @@ fixes:
         fail to decode, so pull requests carrying inline review comments returned no comments at all.
     change:
       files:
+        - internal/services/commentanchor/commentanchor.go
+        - internal/services/commentanchor/commentanchor_test.go
         - internal/services/pullrequestactivity/service.go
         - internal/services/pullrequestactivity/threads_test.go
         - tests/integration/live/pr_review_visibility_live_test.go
       detail: >
-        Before unmarshalling a comment into the generated model, string anchor paths are rewritten into the
-        documented object shape (name, parent, extension, components), recursively across replies and parent
-        comments. Payloads already using the object form are left untouched.
+        Before unmarshalling a comment into the generated model, an object anchor path is joined into the
+        repository-relative string the model holds, recursively across replies and parent comments. An object
+        that does not carry the whole path is dropped rather than published as a bare file name. String paths
+        are left untouched.
     verification:
       commands:
-        - go test ./internal/services/pullrequestactivity -run 'AnchorPaths|PathObject' -count=1
+        - go test ./internal/services/commentanchor ./internal/services/pullrequestactivity -run 'AnchorPath|PathString' -count=1
         - go test -tags=live ./tests/integration/live -run TestLivePullRequestReviewVisibility -count=1
 
   - id: OPENAPI-008
@@ -422,8 +431,9 @@ fixes:
     status: active
     status_evidence: >
       Re-probed on 10.4.2 with no workaround in the path: POST /ssh/latest/keys returned
-      "createdDate":1787787636512, a number, where the raw spec declares string/date-time. Ten schemas
-      still carry the wrong declaration.
+      "createdDate":1787787636512, a number, where the raw spec declares string/date-time. The 11.0
+      document still declares createdDate as string/date-time in four places, down from ten in 10.5,
+      and lastSync as a bare number.
     description: >
       Correct createdDate fields that the spec declares as string/date-time but the server returns
       as epoch milliseconds.
@@ -620,10 +630,10 @@ fixes:
   - id: OPENAPI-014
     area: spec-parameter-serialization
     source: published-spec-self-contradiction
-    status: active
+    status: dormant
     status_evidence: >
-      Re-probed on 10.4: commitId is still declared with content rather than schema. The claim that it
-      is the only such parameter no longer holds -- see the second instance noted below.
+      The 11.0 document declares commitId with a plain string schema, and the sanitizer rewrites no
+      parameter ("fixed path params=0"). The pass is written against the shape, so it is kept as a guard.
     description: >
       Rewrite path parameters declared with a content map into a plain schema, so the generated
       client sends the value as a path segment rather than as JSON.
@@ -678,8 +688,8 @@ fixes:
     source: server-contradicts-published-spec
     status: active
     status_evidence: >
-      Spec side re-probed on 10.4: RestApplySuggestionRequest still declares commitMessage and still
-      omits it from required.
+      The 11.0 document names the property message, as the server reads it, so the rename no longer
+      fires. It still leaves message out of required and declares it nullable, which the server refuses.
     description: >
       Send the applied-suggestion commit message as message rather than commitMessage, and treat it
       as required.
@@ -710,7 +720,8 @@ fixes:
       detail: >
         The sanitizer gained a small table of confirmed property renames and applies them to the
         component schemas; RestApplySuggestionRequest.commitMessage becomes message and joins the
-        required list, so the regenerated type carries a non-pointer Message field.
+        required list. Where the document already names it message, the table of required request
+        properties requires it instead, so the generated request always sends the field.
 
         The --commit-message flag keeps its name, since that is what it means to the user, and now
         defaults to a message naming the comment when it is not given. Requiring the flag would have
@@ -776,9 +787,10 @@ fixes:
   - id: OPENAPI-017
     area: spec-property-types
     source: server-contradicts-published-spec
-    status: active-not-reprobed
+    status: dormant
     status_evidence: >
-      Exercised by its live test on 10.4.2. The cause was not re-probed unmitigated.
+      The 11.0 document declares aheadRefs, divergedRefs and orphanedRefs as arrays, which is what the
+      server returns, and the sanitizer rewrites none of them ("fixed array properties=0"). Kept as a guard.
     description: >
       Declare the three ref collections on RestRefSyncStatus as arrays, which is what the server
       returns.
@@ -867,10 +879,10 @@ fixes:
   - id: OPENAPI-019
     area: spec-response-types
     source: server-contradicts-published-spec
-    status: active-not-reprobed
+    status: dormant
     status_evidence: >
-      Spec side re-probed on 10.4: addKey still declares its 200 as a single RestGpgKey. Whether the
-      server still answers with an array was not re-probed.
+      The 11.0 document declares addKey's 200 as an array of RestGpgKey, which is what the server sends,
+      and the sanitizer rewrites no response ("fixed array responses=0"). Kept as a guard.
     description: >
       Declare the add-GPG-key response as an array of keys, which is what the server sends.
     reference:
@@ -977,21 +989,21 @@ fixes:
     description: Insulate call sites from generated enum constant names, which are not stable across spec versions.
     reference:
       type: generation
-      value: openapigenerated.GetRepositories1ParamsPermission
+      value: openapigenerated.SearchRepositoriesParamsPermission
       upstream_issue: oapi-codegen qualifies an enum constant only once another value name collides with it
     change:
       files:
         - internal/openapi/permissions.go
       detail: >
         oapi-codegen emits a bare REPOWRITE while that value name is unique in the spec and a
-        qualified GetRepositories1ParamsPermissionREPOWRITE once anything collides with it. The
+        qualified SearchRepositoriesParamsPermissionREPOWRITE once anything collides with it. The
         10.2 to 10.4 bump crossed that threshold and renamed all three repository permission
         constants with no change in meaning, breaking ninety-one call sites across twenty files.
 
         internal/openapi now exports RepoRead, RepoWrite and RepoAdmin, and everything else refers
         to those. The next rename of this kind is three lines rather than ninety-one.
 
-        The type itself, GetRepositories1ParamsPermission, is aliased as RepositoryPermission for
+        The type itself, SearchRepositoriesParamsPermission, is aliased as RepositoryPermission for
         the same reason: its name records which operation the generator happened to derive the enum
         from, which is not a fact any call site should depend on.
     verification:
@@ -1004,7 +1016,9 @@ fixes:
     source: this-project
     status: active
     status_evidence: >
-      A guard this project lacked. The instability it guards against is upstream.
+      A guard this project lacked. The instability it guards against is upstream. The 11.0 document
+      renamed 290 operationIds, among them every collision-suffixed one bb called; the record shows each
+      of the 202 operations bb calls under its new name with its endpoint unchanged.
     description: Detect a generated operation being re-pointed at a different endpoint by an upstream spec change.
     reference:
       type: generation
@@ -1078,7 +1092,8 @@ fixes:
     status: active
     status_evidence: >
       Observed on 10.4.2 by raw HTTP with no bb code in the path. The spec declares the 200 body as
-      an array of RestPullRequestCondition; the server answers with a flat array of users.
+      an array of RestPullRequestCondition; the server answers with a flat array of users. The 11.0
+      document still declares conditions, though it now types a condition's reviewers as users.
     description: >
       GET .../default-reviewers/latest/projects/{key}/repos/{slug}/reviewers returns the resolved
       reviewers, not the conditions that produced them.
@@ -1094,8 +1109,8 @@ fixes:
       detail: >
         GetDefaultReviewers decodes the body itself rather than trusting the generated JSON200,
         which is typed from the same spec and therefore wrong at the source. Users are read first,
-        falling back to the declared shape so a server that really does answer with conditions keeps
-        working.
+        and handed on whole as the reviewers of one condition; the declared shape is the fallback, so
+        a server that really does answer with conditions keeps working.
 
         The workaround sits in the service rather than the sanitizer because the generated response
         type is reachable from other operations, and narrowing it there is a larger change than the
@@ -1512,11 +1527,12 @@ fixes:
   - id: OPENAPI-035
     area: spec-property-naming
     source: server-contradicts-published-spec
-    status: active-not-reprobed
+    status: dormant
     status_evidence: >
       The live suite shows Bitbucket 10.4.3 marking the default branch with isDefault:
       completion reads that key from the raw listing and offers the default branch first,
-      described as the default. The absence of a default key was not re-probed with raw HTTP.
+      described as the default. The 11.0 document declares isDefault itself, so the rename no
+      longer fires ("renamed properties=0"). Kept as a guard.
     description: >
       A branch listing marks the default branch with isDefault, not the default the spec
       declares.
@@ -1583,11 +1599,12 @@ fixes:
   - id: OPENAPI-037
     area: pull-request-review-anchor-path
     source: server-contradicts-published-spec
-    status: active
+    status: dormant
     status_evidence: >
       Observed on 10.5.1 by reading back a draft review that held an inline comment, with the
-      generated client's decoding in the path.
-    description: Accept string anchor paths in a draft review, which the spec models as an object.
+      generated client's decoding in the path. The 11.0 document types anchor.path as the string the
+      server sends, so the repair now only turns an object path into that string (OPENAPI-007).
+    description: Accept anchor paths in a draft review in either shape, string or object.
     reference:
       type: endpoint
       value: /api/latest/projects/{projectKey}/repos/{repositorySlug}/pull-requests/{pullRequestId}/review
@@ -1602,8 +1619,8 @@ fixes:
         - internal/services/pullrequestactivity/review_test.go
         - tests/integration/live/mcp_live_test.go
       detail: >
-        The review is read with the raw client, and each thread's string anchor paths are
-        rewritten into the documented object shape before it is decoded, replies included.
+        The review is read with the raw client, and each thread's anchor paths are repaired into
+        the string the generated model holds before it is decoded, replies included.
     verification:
       commands:
         - go test ./internal/services/pullrequestactivity -run TestDecodeReviewPageAcceptsStringAnchorPaths -count=1
@@ -1676,7 +1693,9 @@ fixes:
       key, each used once for git ls-remote over SSH, then read with GET /ssh/latest/keys and
       GET /keys/latest/projects/{projectKey}/repos/{repositorySlug}/ssh, answered
       "lastAuthenticated":1797634090094 and "lastAuthenticated":1797634125846, numbers, where the
-      raw spec declares a string.
+      raw spec declares a string. The 11.0 document still declares it a string on both. It now
+      also declares it on RestAccessToken, as a bare number, which the sanitizer rewrites to
+      integer/int64 as it does lastSync.
     description: >
       Decode an SSH key's lastAuthenticated as epoch milliseconds. The spec declares it a string,
       and the server sends a number.
@@ -1732,3 +1751,74 @@ fixes:
         - task client:generate
         - go test ./tools/openapi-sanitize -run TestFixEpochMillisFieldsRewritesAPlainStringLastAuthenticated -count=1
         - go test -tags=live ./tests/integration/live -run TestLiveSSHKeyListingsReportTheLastAuthentication -count=1
+
+  - id: OPENAPI-040
+    area: anyof-unions
+    source: generator-or-language-limit
+    status: active
+    status_evidence: >
+      The 11.0 document declares 55 anyOf unions of objects and the 10.5 document none; the sanitizer
+      reports "merged anyOfs=55" on 11.0. Each union is a base object and its extensions, and no
+      property is declared differently by two alternatives.
+    description: Merge an anyOf of objects into one object that declares the properties of every alternative.
+    reference:
+      type: generation
+      value: >
+        RestRepository.project (RestProject | RestPersonalProject), RestCommit.author and committer
+        (RestPerson | RestApplicationUser), RestDeployment.fromCommit and toCommit (RestMinimalCommit |
+        RestCommit), RestPullRequestActivityPage.values (the ten activity schemas), and the 200 of
+        GET /sync/latest/projects/{projectKey}/repos/{repositorySlug} (RestRefSyncStatus | RestRejectedRef),
+        with every copy of them nested inline.
+      upstream_issue: >
+        Bitbucket 11.0 describes a value that can take one of several related shapes with anyOf, where
+        earlier releases declared one object. oapi-codegen turns an anyOf into an opaque union read
+        through an accessor per alternative, so every field bb read directly -- a repository's project
+        key, a commit's author name -- would have to be asked for by guessing which alternative arrived.
+    change:
+      files:
+        - tools/openapi-sanitize/main.go
+        - tools/openapi-sanitize/main_test.go
+        - internal/services/forksync/service.go
+      detail: >
+        The sanitizer replaces each anyOf whose alternatives are all objects with one object declaring
+        the properties of all of them, required only where every alternative requires it, so a value of
+        any alternative decodes and keeps every field it carries. It fails generation on a property two
+        alternatives declare differently rather than choose one, and on an alternative that is not an
+        object. The fork synchronization status, read without "at", is the repository's half of its union,
+        so ForkSync reads those fields out of the merged object.
+    verification:
+      commands:
+        - go test ./tools/openapi-sanitize -run MergeAnyOfObjects -count=1
+        - task models:verify
+        - task client:verify
+        - go test -tags=live ./tests/integration/live -run TestLiveRepositoryForkSync -count=1
+
+  - id: OPENAPI-041
+    area: recursive-commit-parents
+    source: this-project
+    status: active
+    status_evidence: >
+      The 11.0 document declares RestCommit.parents as an array of RestCommit, and the 10.5 document as
+      an array of RestMinimalCommit. Generated as declared, bb's MCP server refused to start.
+    description: Read a commit's parents as minimal commits, so the commit model does not contain itself.
+    reference:
+      type: schema
+      value: RestCommit (parents)
+      upstream_issue: >
+        A commit whose parents are commits contains itself. Go holds that, but bb publishes the commit
+        in the output schema of its MCP tools, list_commits among them, and a JSON schema built from a
+        type that contains itself cannot be written out: registering the tool panicked with "cycle
+        detected for type openapigenerated.RestCommit".
+    change:
+      files:
+        - tools/openapi-sanitize/main.go
+        - tools/openapi-sanitize/main_test.go
+      detail: >
+        The sanitizer points the items of RestCommit.parents at RestMinimalCommit, which carries the id
+        and display id a parent is read for. A listing sends no more than that for a parent; a single
+        commit read sends whole parents, and the rest of each is not decoded. A property whose items are
+        not the declaring schema is left alone, so a document that no longer recurses is not rewritten.
+    verification:
+      commands:
+        - go test ./tools/openapi-sanitize -run BreakSelfReferences -count=1
+        - go test ./internal/mcp -count=1

@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"github.com/vriesdemichael/bitbucket-data-center-cli/internal/safederef"
+	"io"
 	"strconv"
 	"strings"
 
@@ -68,16 +69,30 @@ func (service *Service) List(ctx context.Context, repository RepositoryRef, pull
 		func(ctx context.Context, start, limit int) (openapi.Page[Activity], error) {
 			startValue, limitValue := float32(start), float32(limit)
 
-			response, err := service.client.GetActivitiesWithResponse(ctx, repository.ProjectKey, repository.Slug, resolvedID,
+			// The raw method, as for every comment read (ADR-077): the wrapper
+			// decodes the page into the generated model before anything here
+			// sees it, and one activity it cannot hold fails the whole page.
+			response, err := service.client.GetActivities(ctx, repository.ProjectKey, repository.Slug, resolvedID,
 				&openapigenerated.GetActivitiesParams{Start: &startValue, Limit: &limitValue})
 			if err != nil {
 				return openapi.Page[Activity]{}, apperrors.Transport("failed to list pull request activities", err)
 			}
-			if response.StatusCode() >= 400 {
-				return openapi.Page[Activity]{}, mapActivityStatusError(response.StatusCode(), response.Body)
+			body, err := io.ReadAll(response.Body)
+			_ = response.Body.Close()
+			if err != nil {
+				return openapi.Page[Activity]{}, apperrors.Transport("failed to list pull request activities", err)
+			}
+			if response.StatusCode >= 400 {
+				return openapi.Page[Activity]{}, mapActivityStatusError(response.StatusCode, body)
+			}
+			// A body that is not whole JSON is what a connection dropped
+			// mid-response looks like: worth retrying, unlike one that is
+			// whole and cannot be read.
+			if !json.Valid(body) {
+				return openapi.Page[Activity]{}, apperrors.Transport("failed to list pull request activities", io.ErrUnexpectedEOF)
 			}
 
-			page, err := decodeActivityPage(response.Body)
+			page, err := decodeActivityPage(body)
 			if err != nil {
 				return openapi.Page[Activity]{}, apperrors.New(apperrors.KindInternal, "failed to decode pull request activities", err)
 			}
@@ -251,26 +266,13 @@ func graftTimelineAnchor(commentJSON, anchorJSON json.RawMessage) (json.RawMessa
 	return json.Marshal(comment)
 }
 
-// normalizeCommentAnchorPaths rewrites string anchor paths into the object form
-// the generated model expects.
-//
-// The activity timeline serialises an inline comment's anchor path as a plain
-// string ("src/main.go"), while the published spec — and the path-scoped
-// comments endpoint — use an object with name/parent/extension/components.
-// Without this, a single inline comment makes the whole activity page fail to
-// decode, which is why pull requests with inline review comments used to return
-// nothing at all.
-//
-// The create-comment response has the same mismatch, so the rewrite lives in
-// commentanchor alongside the payload that produces those string paths.
+// normalizeCommentAnchorPaths brings a timeline comment's anchor paths into the
+// string form the generated model holds, as every comment read does (ADR-077).
+// Without it, one inline comment in the wrong shape makes the whole activity
+// page fail to decode, which is how pull requests with inline review comments
+// once returned nothing at all.
 func normalizeCommentAnchorPaths(raw json.RawMessage) (json.RawMessage, error) {
 	return commentanchor.NormalizeResponsePaths(raw)
-}
-
-// pathObjectFromString splits "a/b/c.go" into the name/parent/extension/
-// components shape Bitbucket uses elsewhere.
-func pathObjectFromString(path string) map[string]any {
-	return commentanchor.PathObjectFromString(path)
 }
 
 func validateRepositoryRef(repository RepositoryRef) error {

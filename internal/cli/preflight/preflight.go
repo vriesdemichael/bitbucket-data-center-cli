@@ -35,7 +35,7 @@ import (
 // stays generic over the concrete type rather than forcing the packages onto a
 // shared interface they do not all want.
 type RepoChecker interface {
-	CheckRepoPermission(ctx context.Context, projectKey, repoSlug string, permission openapigenerated.GetRepositories1ParamsPermission) error
+	CheckRepoPermission(ctx context.Context, projectKey, repoSlug string, permission openapigenerated.SearchRepositoriesParamsPermission) error
 }
 
 // resolve builds the checker and reports whether there is one to ask.

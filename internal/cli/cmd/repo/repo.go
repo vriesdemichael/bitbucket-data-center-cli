@@ -21,7 +21,7 @@ import (
 )
 
 type PermissionChecker interface {
-	CheckRepoPermission(ctx context.Context, projectKey, repoSlug string, permission openapigenerated.GetRepositories1ParamsPermission) error
+	CheckRepoPermission(ctx context.Context, projectKey, repoSlug string, permission openapigenerated.SearchRepositoriesParamsPermission) error
 	CheckProjectAdmin(ctx context.Context, projectKey string) error
 	CheckProjectWrite(ctx context.Context, projectKey string) error
 	InspectRepoPermissions(ctx context.Context, projectKey, repoSlug string) (map[string]bool, error)

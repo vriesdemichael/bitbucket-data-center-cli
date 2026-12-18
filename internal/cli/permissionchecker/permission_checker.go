@@ -9,6 +9,7 @@ import (
 	apperrors "github.com/vriesdemichael/bitbucket-data-center-cli/internal/domain/errors"
 	"github.com/vriesdemichael/bitbucket-data-center-cli/internal/openapi"
 	openapigenerated "github.com/vriesdemichael/bitbucket-data-center-cli/internal/openapi/generated"
+	"github.com/vriesdemichael/bitbucket-data-center-cli/internal/safederef"
 )
 
 // PermissionChecker provides pre-flight permission checking during dry-run.
@@ -31,7 +32,7 @@ func (p *PermissionChecker) Client() *openapigenerated.ClientWithResponses {
 }
 
 // CheckRepoPermission verifies if the caller has the specified permission on a repository.
-func (p *PermissionChecker) CheckRepoPermission(ctx context.Context, projectKey, repoSlug string, permission openapigenerated.GetRepositories1ParamsPermission) error {
+func (p *PermissionChecker) CheckRepoPermission(ctx context.Context, projectKey, repoSlug string, permission openapigenerated.SearchRepositoriesParamsPermission) error {
 	cacheKey := fmt.Sprintf("repo:%s/%s:%s", projectKey, repoSlug, permission)
 	if err, ok := p.cache[cacheKey]; ok {
 		return err
@@ -40,14 +41,14 @@ func (p *PermissionChecker) CheckRepoPermission(ctx context.Context, projectKey,
 	limit := float32(25)
 	var start float32
 	for {
-		params := &openapigenerated.GetRepositories1Params{
+		params := &openapigenerated.SearchRepositoriesParams{
 			Projectkey: &projectKey,
 			Permission: &permission,
 			Limit:      &limit,
 			Start:      &start,
 		}
 
-		resp, err := p.client.GetRepositories1WithResponse(ctx, params)
+		resp, err := p.client.SearchRepositoriesWithResponse(ctx, params)
 		if err != nil {
 			err = transportFailure(err)
 			p.cache[cacheKey] = err
@@ -64,7 +65,7 @@ func (p *PermissionChecker) CheckRepoPermission(ctx context.Context, projectKey,
 				if repo.Slug == nil || !strings.EqualFold(strings.TrimSpace(*repo.Slug), repoSlug) {
 					continue
 				}
-				if repo.Project != nil && strings.EqualFold(strings.TrimSpace(repo.Project.Key), projectKey) {
+				if repo.Project != nil && strings.EqualFold(strings.TrimSpace(safederef.String(repo.Project.Key)), projectKey) {
 					p.cache[cacheKey] = nil
 					return nil
 				}
@@ -175,11 +176,11 @@ func (p *PermissionChecker) CheckProjectAdmin(ctx context.Context, projectKey st
 	}
 
 	limit := float32(1)
-	params := &openapigenerated.GetUsersWithAnyPermission1Params{
+	params := &openapigenerated.GetUsersWithProjectPermissionParams{
 		Limit: &limit,
 	}
 
-	resp, err := p.client.GetUsersWithAnyPermission1WithResponse(ctx, projectKey, params)
+	resp, err := p.client.GetUsersWithProjectPermissionWithResponse(ctx, projectKey, params)
 	if err != nil {
 		err = transportFailure(err)
 		p.cache[cacheKey] = err
@@ -203,7 +204,7 @@ func (p *PermissionChecker) CheckProjectRead(ctx context.Context, projectKey str
 // InspectRepoPermissions probes REPO_READ, REPO_WRITE, and REPO_ADMIN for the caller on the
 // given repository and returns a map of permission name to granted bool.
 func (p *PermissionChecker) InspectRepoPermissions(ctx context.Context, projectKey, repoSlug string) (map[string]bool, error) {
-	levels := []openapigenerated.GetRepositories1ParamsPermission{
+	levels := []openapigenerated.SearchRepositoriesParamsPermission{
 		openapi.RepoRead,
 		openapi.RepoWrite,
 		openapi.RepoAdmin,

@@ -203,10 +203,10 @@ func commitPaths(
 	repository Repository,
 	commitID string,
 ) ([]string, error) {
-	limit := float32(maxCandidates)
+	limit := int32(maxCandidates)
 
-	response, err := client.GetChangesWithResponse(ctx, repository.ProjectKey, repository.Slug, commitID,
-		&openapigenerated.GetChangesParams{Limit: &limit})
+	response, err := client.GetCommitChangesWithResponse(ctx, repository.ProjectKey, repository.Slug, commitID,
+		&openapigenerated.GetCommitChangesParams{Limit: &limit})
 	if err != nil {
 		return nil, apperrors.Transport("failed to list the commit's changed files", err)
 	}
@@ -472,8 +472,8 @@ func defaultTaskSource(ctx context.Context, environment *Environment, request Re
 			return Result{}, err
 		}
 
-		response, err := client.GetDefaultTasksWithResponse(ctx, projectKey,
-			&openapigenerated.GetDefaultTasksParams{Limit: &limit})
+		response, err := client.GetProjectDefaultTasksWithResponse(ctx, projectKey,
+			&openapigenerated.GetProjectDefaultTasksParams{Limit: &limit})
 		if err != nil {
 			return Result{}, apperrors.Transport("failed to list project default tasks", err)
 		}
@@ -485,8 +485,8 @@ func defaultTaskSource(ctx context.Context, environment *Environment, request Re
 			return Result{}, err
 		}
 
-		response, err := client.GetDefaultTasks1WithResponse(ctx, repository.ProjectKey, repository.Slug,
-			&openapigenerated.GetDefaultTasks1Params{Limit: &limit})
+		response, err := client.GetRepositoryDefaultTasksWithResponse(ctx, repository.ProjectKey, repository.Slug,
+			&openapigenerated.GetRepositoryDefaultTasksParams{Limit: &limit})
 		if err != nil {
 			return Result{}, apperrors.Transport("failed to list default tasks", err)
 		}

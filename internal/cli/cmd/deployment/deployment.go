@@ -21,7 +21,7 @@ import (
 )
 
 type PermissionChecker interface {
-	CheckRepoPermission(ctx context.Context, projectKey, repoSlug string, permission openapigenerated.GetRepositories1ParamsPermission) error
+	CheckRepoPermission(ctx context.Context, projectKey, repoSlug string, permission openapigenerated.SearchRepositoriesParamsPermission) error
 }
 
 type Dependencies struct {
@@ -140,7 +140,7 @@ func New(deps Dependencies) *cobra.Command {
 					return err
 				}
 
-				gotDep, err := service.GetDeployment(cmd.Context(), repo, args[0], openapigenerated.GetParams{
+				gotDep, err := service.GetDeployment(cmd.Context(), repo, args[0], openapigenerated.GetDeploymentParams{
 					Key: &key,
 				})
 				predicted := "create"
@@ -217,7 +217,7 @@ func New(deps Dependencies) *cobra.Command {
 				return err
 			}
 
-			params := openapigenerated.GetParams{}
+			params := openapigenerated.GetDeploymentParams{}
 			if getSeqNum != "" {
 				params.DeploymentSequenceNumber = &getSeqNum
 			}
@@ -276,7 +276,7 @@ func New(deps Dependencies) *cobra.Command {
 				return err
 			}
 
-			params := openapigenerated.DeleteParams{}
+			params := openapigenerated.DeleteDeploymentParams{}
 			if getSeqNum != "" {
 				params.DeploymentSequenceNumber = &getSeqNum
 			}
@@ -292,7 +292,7 @@ func New(deps Dependencies) *cobra.Command {
 					return err
 				}
 
-				getParams := openapigenerated.GetParams{}
+				getParams := openapigenerated.GetDeploymentParams{}
 				if getSeqNum != "" {
 					getParams.DeploymentSequenceNumber = &getSeqNum
 				}

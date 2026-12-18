@@ -99,7 +99,7 @@ func repositoryPage(
 	maxResults int,
 ) ([]openapigenerated.RestRepository, error) {
 	limit := float32(maxResults)
-	params := &openapigenerated.GetRepositories1Params{Limit: &limit}
+	params := &openapigenerated.SearchRepositoriesParams{Limit: &limit}
 
 	if key := strings.TrimSpace(projectKey); key != "" {
 		params.Projectkey = &key
@@ -108,7 +108,7 @@ func repositoryPage(
 		params.Name = &name
 	}
 
-	response, err := client.GetRepositories1WithResponse(ctx, params)
+	response, err := client.SearchRepositoriesWithResponse(ctx, params)
 	if err != nil {
 		return nil, apperrors.Transport("failed to list repositories", err)
 	}

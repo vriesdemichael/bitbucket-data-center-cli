@@ -25,10 +25,10 @@ var (
 	// this one comes from the generated request parameter rather than from the
 	// output enum.
 	RestrictionMatcherTypes = []string{
-		string(openapigenerated.GetRestrictions1ParamsMatcherTypeBRANCH),
-		string(openapigenerated.GetRestrictions1ParamsMatcherTypeMODELBRANCH),
-		string(openapigenerated.GetRestrictions1ParamsMatcherTypeMODELCATEGORY),
-		string(openapigenerated.GetRestrictions1ParamsMatcherTypePATTERN),
+		string(openapigenerated.GetRepositoryRestrictionsParamsMatcherTypeBRANCH),
+		string(openapigenerated.GetRepositoryRestrictionsParamsMatcherTypeMODELBRANCH),
+		string(openapigenerated.GetRepositoryRestrictionsParamsMatcherTypeMODELCATEGORY),
+		string(openapigenerated.GetRepositoryRestrictionsParamsMatcherTypePATTERN),
 	}
 
 	// RefOrderings are how a branch or tag listing can be sorted.

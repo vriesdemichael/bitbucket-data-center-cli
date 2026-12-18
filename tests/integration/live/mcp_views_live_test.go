@@ -48,7 +48,7 @@ func TestLiveMCPShowCarriesWhatItsViewDraws(t *testing.T) {
 		t.Fatalf("create a reviewer failed: %v", err)
 	}
 	if err := harness.grantRepoPermission(ctx, seeded.Key, repo.Slug, reviewer.Username,
-		openapigenerated.SetPermissionForUserParamsPermissionREPOREAD); err != nil {
+		openapigenerated.SetRepositoryPermissionForUserParamsPermissionREPOREAD); err != nil {
 		t.Fatalf("grant the reviewer read access failed: %v", err)
 	}
 
@@ -749,7 +749,7 @@ func TestLiveMCPShowsAPullRequestFormAndCreatesWhatItSends(t *testing.T) {
 		t.Fatalf("create a reviewer failed: %v", err)
 	}
 	if err := harness.grantRepoPermission(ctx, seeded.Key, repo.Slug, reviewer.Username,
-		openapigenerated.SetPermissionForUserParamsPermissionREPOREAD); err != nil {
+		openapigenerated.SetRepositoryPermissionForUserParamsPermissionREPOREAD); err != nil {
 		t.Fatalf("grant the reviewer read access failed: %v", err)
 	}
 	// The reviewer is the repository's default reviewer for every branch:

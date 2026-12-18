@@ -57,14 +57,14 @@ func CommitFrom(upstream openapigenerated.RestCommit) Commit {
 
 	if upstream.Author != nil {
 		converted.Author = Person{
-			Name:         upstream.Author.Name,
+			Name:         safederef.String(upstream.Author.Name),
 			EmailAddress: safederef.String(upstream.Author.EmailAddress),
 			AvatarURL:    safederef.String(upstream.Author.AvatarUrl),
 		}
 	}
 	if upstream.Committer != nil {
 		converted.Committer = Person{
-			Name:         upstream.Committer.Name,
+			Name:         safederef.String(upstream.Committer.Name),
 			EmailAddress: safederef.String(upstream.Committer.EmailAddress),
 			AvatarURL:    safederef.String(upstream.Committer.AvatarUrl),
 		}

@@ -25,7 +25,7 @@ type refusingChecker struct {
 	permissions *[]openapi.RepositoryPermission
 }
 
-func (c refusingChecker) CheckRepoPermission(ctx context.Context, projectKey, repoSlug string, permission openapigenerated.GetRepositories1ParamsPermission) error {
+func (c refusingChecker) CheckRepoPermission(ctx context.Context, projectKey, repoSlug string, permission openapigenerated.SearchRepositoriesParamsPermission) error {
 	*c.permissions = append(*c.permissions, permission)
 	return errPermissionRefused
 }

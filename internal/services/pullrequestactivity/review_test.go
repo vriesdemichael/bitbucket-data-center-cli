@@ -26,14 +26,17 @@ func TestDecodeReviewPageAcceptsStringAnchorPaths(t *testing.T) {
 		t.Fatalf("decoded %d threads, want 2", len(page.Values))
 	}
 	stringAnchor := page.Values[0].Anchor
-	if stringAnchor == nil || stringAnchor.Path == nil || stringAnchor.Path.Name == nil || *stringAnchor.Path.Name != "root.go" ||
-		stringAnchor.Path.Parent == nil || *stringAnchor.Path.Parent != "internal/cli" {
-		t.Errorf("the string path did not come back as its object form: %#v", stringAnchor)
+	if stringAnchor == nil || stringAnchor.Path == nil || *stringAnchor.Path != "internal/cli/root.go" {
+		t.Errorf("the string path did not come back as it was sent: %#v", stringAnchor)
+	}
+	objectAnchor := page.Values[1].Anchor
+	if objectAnchor == nil || objectAnchor.Path == nil || *objectAnchor.Path != "docs/README.md" {
+		t.Errorf("the object path did not come back as its string form: %#v", objectAnchor)
 	}
 	replies := page.Values[1].Comments
 	if replies == nil || len(*replies) != 1 || (*replies)[0].Anchor == nil || (*replies)[0].Anchor.Path == nil ||
-		(*replies)[0].Anchor.Path.Name == nil || *(*replies)[0].Anchor.Path.Name != "README.md" {
-		t.Errorf("the reply's string path did not come back as its object form: %#v", page.Values[1].Comments)
+		*(*replies)[0].Anchor.Path != "docs/README.md" {
+		t.Errorf("the reply's string path did not come back as it was sent: %#v", page.Values[1].Comments)
 	}
 	if page.IsLastPage == nil || *page.IsLastPage || page.NextPageStart == nil || *page.NextPageStart != 2 {
 		t.Errorf("the page's position was lost: last=%v next=%v", page.IsLastPage, page.NextPageStart)

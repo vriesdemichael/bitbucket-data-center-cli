@@ -154,12 +154,12 @@ func (service *Service) DiffRefs(ctx context.Context, input DiffRefsInput) (Resu
 		// other mode sends. Passed straight through, --stat summarised the
 		// reverse of the diff the same refs print, which for a branch and its
 		// base is nothing at all.
-		response, err := service.client.GetDiffStatsSummary1WithResponse(
+		response, err := service.client.GetCompareDiffStatsSummaryWithResponse(
 			ctx,
 			input.Repository.ProjectKey,
 			input.Repository.Slug,
 			pathOrDot(input.Path),
-			&openapigenerated.GetDiffStatsSummary1Params{From: &to, To: &from},
+			&openapigenerated.GetCompareDiffStatsSummaryParams{From: &to, To: &from},
 		)
 		if err != nil {
 			return Result{}, apperrors.Transport("failed to get diff stats", err)
@@ -202,7 +202,7 @@ func (service *Service) DiffPR(ctx context.Context, input DiffPRInput) (Result, 
 
 	switch input.Output {
 	case OutputKindPatch:
-		response, err := service.client.StreamPatch1WithResponse(ctx, input.Repository.ProjectKey, input.Repository.Slug, prID)
+		response, err := service.client.StreamPullRequestPatchWithResponse(ctx, input.Repository.ProjectKey, input.Repository.Slug, prID)
 		if err != nil {
 			return Result{}, apperrors.Transport("failed to stream pull request patch", err)
 		}
@@ -211,7 +211,7 @@ func (service *Service) DiffPR(ctx context.Context, input DiffPRInput) (Result, 
 		}
 		return Result{Patch: string(response.Body)}, nil
 	case OutputKindStat:
-		response, err := service.client.GetDiffStatsSummary2WithResponse(ctx, input.Repository.ProjectKey, input.Repository.Slug, prID, ".", nil)
+		response, err := service.client.GetDiffStatsSummaryWithResponse(ctx, input.Repository.ProjectKey, input.Repository.Slug, prID, ".", nil)
 		if err != nil {
 			return Result{}, apperrors.Transport("failed to get pull request diff stats", err)
 		}
@@ -225,7 +225,7 @@ func (service *Service) DiffPR(ctx context.Context, input DiffPRInput) (Result, 
 
 		return Result{Stats: summary}, nil
 	case OutputKindRaw, OutputKindNameOnly:
-		response, err := service.client.StreamRawDiff2WithResponse(ctx, input.Repository.ProjectKey, input.Repository.Slug, prID, nil)
+		response, err := service.client.StreamRawDiffWithResponse(ctx, input.Repository.ProjectKey, input.Repository.Slug, prID, nil)
 		if err != nil {
 			return Result{}, apperrors.Transport("failed to stream pull request diff", err)
 		}
@@ -281,15 +281,17 @@ func (service *Service) CompareChanges(ctx context.Context, repo RepositoryRef, 
 
 	return openapi.PageThrough(ctx, 0, maxResults,
 		func(ctx context.Context, start, limit int) (openapi.Page[openapigenerated.RestChange], error) {
-			startValue, limitValue := float32(start), float32(limit)
-			params := &openapigenerated.StreamChangesParams{
+			// #nosec G115 -- a page is at most a window of 25, and start is an
+			// offset Bitbucket itself answered with in 32 bits.
+			startValue, limitValue := int32(start), int32(limit)
+			params := &openapigenerated.StreamCompareChangesParams{
 				Start: &startValue,
 				Limit: &limitValue,
 				From:  fromParam,
 				To:    toParam,
 			}
 
-			response, err := service.client.StreamChangesWithResponse(ctx, repo.ProjectKey, repo.Slug, params)
+			response, err := service.client.StreamCompareChangesWithResponse(ctx, repo.ProjectKey, repo.Slug, params)
 			if err != nil {
 				return openapi.Page[openapigenerated.RestChange]{}, apperrors.Transport("failed to stream compare changes", err)
 			}
@@ -310,7 +312,8 @@ func (service *Service) CompareChanges(ctx context.Context, repo RepositoryRef, 
 		})
 }
 
-func (service *Service) CompareDiff(ctx context.Context, repo RepositoryRef, from, to string) (*openapigenerated.RestDiff, error) {
+// CompareDiff reads the diff between two refs: one RestDiff per changed file.
+func (service *Service) CompareDiff(ctx context.Context, repo RepositoryRef, from, to string) (*openapigenerated.RestDiffs, error) {
 	if err := validateRepoRef(repo); err != nil {
 		return nil, err
 	}
@@ -326,12 +329,12 @@ func (service *Service) CompareDiff(ctx context.Context, repo RepositoryRef, fro
 		toParam = &t
 	}
 
-	params := &openapigenerated.StreamDiff1Params{
+	params := &openapigenerated.StreamCompareDiffParams{
 		From: fromParam,
 		To:   toParam,
 	}
 
-	resp, err := service.client.StreamDiff1WithResponse(ctx, repo.ProjectKey, repo.Slug, "", params)
+	resp, err := service.client.StreamCompareDiffWithResponse(ctx, repo.ProjectKey, repo.Slug, "", params)
 	if err != nil {
 		return nil, apperrors.Transport("failed to stream compare diff", err)
 	}
@@ -443,7 +446,7 @@ func FormatRestDiff(diff *openapigenerated.RestDiff) string {
 }
 
 func (service *Service) streamRefRawDiff(ctx context.Context, repo RepositoryRef, path, from, to string) (string, error) {
-	params := &openapigenerated.StreamRawDiffParams{Until: &to}
+	params := &openapigenerated.StreamRawCommitDiffParams{Until: &to}
 	if from != "" {
 		params.Since = &from
 	}
@@ -462,7 +465,7 @@ func (service *Service) streamRefRawDiff(ctx context.Context, repo RepositoryRef
 	// Asked for text. The file-scoped diff answers a request that states no
 	// preference with Bitbucket's JSON diff document, and bb printed that as the
 	// patch.
-	response, err := service.client.StreamRawDiff1WithResponse(ctx, repo.ProjectKey, repo.Slug, strings.TrimSpace(path), &openapigenerated.StreamRawDiff1Params{Since: params.Since, Until: params.Until}, acceptPlainText)
+	response, err := service.client.StreamRawPathDiffWithResponse(ctx, repo.ProjectKey, repo.Slug, strings.TrimSpace(path), &openapigenerated.StreamRawPathDiffParams{Since: params.Since, Until: params.Until}, acceptPlainText)
 	if err != nil {
 		return "", apperrors.Transport("failed to stream raw diff for file path", err)
 	}

@@ -42,9 +42,9 @@ func TestLiveHarnessSeedsMultipleReposWithCommits(t *testing.T) {
 func assertChangesEndpointWorks(ctx context.Context, harness *liveHarness, projectKey, repositorySlug string, commitIDs []string) error {
 	until := commitIDs[0]
 	since := commitIDs[len(commitIDs)-1]
-	limit := float32(50)
+	limit := int32(50)
 
-	response, err := harness.client.GetChanges1WithResponse(ctx, projectKey, repositorySlug, &openapigenerated.GetChanges1Params{
+	response, err := harness.client.GetContentChangesWithResponse(ctx, projectKey, repositorySlug, &openapigenerated.GetContentChangesParams{
 		Until: &until,
 		Since: &since,
 		Limit: &limit,

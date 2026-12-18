@@ -26,7 +26,7 @@ import (
 )
 
 type PermissionChecker interface {
-	CheckRepoPermission(ctx context.Context, projectKey, repoSlug string, permission openapigenerated.GetRepositories1ParamsPermission) error
+	CheckRepoPermission(ctx context.Context, projectKey, repoSlug string, permission openapigenerated.SearchRepositoriesParamsPermission) error
 	CheckProjectAdmin(ctx context.Context, projectKey string) error
 }
 
@@ -480,7 +480,7 @@ With --repo, a condition the repository inherits from its project is refused;
 				if err != nil {
 					return err
 				}
-				var condition openapigenerated.UpdatePullRequestCondition1JSONRequestBody
+				var condition openapigenerated.UpdateRepositoryPullRequestConditionJSONRequestBody
 				if err := json.Unmarshal(configData, &condition); err != nil {
 					return apperrors.New(apperrors.KindValidation, fmt.Sprintf("invalid condition JSON: %v", err), err)
 				}
@@ -534,7 +534,7 @@ With --repo, a condition the repository inherits from its project is refused;
 			if projectKey == "" {
 				return apperrors.New(apperrors.KindValidation, "project key is required (use --project or --repo)", nil)
 			}
-			var condition openapigenerated.UpdatePullRequestConditionJSONRequestBody
+			var condition openapigenerated.UpdateProjectPullRequestConditionJSONRequestBody
 			if err := json.Unmarshal(configData, &condition); err != nil {
 				return apperrors.New(apperrors.KindValidation, fmt.Sprintf("invalid condition JSON: %v", err), err)
 			}
@@ -944,12 +944,12 @@ func sameRefMatcher(existingType, existingID, desiredType, desiredID string) boo
 //
 // A caller may name a reviewer by id or by name and Bitbucket answers with
 // both, so a desired reviewer counts as present when either matches.
-func sameReviewerSet(existing *[]openapigenerated.RestReviewerGroup, desired *[]openapigenerated.RestApplicationUser) bool {
+func sameReviewerSet(existing, desired *[]openapigenerated.RestApplicationUser) bool {
 	existingIDs, existingNames := map[int64]bool{}, map[string]bool{}
 	if existing != nil {
 		for _, reviewer := range *existing {
 			if reviewer.Id != nil {
-				existingIDs[*reviewer.Id] = true
+				existingIDs[int64(*reviewer.Id)] = true
 			}
 			if name := strings.TrimSpace(safederef.String(reviewer.Name)); name != "" {
 				existingNames[strings.ToLower(name)] = true

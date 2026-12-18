@@ -50,34 +50,6 @@ const (
 	ElevationMethodRestDTOElevationMethodsTOTP     ElevationMethodRestDTOElevationMethods = "TOTP"
 )
 
-// Defines values for EnrichedRepositoryOriginOriginProjectType.
-const (
-	EnrichedRepositoryOriginOriginProjectTypeNORMAL   EnrichedRepositoryOriginOriginProjectType = "NORMAL"
-	EnrichedRepositoryOriginOriginProjectTypePERSONAL EnrichedRepositoryOriginOriginProjectType = "PERSONAL"
-)
-
-// Defines values for EnrichedRepositoryOriginOriginState.
-const (
-	EnrichedRepositoryOriginOriginStateAVAILABLE            EnrichedRepositoryOriginOriginState = "AVAILABLE"
-	EnrichedRepositoryOriginOriginStateINITIALISATIONFAILED EnrichedRepositoryOriginOriginState = "INITIALISATION_FAILED"
-	EnrichedRepositoryOriginOriginStateINITIALISING         EnrichedRepositoryOriginOriginState = "INITIALISING"
-	EnrichedRepositoryOriginOriginStateOFFLINE              EnrichedRepositoryOriginOriginState = "OFFLINE"
-)
-
-// Defines values for EnrichedRepositoryOriginProjectType.
-const (
-	EnrichedRepositoryOriginProjectTypeNORMAL   EnrichedRepositoryOriginProjectType = "NORMAL"
-	EnrichedRepositoryOriginProjectTypePERSONAL EnrichedRepositoryOriginProjectType = "PERSONAL"
-)
-
-// Defines values for EnrichedRepositoryOriginState.
-const (
-	EnrichedRepositoryOriginStateAVAILABLE            EnrichedRepositoryOriginState = "AVAILABLE"
-	EnrichedRepositoryOriginStateINITIALISATIONFAILED EnrichedRepositoryOriginState = "INITIALISATION_FAILED"
-	EnrichedRepositoryOriginStateINITIALISING         EnrichedRepositoryOriginState = "INITIALISING"
-	EnrichedRepositoryOriginStateOFFLINE              EnrichedRepositoryOriginState = "OFFLINE"
-)
-
 // Defines values for EnrichedRepositoryProjectType.
 const (
 	EnrichedRepositoryProjectTypeNORMAL   EnrichedRepositoryProjectType = "NORMAL"
@@ -90,6 +62,42 @@ const (
 	EnrichedRepositoryStateINITIALISATIONFAILED EnrichedRepositoryState = "INITIALISATION_FAILED"
 	EnrichedRepositoryStateINITIALISING         EnrichedRepositoryState = "INITIALISING"
 	EnrichedRepositoryStateOFFLINE              EnrichedRepositoryState = "OFFLINE"
+)
+
+// Defines values for ExampleJsonLastModifiedCallbackLatestCommitAuthorType.
+const (
+	ExampleJsonLastModifiedCallbackLatestCommitAuthorTypeNORMAL  ExampleJsonLastModifiedCallbackLatestCommitAuthorType = "NORMAL"
+	ExampleJsonLastModifiedCallbackLatestCommitAuthorTypeSERVICE ExampleJsonLastModifiedCallbackLatestCommitAuthorType = "SERVICE"
+)
+
+// Defines values for ExampleJsonLastModifiedCallbackLatestCommitCommitterType.
+const (
+	ExampleJsonLastModifiedCallbackLatestCommitCommitterTypeNORMAL  ExampleJsonLastModifiedCallbackLatestCommitCommitterType = "NORMAL"
+	ExampleJsonLastModifiedCallbackLatestCommitCommitterTypeSERVICE ExampleJsonLastModifiedCallbackLatestCommitCommitterType = "SERVICE"
+)
+
+// Defines values for ExampleJsonLastModifiedCallbackPomXmlAuthorType.
+const (
+	ExampleJsonLastModifiedCallbackPomXmlAuthorTypeNORMAL  ExampleJsonLastModifiedCallbackPomXmlAuthorType = "NORMAL"
+	ExampleJsonLastModifiedCallbackPomXmlAuthorTypeSERVICE ExampleJsonLastModifiedCallbackPomXmlAuthorType = "SERVICE"
+)
+
+// Defines values for ExampleJsonLastModifiedCallbackPomXmlCommitterType.
+const (
+	ExampleJsonLastModifiedCallbackPomXmlCommitterTypeNORMAL  ExampleJsonLastModifiedCallbackPomXmlCommitterType = "NORMAL"
+	ExampleJsonLastModifiedCallbackPomXmlCommitterTypeSERVICE ExampleJsonLastModifiedCallbackPomXmlCommitterType = "SERVICE"
+)
+
+// Defines values for ExampleJsonLastModifiedCallbackReadmeMdAuthorType.
+const (
+	ExampleJsonLastModifiedCallbackReadmeMdAuthorTypeNORMAL  ExampleJsonLastModifiedCallbackReadmeMdAuthorType = "NORMAL"
+	ExampleJsonLastModifiedCallbackReadmeMdAuthorTypeSERVICE ExampleJsonLastModifiedCallbackReadmeMdAuthorType = "SERVICE"
+)
+
+// Defines values for ExampleJsonLastModifiedCallbackReadmeMdCommitterType.
+const (
+	ExampleJsonLastModifiedCallbackReadmeMdCommitterTypeNORMAL  ExampleJsonLastModifiedCallbackReadmeMdCommitterType = "NORMAL"
+	ExampleJsonLastModifiedCallbackReadmeMdCommitterTypeSERVICE ExampleJsonLastModifiedCallbackReadmeMdCommitterType = "SERVICE"
 )
 
 // Defines values for IdpConfigEntityIdpType.
@@ -170,6 +178,29 @@ const (
 	RepositoryHookDetailsTypePOSTRECEIVE         RepositoryHookDetailsType = "POST_RECEIVE"
 	RepositoryHookDetailsTypePREPULLREQUESTMERGE RepositoryHookDetailsType = "PRE_PULL_REQUEST_MERGE"
 	RepositoryHookDetailsTypePRERECEIVE          RepositoryHookDetailsType = "PRE_RECEIVE"
+)
+
+// Defines values for RestAccessTokenPermissions.
+const (
+	RestAccessTokenPermissionsADMIN         RestAccessTokenPermissions = "ADMIN"
+	RestAccessTokenPermissionsLICENSEDUSER  RestAccessTokenPermissions = "LICENSED_USER"
+	RestAccessTokenPermissionsPROJECTADMIN  RestAccessTokenPermissions = "PROJECT_ADMIN"
+	RestAccessTokenPermissionsPROJECTCREATE RestAccessTokenPermissions = "PROJECT_CREATE"
+	RestAccessTokenPermissionsPROJECTREAD   RestAccessTokenPermissions = "PROJECT_READ"
+	RestAccessTokenPermissionsPROJECTVIEW   RestAccessTokenPermissions = "PROJECT_VIEW"
+	RestAccessTokenPermissionsPROJECTWRITE  RestAccessTokenPermissions = "PROJECT_WRITE"
+	RestAccessTokenPermissionsREPOADMIN     RestAccessTokenPermissions = "REPO_ADMIN"
+	RestAccessTokenPermissionsREPOCREATE    RestAccessTokenPermissions = "REPO_CREATE"
+	RestAccessTokenPermissionsREPOREAD      RestAccessTokenPermissions = "REPO_READ"
+	RestAccessTokenPermissionsREPOWRITE     RestAccessTokenPermissions = "REPO_WRITE"
+	RestAccessTokenPermissionsSYSADMIN      RestAccessTokenPermissions = "SYS_ADMIN"
+	RestAccessTokenPermissionsUSERADMIN     RestAccessTokenPermissions = "USER_ADMIN"
+)
+
+// Defines values for RestAccessTokenUserType.
+const (
+	RestAccessTokenUserTypeNORMAL  RestAccessTokenUserType = "NORMAL"
+	RestAccessTokenUserTypeSERVICE RestAccessTokenUserType = "SERVICE"
 )
 
 // Defines values for RestAggregateRejectCounterUserType.
@@ -255,20 +286,6 @@ const (
 	RestAutoMergeProcessingResultPullRequestCreatorUserTypeSERVICE RestAutoMergeProcessingResultPullRequestCreatorUserType = "SERVICE"
 )
 
-// Defines values for RestAutoMergeProcessingResultPullRequestFromRefRepositoryOriginProjectType.
-const (
-	RestAutoMergeProcessingResultPullRequestFromRefRepositoryOriginProjectTypeNORMAL   RestAutoMergeProcessingResultPullRequestFromRefRepositoryOriginProjectType = "NORMAL"
-	RestAutoMergeProcessingResultPullRequestFromRefRepositoryOriginProjectTypePERSONAL RestAutoMergeProcessingResultPullRequestFromRefRepositoryOriginProjectType = "PERSONAL"
-)
-
-// Defines values for RestAutoMergeProcessingResultPullRequestFromRefRepositoryOriginState.
-const (
-	RestAutoMergeProcessingResultPullRequestFromRefRepositoryOriginStateAVAILABLE            RestAutoMergeProcessingResultPullRequestFromRefRepositoryOriginState = "AVAILABLE"
-	RestAutoMergeProcessingResultPullRequestFromRefRepositoryOriginStateINITIALISATIONFAILED RestAutoMergeProcessingResultPullRequestFromRefRepositoryOriginState = "INITIALISATION_FAILED"
-	RestAutoMergeProcessingResultPullRequestFromRefRepositoryOriginStateINITIALISING         RestAutoMergeProcessingResultPullRequestFromRefRepositoryOriginState = "INITIALISING"
-	RestAutoMergeProcessingResultPullRequestFromRefRepositoryOriginStateOFFLINE              RestAutoMergeProcessingResultPullRequestFromRefRepositoryOriginState = "OFFLINE"
-)
-
 // Defines values for RestAutoMergeProcessingResultPullRequestFromRefRepositoryProjectType.
 const (
 	RestAutoMergeProcessingResultPullRequestFromRefRepositoryProjectTypeNORMAL   RestAutoMergeProcessingResultPullRequestFromRefRepositoryProjectType = "NORMAL"
@@ -294,20 +311,6 @@ const (
 	RestAutoMergeProcessingResultPullRequestStateDECLINED RestAutoMergeProcessingResultPullRequestState = "DECLINED"
 	RestAutoMergeProcessingResultPullRequestStateMERGED   RestAutoMergeProcessingResultPullRequestState = "MERGED"
 	RestAutoMergeProcessingResultPullRequestStateOPEN     RestAutoMergeProcessingResultPullRequestState = "OPEN"
-)
-
-// Defines values for RestAutoMergeProcessingResultPullRequestToRefRepositoryOriginProjectType.
-const (
-	RestAutoMergeProcessingResultPullRequestToRefRepositoryOriginProjectTypeNORMAL   RestAutoMergeProcessingResultPullRequestToRefRepositoryOriginProjectType = "NORMAL"
-	RestAutoMergeProcessingResultPullRequestToRefRepositoryOriginProjectTypePERSONAL RestAutoMergeProcessingResultPullRequestToRefRepositoryOriginProjectType = "PERSONAL"
-)
-
-// Defines values for RestAutoMergeProcessingResultPullRequestToRefRepositoryOriginState.
-const (
-	RestAutoMergeProcessingResultPullRequestToRefRepositoryOriginStateAVAILABLE            RestAutoMergeProcessingResultPullRequestToRefRepositoryOriginState = "AVAILABLE"
-	RestAutoMergeProcessingResultPullRequestToRefRepositoryOriginStateINITIALISATIONFAILED RestAutoMergeProcessingResultPullRequestToRefRepositoryOriginState = "INITIALISATION_FAILED"
-	RestAutoMergeProcessingResultPullRequestToRefRepositoryOriginStateINITIALISING         RestAutoMergeProcessingResultPullRequestToRefRepositoryOriginState = "INITIALISING"
-	RestAutoMergeProcessingResultPullRequestToRefRepositoryOriginStateOFFLINE              RestAutoMergeProcessingResultPullRequestToRefRepositoryOriginState = "OFFLINE"
 )
 
 // Defines values for RestAutoMergeProcessingResultPullRequestToRefRepositoryProjectType.
@@ -349,42 +352,6 @@ const (
 	RestAutoMergeRestrictedSettingsScopeTypeGLOBAL     RestAutoMergeRestrictedSettingsScopeType = "GLOBAL"
 	RestAutoMergeRestrictedSettingsScopeTypePROJECT    RestAutoMergeRestrictedSettingsScopeType = "PROJECT"
 	RestAutoMergeRestrictedSettingsScopeTypeREPOSITORY RestAutoMergeRestrictedSettingsScopeType = "REPOSITORY"
-)
-
-// Defines values for RestBrokenIndexStatusRepositoryDetailsStatus.
-const (
-	RestBrokenIndexStatusRepositoryDetailsStatusBROKEN   RestBrokenIndexStatusRepositoryDetailsStatus = "BROKEN"
-	RestBrokenIndexStatusRepositoryDetailsStatusINDEXED  RestBrokenIndexStatusRepositoryDetailsStatus = "INDEXED"
-	RestBrokenIndexStatusRepositoryDetailsStatusINDEXING RestBrokenIndexStatusRepositoryDetailsStatus = "INDEXING"
-	RestBrokenIndexStatusRepositoryDetailsStatusUNKNOWN  RestBrokenIndexStatusRepositoryDetailsStatus = "UNKNOWN"
-)
-
-// Defines values for RestBrokenIndexStatusRepositoryRepositoryOriginProjectType.
-const (
-	RestBrokenIndexStatusRepositoryRepositoryOriginProjectTypeNORMAL   RestBrokenIndexStatusRepositoryRepositoryOriginProjectType = "NORMAL"
-	RestBrokenIndexStatusRepositoryRepositoryOriginProjectTypePERSONAL RestBrokenIndexStatusRepositoryRepositoryOriginProjectType = "PERSONAL"
-)
-
-// Defines values for RestBrokenIndexStatusRepositoryRepositoryOriginState.
-const (
-	RestBrokenIndexStatusRepositoryRepositoryOriginStateAVAILABLE            RestBrokenIndexStatusRepositoryRepositoryOriginState = "AVAILABLE"
-	RestBrokenIndexStatusRepositoryRepositoryOriginStateINITIALISATIONFAILED RestBrokenIndexStatusRepositoryRepositoryOriginState = "INITIALISATION_FAILED"
-	RestBrokenIndexStatusRepositoryRepositoryOriginStateINITIALISING         RestBrokenIndexStatusRepositoryRepositoryOriginState = "INITIALISING"
-	RestBrokenIndexStatusRepositoryRepositoryOriginStateOFFLINE              RestBrokenIndexStatusRepositoryRepositoryOriginState = "OFFLINE"
-)
-
-// Defines values for RestBrokenIndexStatusRepositoryRepositoryProjectType.
-const (
-	RestBrokenIndexStatusRepositoryRepositoryProjectTypeNORMAL   RestBrokenIndexStatusRepositoryRepositoryProjectType = "NORMAL"
-	RestBrokenIndexStatusRepositoryRepositoryProjectTypePERSONAL RestBrokenIndexStatusRepositoryRepositoryProjectType = "PERSONAL"
-)
-
-// Defines values for RestBrokenIndexStatusRepositoryRepositoryState.
-const (
-	RestBrokenIndexStatusRepositoryRepositoryStateAVAILABLE            RestBrokenIndexStatusRepositoryRepositoryState = "AVAILABLE"
-	RestBrokenIndexStatusRepositoryRepositoryStateINITIALISATIONFAILED RestBrokenIndexStatusRepositoryRepositoryState = "INITIALISATION_FAILED"
-	RestBrokenIndexStatusRepositoryRepositoryStateINITIALISING         RestBrokenIndexStatusRepositoryRepositoryState = "INITIALISING"
-	RestBrokenIndexStatusRepositoryRepositoryStateOFFLINE              RestBrokenIndexStatusRepositoryRepositoryState = "OFFLINE"
 )
 
 // Defines values for RestBuildStatusState.
@@ -451,9 +418,9 @@ const (
 
 // Defines values for RestChangePullRequestAuthorRestrictedSettingsRestrictionState.
 const (
-	RestChangePullRequestAuthorRestrictedSettingsRestrictionStateNONE                   RestChangePullRequestAuthorRestrictedSettingsRestrictionState = "NONE"
-	RestChangePullRequestAuthorRestrictedSettingsRestrictionStateRESTRICTEDMODIFIABLE   RestChangePullRequestAuthorRestrictedSettingsRestrictionState = "RESTRICTED_MODIFIABLE"
-	RestChangePullRequestAuthorRestrictedSettingsRestrictionStateRESTRICTEDUNMODIFIABLE RestChangePullRequestAuthorRestrictedSettingsRestrictionState = "RESTRICTED_UNMODIFIABLE"
+	NONE                   RestChangePullRequestAuthorRestrictedSettingsRestrictionState = "NONE"
+	RESTRICTEDMODIFIABLE   RestChangePullRequestAuthorRestrictedSettingsRestrictionState = "RESTRICTED_MODIFIABLE"
+	RESTRICTEDUNMODIFIABLE RestChangePullRequestAuthorRestrictedSettingsRestrictionState = "RESTRICTED_UNMODIFIABLE"
 )
 
 // Defines values for RestChangePullRequestAuthorRestrictedSettingsScopeType.
@@ -461,20 +428,6 @@ const (
 	RestChangePullRequestAuthorRestrictedSettingsScopeTypeGLOBAL     RestChangePullRequestAuthorRestrictedSettingsScopeType = "GLOBAL"
 	RestChangePullRequestAuthorRestrictedSettingsScopeTypePROJECT    RestChangePullRequestAuthorRestrictedSettingsScopeType = "PROJECT"
 	RestChangePullRequestAuthorRestrictedSettingsScopeTypeREPOSITORY RestChangePullRequestAuthorRestrictedSettingsScopeType = "REPOSITORY"
-)
-
-// Defines values for RestChangesetRepositoryOriginProjectType.
-const (
-	RestChangesetRepositoryOriginProjectTypeNORMAL   RestChangesetRepositoryOriginProjectType = "NORMAL"
-	RestChangesetRepositoryOriginProjectTypePERSONAL RestChangesetRepositoryOriginProjectType = "PERSONAL"
-)
-
-// Defines values for RestChangesetRepositoryOriginState.
-const (
-	RestChangesetRepositoryOriginStateAVAILABLE            RestChangesetRepositoryOriginState = "AVAILABLE"
-	RestChangesetRepositoryOriginStateINITIALISATIONFAILED RestChangesetRepositoryOriginState = "INITIALISATION_FAILED"
-	RestChangesetRepositoryOriginStateINITIALISING         RestChangesetRepositoryOriginState = "INITIALISING"
-	RestChangesetRepositoryOriginStateOFFLINE              RestChangesetRepositoryOriginState = "OFFLINE"
 )
 
 // Defines values for RestChangesetRepositoryProjectType.
@@ -489,6 +442,18 @@ const (
 	RestChangesetRepositoryStateINITIALISATIONFAILED RestChangesetRepositoryState = "INITIALISATION_FAILED"
 	RestChangesetRepositoryStateINITIALISING         RestChangesetRepositoryState = "INITIALISING"
 	RestChangesetRepositoryStateOFFLINE              RestChangesetRepositoryState = "OFFLINE"
+)
+
+// Defines values for RestChangesetToCommitAuthorType.
+const (
+	RestChangesetToCommitAuthorTypeNORMAL  RestChangesetToCommitAuthorType = "NORMAL"
+	RestChangesetToCommitAuthorTypeSERVICE RestChangesetToCommitAuthorType = "SERVICE"
+)
+
+// Defines values for RestChangesetToCommitCommitterType.
+const (
+	RestChangesetToCommitCommitterTypeNORMAL  RestChangesetToCommitCommitterType = "NORMAL"
+	RestChangesetToCommitCommitterTypeSERVICE RestChangesetToCommitCommitterType = "SERVICE"
 )
 
 // Defines values for RestCommentAnchorDiffType.
@@ -560,20 +525,6 @@ const (
 	RestCommentAnchorPullRequestCreatorUserTypeSERVICE RestCommentAnchorPullRequestCreatorUserType = "SERVICE"
 )
 
-// Defines values for RestCommentAnchorPullRequestFromRefRepositoryOriginProjectType.
-const (
-	RestCommentAnchorPullRequestFromRefRepositoryOriginProjectTypeNORMAL   RestCommentAnchorPullRequestFromRefRepositoryOriginProjectType = "NORMAL"
-	RestCommentAnchorPullRequestFromRefRepositoryOriginProjectTypePERSONAL RestCommentAnchorPullRequestFromRefRepositoryOriginProjectType = "PERSONAL"
-)
-
-// Defines values for RestCommentAnchorPullRequestFromRefRepositoryOriginState.
-const (
-	RestCommentAnchorPullRequestFromRefRepositoryOriginStateAVAILABLE            RestCommentAnchorPullRequestFromRefRepositoryOriginState = "AVAILABLE"
-	RestCommentAnchorPullRequestFromRefRepositoryOriginStateINITIALISATIONFAILED RestCommentAnchorPullRequestFromRefRepositoryOriginState = "INITIALISATION_FAILED"
-	RestCommentAnchorPullRequestFromRefRepositoryOriginStateINITIALISING         RestCommentAnchorPullRequestFromRefRepositoryOriginState = "INITIALISING"
-	RestCommentAnchorPullRequestFromRefRepositoryOriginStateOFFLINE              RestCommentAnchorPullRequestFromRefRepositoryOriginState = "OFFLINE"
-)
-
 // Defines values for RestCommentAnchorPullRequestFromRefRepositoryProjectType.
 const (
 	RestCommentAnchorPullRequestFromRefRepositoryProjectTypeNORMAL   RestCommentAnchorPullRequestFromRefRepositoryProjectType = "NORMAL"
@@ -599,20 +550,6 @@ const (
 	RestCommentAnchorPullRequestStateDECLINED RestCommentAnchorPullRequestState = "DECLINED"
 	RestCommentAnchorPullRequestStateMERGED   RestCommentAnchorPullRequestState = "MERGED"
 	RestCommentAnchorPullRequestStateOPEN     RestCommentAnchorPullRequestState = "OPEN"
-)
-
-// Defines values for RestCommentAnchorPullRequestToRefRepositoryOriginProjectType.
-const (
-	RestCommentAnchorPullRequestToRefRepositoryOriginProjectTypeNORMAL   RestCommentAnchorPullRequestToRefRepositoryOriginProjectType = "NORMAL"
-	RestCommentAnchorPullRequestToRefRepositoryOriginProjectTypePERSONAL RestCommentAnchorPullRequestToRefRepositoryOriginProjectType = "PERSONAL"
-)
-
-// Defines values for RestCommentAnchorPullRequestToRefRepositoryOriginState.
-const (
-	RestCommentAnchorPullRequestToRefRepositoryOriginStateAVAILABLE            RestCommentAnchorPullRequestToRefRepositoryOriginState = "AVAILABLE"
-	RestCommentAnchorPullRequestToRefRepositoryOriginStateINITIALISATIONFAILED RestCommentAnchorPullRequestToRefRepositoryOriginState = "INITIALISATION_FAILED"
-	RestCommentAnchorPullRequestToRefRepositoryOriginStateINITIALISING         RestCommentAnchorPullRequestToRefRepositoryOriginState = "INITIALISING"
-	RestCommentAnchorPullRequestToRefRepositoryOriginStateOFFLINE              RestCommentAnchorPullRequestToRefRepositoryOriginState = "OFFLINE"
 )
 
 // Defines values for RestCommentAnchorPullRequestToRefRepositoryProjectType.
@@ -641,166 +578,93 @@ const (
 	RestCommentAuthorTypeSERVICE RestCommentAuthorType = "SERVICE"
 )
 
-// Defines values for RestCommentParentAnchorDiffType.
+// Defines values for RestCommentPullRequestAuthorRole.
 const (
-	RestCommentParentAnchorDiffTypeCOMMIT    RestCommentParentAnchorDiffType = "COMMIT"
-	RestCommentParentAnchorDiffTypeEFFECTIVE RestCommentParentAnchorDiffType = "EFFECTIVE"
-	RestCommentParentAnchorDiffTypeRANGE     RestCommentParentAnchorDiffType = "RANGE"
+	RestCommentPullRequestAuthorRoleAUTHOR      RestCommentPullRequestAuthorRole = "AUTHOR"
+	RestCommentPullRequestAuthorRoleCREATOR     RestCommentPullRequestAuthorRole = "CREATOR"
+	RestCommentPullRequestAuthorRolePARTICIPANT RestCommentPullRequestAuthorRole = "PARTICIPANT"
+	RestCommentPullRequestAuthorRoleREVIEWER    RestCommentPullRequestAuthorRole = "REVIEWER"
 )
 
-// Defines values for RestCommentParentAnchorFileType.
+// Defines values for RestCommentPullRequestAuthorStatus.
 const (
-	RestCommentParentAnchorFileTypeFROM RestCommentParentAnchorFileType = "FROM"
-	RestCommentParentAnchorFileTypeTO   RestCommentParentAnchorFileType = "TO"
+	RestCommentPullRequestAuthorStatusAPPROVED   RestCommentPullRequestAuthorStatus = "APPROVED"
+	RestCommentPullRequestAuthorStatusNEEDSWORK  RestCommentPullRequestAuthorStatus = "NEEDS_WORK"
+	RestCommentPullRequestAuthorStatusUNAPPROVED RestCommentPullRequestAuthorStatus = "UNAPPROVED"
 )
 
-// Defines values for RestCommentParentAnchorLineType.
+// Defines values for RestCommentPullRequestAuthorUserType.
 const (
-	RestCommentParentAnchorLineTypeADDED   RestCommentParentAnchorLineType = "ADDED"
-	RestCommentParentAnchorLineTypeCONTEXT RestCommentParentAnchorLineType = "CONTEXT"
-	RestCommentParentAnchorLineTypeREMOVED RestCommentParentAnchorLineType = "REMOVED"
+	RestCommentPullRequestAuthorUserTypeNORMAL  RestCommentPullRequestAuthorUserType = "NORMAL"
+	RestCommentPullRequestAuthorUserTypeSERVICE RestCommentPullRequestAuthorUserType = "SERVICE"
 )
 
-// Defines values for RestCommentParentAnchorMultilineMarkerStartLineType.
+// Defines values for RestCommentPullRequestCreatorRole.
 const (
-	RestCommentParentAnchorMultilineMarkerStartLineTypeADDED   RestCommentParentAnchorMultilineMarkerStartLineType = "ADDED"
-	RestCommentParentAnchorMultilineMarkerStartLineTypeCONTEXT RestCommentParentAnchorMultilineMarkerStartLineType = "CONTEXT"
-	RestCommentParentAnchorMultilineMarkerStartLineTypeREMOVED RestCommentParentAnchorMultilineMarkerStartLineType = "REMOVED"
+	RestCommentPullRequestCreatorRoleAUTHOR      RestCommentPullRequestCreatorRole = "AUTHOR"
+	RestCommentPullRequestCreatorRoleCREATOR     RestCommentPullRequestCreatorRole = "CREATOR"
+	RestCommentPullRequestCreatorRolePARTICIPANT RestCommentPullRequestCreatorRole = "PARTICIPANT"
+	RestCommentPullRequestCreatorRoleREVIEWER    RestCommentPullRequestCreatorRole = "REVIEWER"
 )
 
-// Defines values for RestCommentParentAnchorPullRequestAuthorRole.
+// Defines values for RestCommentPullRequestCreatorStatus.
 const (
-	RestCommentParentAnchorPullRequestAuthorRoleAUTHOR      RestCommentParentAnchorPullRequestAuthorRole = "AUTHOR"
-	RestCommentParentAnchorPullRequestAuthorRoleCREATOR     RestCommentParentAnchorPullRequestAuthorRole = "CREATOR"
-	RestCommentParentAnchorPullRequestAuthorRolePARTICIPANT RestCommentParentAnchorPullRequestAuthorRole = "PARTICIPANT"
-	RestCommentParentAnchorPullRequestAuthorRoleREVIEWER    RestCommentParentAnchorPullRequestAuthorRole = "REVIEWER"
+	RestCommentPullRequestCreatorStatusAPPROVED   RestCommentPullRequestCreatorStatus = "APPROVED"
+	RestCommentPullRequestCreatorStatusNEEDSWORK  RestCommentPullRequestCreatorStatus = "NEEDS_WORK"
+	RestCommentPullRequestCreatorStatusUNAPPROVED RestCommentPullRequestCreatorStatus = "UNAPPROVED"
 )
 
-// Defines values for RestCommentParentAnchorPullRequestAuthorStatus.
+// Defines values for RestCommentPullRequestCreatorUserType.
 const (
-	RestCommentParentAnchorPullRequestAuthorStatusAPPROVED   RestCommentParentAnchorPullRequestAuthorStatus = "APPROVED"
-	RestCommentParentAnchorPullRequestAuthorStatusNEEDSWORK  RestCommentParentAnchorPullRequestAuthorStatus = "NEEDS_WORK"
-	RestCommentParentAnchorPullRequestAuthorStatusUNAPPROVED RestCommentParentAnchorPullRequestAuthorStatus = "UNAPPROVED"
+	RestCommentPullRequestCreatorUserTypeNORMAL  RestCommentPullRequestCreatorUserType = "NORMAL"
+	RestCommentPullRequestCreatorUserTypeSERVICE RestCommentPullRequestCreatorUserType = "SERVICE"
 )
 
-// Defines values for RestCommentParentAnchorPullRequestAuthorUserType.
+// Defines values for RestCommentPullRequestFromRefRepositoryProjectType.
 const (
-	RestCommentParentAnchorPullRequestAuthorUserTypeNORMAL  RestCommentParentAnchorPullRequestAuthorUserType = "NORMAL"
-	RestCommentParentAnchorPullRequestAuthorUserTypeSERVICE RestCommentParentAnchorPullRequestAuthorUserType = "SERVICE"
+	RestCommentPullRequestFromRefRepositoryProjectTypeNORMAL   RestCommentPullRequestFromRefRepositoryProjectType = "NORMAL"
+	RestCommentPullRequestFromRefRepositoryProjectTypePERSONAL RestCommentPullRequestFromRefRepositoryProjectType = "PERSONAL"
 )
 
-// Defines values for RestCommentParentAnchorPullRequestCreatorRole.
+// Defines values for RestCommentPullRequestFromRefRepositoryState.
 const (
-	RestCommentParentAnchorPullRequestCreatorRoleAUTHOR      RestCommentParentAnchorPullRequestCreatorRole = "AUTHOR"
-	RestCommentParentAnchorPullRequestCreatorRoleCREATOR     RestCommentParentAnchorPullRequestCreatorRole = "CREATOR"
-	RestCommentParentAnchorPullRequestCreatorRolePARTICIPANT RestCommentParentAnchorPullRequestCreatorRole = "PARTICIPANT"
-	RestCommentParentAnchorPullRequestCreatorRoleREVIEWER    RestCommentParentAnchorPullRequestCreatorRole = "REVIEWER"
+	RestCommentPullRequestFromRefRepositoryStateAVAILABLE            RestCommentPullRequestFromRefRepositoryState = "AVAILABLE"
+	RestCommentPullRequestFromRefRepositoryStateINITIALISATIONFAILED RestCommentPullRequestFromRefRepositoryState = "INITIALISATION_FAILED"
+	RestCommentPullRequestFromRefRepositoryStateINITIALISING         RestCommentPullRequestFromRefRepositoryState = "INITIALISING"
+	RestCommentPullRequestFromRefRepositoryStateOFFLINE              RestCommentPullRequestFromRefRepositoryState = "OFFLINE"
 )
 
-// Defines values for RestCommentParentAnchorPullRequestCreatorStatus.
+// Defines values for RestCommentPullRequestFromRefType.
 const (
-	RestCommentParentAnchorPullRequestCreatorStatusAPPROVED   RestCommentParentAnchorPullRequestCreatorStatus = "APPROVED"
-	RestCommentParentAnchorPullRequestCreatorStatusNEEDSWORK  RestCommentParentAnchorPullRequestCreatorStatus = "NEEDS_WORK"
-	RestCommentParentAnchorPullRequestCreatorStatusUNAPPROVED RestCommentParentAnchorPullRequestCreatorStatus = "UNAPPROVED"
+	RestCommentPullRequestFromRefTypeBRANCH RestCommentPullRequestFromRefType = "BRANCH"
+	RestCommentPullRequestFromRefTypeTAG    RestCommentPullRequestFromRefType = "TAG"
 )
 
-// Defines values for RestCommentParentAnchorPullRequestCreatorUserType.
+// Defines values for RestCommentPullRequestState.
 const (
-	RestCommentParentAnchorPullRequestCreatorUserTypeNORMAL  RestCommentParentAnchorPullRequestCreatorUserType = "NORMAL"
-	RestCommentParentAnchorPullRequestCreatorUserTypeSERVICE RestCommentParentAnchorPullRequestCreatorUserType = "SERVICE"
+	RestCommentPullRequestStateDECLINED RestCommentPullRequestState = "DECLINED"
+	RestCommentPullRequestStateMERGED   RestCommentPullRequestState = "MERGED"
+	RestCommentPullRequestStateOPEN     RestCommentPullRequestState = "OPEN"
 )
 
-// Defines values for RestCommentParentAnchorPullRequestFromRefRepositoryOriginProjectType.
+// Defines values for RestCommentPullRequestToRefRepositoryProjectType.
 const (
-	RestCommentParentAnchorPullRequestFromRefRepositoryOriginProjectTypeNORMAL   RestCommentParentAnchorPullRequestFromRefRepositoryOriginProjectType = "NORMAL"
-	RestCommentParentAnchorPullRequestFromRefRepositoryOriginProjectTypePERSONAL RestCommentParentAnchorPullRequestFromRefRepositoryOriginProjectType = "PERSONAL"
+	RestCommentPullRequestToRefRepositoryProjectTypeNORMAL   RestCommentPullRequestToRefRepositoryProjectType = "NORMAL"
+	RestCommentPullRequestToRefRepositoryProjectTypePERSONAL RestCommentPullRequestToRefRepositoryProjectType = "PERSONAL"
 )
 
-// Defines values for RestCommentParentAnchorPullRequestFromRefRepositoryOriginState.
+// Defines values for RestCommentPullRequestToRefRepositoryState.
 const (
-	RestCommentParentAnchorPullRequestFromRefRepositoryOriginStateAVAILABLE            RestCommentParentAnchorPullRequestFromRefRepositoryOriginState = "AVAILABLE"
-	RestCommentParentAnchorPullRequestFromRefRepositoryOriginStateINITIALISATIONFAILED RestCommentParentAnchorPullRequestFromRefRepositoryOriginState = "INITIALISATION_FAILED"
-	RestCommentParentAnchorPullRequestFromRefRepositoryOriginStateINITIALISING         RestCommentParentAnchorPullRequestFromRefRepositoryOriginState = "INITIALISING"
-	RestCommentParentAnchorPullRequestFromRefRepositoryOriginStateOFFLINE              RestCommentParentAnchorPullRequestFromRefRepositoryOriginState = "OFFLINE"
+	RestCommentPullRequestToRefRepositoryStateAVAILABLE            RestCommentPullRequestToRefRepositoryState = "AVAILABLE"
+	RestCommentPullRequestToRefRepositoryStateINITIALISATIONFAILED RestCommentPullRequestToRefRepositoryState = "INITIALISATION_FAILED"
+	RestCommentPullRequestToRefRepositoryStateINITIALISING         RestCommentPullRequestToRefRepositoryState = "INITIALISING"
+	RestCommentPullRequestToRefRepositoryStateOFFLINE              RestCommentPullRequestToRefRepositoryState = "OFFLINE"
 )
 
-// Defines values for RestCommentParentAnchorPullRequestFromRefRepositoryProjectType.
+// Defines values for RestCommentPullRequestToRefType.
 const (
-	RestCommentParentAnchorPullRequestFromRefRepositoryProjectTypeNORMAL   RestCommentParentAnchorPullRequestFromRefRepositoryProjectType = "NORMAL"
-	RestCommentParentAnchorPullRequestFromRefRepositoryProjectTypePERSONAL RestCommentParentAnchorPullRequestFromRefRepositoryProjectType = "PERSONAL"
-)
-
-// Defines values for RestCommentParentAnchorPullRequestFromRefRepositoryState.
-const (
-	RestCommentParentAnchorPullRequestFromRefRepositoryStateAVAILABLE            RestCommentParentAnchorPullRequestFromRefRepositoryState = "AVAILABLE"
-	RestCommentParentAnchorPullRequestFromRefRepositoryStateINITIALISATIONFAILED RestCommentParentAnchorPullRequestFromRefRepositoryState = "INITIALISATION_FAILED"
-	RestCommentParentAnchorPullRequestFromRefRepositoryStateINITIALISING         RestCommentParentAnchorPullRequestFromRefRepositoryState = "INITIALISING"
-	RestCommentParentAnchorPullRequestFromRefRepositoryStateOFFLINE              RestCommentParentAnchorPullRequestFromRefRepositoryState = "OFFLINE"
-)
-
-// Defines values for RestCommentParentAnchorPullRequestFromRefType.
-const (
-	RestCommentParentAnchorPullRequestFromRefTypeBRANCH RestCommentParentAnchorPullRequestFromRefType = "BRANCH"
-	RestCommentParentAnchorPullRequestFromRefTypeTAG    RestCommentParentAnchorPullRequestFromRefType = "TAG"
-)
-
-// Defines values for RestCommentParentAnchorPullRequestState.
-const (
-	RestCommentParentAnchorPullRequestStateDECLINED RestCommentParentAnchorPullRequestState = "DECLINED"
-	RestCommentParentAnchorPullRequestStateMERGED   RestCommentParentAnchorPullRequestState = "MERGED"
-	RestCommentParentAnchorPullRequestStateOPEN     RestCommentParentAnchorPullRequestState = "OPEN"
-)
-
-// Defines values for RestCommentParentAnchorPullRequestToRefRepositoryOriginProjectType.
-const (
-	RestCommentParentAnchorPullRequestToRefRepositoryOriginProjectTypeNORMAL   RestCommentParentAnchorPullRequestToRefRepositoryOriginProjectType = "NORMAL"
-	RestCommentParentAnchorPullRequestToRefRepositoryOriginProjectTypePERSONAL RestCommentParentAnchorPullRequestToRefRepositoryOriginProjectType = "PERSONAL"
-)
-
-// Defines values for RestCommentParentAnchorPullRequestToRefRepositoryOriginState.
-const (
-	RestCommentParentAnchorPullRequestToRefRepositoryOriginStateAVAILABLE            RestCommentParentAnchorPullRequestToRefRepositoryOriginState = "AVAILABLE"
-	RestCommentParentAnchorPullRequestToRefRepositoryOriginStateINITIALISATIONFAILED RestCommentParentAnchorPullRequestToRefRepositoryOriginState = "INITIALISATION_FAILED"
-	RestCommentParentAnchorPullRequestToRefRepositoryOriginStateINITIALISING         RestCommentParentAnchorPullRequestToRefRepositoryOriginState = "INITIALISING"
-	RestCommentParentAnchorPullRequestToRefRepositoryOriginStateOFFLINE              RestCommentParentAnchorPullRequestToRefRepositoryOriginState = "OFFLINE"
-)
-
-// Defines values for RestCommentParentAnchorPullRequestToRefRepositoryProjectType.
-const (
-	RestCommentParentAnchorPullRequestToRefRepositoryProjectTypeNORMAL   RestCommentParentAnchorPullRequestToRefRepositoryProjectType = "NORMAL"
-	RestCommentParentAnchorPullRequestToRefRepositoryProjectTypePERSONAL RestCommentParentAnchorPullRequestToRefRepositoryProjectType = "PERSONAL"
-)
-
-// Defines values for RestCommentParentAnchorPullRequestToRefRepositoryState.
-const (
-	RestCommentParentAnchorPullRequestToRefRepositoryStateAVAILABLE            RestCommentParentAnchorPullRequestToRefRepositoryState = "AVAILABLE"
-	RestCommentParentAnchorPullRequestToRefRepositoryStateINITIALISATIONFAILED RestCommentParentAnchorPullRequestToRefRepositoryState = "INITIALISATION_FAILED"
-	RestCommentParentAnchorPullRequestToRefRepositoryStateINITIALISING         RestCommentParentAnchorPullRequestToRefRepositoryState = "INITIALISING"
-	RestCommentParentAnchorPullRequestToRefRepositoryStateOFFLINE              RestCommentParentAnchorPullRequestToRefRepositoryState = "OFFLINE"
-)
-
-// Defines values for RestCommentParentAnchorPullRequestToRefType.
-const (
-	RestCommentParentAnchorPullRequestToRefTypeBRANCH RestCommentParentAnchorPullRequestToRefType = "BRANCH"
-	RestCommentParentAnchorPullRequestToRefTypeTAG    RestCommentParentAnchorPullRequestToRefType = "TAG"
-)
-
-// Defines values for RestCommentParentAuthorType.
-const (
-	RestCommentParentAuthorTypeNORMAL  RestCommentParentAuthorType = "NORMAL"
-	RestCommentParentAuthorTypeSERVICE RestCommentParentAuthorType = "SERVICE"
-)
-
-// Defines values for RestCommentParentResolverType.
-const (
-	RestCommentParentResolverTypeNORMAL  RestCommentParentResolverType = "NORMAL"
-	RestCommentParentResolverTypeSERVICE RestCommentParentResolverType = "SERVICE"
-)
-
-// Defines values for RestCommentParentThreadResolverType.
-const (
-	RestCommentParentThreadResolverTypeNORMAL  RestCommentParentThreadResolverType = "NORMAL"
-	RestCommentParentThreadResolverTypeSERVICE RestCommentParentThreadResolverType = "SERVICE"
+	RestCommentPullRequestToRefTypeBRANCH RestCommentPullRequestToRefType = "BRANCH"
+	RestCommentPullRequestToRefTypeTAG    RestCommentPullRequestToRefType = "TAG"
 )
 
 // Defines values for RestCommentResolverType.
@@ -813,6 +677,18 @@ const (
 const (
 	RestCommentThreadResolverTypeNORMAL  RestCommentThreadResolverType = "NORMAL"
 	RestCommentThreadResolverTypeSERVICE RestCommentThreadResolverType = "SERVICE"
+)
+
+// Defines values for RestCommitAuthorType.
+const (
+	RestCommitAuthorTypeNORMAL  RestCommitAuthorType = "NORMAL"
+	RestCommitAuthorTypeSERVICE RestCommitAuthorType = "SERVICE"
+)
+
+// Defines values for RestCommitCommitterType.
+const (
+	RestCommitCommitterTypeNORMAL  RestCommitCommitterType = "NORMAL"
+	RestCommitCommitterTypeSERVICE RestCommitCommitterType = "SERVICE"
 )
 
 // Defines values for RestCspSettingsStrictness.
@@ -831,6 +707,31 @@ const (
 	RestDefaultReviewersRequestSourceMatcherTypeIdPATTERN       RestDefaultReviewersRequestSourceMatcherTypeId = "PATTERN"
 )
 
+// Defines values for RestDefaultTaskScopeType.
+const (
+	RestDefaultTaskScopeTypeGLOBAL     RestDefaultTaskScopeType = "GLOBAL"
+	RestDefaultTaskScopeTypePROJECT    RestDefaultTaskScopeType = "PROJECT"
+	RestDefaultTaskScopeTypeREPOSITORY RestDefaultTaskScopeType = "REPOSITORY"
+)
+
+// Defines values for RestDefaultTaskSourceMatcherTypeId.
+const (
+	RestDefaultTaskSourceMatcherTypeIdANYREF        RestDefaultTaskSourceMatcherTypeId = "ANY_REF"
+	RestDefaultTaskSourceMatcherTypeIdBRANCH        RestDefaultTaskSourceMatcherTypeId = "BRANCH"
+	RestDefaultTaskSourceMatcherTypeIdMODELBRANCH   RestDefaultTaskSourceMatcherTypeId = "MODEL_BRANCH"
+	RestDefaultTaskSourceMatcherTypeIdMODELCATEGORY RestDefaultTaskSourceMatcherTypeId = "MODEL_CATEGORY"
+	RestDefaultTaskSourceMatcherTypeIdPATTERN       RestDefaultTaskSourceMatcherTypeId = "PATTERN"
+)
+
+// Defines values for RestDefaultTaskTargetMatcherTypeId.
+const (
+	RestDefaultTaskTargetMatcherTypeIdANYREF        RestDefaultTaskTargetMatcherTypeId = "ANY_REF"
+	RestDefaultTaskTargetMatcherTypeIdBRANCH        RestDefaultTaskTargetMatcherTypeId = "BRANCH"
+	RestDefaultTaskTargetMatcherTypeIdMODELBRANCH   RestDefaultTaskTargetMatcherTypeId = "MODEL_BRANCH"
+	RestDefaultTaskTargetMatcherTypeIdMODELCATEGORY RestDefaultTaskTargetMatcherTypeId = "MODEL_CATEGORY"
+	RestDefaultTaskTargetMatcherTypeIdPATTERN       RestDefaultTaskTargetMatcherTypeId = "PATTERN"
+)
+
 // Defines values for RestDefaultTaskRequestSourceMatcherTypeId.
 const (
 	RestDefaultTaskRequestSourceMatcherTypeIdANYREF        RestDefaultTaskRequestSourceMatcherTypeId = "ANY_REF"
@@ -840,18 +741,16 @@ const (
 	RestDefaultTaskRequestSourceMatcherTypeIdPATTERN       RestDefaultTaskRequestSourceMatcherTypeId = "PATTERN"
 )
 
-// Defines values for RestDeploymentRepositoryOriginProjectType.
+// Defines values for RestDeploymentFromCommitAuthorType.
 const (
-	RestDeploymentRepositoryOriginProjectTypeNORMAL   RestDeploymentRepositoryOriginProjectType = "NORMAL"
-	RestDeploymentRepositoryOriginProjectTypePERSONAL RestDeploymentRepositoryOriginProjectType = "PERSONAL"
+	RestDeploymentFromCommitAuthorTypeNORMAL  RestDeploymentFromCommitAuthorType = "NORMAL"
+	RestDeploymentFromCommitAuthorTypeSERVICE RestDeploymentFromCommitAuthorType = "SERVICE"
 )
 
-// Defines values for RestDeploymentRepositoryOriginState.
+// Defines values for RestDeploymentFromCommitCommitterType.
 const (
-	RestDeploymentRepositoryOriginStateAVAILABLE            RestDeploymentRepositoryOriginState = "AVAILABLE"
-	RestDeploymentRepositoryOriginStateINITIALISATIONFAILED RestDeploymentRepositoryOriginState = "INITIALISATION_FAILED"
-	RestDeploymentRepositoryOriginStateINITIALISING         RestDeploymentRepositoryOriginState = "INITIALISING"
-	RestDeploymentRepositoryOriginStateOFFLINE              RestDeploymentRepositoryOriginState = "OFFLINE"
+	RestDeploymentFromCommitCommitterTypeNORMAL  RestDeploymentFromCommitCommitterType = "NORMAL"
+	RestDeploymentFromCommitCommitterTypeSERVICE RestDeploymentFromCommitCommitterType = "SERVICE"
 )
 
 // Defines values for RestDeploymentRepositoryProjectType.
@@ -877,6 +776,18 @@ const (
 	RestDeploymentStateROLLEDBACK RestDeploymentState = "ROLLED_BACK"
 	RestDeploymentStateSUCCESSFUL RestDeploymentState = "SUCCESSFUL"
 	RestDeploymentStateUNKNOWN    RestDeploymentState = "UNKNOWN"
+)
+
+// Defines values for RestDeploymentToCommitAuthorType.
+const (
+	RestDeploymentToCommitAuthorTypeNORMAL  RestDeploymentToCommitAuthorType = "NORMAL"
+	RestDeploymentToCommitAuthorTypeSERVICE RestDeploymentToCommitAuthorType = "SERVICE"
+)
+
+// Defines values for RestDeploymentToCommitCommitterType.
+const (
+	RestDeploymentToCommitCommitterTypeNORMAL  RestDeploymentToCommitCommitterType = "NORMAL"
+	RestDeploymentToCommitCommitterTypeSERVICE RestDeploymentToCommitCommitterType = "SERVICE"
 )
 
 // Defines values for RestDeploymentSetRequestState.
@@ -908,6 +819,12 @@ const (
 	RestDiffSegmentTypeADDED   RestDiffSegmentType = "ADDED"
 	RestDiffSegmentTypeCONTEXT RestDiffSegmentType = "CONTEXT"
 	RestDiffSegmentTypeREMOVED RestDiffSegmentType = "REMOVED"
+)
+
+// Defines values for RestDiffsWhitespace.
+const (
+	IGNOREALL RestDiffsWhitespace = "IGNORE_ALL"
+	SHOW      RestDiffsWhitespace = "SHOW"
 )
 
 // Defines values for RestFarmSynchronizationRequestType.
@@ -996,34 +913,6 @@ const (
 	RestLabelableLabelableTypeREPOSITORY RestLabelableLabelableType = "REPOSITORY"
 )
 
-// Defines values for RestLabelableOriginOriginProjectType.
-const (
-	RestLabelableOriginOriginProjectTypeNORMAL   RestLabelableOriginOriginProjectType = "NORMAL"
-	RestLabelableOriginOriginProjectTypePERSONAL RestLabelableOriginOriginProjectType = "PERSONAL"
-)
-
-// Defines values for RestLabelableOriginOriginState.
-const (
-	RestLabelableOriginOriginStateAVAILABLE            RestLabelableOriginOriginState = "AVAILABLE"
-	RestLabelableOriginOriginStateINITIALISATIONFAILED RestLabelableOriginOriginState = "INITIALISATION_FAILED"
-	RestLabelableOriginOriginStateINITIALISING         RestLabelableOriginOriginState = "INITIALISING"
-	RestLabelableOriginOriginStateOFFLINE              RestLabelableOriginOriginState = "OFFLINE"
-)
-
-// Defines values for RestLabelableOriginProjectType.
-const (
-	RestLabelableOriginProjectTypeNORMAL   RestLabelableOriginProjectType = "NORMAL"
-	RestLabelableOriginProjectTypePERSONAL RestLabelableOriginProjectType = "PERSONAL"
-)
-
-// Defines values for RestLabelableOriginState.
-const (
-	RestLabelableOriginStateAVAILABLE            RestLabelableOriginState = "AVAILABLE"
-	RestLabelableOriginStateINITIALISATIONFAILED RestLabelableOriginState = "INITIALISATION_FAILED"
-	RestLabelableOriginStateINITIALISING         RestLabelableOriginState = "INITIALISING"
-	RestLabelableOriginStateOFFLINE              RestLabelableOriginState = "OFFLINE"
-)
-
 // Defines values for RestLabelableProjectType.
 const (
 	RestLabelableProjectTypeNORMAL   RestLabelableProjectType = "NORMAL"
@@ -1070,20 +959,6 @@ const (
 	RestMigrationRepositoryMigrationStateSTAGING  RestMigrationRepositoryMigrationState = "STAGING"
 )
 
-// Defines values for RestMigrationRepositoryRepositoryOriginProjectType.
-const (
-	RestMigrationRepositoryRepositoryOriginProjectTypeNORMAL   RestMigrationRepositoryRepositoryOriginProjectType = "NORMAL"
-	RestMigrationRepositoryRepositoryOriginProjectTypePERSONAL RestMigrationRepositoryRepositoryOriginProjectType = "PERSONAL"
-)
-
-// Defines values for RestMigrationRepositoryRepositoryOriginState.
-const (
-	RestMigrationRepositoryRepositoryOriginStateAVAILABLE            RestMigrationRepositoryRepositoryOriginState = "AVAILABLE"
-	RestMigrationRepositoryRepositoryOriginStateINITIALISATIONFAILED RestMigrationRepositoryRepositoryOriginState = "INITIALISATION_FAILED"
-	RestMigrationRepositoryRepositoryOriginStateINITIALISING         RestMigrationRepositoryRepositoryOriginState = "INITIALISING"
-	RestMigrationRepositoryRepositoryOriginStateOFFLINE              RestMigrationRepositoryRepositoryOriginState = "OFFLINE"
-)
-
 // Defines values for RestMigrationRepositoryRepositoryProjectType.
 const (
 	RestMigrationRepositoryRepositoryProjectTypeNORMAL   RestMigrationRepositoryRepositoryProjectType = "NORMAL"
@@ -1106,8 +981,8 @@ const (
 
 // Defines values for RestMirrorServerMirrorType.
 const (
-	RestMirrorServerMirrorTypeFARM   RestMirrorServerMirrorType = "FARM"
-	RestMirrorServerMirrorTypeSINGLE RestMirrorServerMirrorType = "SINGLE"
+	RestMirrorServerMirrorTypeFarm   RestMirrorServerMirrorType = "farm"
+	RestMirrorServerMirrorTypeSingle RestMirrorServerMirrorType = "single"
 )
 
 // Defines values for RestMirroredRepositoryStatus.
@@ -1121,21 +996,21 @@ const (
 
 // Defines values for RestMirroredRepositoryDescriptorMirrorServerMirrorType.
 const (
-	RestMirroredRepositoryDescriptorMirrorServerMirrorTypeFARM   RestMirroredRepositoryDescriptorMirrorServerMirrorType = "FARM"
-	RestMirroredRepositoryDescriptorMirrorServerMirrorTypeSINGLE RestMirroredRepositoryDescriptorMirrorServerMirrorType = "SINGLE"
+	RestMirroredRepositoryDescriptorMirrorServerMirrorTypeFarm   RestMirroredRepositoryDescriptorMirrorServerMirrorType = "farm"
+	RestMirroredRepositoryDescriptorMirrorServerMirrorTypeSingle RestMirroredRepositoryDescriptorMirrorServerMirrorType = "single"
 )
 
 // Defines values for RestMirroringRequestMirrorType.
 const (
-	FARM   RestMirroringRequestMirrorType = "FARM"
-	SINGLE RestMirroringRequestMirrorType = "SINGLE"
+	Farm   RestMirroringRequestMirrorType = "farm"
+	Single RestMirroringRequestMirrorType = "single"
 )
 
 // Defines values for RestMirroringRequestState.
 const (
-	RestMirroringRequestStateACCEPTED RestMirroringRequestState = "ACCEPTED"
-	RestMirroringRequestStatePENDING  RestMirroringRequestState = "PENDING"
-	RestMirroringRequestStateREJECTED RestMirroringRequestState = "REJECTED"
+	RestMirroringRequestStateAccepted RestMirroringRequestState = "accepted"
+	RestMirroringRequestStatePending  RestMirroringRequestState = "pending"
+	RestMirroringRequestStateRejected RestMirroringRequestState = "rejected"
 )
 
 // Defines values for RestNodeConnectivityReportNodeType.
@@ -1235,20 +1110,6 @@ const (
 	RestPullRequestCreatorUserTypeSERVICE RestPullRequestCreatorUserType = "SERVICE"
 )
 
-// Defines values for RestPullRequestFromRefRepositoryOriginProjectType.
-const (
-	RestPullRequestFromRefRepositoryOriginProjectTypeNORMAL   RestPullRequestFromRefRepositoryOriginProjectType = "NORMAL"
-	RestPullRequestFromRefRepositoryOriginProjectTypePERSONAL RestPullRequestFromRefRepositoryOriginProjectType = "PERSONAL"
-)
-
-// Defines values for RestPullRequestFromRefRepositoryOriginState.
-const (
-	RestPullRequestFromRefRepositoryOriginStateAVAILABLE            RestPullRequestFromRefRepositoryOriginState = "AVAILABLE"
-	RestPullRequestFromRefRepositoryOriginStateINITIALISATIONFAILED RestPullRequestFromRefRepositoryOriginState = "INITIALISATION_FAILED"
-	RestPullRequestFromRefRepositoryOriginStateINITIALISING         RestPullRequestFromRefRepositoryOriginState = "INITIALISING"
-	RestPullRequestFromRefRepositoryOriginStateOFFLINE              RestPullRequestFromRefRepositoryOriginState = "OFFLINE"
-)
-
 // Defines values for RestPullRequestFromRefRepositoryProjectType.
 const (
 	RestPullRequestFromRefRepositoryProjectTypeNORMAL   RestPullRequestFromRefRepositoryProjectType = "NORMAL"
@@ -1276,20 +1137,6 @@ const (
 	RestPullRequestStateOPEN     RestPullRequestState = "OPEN"
 )
 
-// Defines values for RestPullRequestToRefRepositoryOriginProjectType.
-const (
-	RestPullRequestToRefRepositoryOriginProjectTypeNORMAL   RestPullRequestToRefRepositoryOriginProjectType = "NORMAL"
-	RestPullRequestToRefRepositoryOriginProjectTypePERSONAL RestPullRequestToRefRepositoryOriginProjectType = "PERSONAL"
-)
-
-// Defines values for RestPullRequestToRefRepositoryOriginState.
-const (
-	RestPullRequestToRefRepositoryOriginStateAVAILABLE            RestPullRequestToRefRepositoryOriginState = "AVAILABLE"
-	RestPullRequestToRefRepositoryOriginStateINITIALISATIONFAILED RestPullRequestToRefRepositoryOriginState = "INITIALISATION_FAILED"
-	RestPullRequestToRefRepositoryOriginStateINITIALISING         RestPullRequestToRefRepositoryOriginState = "INITIALISING"
-	RestPullRequestToRefRepositoryOriginStateOFFLINE              RestPullRequestToRefRepositoryOriginState = "OFFLINE"
-)
-
 // Defines values for RestPullRequestToRefRepositoryProjectType.
 const (
 	RestPullRequestToRefRepositoryProjectTypeNORMAL   RestPullRequestToRefRepositoryProjectType = "NORMAL"
@@ -1310,32 +1157,302 @@ const (
 	RestPullRequestToRefTypeTAG    RestPullRequestToRefType = "TAG"
 )
 
-// Defines values for RestPullRequestActivityAction.
+// Defines values for RestPullRequestActivityPageValuesAction.
 const (
-	RestPullRequestActivityActionAPPROVED           RestPullRequestActivityAction = "APPROVED"
-	RestPullRequestActivityActionAUTOMERGECANCELLED RestPullRequestActivityAction = "AUTO_MERGE_CANCELLED"
-	RestPullRequestActivityActionAUTOMERGEREQUESTED RestPullRequestActivityAction = "AUTO_MERGE_REQUESTED"
-	RestPullRequestActivityActionCOMMENTED          RestPullRequestActivityAction = "COMMENTED"
-	RestPullRequestActivityActionDECLINED           RestPullRequestActivityAction = "DECLINED"
-	RestPullRequestActivityActionDELETED            RestPullRequestActivityAction = "DELETED"
-	RestPullRequestActivityActionMERGED             RestPullRequestActivityAction = "MERGED"
-	RestPullRequestActivityActionMERGEQUEUEADDED    RestPullRequestActivityAction = "MERGE_QUEUE_ADDED"
-	RestPullRequestActivityActionMERGEQUEUEEJECTED  RestPullRequestActivityAction = "MERGE_QUEUE_EJECTED"
-	RestPullRequestActivityActionOPENED             RestPullRequestActivityAction = "OPENED"
-	RestPullRequestActivityActionREOPENED           RestPullRequestActivityAction = "REOPENED"
-	RestPullRequestActivityActionRESCOPED           RestPullRequestActivityAction = "RESCOPED"
-	RestPullRequestActivityActionREVIEWCOMMENTED    RestPullRequestActivityAction = "REVIEW_COMMENTED"
-	RestPullRequestActivityActionREVIEWDISCARDED    RestPullRequestActivityAction = "REVIEW_DISCARDED"
-	RestPullRequestActivityActionREVIEWED           RestPullRequestActivityAction = "REVIEWED"
-	RestPullRequestActivityActionREVIEWFINISHED     RestPullRequestActivityAction = "REVIEW_FINISHED"
-	RestPullRequestActivityActionUNAPPROVED         RestPullRequestActivityAction = "UNAPPROVED"
-	RestPullRequestActivityActionUPDATED            RestPullRequestActivityAction = "UPDATED"
+	RestPullRequestActivityPageValuesActionAPPROVED           RestPullRequestActivityPageValuesAction = "APPROVED"
+	RestPullRequestActivityPageValuesActionAUTOMERGECANCELLED RestPullRequestActivityPageValuesAction = "AUTO_MERGE_CANCELLED"
+	RestPullRequestActivityPageValuesActionAUTOMERGEREQUESTED RestPullRequestActivityPageValuesAction = "AUTO_MERGE_REQUESTED"
+	RestPullRequestActivityPageValuesActionCOMMENTED          RestPullRequestActivityPageValuesAction = "COMMENTED"
+	RestPullRequestActivityPageValuesActionDECLINED           RestPullRequestActivityPageValuesAction = "DECLINED"
+	RestPullRequestActivityPageValuesActionDELETED            RestPullRequestActivityPageValuesAction = "DELETED"
+	RestPullRequestActivityPageValuesActionMERGED             RestPullRequestActivityPageValuesAction = "MERGED"
+	RestPullRequestActivityPageValuesActionMERGEQUEUEADDED    RestPullRequestActivityPageValuesAction = "MERGE_QUEUE_ADDED"
+	RestPullRequestActivityPageValuesActionMERGEQUEUEEJECTED  RestPullRequestActivityPageValuesAction = "MERGE_QUEUE_EJECTED"
+	RestPullRequestActivityPageValuesActionOPENED             RestPullRequestActivityPageValuesAction = "OPENED"
+	RestPullRequestActivityPageValuesActionREOPENED           RestPullRequestActivityPageValuesAction = "REOPENED"
+	RestPullRequestActivityPageValuesActionRESCOPED           RestPullRequestActivityPageValuesAction = "RESCOPED"
+	RestPullRequestActivityPageValuesActionREVIEWCOMMENTED    RestPullRequestActivityPageValuesAction = "REVIEW_COMMENTED"
+	RestPullRequestActivityPageValuesActionREVIEWDISCARDED    RestPullRequestActivityPageValuesAction = "REVIEW_DISCARDED"
+	RestPullRequestActivityPageValuesActionREVIEWED           RestPullRequestActivityPageValuesAction = "REVIEWED"
+	RestPullRequestActivityPageValuesActionREVIEWFINISHED     RestPullRequestActivityPageValuesAction = "REVIEW_FINISHED"
+	RestPullRequestActivityPageValuesActionUNAPPROVED         RestPullRequestActivityPageValuesAction = "UNAPPROVED"
+	RestPullRequestActivityPageValuesActionUPDATED            RestPullRequestActivityPageValuesAction = "UPDATED"
 )
 
-// Defines values for RestPullRequestActivityUserType.
+// Defines values for RestPullRequestActivityPageValuesCancelledReason.
 const (
-	RestPullRequestActivityUserTypeNORMAL  RestPullRequestActivityUserType = "NORMAL"
-	RestPullRequestActivityUserTypeSERVICE RestPullRequestActivityUserType = "SERVICE"
+	EXPIRED                     RestPullRequestActivityPageValuesCancelledReason = "EXPIRED"
+	INSUFFICIENTUSERPERMISSIONS RestPullRequestActivityPageValuesCancelledReason = "INSUFFICIENT_USER_PERMISSIONS"
+	MERGECHECKTIMEOUT           RestPullRequestActivityPageValuesCancelledReason = "MERGE_CHECK_TIMEOUT"
+	MERGECONFLICTS              RestPullRequestActivityPageValuesCancelledReason = "MERGE_CONFLICTS"
+	MERGESTRATEGYFAILURE        RestPullRequestActivityPageValuesCancelledReason = "MERGE_STRATEGY_FAILURE"
+	RETARGETED                  RestPullRequestActivityPageValuesCancelledReason = "RETARGETED"
+	SETTINGDISABLED             RestPullRequestActivityPageValuesCancelledReason = "SETTING_DISABLED"
+	SOURCEBRANCHCOMMITSCHANGED  RestPullRequestActivityPageValuesCancelledReason = "SOURCE_BRANCH_COMMITS_CHANGED"
+	UNEXPECTEDERROR             RestPullRequestActivityPageValuesCancelledReason = "UNEXPECTED_ERROR"
+	USERCANCELLEDREQUEST        RestPullRequestActivityPageValuesCancelledReason = "USER_CANCELLED_REQUEST"
+	USERDELETED                 RestPullRequestActivityPageValuesCancelledReason = "USER_DELETED"
+)
+
+// Defines values for RestPullRequestActivityPageValuesCommentAnchorDiffType.
+const (
+	RestPullRequestActivityPageValuesCommentAnchorDiffTypeCOMMIT    RestPullRequestActivityPageValuesCommentAnchorDiffType = "COMMIT"
+	RestPullRequestActivityPageValuesCommentAnchorDiffTypeEFFECTIVE RestPullRequestActivityPageValuesCommentAnchorDiffType = "EFFECTIVE"
+	RestPullRequestActivityPageValuesCommentAnchorDiffTypeRANGE     RestPullRequestActivityPageValuesCommentAnchorDiffType = "RANGE"
+)
+
+// Defines values for RestPullRequestActivityPageValuesCommentAnchorFileType.
+const (
+	RestPullRequestActivityPageValuesCommentAnchorFileTypeFROM RestPullRequestActivityPageValuesCommentAnchorFileType = "FROM"
+	RestPullRequestActivityPageValuesCommentAnchorFileTypeTO   RestPullRequestActivityPageValuesCommentAnchorFileType = "TO"
+)
+
+// Defines values for RestPullRequestActivityPageValuesCommentAnchorLineType.
+const (
+	RestPullRequestActivityPageValuesCommentAnchorLineTypeADDED   RestPullRequestActivityPageValuesCommentAnchorLineType = "ADDED"
+	RestPullRequestActivityPageValuesCommentAnchorLineTypeCONTEXT RestPullRequestActivityPageValuesCommentAnchorLineType = "CONTEXT"
+	RestPullRequestActivityPageValuesCommentAnchorLineTypeREMOVED RestPullRequestActivityPageValuesCommentAnchorLineType = "REMOVED"
+)
+
+// Defines values for RestPullRequestActivityPageValuesCommentAnchorMultilineMarkerStartLineType.
+const (
+	RestPullRequestActivityPageValuesCommentAnchorMultilineMarkerStartLineTypeADDED   RestPullRequestActivityPageValuesCommentAnchorMultilineMarkerStartLineType = "ADDED"
+	RestPullRequestActivityPageValuesCommentAnchorMultilineMarkerStartLineTypeCONTEXT RestPullRequestActivityPageValuesCommentAnchorMultilineMarkerStartLineType = "CONTEXT"
+	RestPullRequestActivityPageValuesCommentAnchorMultilineMarkerStartLineTypeREMOVED RestPullRequestActivityPageValuesCommentAnchorMultilineMarkerStartLineType = "REMOVED"
+)
+
+// Defines values for RestPullRequestActivityPageValuesCommentAnchorPullRequestAuthorRole.
+const (
+	RestPullRequestActivityPageValuesCommentAnchorPullRequestAuthorRoleAUTHOR      RestPullRequestActivityPageValuesCommentAnchorPullRequestAuthorRole = "AUTHOR"
+	RestPullRequestActivityPageValuesCommentAnchorPullRequestAuthorRoleCREATOR     RestPullRequestActivityPageValuesCommentAnchorPullRequestAuthorRole = "CREATOR"
+	RestPullRequestActivityPageValuesCommentAnchorPullRequestAuthorRolePARTICIPANT RestPullRequestActivityPageValuesCommentAnchorPullRequestAuthorRole = "PARTICIPANT"
+	RestPullRequestActivityPageValuesCommentAnchorPullRequestAuthorRoleREVIEWER    RestPullRequestActivityPageValuesCommentAnchorPullRequestAuthorRole = "REVIEWER"
+)
+
+// Defines values for RestPullRequestActivityPageValuesCommentAnchorPullRequestAuthorStatus.
+const (
+	RestPullRequestActivityPageValuesCommentAnchorPullRequestAuthorStatusAPPROVED   RestPullRequestActivityPageValuesCommentAnchorPullRequestAuthorStatus = "APPROVED"
+	RestPullRequestActivityPageValuesCommentAnchorPullRequestAuthorStatusNEEDSWORK  RestPullRequestActivityPageValuesCommentAnchorPullRequestAuthorStatus = "NEEDS_WORK"
+	RestPullRequestActivityPageValuesCommentAnchorPullRequestAuthorStatusUNAPPROVED RestPullRequestActivityPageValuesCommentAnchorPullRequestAuthorStatus = "UNAPPROVED"
+)
+
+// Defines values for RestPullRequestActivityPageValuesCommentAnchorPullRequestAuthorUserType.
+const (
+	RestPullRequestActivityPageValuesCommentAnchorPullRequestAuthorUserTypeNORMAL  RestPullRequestActivityPageValuesCommentAnchorPullRequestAuthorUserType = "NORMAL"
+	RestPullRequestActivityPageValuesCommentAnchorPullRequestAuthorUserTypeSERVICE RestPullRequestActivityPageValuesCommentAnchorPullRequestAuthorUserType = "SERVICE"
+)
+
+// Defines values for RestPullRequestActivityPageValuesCommentAnchorPullRequestCreatorRole.
+const (
+	RestPullRequestActivityPageValuesCommentAnchorPullRequestCreatorRoleAUTHOR      RestPullRequestActivityPageValuesCommentAnchorPullRequestCreatorRole = "AUTHOR"
+	RestPullRequestActivityPageValuesCommentAnchorPullRequestCreatorRoleCREATOR     RestPullRequestActivityPageValuesCommentAnchorPullRequestCreatorRole = "CREATOR"
+	RestPullRequestActivityPageValuesCommentAnchorPullRequestCreatorRolePARTICIPANT RestPullRequestActivityPageValuesCommentAnchorPullRequestCreatorRole = "PARTICIPANT"
+	RestPullRequestActivityPageValuesCommentAnchorPullRequestCreatorRoleREVIEWER    RestPullRequestActivityPageValuesCommentAnchorPullRequestCreatorRole = "REVIEWER"
+)
+
+// Defines values for RestPullRequestActivityPageValuesCommentAnchorPullRequestCreatorStatus.
+const (
+	RestPullRequestActivityPageValuesCommentAnchorPullRequestCreatorStatusAPPROVED   RestPullRequestActivityPageValuesCommentAnchorPullRequestCreatorStatus = "APPROVED"
+	RestPullRequestActivityPageValuesCommentAnchorPullRequestCreatorStatusNEEDSWORK  RestPullRequestActivityPageValuesCommentAnchorPullRequestCreatorStatus = "NEEDS_WORK"
+	RestPullRequestActivityPageValuesCommentAnchorPullRequestCreatorStatusUNAPPROVED RestPullRequestActivityPageValuesCommentAnchorPullRequestCreatorStatus = "UNAPPROVED"
+)
+
+// Defines values for RestPullRequestActivityPageValuesCommentAnchorPullRequestCreatorUserType.
+const (
+	RestPullRequestActivityPageValuesCommentAnchorPullRequestCreatorUserTypeNORMAL  RestPullRequestActivityPageValuesCommentAnchorPullRequestCreatorUserType = "NORMAL"
+	RestPullRequestActivityPageValuesCommentAnchorPullRequestCreatorUserTypeSERVICE RestPullRequestActivityPageValuesCommentAnchorPullRequestCreatorUserType = "SERVICE"
+)
+
+// Defines values for RestPullRequestActivityPageValuesCommentAnchorPullRequestFromRefRepositoryProjectType.
+const (
+	RestPullRequestActivityPageValuesCommentAnchorPullRequestFromRefRepositoryProjectTypeNORMAL   RestPullRequestActivityPageValuesCommentAnchorPullRequestFromRefRepositoryProjectType = "NORMAL"
+	RestPullRequestActivityPageValuesCommentAnchorPullRequestFromRefRepositoryProjectTypePERSONAL RestPullRequestActivityPageValuesCommentAnchorPullRequestFromRefRepositoryProjectType = "PERSONAL"
+)
+
+// Defines values for RestPullRequestActivityPageValuesCommentAnchorPullRequestFromRefRepositoryState.
+const (
+	RestPullRequestActivityPageValuesCommentAnchorPullRequestFromRefRepositoryStateAVAILABLE            RestPullRequestActivityPageValuesCommentAnchorPullRequestFromRefRepositoryState = "AVAILABLE"
+	RestPullRequestActivityPageValuesCommentAnchorPullRequestFromRefRepositoryStateINITIALISATIONFAILED RestPullRequestActivityPageValuesCommentAnchorPullRequestFromRefRepositoryState = "INITIALISATION_FAILED"
+	RestPullRequestActivityPageValuesCommentAnchorPullRequestFromRefRepositoryStateINITIALISING         RestPullRequestActivityPageValuesCommentAnchorPullRequestFromRefRepositoryState = "INITIALISING"
+	RestPullRequestActivityPageValuesCommentAnchorPullRequestFromRefRepositoryStateOFFLINE              RestPullRequestActivityPageValuesCommentAnchorPullRequestFromRefRepositoryState = "OFFLINE"
+)
+
+// Defines values for RestPullRequestActivityPageValuesCommentAnchorPullRequestFromRefType.
+const (
+	RestPullRequestActivityPageValuesCommentAnchorPullRequestFromRefTypeBRANCH RestPullRequestActivityPageValuesCommentAnchorPullRequestFromRefType = "BRANCH"
+	RestPullRequestActivityPageValuesCommentAnchorPullRequestFromRefTypeTAG    RestPullRequestActivityPageValuesCommentAnchorPullRequestFromRefType = "TAG"
+)
+
+// Defines values for RestPullRequestActivityPageValuesCommentAnchorPullRequestState.
+const (
+	RestPullRequestActivityPageValuesCommentAnchorPullRequestStateDECLINED RestPullRequestActivityPageValuesCommentAnchorPullRequestState = "DECLINED"
+	RestPullRequestActivityPageValuesCommentAnchorPullRequestStateMERGED   RestPullRequestActivityPageValuesCommentAnchorPullRequestState = "MERGED"
+	RestPullRequestActivityPageValuesCommentAnchorPullRequestStateOPEN     RestPullRequestActivityPageValuesCommentAnchorPullRequestState = "OPEN"
+)
+
+// Defines values for RestPullRequestActivityPageValuesCommentAnchorPullRequestToRefRepositoryProjectType.
+const (
+	RestPullRequestActivityPageValuesCommentAnchorPullRequestToRefRepositoryProjectTypeNORMAL   RestPullRequestActivityPageValuesCommentAnchorPullRequestToRefRepositoryProjectType = "NORMAL"
+	RestPullRequestActivityPageValuesCommentAnchorPullRequestToRefRepositoryProjectTypePERSONAL RestPullRequestActivityPageValuesCommentAnchorPullRequestToRefRepositoryProjectType = "PERSONAL"
+)
+
+// Defines values for RestPullRequestActivityPageValuesCommentAnchorPullRequestToRefRepositoryState.
+const (
+	RestPullRequestActivityPageValuesCommentAnchorPullRequestToRefRepositoryStateAVAILABLE            RestPullRequestActivityPageValuesCommentAnchorPullRequestToRefRepositoryState = "AVAILABLE"
+	RestPullRequestActivityPageValuesCommentAnchorPullRequestToRefRepositoryStateINITIALISATIONFAILED RestPullRequestActivityPageValuesCommentAnchorPullRequestToRefRepositoryState = "INITIALISATION_FAILED"
+	RestPullRequestActivityPageValuesCommentAnchorPullRequestToRefRepositoryStateINITIALISING         RestPullRequestActivityPageValuesCommentAnchorPullRequestToRefRepositoryState = "INITIALISING"
+	RestPullRequestActivityPageValuesCommentAnchorPullRequestToRefRepositoryStateOFFLINE              RestPullRequestActivityPageValuesCommentAnchorPullRequestToRefRepositoryState = "OFFLINE"
+)
+
+// Defines values for RestPullRequestActivityPageValuesCommentAnchorPullRequestToRefType.
+const (
+	RestPullRequestActivityPageValuesCommentAnchorPullRequestToRefTypeBRANCH RestPullRequestActivityPageValuesCommentAnchorPullRequestToRefType = "BRANCH"
+	RestPullRequestActivityPageValuesCommentAnchorPullRequestToRefTypeTAG    RestPullRequestActivityPageValuesCommentAnchorPullRequestToRefType = "TAG"
+)
+
+// Defines values for RestPullRequestActivityPageValuesCommentAuthorType.
+const (
+	RestPullRequestActivityPageValuesCommentAuthorTypeNORMAL  RestPullRequestActivityPageValuesCommentAuthorType = "NORMAL"
+	RestPullRequestActivityPageValuesCommentAuthorTypeSERVICE RestPullRequestActivityPageValuesCommentAuthorType = "SERVICE"
+)
+
+// Defines values for RestPullRequestActivityPageValuesCommentPullRequestAuthorRole.
+const (
+	RestPullRequestActivityPageValuesCommentPullRequestAuthorRoleAUTHOR      RestPullRequestActivityPageValuesCommentPullRequestAuthorRole = "AUTHOR"
+	RestPullRequestActivityPageValuesCommentPullRequestAuthorRoleCREATOR     RestPullRequestActivityPageValuesCommentPullRequestAuthorRole = "CREATOR"
+	RestPullRequestActivityPageValuesCommentPullRequestAuthorRolePARTICIPANT RestPullRequestActivityPageValuesCommentPullRequestAuthorRole = "PARTICIPANT"
+	RestPullRequestActivityPageValuesCommentPullRequestAuthorRoleREVIEWER    RestPullRequestActivityPageValuesCommentPullRequestAuthorRole = "REVIEWER"
+)
+
+// Defines values for RestPullRequestActivityPageValuesCommentPullRequestAuthorStatus.
+const (
+	RestPullRequestActivityPageValuesCommentPullRequestAuthorStatusAPPROVED   RestPullRequestActivityPageValuesCommentPullRequestAuthorStatus = "APPROVED"
+	RestPullRequestActivityPageValuesCommentPullRequestAuthorStatusNEEDSWORK  RestPullRequestActivityPageValuesCommentPullRequestAuthorStatus = "NEEDS_WORK"
+	RestPullRequestActivityPageValuesCommentPullRequestAuthorStatusUNAPPROVED RestPullRequestActivityPageValuesCommentPullRequestAuthorStatus = "UNAPPROVED"
+)
+
+// Defines values for RestPullRequestActivityPageValuesCommentPullRequestAuthorUserType.
+const (
+	RestPullRequestActivityPageValuesCommentPullRequestAuthorUserTypeNORMAL  RestPullRequestActivityPageValuesCommentPullRequestAuthorUserType = "NORMAL"
+	RestPullRequestActivityPageValuesCommentPullRequestAuthorUserTypeSERVICE RestPullRequestActivityPageValuesCommentPullRequestAuthorUserType = "SERVICE"
+)
+
+// Defines values for RestPullRequestActivityPageValuesCommentPullRequestCreatorRole.
+const (
+	RestPullRequestActivityPageValuesCommentPullRequestCreatorRoleAUTHOR      RestPullRequestActivityPageValuesCommentPullRequestCreatorRole = "AUTHOR"
+	RestPullRequestActivityPageValuesCommentPullRequestCreatorRoleCREATOR     RestPullRequestActivityPageValuesCommentPullRequestCreatorRole = "CREATOR"
+	RestPullRequestActivityPageValuesCommentPullRequestCreatorRolePARTICIPANT RestPullRequestActivityPageValuesCommentPullRequestCreatorRole = "PARTICIPANT"
+	RestPullRequestActivityPageValuesCommentPullRequestCreatorRoleREVIEWER    RestPullRequestActivityPageValuesCommentPullRequestCreatorRole = "REVIEWER"
+)
+
+// Defines values for RestPullRequestActivityPageValuesCommentPullRequestCreatorStatus.
+const (
+	RestPullRequestActivityPageValuesCommentPullRequestCreatorStatusAPPROVED   RestPullRequestActivityPageValuesCommentPullRequestCreatorStatus = "APPROVED"
+	RestPullRequestActivityPageValuesCommentPullRequestCreatorStatusNEEDSWORK  RestPullRequestActivityPageValuesCommentPullRequestCreatorStatus = "NEEDS_WORK"
+	RestPullRequestActivityPageValuesCommentPullRequestCreatorStatusUNAPPROVED RestPullRequestActivityPageValuesCommentPullRequestCreatorStatus = "UNAPPROVED"
+)
+
+// Defines values for RestPullRequestActivityPageValuesCommentPullRequestCreatorUserType.
+const (
+	RestPullRequestActivityPageValuesCommentPullRequestCreatorUserTypeNORMAL  RestPullRequestActivityPageValuesCommentPullRequestCreatorUserType = "NORMAL"
+	RestPullRequestActivityPageValuesCommentPullRequestCreatorUserTypeSERVICE RestPullRequestActivityPageValuesCommentPullRequestCreatorUserType = "SERVICE"
+)
+
+// Defines values for RestPullRequestActivityPageValuesCommentPullRequestFromRefRepositoryProjectType.
+const (
+	RestPullRequestActivityPageValuesCommentPullRequestFromRefRepositoryProjectTypeNORMAL   RestPullRequestActivityPageValuesCommentPullRequestFromRefRepositoryProjectType = "NORMAL"
+	RestPullRequestActivityPageValuesCommentPullRequestFromRefRepositoryProjectTypePERSONAL RestPullRequestActivityPageValuesCommentPullRequestFromRefRepositoryProjectType = "PERSONAL"
+)
+
+// Defines values for RestPullRequestActivityPageValuesCommentPullRequestFromRefRepositoryState.
+const (
+	RestPullRequestActivityPageValuesCommentPullRequestFromRefRepositoryStateAVAILABLE            RestPullRequestActivityPageValuesCommentPullRequestFromRefRepositoryState = "AVAILABLE"
+	RestPullRequestActivityPageValuesCommentPullRequestFromRefRepositoryStateINITIALISATIONFAILED RestPullRequestActivityPageValuesCommentPullRequestFromRefRepositoryState = "INITIALISATION_FAILED"
+	RestPullRequestActivityPageValuesCommentPullRequestFromRefRepositoryStateINITIALISING         RestPullRequestActivityPageValuesCommentPullRequestFromRefRepositoryState = "INITIALISING"
+	RestPullRequestActivityPageValuesCommentPullRequestFromRefRepositoryStateOFFLINE              RestPullRequestActivityPageValuesCommentPullRequestFromRefRepositoryState = "OFFLINE"
+)
+
+// Defines values for RestPullRequestActivityPageValuesCommentPullRequestFromRefType.
+const (
+	RestPullRequestActivityPageValuesCommentPullRequestFromRefTypeBRANCH RestPullRequestActivityPageValuesCommentPullRequestFromRefType = "BRANCH"
+	RestPullRequestActivityPageValuesCommentPullRequestFromRefTypeTAG    RestPullRequestActivityPageValuesCommentPullRequestFromRefType = "TAG"
+)
+
+// Defines values for RestPullRequestActivityPageValuesCommentPullRequestState.
+const (
+	RestPullRequestActivityPageValuesCommentPullRequestStateDECLINED RestPullRequestActivityPageValuesCommentPullRequestState = "DECLINED"
+	RestPullRequestActivityPageValuesCommentPullRequestStateMERGED   RestPullRequestActivityPageValuesCommentPullRequestState = "MERGED"
+	RestPullRequestActivityPageValuesCommentPullRequestStateOPEN     RestPullRequestActivityPageValuesCommentPullRequestState = "OPEN"
+)
+
+// Defines values for RestPullRequestActivityPageValuesCommentPullRequestToRefRepositoryProjectType.
+const (
+	RestPullRequestActivityPageValuesCommentPullRequestToRefRepositoryProjectTypeNORMAL   RestPullRequestActivityPageValuesCommentPullRequestToRefRepositoryProjectType = "NORMAL"
+	RestPullRequestActivityPageValuesCommentPullRequestToRefRepositoryProjectTypePERSONAL RestPullRequestActivityPageValuesCommentPullRequestToRefRepositoryProjectType = "PERSONAL"
+)
+
+// Defines values for RestPullRequestActivityPageValuesCommentPullRequestToRefRepositoryState.
+const (
+	RestPullRequestActivityPageValuesCommentPullRequestToRefRepositoryStateAVAILABLE            RestPullRequestActivityPageValuesCommentPullRequestToRefRepositoryState = "AVAILABLE"
+	RestPullRequestActivityPageValuesCommentPullRequestToRefRepositoryStateINITIALISATIONFAILED RestPullRequestActivityPageValuesCommentPullRequestToRefRepositoryState = "INITIALISATION_FAILED"
+	RestPullRequestActivityPageValuesCommentPullRequestToRefRepositoryStateINITIALISING         RestPullRequestActivityPageValuesCommentPullRequestToRefRepositoryState = "INITIALISING"
+	RestPullRequestActivityPageValuesCommentPullRequestToRefRepositoryStateOFFLINE              RestPullRequestActivityPageValuesCommentPullRequestToRefRepositoryState = "OFFLINE"
+)
+
+// Defines values for RestPullRequestActivityPageValuesCommentPullRequestToRefType.
+const (
+	RestPullRequestActivityPageValuesCommentPullRequestToRefTypeBRANCH RestPullRequestActivityPageValuesCommentPullRequestToRefType = "BRANCH"
+	RestPullRequestActivityPageValuesCommentPullRequestToRefTypeTAG    RestPullRequestActivityPageValuesCommentPullRequestToRefType = "TAG"
+)
+
+// Defines values for RestPullRequestActivityPageValuesCommentResolverType.
+const (
+	RestPullRequestActivityPageValuesCommentResolverTypeNORMAL  RestPullRequestActivityPageValuesCommentResolverType = "NORMAL"
+	RestPullRequestActivityPageValuesCommentResolverTypeSERVICE RestPullRequestActivityPageValuesCommentResolverType = "SERVICE"
+)
+
+// Defines values for RestPullRequestActivityPageValuesCommentThreadResolverType.
+const (
+	RestPullRequestActivityPageValuesCommentThreadResolverTypeNORMAL  RestPullRequestActivityPageValuesCommentThreadResolverType = "NORMAL"
+	RestPullRequestActivityPageValuesCommentThreadResolverTypeSERVICE RestPullRequestActivityPageValuesCommentThreadResolverType = "SERVICE"
+)
+
+// Defines values for RestPullRequestActivityPageValuesCommentAction.
+const (
+	RestPullRequestActivityPageValuesCommentActionADDED   RestPullRequestActivityPageValuesCommentAction = "ADDED"
+	RestPullRequestActivityPageValuesCommentActionDELETED RestPullRequestActivityPageValuesCommentAction = "DELETED"
+	RestPullRequestActivityPageValuesCommentActionEDITED  RestPullRequestActivityPageValuesCommentAction = "EDITED"
+	RestPullRequestActivityPageValuesCommentActionREPLIED RestPullRequestActivityPageValuesCommentAction = "REPLIED"
+)
+
+// Defines values for RestPullRequestActivityPageValuesCommitAuthorType.
+const (
+	RestPullRequestActivityPageValuesCommitAuthorTypeNORMAL  RestPullRequestActivityPageValuesCommitAuthorType = "NORMAL"
+	RestPullRequestActivityPageValuesCommitAuthorTypeSERVICE RestPullRequestActivityPageValuesCommitAuthorType = "SERVICE"
+)
+
+// Defines values for RestPullRequestActivityPageValuesCommitCommitterType.
+const (
+	RestPullRequestActivityPageValuesCommitCommitterTypeNORMAL  RestPullRequestActivityPageValuesCommitCommitterType = "NORMAL"
+	RestPullRequestActivityPageValuesCommitCommitterTypeSERVICE RestPullRequestActivityPageValuesCommitCommitterType = "SERVICE"
+)
+
+// Defines values for RestPullRequestActivityPageValuesNewAuthorType.
+const (
+	RestPullRequestActivityPageValuesNewAuthorTypeNORMAL  RestPullRequestActivityPageValuesNewAuthorType = "NORMAL"
+	RestPullRequestActivityPageValuesNewAuthorTypeSERVICE RestPullRequestActivityPageValuesNewAuthorType = "SERVICE"
+)
+
+// Defines values for RestPullRequestActivityPageValuesPreviousAuthorType.
+const (
+	RestPullRequestActivityPageValuesPreviousAuthorTypeNORMAL  RestPullRequestActivityPageValuesPreviousAuthorType = "NORMAL"
+	RestPullRequestActivityPageValuesPreviousAuthorTypeSERVICE RestPullRequestActivityPageValuesPreviousAuthorType = "SERVICE"
+)
+
+// Defines values for RestPullRequestActivityPageValuesUserType.
+const (
+	RestPullRequestActivityPageValuesUserTypeNORMAL  RestPullRequestActivityPageValuesUserType = "NORMAL"
+	RestPullRequestActivityPageValuesUserTypeSERVICE RestPullRequestActivityPageValuesUserType = "SERVICE"
 )
 
 // Defines values for RestPullRequestAssignParticipantRoleRequestRole.
@@ -1444,20 +1561,6 @@ const (
 	RestPullRequestSuggestionRefChangeTypeUPDATE RestPullRequestSuggestionRefChangeType = "UPDATE"
 )
 
-// Defines values for RestPullRequestSuggestionRepositoryOriginProjectType.
-const (
-	RestPullRequestSuggestionRepositoryOriginProjectTypeNORMAL   RestPullRequestSuggestionRepositoryOriginProjectType = "NORMAL"
-	RestPullRequestSuggestionRepositoryOriginProjectTypePERSONAL RestPullRequestSuggestionRepositoryOriginProjectType = "PERSONAL"
-)
-
-// Defines values for RestPullRequestSuggestionRepositoryOriginState.
-const (
-	RestPullRequestSuggestionRepositoryOriginStateAVAILABLE            RestPullRequestSuggestionRepositoryOriginState = "AVAILABLE"
-	RestPullRequestSuggestionRepositoryOriginStateINITIALISATIONFAILED RestPullRequestSuggestionRepositoryOriginState = "INITIALISATION_FAILED"
-	RestPullRequestSuggestionRepositoryOriginStateINITIALISING         RestPullRequestSuggestionRepositoryOriginState = "INITIALISING"
-	RestPullRequestSuggestionRepositoryOriginStateOFFLINE              RestPullRequestSuggestionRepositoryOriginState = "OFFLINE"
-)
-
 // Defines values for RestPullRequestSuggestionRepositoryProjectType.
 const (
 	RestPullRequestSuggestionRepositoryProjectTypeNORMAL   RestPullRequestSuggestionRepositoryProjectType = "NORMAL"
@@ -1476,6 +1579,29 @@ const (
 const (
 	RestPullRequestSuggestionToRefTypeBRANCH RestPullRequestSuggestionToRefType = "BRANCH"
 	RestPullRequestSuggestionToRefTypeTAG    RestPullRequestSuggestionToRefType = "TAG"
+)
+
+// Defines values for RestRawAccessTokenPermissions.
+const (
+	RestRawAccessTokenPermissionsADMIN         RestRawAccessTokenPermissions = "ADMIN"
+	RestRawAccessTokenPermissionsLICENSEDUSER  RestRawAccessTokenPermissions = "LICENSED_USER"
+	RestRawAccessTokenPermissionsPROJECTADMIN  RestRawAccessTokenPermissions = "PROJECT_ADMIN"
+	RestRawAccessTokenPermissionsPROJECTCREATE RestRawAccessTokenPermissions = "PROJECT_CREATE"
+	RestRawAccessTokenPermissionsPROJECTREAD   RestRawAccessTokenPermissions = "PROJECT_READ"
+	RestRawAccessTokenPermissionsPROJECTVIEW   RestRawAccessTokenPermissions = "PROJECT_VIEW"
+	RestRawAccessTokenPermissionsPROJECTWRITE  RestRawAccessTokenPermissions = "PROJECT_WRITE"
+	RestRawAccessTokenPermissionsREPOADMIN     RestRawAccessTokenPermissions = "REPO_ADMIN"
+	RestRawAccessTokenPermissionsREPOCREATE    RestRawAccessTokenPermissions = "REPO_CREATE"
+	RestRawAccessTokenPermissionsREPOREAD      RestRawAccessTokenPermissions = "REPO_READ"
+	RestRawAccessTokenPermissionsREPOWRITE     RestRawAccessTokenPermissions = "REPO_WRITE"
+	RestRawAccessTokenPermissionsSYSADMIN      RestRawAccessTokenPermissions = "SYS_ADMIN"
+	RestRawAccessTokenPermissionsUSERADMIN     RestRawAccessTokenPermissions = "USER_ADMIN"
+)
+
+// Defines values for RestRawAccessTokenUserType.
+const (
+	RestRawAccessTokenUserTypeNORMAL  RestRawAccessTokenUserType = "NORMAL"
+	RestRawAccessTokenUserTypeSERVICE RestRawAccessTokenUserType = "SERVICE"
 )
 
 // Defines values for RestRefMatcherTypeId.
@@ -1510,70 +1636,17 @@ const (
 	REBASE  RestRefSyncRequestAction = "REBASE"
 )
 
-// Defines values for RestRefSyncStatusAheadRefsState.
-const (
-	RestRefSyncStatusAheadRefsStateAHEAD    RestRefSyncStatusAheadRefsState = "AHEAD"
-	RestRefSyncStatusAheadRefsStateDIVERGED RestRefSyncStatusAheadRefsState = "DIVERGED"
-	RestRefSyncStatusAheadRefsStateORPHANED RestRefSyncStatusAheadRefsState = "ORPHANED"
-)
-
-// Defines values for RestRefSyncStatusAheadRefsType.
-const (
-	RestRefSyncStatusAheadRefsTypeBRANCH RestRefSyncStatusAheadRefsType = "BRANCH"
-	RestRefSyncStatusAheadRefsTypeTAG    RestRefSyncStatusAheadRefsType = "TAG"
-)
-
-// Defines values for RestRefSyncStatusDivergedRefsState.
-const (
-	RestRefSyncStatusDivergedRefsStateAHEAD    RestRefSyncStatusDivergedRefsState = "AHEAD"
-	RestRefSyncStatusDivergedRefsStateDIVERGED RestRefSyncStatusDivergedRefsState = "DIVERGED"
-	RestRefSyncStatusDivergedRefsStateORPHANED RestRefSyncStatusDivergedRefsState = "ORPHANED"
-)
-
-// Defines values for RestRefSyncStatusDivergedRefsType.
-const (
-	RestRefSyncStatusDivergedRefsTypeBRANCH RestRefSyncStatusDivergedRefsType = "BRANCH"
-	RestRefSyncStatusDivergedRefsTypeTAG    RestRefSyncStatusDivergedRefsType = "TAG"
-)
-
-// Defines values for RestRefSyncStatusOrphanedRefsState.
-const (
-	RestRefSyncStatusOrphanedRefsStateAHEAD    RestRefSyncStatusOrphanedRefsState = "AHEAD"
-	RestRefSyncStatusOrphanedRefsStateDIVERGED RestRefSyncStatusOrphanedRefsState = "DIVERGED"
-	RestRefSyncStatusOrphanedRefsStateORPHANED RestRefSyncStatusOrphanedRefsState = "ORPHANED"
-)
-
-// Defines values for RestRefSyncStatusOrphanedRefsType.
-const (
-	RestRefSyncStatusOrphanedRefsTypeBRANCH RestRefSyncStatusOrphanedRefsType = "BRANCH"
-	RestRefSyncStatusOrphanedRefsTypeTAG    RestRefSyncStatusOrphanedRefsType = "TAG"
-)
-
 // Defines values for RestRejectedRefState.
 const (
-	RestRejectedRefStateAHEAD    RestRejectedRefState = "AHEAD"
-	RestRejectedRefStateDIVERGED RestRejectedRefState = "DIVERGED"
-	RestRejectedRefStateORPHANED RestRejectedRefState = "ORPHANED"
+	AHEAD    RestRejectedRefState = "AHEAD"
+	DIVERGED RestRejectedRefState = "DIVERGED"
+	ORPHANED RestRejectedRefState = "ORPHANED"
 )
 
 // Defines values for RestRejectedRefType.
 const (
 	RestRejectedRefTypeBRANCH RestRejectedRefType = "BRANCH"
 	RestRejectedRefTypeTAG    RestRejectedRefType = "TAG"
-)
-
-// Defines values for RestRepositoryOriginProjectType.
-const (
-	RestRepositoryOriginProjectTypeNORMAL   RestRepositoryOriginProjectType = "NORMAL"
-	RestRepositoryOriginProjectTypePERSONAL RestRepositoryOriginProjectType = "PERSONAL"
-)
-
-// Defines values for RestRepositoryOriginState.
-const (
-	RestRepositoryOriginStateAVAILABLE            RestRepositoryOriginState = "AVAILABLE"
-	RestRepositoryOriginStateINITIALISATIONFAILED RestRepositoryOriginState = "INITIALISATION_FAILED"
-	RestRepositoryOriginStateINITIALISING         RestRepositoryOriginState = "INITIALISING"
-	RestRepositoryOriginStateOFFLINE              RestRepositoryOriginState = "OFFLINE"
 )
 
 // Defines values for RestRepositoryProjectType.
@@ -1599,10 +1672,11 @@ const (
 
 // Defines values for RestRepositoryIndexingDetailsStatus.
 const (
-	RestRepositoryIndexingDetailsStatusBROKEN   RestRepositoryIndexingDetailsStatus = "BROKEN"
-	RestRepositoryIndexingDetailsStatusINDEXED  RestRepositoryIndexingDetailsStatus = "INDEXED"
-	RestRepositoryIndexingDetailsStatusINDEXING RestRepositoryIndexingDetailsStatus = "INDEXING"
-	RestRepositoryIndexingDetailsStatusUNKNOWN  RestRepositoryIndexingDetailsStatus = "UNKNOWN"
+	RestRepositoryIndexingDetailsStatusBROKEN     RestRepositoryIndexingDetailsStatus = "BROKEN"
+	RestRepositoryIndexingDetailsStatusINDEXED    RestRepositoryIndexingDetailsStatus = "INDEXED"
+	RestRepositoryIndexingDetailsStatusNOTINDEXED RestRepositoryIndexingDetailsStatus = "NOT_INDEXED"
+	RestRepositoryIndexingDetailsStatusQUEUED     RestRepositoryIndexingDetailsStatus = "QUEUED"
+	RestRepositoryIndexingDetailsStatusUNKNOWN    RestRepositoryIndexingDetailsStatus = "UNKNOWN"
 )
 
 // Defines values for RestRepositoryMirrorEventType.
@@ -1638,20 +1712,6 @@ const (
 	RestRepositoryRefChangeActivityRefChangeUpdatedTypeNOTFORCED  RestRepositoryRefChangeActivityRefChangeUpdatedType = "NOT_FORCED"
 	RestRepositoryRefChangeActivityRefChangeUpdatedTypeUNKNOWN    RestRepositoryRefChangeActivityRefChangeUpdatedType = "UNKNOWN"
 	RestRepositoryRefChangeActivityRefChangeUpdatedTypeUNRESOLVED RestRepositoryRefChangeActivityRefChangeUpdatedType = "UNRESOLVED"
-)
-
-// Defines values for RestRepositoryRefChangeActivityRepositoryOriginProjectType.
-const (
-	RestRepositoryRefChangeActivityRepositoryOriginProjectTypeNORMAL   RestRepositoryRefChangeActivityRepositoryOriginProjectType = "NORMAL"
-	RestRepositoryRefChangeActivityRepositoryOriginProjectTypePERSONAL RestRepositoryRefChangeActivityRepositoryOriginProjectType = "PERSONAL"
-)
-
-// Defines values for RestRepositoryRefChangeActivityRepositoryOriginState.
-const (
-	RestRepositoryRefChangeActivityRepositoryOriginStateAVAILABLE            RestRepositoryRefChangeActivityRepositoryOriginState = "AVAILABLE"
-	RestRepositoryRefChangeActivityRepositoryOriginStateINITIALISATIONFAILED RestRepositoryRefChangeActivityRepositoryOriginState = "INITIALISATION_FAILED"
-	RestRepositoryRefChangeActivityRepositoryOriginStateINITIALISING         RestRepositoryRefChangeActivityRepositoryOriginState = "INITIALISING"
-	RestRepositoryRefChangeActivityRepositoryOriginStateOFFLINE              RestRepositoryRefChangeActivityRepositoryOriginState = "OFFLINE"
 )
 
 // Defines values for RestRepositoryRefChangeActivityRepositoryProjectType.
@@ -1692,13 +1752,13 @@ const (
 	RestRequiredBuildConditionRefMatcherTypeIdPATTERN       RestRequiredBuildConditionRefMatcherTypeId = "PATTERN"
 )
 
-// Defines values for RestRequiredBuildConditionSetRequestRefMatcherTypeId.
+// Defines values for RestRequiredBuildConditionSetRequestExemptRefMatcherTypeId.
 const (
-	RestRequiredBuildConditionSetRequestRefMatcherTypeIdANYREF        RestRequiredBuildConditionSetRequestRefMatcherTypeId = "ANY_REF"
-	RestRequiredBuildConditionSetRequestRefMatcherTypeIdBRANCH        RestRequiredBuildConditionSetRequestRefMatcherTypeId = "BRANCH"
-	RestRequiredBuildConditionSetRequestRefMatcherTypeIdMODELBRANCH   RestRequiredBuildConditionSetRequestRefMatcherTypeId = "MODEL_BRANCH"
-	RestRequiredBuildConditionSetRequestRefMatcherTypeIdMODELCATEGORY RestRequiredBuildConditionSetRequestRefMatcherTypeId = "MODEL_CATEGORY"
-	RestRequiredBuildConditionSetRequestRefMatcherTypeIdPATTERN       RestRequiredBuildConditionSetRequestRefMatcherTypeId = "PATTERN"
+	RestRequiredBuildConditionSetRequestExemptRefMatcherTypeIdANYREF        RestRequiredBuildConditionSetRequestExemptRefMatcherTypeId = "ANY_REF"
+	RestRequiredBuildConditionSetRequestExemptRefMatcherTypeIdBRANCH        RestRequiredBuildConditionSetRequestExemptRefMatcherTypeId = "BRANCH"
+	RestRequiredBuildConditionSetRequestExemptRefMatcherTypeIdMODELBRANCH   RestRequiredBuildConditionSetRequestExemptRefMatcherTypeId = "MODEL_BRANCH"
+	RestRequiredBuildConditionSetRequestExemptRefMatcherTypeIdMODELCATEGORY RestRequiredBuildConditionSetRequestExemptRefMatcherTypeId = "MODEL_CATEGORY"
+	RestRequiredBuildConditionSetRequestExemptRefMatcherTypeIdPATTERN       RestRequiredBuildConditionSetRequestExemptRefMatcherTypeId = "PATTERN"
 )
 
 // Defines values for RestRestrictionRequestMatcherTypeId.
@@ -1722,6 +1782,27 @@ const (
 	RestReviewerGroupScopeTypeGLOBAL     RestReviewerGroupScopeType = "GLOBAL"
 	RestReviewerGroupScopeTypePROJECT    RestReviewerGroupScopeType = "PROJECT"
 	RestReviewerGroupScopeTypeREPOSITORY RestReviewerGroupScopeType = "REPOSITORY"
+)
+
+// Defines values for RestSecretScanningExemptRepositoryExemptRepositoryScopeType.
+const (
+	RestSecretScanningExemptRepositoryExemptRepositoryScopeTypeGLOBAL     RestSecretScanningExemptRepositoryExemptRepositoryScopeType = "GLOBAL"
+	RestSecretScanningExemptRepositoryExemptRepositoryScopeTypePROJECT    RestSecretScanningExemptRepositoryExemptRepositoryScopeType = "PROJECT"
+	RestSecretScanningExemptRepositoryExemptRepositoryScopeTypeREPOSITORY RestSecretScanningExemptRepositoryExemptRepositoryScopeType = "REPOSITORY"
+)
+
+// Defines values for RestSecretScanningExemptRepositoryProjectType.
+const (
+	RestSecretScanningExemptRepositoryProjectTypeNORMAL   RestSecretScanningExemptRepositoryProjectType = "NORMAL"
+	RestSecretScanningExemptRepositoryProjectTypePERSONAL RestSecretScanningExemptRepositoryProjectType = "PERSONAL"
+)
+
+// Defines values for RestSecretScanningExemptRepositoryState.
+const (
+	RestSecretScanningExemptRepositoryStateAVAILABLE            RestSecretScanningExemptRepositoryState = "AVAILABLE"
+	RestSecretScanningExemptRepositoryStateINITIALISATIONFAILED RestSecretScanningExemptRepositoryState = "INITIALISATION_FAILED"
+	RestSecretScanningExemptRepositoryStateINITIALISING         RestSecretScanningExemptRepositoryState = "INITIALISING"
+	RestSecretScanningExemptRepositoryStateOFFLINE              RestSecretScanningExemptRepositoryState = "OFFLINE"
 )
 
 // Defines values for RestSecretScanningRuleScopeType.
@@ -1752,20 +1833,6 @@ const (
 const (
 	RestSshAccessKeyProjectTypeNORMAL   RestSshAccessKeyProjectType = "NORMAL"
 	RestSshAccessKeyProjectTypePERSONAL RestSshAccessKeyProjectType = "PERSONAL"
-)
-
-// Defines values for RestSshAccessKeyRepositoryOriginProjectType.
-const (
-	RestSshAccessKeyRepositoryOriginProjectTypeNORMAL   RestSshAccessKeyRepositoryOriginProjectType = "NORMAL"
-	RestSshAccessKeyRepositoryOriginProjectTypePERSONAL RestSshAccessKeyRepositoryOriginProjectType = "PERSONAL"
-)
-
-// Defines values for RestSshAccessKeyRepositoryOriginState.
-const (
-	RestSshAccessKeyRepositoryOriginStateAVAILABLE            RestSshAccessKeyRepositoryOriginState = "AVAILABLE"
-	RestSshAccessKeyRepositoryOriginStateINITIALISATIONFAILED RestSshAccessKeyRepositoryOriginState = "INITIALISATION_FAILED"
-	RestSshAccessKeyRepositoryOriginStateINITIALISING         RestSshAccessKeyRepositoryOriginState = "INITIALISING"
-	RestSshAccessKeyRepositoryOriginStateOFFLINE              RestSshAccessKeyRepositoryOriginState = "OFFLINE"
 )
 
 // Defines values for RestSshAccessKeyRepositoryProjectType.
@@ -1837,9 +1904,9 @@ const (
 
 // Defines values for RestUserReactionCommentAnchorMultilineMarkerStartLineType.
 const (
-	RestUserReactionCommentAnchorMultilineMarkerStartLineTypeADDED   RestUserReactionCommentAnchorMultilineMarkerStartLineType = "ADDED"
-	RestUserReactionCommentAnchorMultilineMarkerStartLineTypeCONTEXT RestUserReactionCommentAnchorMultilineMarkerStartLineType = "CONTEXT"
-	RestUserReactionCommentAnchorMultilineMarkerStartLineTypeREMOVED RestUserReactionCommentAnchorMultilineMarkerStartLineType = "REMOVED"
+	ADDED   RestUserReactionCommentAnchorMultilineMarkerStartLineType = "ADDED"
+	CONTEXT RestUserReactionCommentAnchorMultilineMarkerStartLineType = "CONTEXT"
+	REMOVED RestUserReactionCommentAnchorMultilineMarkerStartLineType = "REMOVED"
 )
 
 // Defines values for RestUserReactionCommentAnchorPullRequestAuthorRole.
@@ -1884,20 +1951,6 @@ const (
 	RestUserReactionCommentAnchorPullRequestCreatorUserTypeSERVICE RestUserReactionCommentAnchorPullRequestCreatorUserType = "SERVICE"
 )
 
-// Defines values for RestUserReactionCommentAnchorPullRequestFromRefRepositoryOriginProjectType.
-const (
-	RestUserReactionCommentAnchorPullRequestFromRefRepositoryOriginProjectTypeNORMAL   RestUserReactionCommentAnchorPullRequestFromRefRepositoryOriginProjectType = "NORMAL"
-	RestUserReactionCommentAnchorPullRequestFromRefRepositoryOriginProjectTypePERSONAL RestUserReactionCommentAnchorPullRequestFromRefRepositoryOriginProjectType = "PERSONAL"
-)
-
-// Defines values for RestUserReactionCommentAnchorPullRequestFromRefRepositoryOriginState.
-const (
-	RestUserReactionCommentAnchorPullRequestFromRefRepositoryOriginStateAVAILABLE            RestUserReactionCommentAnchorPullRequestFromRefRepositoryOriginState = "AVAILABLE"
-	RestUserReactionCommentAnchorPullRequestFromRefRepositoryOriginStateINITIALISATIONFAILED RestUserReactionCommentAnchorPullRequestFromRefRepositoryOriginState = "INITIALISATION_FAILED"
-	RestUserReactionCommentAnchorPullRequestFromRefRepositoryOriginStateINITIALISING         RestUserReactionCommentAnchorPullRequestFromRefRepositoryOriginState = "INITIALISING"
-	RestUserReactionCommentAnchorPullRequestFromRefRepositoryOriginStateOFFLINE              RestUserReactionCommentAnchorPullRequestFromRefRepositoryOriginState = "OFFLINE"
-)
-
 // Defines values for RestUserReactionCommentAnchorPullRequestFromRefRepositoryProjectType.
 const (
 	RestUserReactionCommentAnchorPullRequestFromRefRepositoryProjectTypeNORMAL   RestUserReactionCommentAnchorPullRequestFromRefRepositoryProjectType = "NORMAL"
@@ -1923,20 +1976,6 @@ const (
 	RestUserReactionCommentAnchorPullRequestStateDECLINED RestUserReactionCommentAnchorPullRequestState = "DECLINED"
 	RestUserReactionCommentAnchorPullRequestStateMERGED   RestUserReactionCommentAnchorPullRequestState = "MERGED"
 	RestUserReactionCommentAnchorPullRequestStateOPEN     RestUserReactionCommentAnchorPullRequestState = "OPEN"
-)
-
-// Defines values for RestUserReactionCommentAnchorPullRequestToRefRepositoryOriginProjectType.
-const (
-	RestUserReactionCommentAnchorPullRequestToRefRepositoryOriginProjectTypeNORMAL   RestUserReactionCommentAnchorPullRequestToRefRepositoryOriginProjectType = "NORMAL"
-	RestUserReactionCommentAnchorPullRequestToRefRepositoryOriginProjectTypePERSONAL RestUserReactionCommentAnchorPullRequestToRefRepositoryOriginProjectType = "PERSONAL"
-)
-
-// Defines values for RestUserReactionCommentAnchorPullRequestToRefRepositoryOriginState.
-const (
-	RestUserReactionCommentAnchorPullRequestToRefRepositoryOriginStateAVAILABLE            RestUserReactionCommentAnchorPullRequestToRefRepositoryOriginState = "AVAILABLE"
-	RestUserReactionCommentAnchorPullRequestToRefRepositoryOriginStateINITIALISATIONFAILED RestUserReactionCommentAnchorPullRequestToRefRepositoryOriginState = "INITIALISATION_FAILED"
-	RestUserReactionCommentAnchorPullRequestToRefRepositoryOriginStateINITIALISING         RestUserReactionCommentAnchorPullRequestToRefRepositoryOriginState = "INITIALISING"
-	RestUserReactionCommentAnchorPullRequestToRefRepositoryOriginStateOFFLINE              RestUserReactionCommentAnchorPullRequestToRefRepositoryOriginState = "OFFLINE"
 )
 
 // Defines values for RestUserReactionCommentAnchorPullRequestToRefRepositoryProjectType.
@@ -1965,166 +2004,93 @@ const (
 	RestUserReactionCommentAuthorTypeSERVICE RestUserReactionCommentAuthorType = "SERVICE"
 )
 
-// Defines values for RestUserReactionCommentParentAnchorDiffType.
+// Defines values for RestUserReactionCommentPullRequestAuthorRole.
 const (
-	COMMIT    RestUserReactionCommentParentAnchorDiffType = "COMMIT"
-	EFFECTIVE RestUserReactionCommentParentAnchorDiffType = "EFFECTIVE"
-	RANGE     RestUserReactionCommentParentAnchorDiffType = "RANGE"
+	RestUserReactionCommentPullRequestAuthorRoleAUTHOR      RestUserReactionCommentPullRequestAuthorRole = "AUTHOR"
+	RestUserReactionCommentPullRequestAuthorRoleCREATOR     RestUserReactionCommentPullRequestAuthorRole = "CREATOR"
+	RestUserReactionCommentPullRequestAuthorRolePARTICIPANT RestUserReactionCommentPullRequestAuthorRole = "PARTICIPANT"
+	RestUserReactionCommentPullRequestAuthorRoleREVIEWER    RestUserReactionCommentPullRequestAuthorRole = "REVIEWER"
 )
 
-// Defines values for RestUserReactionCommentParentAnchorFileType.
+// Defines values for RestUserReactionCommentPullRequestAuthorStatus.
 const (
-	FROM RestUserReactionCommentParentAnchorFileType = "FROM"
-	TO   RestUserReactionCommentParentAnchorFileType = "TO"
+	RestUserReactionCommentPullRequestAuthorStatusAPPROVED   RestUserReactionCommentPullRequestAuthorStatus = "APPROVED"
+	RestUserReactionCommentPullRequestAuthorStatusNEEDSWORK  RestUserReactionCommentPullRequestAuthorStatus = "NEEDS_WORK"
+	RestUserReactionCommentPullRequestAuthorStatusUNAPPROVED RestUserReactionCommentPullRequestAuthorStatus = "UNAPPROVED"
 )
 
-// Defines values for RestUserReactionCommentParentAnchorLineType.
+// Defines values for RestUserReactionCommentPullRequestAuthorUserType.
 const (
-	RestUserReactionCommentParentAnchorLineTypeADDED   RestUserReactionCommentParentAnchorLineType = "ADDED"
-	RestUserReactionCommentParentAnchorLineTypeCONTEXT RestUserReactionCommentParentAnchorLineType = "CONTEXT"
-	RestUserReactionCommentParentAnchorLineTypeREMOVED RestUserReactionCommentParentAnchorLineType = "REMOVED"
+	RestUserReactionCommentPullRequestAuthorUserTypeNORMAL  RestUserReactionCommentPullRequestAuthorUserType = "NORMAL"
+	RestUserReactionCommentPullRequestAuthorUserTypeSERVICE RestUserReactionCommentPullRequestAuthorUserType = "SERVICE"
 )
 
-// Defines values for RestUserReactionCommentParentAnchorMultilineMarkerStartLineType.
+// Defines values for RestUserReactionCommentPullRequestCreatorRole.
 const (
-	RestUserReactionCommentParentAnchorMultilineMarkerStartLineTypeADDED   RestUserReactionCommentParentAnchorMultilineMarkerStartLineType = "ADDED"
-	RestUserReactionCommentParentAnchorMultilineMarkerStartLineTypeCONTEXT RestUserReactionCommentParentAnchorMultilineMarkerStartLineType = "CONTEXT"
-	RestUserReactionCommentParentAnchorMultilineMarkerStartLineTypeREMOVED RestUserReactionCommentParentAnchorMultilineMarkerStartLineType = "REMOVED"
+	RestUserReactionCommentPullRequestCreatorRoleAUTHOR      RestUserReactionCommentPullRequestCreatorRole = "AUTHOR"
+	RestUserReactionCommentPullRequestCreatorRoleCREATOR     RestUserReactionCommentPullRequestCreatorRole = "CREATOR"
+	RestUserReactionCommentPullRequestCreatorRolePARTICIPANT RestUserReactionCommentPullRequestCreatorRole = "PARTICIPANT"
+	RestUserReactionCommentPullRequestCreatorRoleREVIEWER    RestUserReactionCommentPullRequestCreatorRole = "REVIEWER"
 )
 
-// Defines values for RestUserReactionCommentParentAnchorPullRequestAuthorRole.
+// Defines values for RestUserReactionCommentPullRequestCreatorStatus.
 const (
-	RestUserReactionCommentParentAnchorPullRequestAuthorRoleAUTHOR      RestUserReactionCommentParentAnchorPullRequestAuthorRole = "AUTHOR"
-	RestUserReactionCommentParentAnchorPullRequestAuthorRoleCREATOR     RestUserReactionCommentParentAnchorPullRequestAuthorRole = "CREATOR"
-	RestUserReactionCommentParentAnchorPullRequestAuthorRolePARTICIPANT RestUserReactionCommentParentAnchorPullRequestAuthorRole = "PARTICIPANT"
-	RestUserReactionCommentParentAnchorPullRequestAuthorRoleREVIEWER    RestUserReactionCommentParentAnchorPullRequestAuthorRole = "REVIEWER"
+	RestUserReactionCommentPullRequestCreatorStatusAPPROVED   RestUserReactionCommentPullRequestCreatorStatus = "APPROVED"
+	RestUserReactionCommentPullRequestCreatorStatusNEEDSWORK  RestUserReactionCommentPullRequestCreatorStatus = "NEEDS_WORK"
+	RestUserReactionCommentPullRequestCreatorStatusUNAPPROVED RestUserReactionCommentPullRequestCreatorStatus = "UNAPPROVED"
 )
 
-// Defines values for RestUserReactionCommentParentAnchorPullRequestAuthorStatus.
+// Defines values for RestUserReactionCommentPullRequestCreatorUserType.
 const (
-	RestUserReactionCommentParentAnchorPullRequestAuthorStatusAPPROVED   RestUserReactionCommentParentAnchorPullRequestAuthorStatus = "APPROVED"
-	RestUserReactionCommentParentAnchorPullRequestAuthorStatusNEEDSWORK  RestUserReactionCommentParentAnchorPullRequestAuthorStatus = "NEEDS_WORK"
-	RestUserReactionCommentParentAnchorPullRequestAuthorStatusUNAPPROVED RestUserReactionCommentParentAnchorPullRequestAuthorStatus = "UNAPPROVED"
+	RestUserReactionCommentPullRequestCreatorUserTypeNORMAL  RestUserReactionCommentPullRequestCreatorUserType = "NORMAL"
+	RestUserReactionCommentPullRequestCreatorUserTypeSERVICE RestUserReactionCommentPullRequestCreatorUserType = "SERVICE"
 )
 
-// Defines values for RestUserReactionCommentParentAnchorPullRequestAuthorUserType.
+// Defines values for RestUserReactionCommentPullRequestFromRefRepositoryProjectType.
 const (
-	RestUserReactionCommentParentAnchorPullRequestAuthorUserTypeNORMAL  RestUserReactionCommentParentAnchorPullRequestAuthorUserType = "NORMAL"
-	RestUserReactionCommentParentAnchorPullRequestAuthorUserTypeSERVICE RestUserReactionCommentParentAnchorPullRequestAuthorUserType = "SERVICE"
+	RestUserReactionCommentPullRequestFromRefRepositoryProjectTypeNORMAL   RestUserReactionCommentPullRequestFromRefRepositoryProjectType = "NORMAL"
+	RestUserReactionCommentPullRequestFromRefRepositoryProjectTypePERSONAL RestUserReactionCommentPullRequestFromRefRepositoryProjectType = "PERSONAL"
 )
 
-// Defines values for RestUserReactionCommentParentAnchorPullRequestCreatorRole.
+// Defines values for RestUserReactionCommentPullRequestFromRefRepositoryState.
 const (
-	RestUserReactionCommentParentAnchorPullRequestCreatorRoleAUTHOR      RestUserReactionCommentParentAnchorPullRequestCreatorRole = "AUTHOR"
-	RestUserReactionCommentParentAnchorPullRequestCreatorRoleCREATOR     RestUserReactionCommentParentAnchorPullRequestCreatorRole = "CREATOR"
-	RestUserReactionCommentParentAnchorPullRequestCreatorRolePARTICIPANT RestUserReactionCommentParentAnchorPullRequestCreatorRole = "PARTICIPANT"
-	RestUserReactionCommentParentAnchorPullRequestCreatorRoleREVIEWER    RestUserReactionCommentParentAnchorPullRequestCreatorRole = "REVIEWER"
+	RestUserReactionCommentPullRequestFromRefRepositoryStateAVAILABLE            RestUserReactionCommentPullRequestFromRefRepositoryState = "AVAILABLE"
+	RestUserReactionCommentPullRequestFromRefRepositoryStateINITIALISATIONFAILED RestUserReactionCommentPullRequestFromRefRepositoryState = "INITIALISATION_FAILED"
+	RestUserReactionCommentPullRequestFromRefRepositoryStateINITIALISING         RestUserReactionCommentPullRequestFromRefRepositoryState = "INITIALISING"
+	RestUserReactionCommentPullRequestFromRefRepositoryStateOFFLINE              RestUserReactionCommentPullRequestFromRefRepositoryState = "OFFLINE"
 )
 
-// Defines values for RestUserReactionCommentParentAnchorPullRequestCreatorStatus.
+// Defines values for RestUserReactionCommentPullRequestFromRefType.
 const (
-	RestUserReactionCommentParentAnchorPullRequestCreatorStatusAPPROVED   RestUserReactionCommentParentAnchorPullRequestCreatorStatus = "APPROVED"
-	RestUserReactionCommentParentAnchorPullRequestCreatorStatusNEEDSWORK  RestUserReactionCommentParentAnchorPullRequestCreatorStatus = "NEEDS_WORK"
-	RestUserReactionCommentParentAnchorPullRequestCreatorStatusUNAPPROVED RestUserReactionCommentParentAnchorPullRequestCreatorStatus = "UNAPPROVED"
+	RestUserReactionCommentPullRequestFromRefTypeBRANCH RestUserReactionCommentPullRequestFromRefType = "BRANCH"
+	RestUserReactionCommentPullRequestFromRefTypeTAG    RestUserReactionCommentPullRequestFromRefType = "TAG"
 )
 
-// Defines values for RestUserReactionCommentParentAnchorPullRequestCreatorUserType.
+// Defines values for RestUserReactionCommentPullRequestState.
 const (
-	RestUserReactionCommentParentAnchorPullRequestCreatorUserTypeNORMAL  RestUserReactionCommentParentAnchorPullRequestCreatorUserType = "NORMAL"
-	RestUserReactionCommentParentAnchorPullRequestCreatorUserTypeSERVICE RestUserReactionCommentParentAnchorPullRequestCreatorUserType = "SERVICE"
+	RestUserReactionCommentPullRequestStateDECLINED RestUserReactionCommentPullRequestState = "DECLINED"
+	RestUserReactionCommentPullRequestStateMERGED   RestUserReactionCommentPullRequestState = "MERGED"
+	RestUserReactionCommentPullRequestStateOPEN     RestUserReactionCommentPullRequestState = "OPEN"
 )
 
-// Defines values for RestUserReactionCommentParentAnchorPullRequestFromRefRepositoryOriginProjectType.
+// Defines values for RestUserReactionCommentPullRequestToRefRepositoryProjectType.
 const (
-	RestUserReactionCommentParentAnchorPullRequestFromRefRepositoryOriginProjectTypeNORMAL   RestUserReactionCommentParentAnchorPullRequestFromRefRepositoryOriginProjectType = "NORMAL"
-	RestUserReactionCommentParentAnchorPullRequestFromRefRepositoryOriginProjectTypePERSONAL RestUserReactionCommentParentAnchorPullRequestFromRefRepositoryOriginProjectType = "PERSONAL"
+	RestUserReactionCommentPullRequestToRefRepositoryProjectTypeNORMAL   RestUserReactionCommentPullRequestToRefRepositoryProjectType = "NORMAL"
+	RestUserReactionCommentPullRequestToRefRepositoryProjectTypePERSONAL RestUserReactionCommentPullRequestToRefRepositoryProjectType = "PERSONAL"
 )
 
-// Defines values for RestUserReactionCommentParentAnchorPullRequestFromRefRepositoryOriginState.
+// Defines values for RestUserReactionCommentPullRequestToRefRepositoryState.
 const (
-	RestUserReactionCommentParentAnchorPullRequestFromRefRepositoryOriginStateAVAILABLE            RestUserReactionCommentParentAnchorPullRequestFromRefRepositoryOriginState = "AVAILABLE"
-	RestUserReactionCommentParentAnchorPullRequestFromRefRepositoryOriginStateINITIALISATIONFAILED RestUserReactionCommentParentAnchorPullRequestFromRefRepositoryOriginState = "INITIALISATION_FAILED"
-	RestUserReactionCommentParentAnchorPullRequestFromRefRepositoryOriginStateINITIALISING         RestUserReactionCommentParentAnchorPullRequestFromRefRepositoryOriginState = "INITIALISING"
-	RestUserReactionCommentParentAnchorPullRequestFromRefRepositoryOriginStateOFFLINE              RestUserReactionCommentParentAnchorPullRequestFromRefRepositoryOriginState = "OFFLINE"
+	RestUserReactionCommentPullRequestToRefRepositoryStateAVAILABLE            RestUserReactionCommentPullRequestToRefRepositoryState = "AVAILABLE"
+	RestUserReactionCommentPullRequestToRefRepositoryStateINITIALISATIONFAILED RestUserReactionCommentPullRequestToRefRepositoryState = "INITIALISATION_FAILED"
+	RestUserReactionCommentPullRequestToRefRepositoryStateINITIALISING         RestUserReactionCommentPullRequestToRefRepositoryState = "INITIALISING"
+	RestUserReactionCommentPullRequestToRefRepositoryStateOFFLINE              RestUserReactionCommentPullRequestToRefRepositoryState = "OFFLINE"
 )
 
-// Defines values for RestUserReactionCommentParentAnchorPullRequestFromRefRepositoryProjectType.
+// Defines values for RestUserReactionCommentPullRequestToRefType.
 const (
-	RestUserReactionCommentParentAnchorPullRequestFromRefRepositoryProjectTypeNORMAL   RestUserReactionCommentParentAnchorPullRequestFromRefRepositoryProjectType = "NORMAL"
-	RestUserReactionCommentParentAnchorPullRequestFromRefRepositoryProjectTypePERSONAL RestUserReactionCommentParentAnchorPullRequestFromRefRepositoryProjectType = "PERSONAL"
-)
-
-// Defines values for RestUserReactionCommentParentAnchorPullRequestFromRefRepositoryState.
-const (
-	RestUserReactionCommentParentAnchorPullRequestFromRefRepositoryStateAVAILABLE            RestUserReactionCommentParentAnchorPullRequestFromRefRepositoryState = "AVAILABLE"
-	RestUserReactionCommentParentAnchorPullRequestFromRefRepositoryStateINITIALISATIONFAILED RestUserReactionCommentParentAnchorPullRequestFromRefRepositoryState = "INITIALISATION_FAILED"
-	RestUserReactionCommentParentAnchorPullRequestFromRefRepositoryStateINITIALISING         RestUserReactionCommentParentAnchorPullRequestFromRefRepositoryState = "INITIALISING"
-	RestUserReactionCommentParentAnchorPullRequestFromRefRepositoryStateOFFLINE              RestUserReactionCommentParentAnchorPullRequestFromRefRepositoryState = "OFFLINE"
-)
-
-// Defines values for RestUserReactionCommentParentAnchorPullRequestFromRefType.
-const (
-	RestUserReactionCommentParentAnchorPullRequestFromRefTypeBRANCH RestUserReactionCommentParentAnchorPullRequestFromRefType = "BRANCH"
-	RestUserReactionCommentParentAnchorPullRequestFromRefTypeTAG    RestUserReactionCommentParentAnchorPullRequestFromRefType = "TAG"
-)
-
-// Defines values for RestUserReactionCommentParentAnchorPullRequestState.
-const (
-	RestUserReactionCommentParentAnchorPullRequestStateDECLINED RestUserReactionCommentParentAnchorPullRequestState = "DECLINED"
-	RestUserReactionCommentParentAnchorPullRequestStateMERGED   RestUserReactionCommentParentAnchorPullRequestState = "MERGED"
-	RestUserReactionCommentParentAnchorPullRequestStateOPEN     RestUserReactionCommentParentAnchorPullRequestState = "OPEN"
-)
-
-// Defines values for RestUserReactionCommentParentAnchorPullRequestToRefRepositoryOriginProjectType.
-const (
-	RestUserReactionCommentParentAnchorPullRequestToRefRepositoryOriginProjectTypeNORMAL   RestUserReactionCommentParentAnchorPullRequestToRefRepositoryOriginProjectType = "NORMAL"
-	RestUserReactionCommentParentAnchorPullRequestToRefRepositoryOriginProjectTypePERSONAL RestUserReactionCommentParentAnchorPullRequestToRefRepositoryOriginProjectType = "PERSONAL"
-)
-
-// Defines values for RestUserReactionCommentParentAnchorPullRequestToRefRepositoryOriginState.
-const (
-	RestUserReactionCommentParentAnchorPullRequestToRefRepositoryOriginStateAVAILABLE            RestUserReactionCommentParentAnchorPullRequestToRefRepositoryOriginState = "AVAILABLE"
-	RestUserReactionCommentParentAnchorPullRequestToRefRepositoryOriginStateINITIALISATIONFAILED RestUserReactionCommentParentAnchorPullRequestToRefRepositoryOriginState = "INITIALISATION_FAILED"
-	RestUserReactionCommentParentAnchorPullRequestToRefRepositoryOriginStateINITIALISING         RestUserReactionCommentParentAnchorPullRequestToRefRepositoryOriginState = "INITIALISING"
-	RestUserReactionCommentParentAnchorPullRequestToRefRepositoryOriginStateOFFLINE              RestUserReactionCommentParentAnchorPullRequestToRefRepositoryOriginState = "OFFLINE"
-)
-
-// Defines values for RestUserReactionCommentParentAnchorPullRequestToRefRepositoryProjectType.
-const (
-	RestUserReactionCommentParentAnchorPullRequestToRefRepositoryProjectTypeNORMAL   RestUserReactionCommentParentAnchorPullRequestToRefRepositoryProjectType = "NORMAL"
-	RestUserReactionCommentParentAnchorPullRequestToRefRepositoryProjectTypePERSONAL RestUserReactionCommentParentAnchorPullRequestToRefRepositoryProjectType = "PERSONAL"
-)
-
-// Defines values for RestUserReactionCommentParentAnchorPullRequestToRefRepositoryState.
-const (
-	RestUserReactionCommentParentAnchorPullRequestToRefRepositoryStateAVAILABLE            RestUserReactionCommentParentAnchorPullRequestToRefRepositoryState = "AVAILABLE"
-	RestUserReactionCommentParentAnchorPullRequestToRefRepositoryStateINITIALISATIONFAILED RestUserReactionCommentParentAnchorPullRequestToRefRepositoryState = "INITIALISATION_FAILED"
-	RestUserReactionCommentParentAnchorPullRequestToRefRepositoryStateINITIALISING         RestUserReactionCommentParentAnchorPullRequestToRefRepositoryState = "INITIALISING"
-	RestUserReactionCommentParentAnchorPullRequestToRefRepositoryStateOFFLINE              RestUserReactionCommentParentAnchorPullRequestToRefRepositoryState = "OFFLINE"
-)
-
-// Defines values for RestUserReactionCommentParentAnchorPullRequestToRefType.
-const (
-	RestUserReactionCommentParentAnchorPullRequestToRefTypeBRANCH RestUserReactionCommentParentAnchorPullRequestToRefType = "BRANCH"
-	RestUserReactionCommentParentAnchorPullRequestToRefTypeTAG    RestUserReactionCommentParentAnchorPullRequestToRefType = "TAG"
-)
-
-// Defines values for RestUserReactionCommentParentAuthorType.
-const (
-	RestUserReactionCommentParentAuthorTypeNORMAL  RestUserReactionCommentParentAuthorType = "NORMAL"
-	RestUserReactionCommentParentAuthorTypeSERVICE RestUserReactionCommentParentAuthorType = "SERVICE"
-)
-
-// Defines values for RestUserReactionCommentParentResolverType.
-const (
-	RestUserReactionCommentParentResolverTypeNORMAL  RestUserReactionCommentParentResolverType = "NORMAL"
-	RestUserReactionCommentParentResolverTypeSERVICE RestUserReactionCommentParentResolverType = "SERVICE"
-)
-
-// Defines values for RestUserReactionCommentParentThreadResolverType.
-const (
-	RestUserReactionCommentParentThreadResolverTypeNORMAL  RestUserReactionCommentParentThreadResolverType = "NORMAL"
-	RestUserReactionCommentParentThreadResolverTypeSERVICE RestUserReactionCommentParentThreadResolverType = "SERVICE"
+	RestUserReactionCommentPullRequestToRefTypeBRANCH RestUserReactionCommentPullRequestToRefType = "BRANCH"
+	RestUserReactionCommentPullRequestToRefTypeTAG    RestUserReactionCommentPullRequestToRefType = "TAG"
 )
 
 // Defines values for RestUserReactionCommentResolverType.
@@ -2141,30 +2107,30 @@ const (
 
 // Defines values for RestUserReactionUserType.
 const (
-	NORMAL  RestUserReactionUserType = "NORMAL"
-	SERVICE RestUserReactionUserType = "SERVICE"
+	RestUserReactionUserTypeNORMAL  RestUserReactionUserType = "NORMAL"
+	RestUserReactionUserTypeSERVICE RestUserReactionUserType = "SERVICE"
 )
 
-// Defines values for SetPermissionForGroupsParamsPermission.
+// Defines values for SetGlobalPermissionForGroupsParamsPermission.
 const (
-	SetPermissionForGroupsParamsPermissionADMIN         SetPermissionForGroupsParamsPermission = "ADMIN"
-	SetPermissionForGroupsParamsPermissionLICENSEDUSER  SetPermissionForGroupsParamsPermission = "LICENSED_USER"
-	SetPermissionForGroupsParamsPermissionPROJECTCREATE SetPermissionForGroupsParamsPermission = "PROJECT_CREATE"
-	SetPermissionForGroupsParamsPermissionSYSADMIN      SetPermissionForGroupsParamsPermission = "SYS_ADMIN"
+	SetGlobalPermissionForGroupsParamsPermissionADMIN         SetGlobalPermissionForGroupsParamsPermission = "ADMIN"
+	SetGlobalPermissionForGroupsParamsPermissionLICENSEDUSER  SetGlobalPermissionForGroupsParamsPermission = "LICENSED_USER"
+	SetGlobalPermissionForGroupsParamsPermissionPROJECTCREATE SetGlobalPermissionForGroupsParamsPermission = "PROJECT_CREATE"
+	SetGlobalPermissionForGroupsParamsPermissionSYSADMIN      SetGlobalPermissionForGroupsParamsPermission = "SYS_ADMIN"
 )
 
-// Defines values for SetPermissionForUsersParamsPermission.
+// Defines values for SetGlobalPermissionForUsersParamsPermission.
 const (
-	ADMIN         SetPermissionForUsersParamsPermission = "ADMIN"
-	LICENSEDUSER  SetPermissionForUsersParamsPermission = "LICENSED_USER"
-	PROJECTCREATE SetPermissionForUsersParamsPermission = "PROJECT_CREATE"
-	SYSADMIN      SetPermissionForUsersParamsPermission = "SYS_ADMIN"
+	ADMIN         SetGlobalPermissionForUsersParamsPermission = "ADMIN"
+	LICENSEDUSER  SetGlobalPermissionForUsersParamsPermission = "LICENSED_USER"
+	PROJECTCREATE SetGlobalPermissionForUsersParamsPermission = "PROJECT_CREATE"
+	SYSADMIN      SetGlobalPermissionForUsersParamsPermission = "SYS_ADMIN"
 )
 
-// Defines values for GetHistoryParamsOrder.
+// Defines values for GetRateLimitHistoryParamsOrder.
 const (
-	FREQUENCY GetHistoryParamsOrder = "FREQUENCY"
-	NEWEST    GetHistoryParamsOrder = "NEWEST"
+	FREQUENCY GetRateLimitHistoryParamsOrder = "FREQUENCY"
+	NEWEST    GetRateLimitHistoryParamsOrder = "NEWEST"
 )
 
 // Defines values for GetBranchesParamsOrderBy.
@@ -2173,18 +2139,18 @@ const (
 	MODIFICATION GetBranchesParamsOrderBy = "MODIFICATION"
 )
 
-// Defines values for SetPermissionForGroupParamsPermission.
+// Defines values for SetRepositoryPermissionForGroupParamsPermission.
 const (
-	SetPermissionForGroupParamsPermissionREPOADMIN SetPermissionForGroupParamsPermission = "REPO_ADMIN"
-	SetPermissionForGroupParamsPermissionREPOREAD  SetPermissionForGroupParamsPermission = "REPO_READ"
-	SetPermissionForGroupParamsPermissionREPOWRITE SetPermissionForGroupParamsPermission = "REPO_WRITE"
+	SetRepositoryPermissionForGroupParamsPermissionREPOADMIN SetRepositoryPermissionForGroupParamsPermission = "REPO_ADMIN"
+	SetRepositoryPermissionForGroupParamsPermissionREPOREAD  SetRepositoryPermissionForGroupParamsPermission = "REPO_READ"
+	SetRepositoryPermissionForGroupParamsPermissionREPOWRITE SetRepositoryPermissionForGroupParamsPermission = "REPO_WRITE"
 )
 
-// Defines values for SetPermissionForUserParamsPermission.
+// Defines values for SetRepositoryPermissionForUserParamsPermission.
 const (
-	SetPermissionForUserParamsPermissionREPOADMIN SetPermissionForUserParamsPermission = "REPO_ADMIN"
-	SetPermissionForUserParamsPermissionREPOREAD  SetPermissionForUserParamsPermission = "REPO_READ"
-	SetPermissionForUserParamsPermissionREPOWRITE SetPermissionForUserParamsPermission = "REPO_WRITE"
+	SetRepositoryPermissionForUserParamsPermissionREPOADMIN SetRepositoryPermissionForUserParamsPermission = "REPO_ADMIN"
+	SetRepositoryPermissionForUserParamsPermissionREPOREAD  SetRepositoryPermissionForUserParamsPermission = "REPO_READ"
+	SetRepositoryPermissionForUserParamsPermissionREPOWRITE SetRepositoryPermissionForUserParamsPermission = "REPO_WRITE"
 )
 
 // Defines values for GetRelatedRepositoriesParamsPermission.
@@ -2194,28 +2160,28 @@ const (
 	GetRelatedRepositoriesParamsPermissionREPOWRITE GetRelatedRepositoriesParamsPermission = "REPO_WRITE"
 )
 
-// Defines values for Search2ParamsOrder.
+// Defines values for SearchRepositorySecretScanningAllowlistRulesParamsOrder.
 const (
-	Search2ParamsOrderNAMEASC  Search2ParamsOrder = "NAME_ASC"
-	Search2ParamsOrderNAMEDESC Search2ParamsOrder = "NAME_DESC"
+	SearchRepositorySecretScanningAllowlistRulesParamsOrderNAMEASC  SearchRepositorySecretScanningAllowlistRulesParamsOrder = "NAME_ASC"
+	SearchRepositorySecretScanningAllowlistRulesParamsOrderNAMEDESC SearchRepositorySecretScanningAllowlistRulesParamsOrder = "NAME_DESC"
 )
 
-// Defines values for Search3ParamsOrder.
+// Defines values for SearchRepositorySecretScanningRulesParamsOrder.
 const (
-	Search3ParamsOrderNAMEASC  Search3ParamsOrder = "NAME_ASC"
-	Search3ParamsOrderNAMEDESC Search3ParamsOrder = "NAME_DESC"
+	SearchRepositorySecretScanningRulesParamsOrderNAMEASC  SearchRepositorySecretScanningRulesParamsOrder = "NAME_ASC"
+	SearchRepositorySecretScanningRulesParamsOrderNAMEDESC SearchRepositorySecretScanningRulesParamsOrder = "NAME_DESC"
 )
 
-// Defines values for GetRepositoryHooks1ParamsType.
+// Defines values for GetRepositoryHooksParamsType.
 const (
-	GetRepositoryHooks1ParamsTypePOSTRECEIVE GetRepositoryHooks1ParamsType = "POST_RECEIVE"
-	GetRepositoryHooks1ParamsTypePRERECEIVE  GetRepositoryHooks1ParamsType = "PRE_RECEIVE"
+	GetRepositoryHooksParamsTypePOSTRECEIVE GetRepositoryHooksParamsType = "POST_RECEIVE"
+	GetRepositoryHooksParamsTypePRERECEIVE  GetRepositoryHooksParamsType = "PRE_RECEIVE"
 )
 
-// Defines values for SearchAllowlistRuleParamsOrder.
+// Defines values for SearchProjectSecretScanningAllowlistRulesParamsOrder.
 const (
-	SearchAllowlistRuleParamsOrderNAMEASC  SearchAllowlistRuleParamsOrder = "NAME_ASC"
-	SearchAllowlistRuleParamsOrderNAMEDESC SearchAllowlistRuleParamsOrder = "NAME_DESC"
+	SearchProjectSecretScanningAllowlistRulesParamsOrderNAMEASC  SearchProjectSecretScanningAllowlistRulesParamsOrder = "NAME_ASC"
+	SearchProjectSecretScanningAllowlistRulesParamsOrderNAMEDESC SearchProjectSecretScanningAllowlistRulesParamsOrder = "NAME_DESC"
 )
 
 // Defines values for FindExemptReposByProjectParamsOrder.
@@ -2224,36 +2190,36 @@ const (
 	FindExemptReposByProjectParamsOrderNAMEDESC FindExemptReposByProjectParamsOrder = "NAME_DESC"
 )
 
-// Defines values for Search1ParamsOrder.
+// Defines values for SearchProjectSecretScanningRulesParamsOrder.
 const (
-	Search1ParamsOrderNAMEASC  Search1ParamsOrder = "NAME_ASC"
-	Search1ParamsOrderNAMEDESC Search1ParamsOrder = "NAME_DESC"
+	SearchProjectSecretScanningRulesParamsOrderNAMEASC  SearchProjectSecretScanningRulesParamsOrder = "NAME_ASC"
+	SearchProjectSecretScanningRulesParamsOrderNAMEDESC SearchProjectSecretScanningRulesParamsOrder = "NAME_DESC"
 )
 
-// Defines values for GetRepositoryHooksParamsType.
+// Defines values for GetProjectHooksParamsType.
 const (
-	POSTRECEIVE GetRepositoryHooksParamsType = "POST_RECEIVE"
-	PRERECEIVE  GetRepositoryHooksParamsType = "PRE_RECEIVE"
+	POSTRECEIVE GetProjectHooksParamsType = "POST_RECEIVE"
+	PRERECEIVE  GetProjectHooksParamsType = "PRE_RECEIVE"
 )
 
-// Defines values for GetRepositories1ParamsVisibility.
+// Defines values for SearchRepositoriesParamsVisibility.
 const (
-	Private GetRepositories1ParamsVisibility = "private"
-	Public  GetRepositories1ParamsVisibility = "public"
+	Private SearchRepositoriesParamsVisibility = "private"
+	Public  SearchRepositoriesParamsVisibility = "public"
 )
 
-// Defines values for GetRepositories1ParamsPermission.
+// Defines values for SearchRepositoriesParamsPermission.
 const (
-	GetRepositories1ParamsPermissionREPOADMIN GetRepositories1ParamsPermission = "REPO_ADMIN"
-	GetRepositories1ParamsPermissionREPOREAD  GetRepositories1ParamsPermission = "REPO_READ"
-	GetRepositories1ParamsPermissionREPOWRITE GetRepositories1ParamsPermission = "REPO_WRITE"
+	SearchRepositoriesParamsPermissionREPOADMIN SearchRepositoriesParamsPermission = "REPO_ADMIN"
+	SearchRepositoriesParamsPermissionREPOREAD  SearchRepositoriesParamsPermission = "REPO_READ"
+	SearchRepositoriesParamsPermissionREPOWRITE SearchRepositoriesParamsPermission = "REPO_WRITE"
 )
 
-// Defines values for GetRepositories1ParamsState.
+// Defines values for SearchRepositoriesParamsState.
 const (
-	AVAILABLE            GetRepositories1ParamsState = "AVAILABLE"
-	INITIALISATIONFAILED GetRepositories1ParamsState = "INITIALISATION_FAILED"
-	INITIALISING         GetRepositories1ParamsState = "INITIALISING"
+	AVAILABLE            SearchRepositoriesParamsState = "AVAILABLE"
+	INITIALISATIONFAILED SearchRepositoriesParamsState = "INITIALISATION_FAILED"
+	INITIALISING         SearchRepositoriesParamsState = "INITIALISING"
 )
 
 // Defines values for FindExemptReposByScopeParamsOrder.
@@ -2262,44 +2228,44 @@ const (
 	FindExemptReposByScopeParamsOrderNAMEDESC FindExemptReposByScopeParamsOrder = "NAME_DESC"
 )
 
-// Defines values for Search4ParamsOrder.
+// Defines values for SearchGlobalSecretScanningRulesParamsOrder.
 const (
-	NAMEASC  Search4ParamsOrder = "NAME_ASC"
-	NAMEDESC Search4ParamsOrder = "NAME_DESC"
+	NAMEASC  SearchGlobalSecretScanningRulesParamsOrder = "NAME_ASC"
+	NAMEDESC SearchGlobalSecretScanningRulesParamsOrder = "NAME_DESC"
 )
 
-// Defines values for GetRestrictions1ParamsMatcherType.
+// Defines values for GetRepositoryRestrictionsParamsMatcherType.
 const (
-	GetRestrictions1ParamsMatcherTypeBRANCH        GetRestrictions1ParamsMatcherType = "BRANCH"
-	GetRestrictions1ParamsMatcherTypeMODELBRANCH   GetRestrictions1ParamsMatcherType = "MODEL_BRANCH"
-	GetRestrictions1ParamsMatcherTypeMODELCATEGORY GetRestrictions1ParamsMatcherType = "MODEL_CATEGORY"
-	GetRestrictions1ParamsMatcherTypePATTERN       GetRestrictions1ParamsMatcherType = "PATTERN"
+	GetRepositoryRestrictionsParamsMatcherTypeBRANCH        GetRepositoryRestrictionsParamsMatcherType = "BRANCH"
+	GetRepositoryRestrictionsParamsMatcherTypeMODELBRANCH   GetRepositoryRestrictionsParamsMatcherType = "MODEL_BRANCH"
+	GetRepositoryRestrictionsParamsMatcherTypeMODELCATEGORY GetRepositoryRestrictionsParamsMatcherType = "MODEL_CATEGORY"
+	GetRepositoryRestrictionsParamsMatcherTypePATTERN       GetRepositoryRestrictionsParamsMatcherType = "PATTERN"
 )
 
-// Defines values for GetRestrictions1ParamsType.
+// Defines values for GetRepositoryRestrictionsParamsType.
 const (
-	GetRestrictions1ParamsTypeFastForwardOnly GetRestrictions1ParamsType = "fast-forward-only"
-	GetRestrictions1ParamsTypeNoCreates       GetRestrictions1ParamsType = "no-creates"
-	GetRestrictions1ParamsTypeNoDeletes       GetRestrictions1ParamsType = "no-deletes"
-	GetRestrictions1ParamsTypePullRequestOnly GetRestrictions1ParamsType = "pull-request-only"
-	GetRestrictions1ParamsTypeReadOnly        GetRestrictions1ParamsType = "read-only"
+	GetRepositoryRestrictionsParamsTypeFastForwardOnly GetRepositoryRestrictionsParamsType = "fast-forward-only"
+	GetRepositoryRestrictionsParamsTypeNoCreates       GetRepositoryRestrictionsParamsType = "no-creates"
+	GetRepositoryRestrictionsParamsTypeNoDeletes       GetRepositoryRestrictionsParamsType = "no-deletes"
+	GetRepositoryRestrictionsParamsTypePullRequestOnly GetRepositoryRestrictionsParamsType = "pull-request-only"
+	GetRepositoryRestrictionsParamsTypeReadOnly        GetRepositoryRestrictionsParamsType = "read-only"
 )
 
-// Defines values for GetRestrictionsParamsMatcherType.
+// Defines values for GetProjectRestrictionsParamsMatcherType.
 const (
-	BRANCH        GetRestrictionsParamsMatcherType = "BRANCH"
-	MODELBRANCH   GetRestrictionsParamsMatcherType = "MODEL_BRANCH"
-	MODELCATEGORY GetRestrictionsParamsMatcherType = "MODEL_CATEGORY"
-	PATTERN       GetRestrictionsParamsMatcherType = "PATTERN"
+	GetProjectRestrictionsParamsMatcherTypeBRANCH        GetProjectRestrictionsParamsMatcherType = "BRANCH"
+	GetProjectRestrictionsParamsMatcherTypeMODELBRANCH   GetProjectRestrictionsParamsMatcherType = "MODEL_BRANCH"
+	GetProjectRestrictionsParamsMatcherTypeMODELCATEGORY GetProjectRestrictionsParamsMatcherType = "MODEL_CATEGORY"
+	GetProjectRestrictionsParamsMatcherTypePATTERN       GetProjectRestrictionsParamsMatcherType = "PATTERN"
 )
 
-// Defines values for GetRestrictionsParamsType.
+// Defines values for GetProjectRestrictionsParamsType.
 const (
-	GetRestrictionsParamsTypeFastForwardOnly GetRestrictionsParamsType = "fast-forward-only"
-	GetRestrictionsParamsTypeNoCreates       GetRestrictionsParamsType = "no-creates"
-	GetRestrictionsParamsTypeNoDeletes       GetRestrictionsParamsType = "no-deletes"
-	GetRestrictionsParamsTypePullRequestOnly GetRestrictionsParamsType = "pull-request-only"
-	GetRestrictionsParamsTypeReadOnly        GetRestrictionsParamsType = "read-only"
+	GetProjectRestrictionsParamsTypeFastForwardOnly GetProjectRestrictionsParamsType = "fast-forward-only"
+	GetProjectRestrictionsParamsTypeNoCreates       GetProjectRestrictionsParamsType = "no-creates"
+	GetProjectRestrictionsParamsTypeNoDeletes       GetProjectRestrictionsParamsType = "no-deletes"
+	GetProjectRestrictionsParamsTypePullRequestOnly GetProjectRestrictionsParamsType = "pull-request-only"
+	GetProjectRestrictionsParamsTypeReadOnly        GetProjectRestrictionsParamsType = "read-only"
 )
 
 // Defines values for GetAllReposForProjectParamsIncludeDefaultBranch.
@@ -2316,9 +2282,9 @@ const (
 
 // Defines values for ListRequestsParamsState.
 const (
-	ListRequestsParamsStateACCEPTED ListRequestsParamsState = "ACCEPTED"
-	ListRequestsParamsStatePENDING  ListRequestsParamsState = "PENDING"
-	ListRequestsParamsStateREJECTED ListRequestsParamsState = "REJECTED"
+	ListRequestsParamsStateAccepted ListRequestsParamsState = "accepted"
+	ListRequestsParamsStatePending  ListRequestsParamsState = "pending"
+	ListRequestsParamsStateRejected ListRequestsParamsState = "rejected"
 )
 
 // Defines values for GetElevatedPermissionStatusParamsActionType.
@@ -2465,112 +2431,56 @@ type ElevationMethodRestDTOElevationMethods string
 
 // EnrichedRepository defines model for EnrichedRepository.
 type EnrichedRepository struct {
-	Archived      *bool                   `json:"archived,omitempty"`
-	DefaultBranch *string                 `json:"defaultBranch,omitempty"`
-	Description   *string                 `json:"description,omitempty"`
-	Forkable      *bool                   `json:"forkable,omitempty"`
-	HierarchyId   *string                 `json:"hierarchyId,omitempty"`
-	Id            *int32                  `json:"id,omitempty"`
-	Links         *map[string]interface{} `json:"links,omitempty"`
-	Name          *string                 `json:"name,omitempty"`
-	Origin        *struct {
-		Archived      *bool                   `json:"archived,omitempty"`
-		DefaultBranch *string                 `json:"defaultBranch,omitempty"`
-		Description   *string                 `json:"description,omitempty"`
-		Forkable      *bool                   `json:"forkable,omitempty"`
-		HierarchyId   *string                 `json:"hierarchyId,omitempty"`
-		Id            *int32                  `json:"id,omitempty"`
-		Links         *map[string]interface{} `json:"links,omitempty"`
-		Name          *string                 `json:"name,omitempty"`
-		Origin        *struct {
-			Archived      *bool                   `json:"archived,omitempty"`
-			DefaultBranch *string                 `json:"defaultBranch,omitempty"`
-			Description   *string                 `json:"description,omitempty"`
-			Forkable      *bool                   `json:"forkable,omitempty"`
-			HierarchyId   *string                 `json:"hierarchyId,omitempty"`
-			Id            *int32                  `json:"id,omitempty"`
-			Links         *map[string]interface{} `json:"links,omitempty"`
-			Name          *string                 `json:"name,omitempty"`
-			Partition     *int32                  `json:"partition,omitempty"`
-			Project       *struct {
-				Avatar      *string                                    `json:"avatar,omitempty"`
-				AvatarUrl   *string                                    `json:"avatarUrl,omitempty"`
-				Description *string                                    `json:"description,omitempty"`
-				Id          *int32                                     `json:"id,omitempty"`
-				Key         string                                     `json:"key"`
-				Links       *map[string]interface{}                    `json:"links,omitempty"`
-				Name        *string                                    `json:"name,omitempty"`
-				Public      *bool                                      `json:"public,omitempty"`
-				Scope       *string                                    `json:"scope,omitempty"`
-				Type        *EnrichedRepositoryOriginOriginProjectType `json:"type,omitempty"`
-			} `json:"project,omitempty"`
-			Public        *bool                                `json:"public,omitempty"`
-			RelatedLinks  *map[string]interface{}              `json:"relatedLinks,omitempty"`
-			ScmId         *string                              `json:"scmId,omitempty"`
-			Scope         *string                              `json:"scope,omitempty"`
-			Slug          *string                              `json:"slug,omitempty"`
-			State         *EnrichedRepositoryOriginOriginState `json:"state,omitempty"`
-			StatusMessage *string                              `json:"statusMessage,omitempty"`
-		} `json:"origin,omitempty"`
-		Partition *int32 `json:"partition,omitempty"`
-		Project   *struct {
-			Avatar      *string                              `json:"avatar,omitempty"`
-			AvatarUrl   *string                              `json:"avatarUrl,omitempty"`
-			Description *string                              `json:"description,omitempty"`
-			Id          *int32                               `json:"id,omitempty"`
-			Key         string                               `json:"key"`
-			Links       *map[string]interface{}              `json:"links,omitempty"`
-			Name        *string                              `json:"name,omitempty"`
-			Public      *bool                                `json:"public,omitempty"`
-			Scope       *string                              `json:"scope,omitempty"`
-			Type        *EnrichedRepositoryOriginProjectType `json:"type,omitempty"`
-		} `json:"project,omitempty"`
-		Public        *bool                          `json:"public,omitempty"`
-		RelatedLinks  *map[string]interface{}        `json:"relatedLinks,omitempty"`
-		ScmId         *string                        `json:"scmId,omitempty"`
-		Scope         *string                        `json:"scope,omitempty"`
-		Slug          *string                        `json:"slug,omitempty"`
-		State         *EnrichedRepositoryOriginState `json:"state,omitempty"`
-		StatusMessage *string                        `json:"statusMessage,omitempty"`
-	} `json:"origin,omitempty"`
-	Partition *int32 `json:"partition,omitempty"`
-	Project   *struct {
-		Avatar      *string                        `json:"avatar,omitempty"`
-		AvatarUrl   *string                        `json:"avatarUrl,omitempty"`
-		Description *string                        `json:"description,omitempty"`
-		Id          *int32                         `json:"id,omitempty"`
-		Key         string                         `json:"key"`
-		Links       *map[string]interface{}        `json:"links,omitempty"`
-		Name        *string                        `json:"name,omitempty"`
-		Public      *bool                          `json:"public,omitempty"`
-		Scope       *string                        `json:"scope,omitempty"`
-		Type        *EnrichedRepositoryProjectType `json:"type,omitempty"`
+	Archived      *bool   `json:"archived,omitempty"`
+	DefaultBranch *string `json:"defaultBranch,omitempty"`
+	Description   *string `json:"description,omitempty"`
+	Forkable      *bool   `json:"forkable,omitempty"`
+	HierarchyId   *string `json:"hierarchyId,omitempty"`
+	Id            *int32  `json:"id,omitempty"`
+	Links         *struct {
+		Clone       *[]RestNamedLink `json:"clone,omitempty"`
+		MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+		Self        *[]RestNamedLink `json:"self,omitempty"`
+	} `json:"links,omitempty"`
+	Name      *string         `json:"name,omitempty"`
+	Origin    *RestRepository `json:"origin,omitempty"`
+	Partition *int32          `json:"partition,omitempty"`
+
+	// Project The project the repository belongs to. For a repository in a personal project, this is a personal project and includes its owner.
+	Project *struct {
+		Avatar      *string `json:"avatar,omitempty"`
+		AvatarUrl   *string `json:"avatarUrl,omitempty"`
+		Description *string `json:"description,omitempty"`
+		Id          *int32  `json:"id,omitempty"`
+		Key         *string `json:"key,omitempty"`
+		Links       *struct {
+			Clone       *[]RestNamedLink `json:"clone,omitempty"`
+			MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+			Self        *[]RestNamedLink `json:"self,omitempty"`
+		} `json:"links,omitempty"`
+		Name   *string                        `json:"name,omitempty"`
+		Owner  *RestApplicationUser           `json:"owner,omitempty"`
+		Public *bool                          `json:"public,omitempty"`
+		Scope  *string                        `json:"scope,omitempty"`
+		Type   *EnrichedRepositoryProjectType `json:"type,omitempty"`
 	} `json:"project,omitempty"`
 	Properties *struct {
 		ContentHash     *string `json:"contentHash,omitempty"`
 		DefaultBranchId *string `json:"defaultBranchId,omitempty"`
 		MetadataHash    *string `json:"metadataHash,omitempty"`
 	} `json:"properties,omitempty"`
-	Public        *bool                    `json:"public,omitempty"`
-	RelatedLinks  *map[string]interface{}  `json:"relatedLinks,omitempty"`
+	Public       *bool `json:"public,omitempty"`
+	RelatedLinks *struct {
+		Clone       *[]RestNamedLink `json:"clone,omitempty"`
+		MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+		Self        *[]RestNamedLink `json:"self,omitempty"`
+	} `json:"relatedLinks,omitempty"`
 	ScmId         *string                  `json:"scmId,omitempty"`
 	Scope         *string                  `json:"scope,omitempty"`
 	Slug          *string                  `json:"slug,omitempty"`
 	State         *EnrichedRepositoryState `json:"state,omitempty"`
 	StatusMessage *string                  `json:"statusMessage,omitempty"`
 }
-
-// EnrichedRepositoryOriginOriginProjectType defines model for EnrichedRepository.Origin.Origin.Project.Type.
-type EnrichedRepositoryOriginOriginProjectType string
-
-// EnrichedRepositoryOriginOriginState defines model for EnrichedRepository.Origin.Origin.State.
-type EnrichedRepositoryOriginOriginState string
-
-// EnrichedRepositoryOriginProjectType defines model for EnrichedRepository.Origin.Project.Type.
-type EnrichedRepositoryOriginProjectType string
-
-// EnrichedRepositoryOriginState defines model for EnrichedRepository.Origin.State.
-type EnrichedRepositoryOriginState string
 
 // EnrichedRepositoryProjectType defines model for EnrichedRepository.Project.Type.
 type EnrichedRepositoryProjectType string
@@ -2609,60 +2519,168 @@ type ExampleFiles struct {
 // ExampleJsonLastModifiedCallback defines model for ExampleJsonLastModifiedCallback.
 type ExampleJsonLastModifiedCallback struct {
 	LatestCommit *struct {
+		// Author The author of the commit. When the author's email address matches a Bitbucket user, this is that user and includes the user fields; otherwise only the name and email address recorded on the commit are present.
 		Author *struct {
+			Active       *bool   `json:"active,omitempty"`
 			AvatarUrl    *string `json:"avatarUrl,omitempty"`
+			DisplayName  *string `json:"displayName,omitempty"`
 			EmailAddress *string `json:"emailAddress,omitempty"`
-			Name         string  `json:"name"`
+			Id           *int32  `json:"id,omitempty"`
+			Links        *struct {
+				Clone       *[]RestNamedLink `json:"clone,omitempty"`
+				MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+				Self        *[]RestNamedLink `json:"self,omitempty"`
+			} `json:"links,omitempty"`
+			Name *string                                                `json:"name,omitempty"`
+			Slug *string                                                `json:"slug,omitempty"`
+			Type *ExampleJsonLastModifiedCallbackLatestCommitAuthorType `json:"type,omitempty"`
 		} `json:"author,omitempty"`
 		AuthorTimestamp *int64 `json:"authorTimestamp,omitempty"`
-		Committer       *struct {
+
+		// Committer The committer of the commit. When the committer's email address matches a Bitbucket user, this is that user and includes the user fields; otherwise only the name and email address recorded on the commit are present.
+		Committer *struct {
+			Active       *bool   `json:"active,omitempty"`
 			AvatarUrl    *string `json:"avatarUrl,omitempty"`
+			DisplayName  *string `json:"displayName,omitempty"`
 			EmailAddress *string `json:"emailAddress,omitempty"`
-			Name         string  `json:"name"`
+			Id           *int32  `json:"id,omitempty"`
+			Links        *struct {
+				Clone       *[]RestNamedLink `json:"clone,omitempty"`
+				MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+				Self        *[]RestNamedLink `json:"self,omitempty"`
+			} `json:"links,omitempty"`
+			Name *string                                                   `json:"name,omitempty"`
+			Slug *string                                                   `json:"slug,omitempty"`
+			Type *ExampleJsonLastModifiedCallbackLatestCommitCommitterType `json:"type,omitempty"`
 		} `json:"committer,omitempty"`
-		CommitterTimestamp *int64               `json:"committerTimestamp,omitempty"`
-		DisplayId          *string              `json:"displayId,omitempty"`
-		Id                 *string              `json:"id,omitempty"`
-		Message            *string              `json:"message,omitempty"`
-		Parents            *[]RestMinimalCommit `json:"parents,omitempty"`
+		CommitterTimestamp *int64  `json:"committerTimestamp,omitempty"`
+		DisplayId          *string `json:"displayId,omitempty"`
+		Id                 *string `json:"id,omitempty"`
+
+		// Message The commit message. Null when the commit was loaded without its message.
+		Message *string `json:"message,omitempty"`
+
+		// Parents The parents of the commit. The full parent commits are returned when a single commit is loaded; otherwise only the id and displayId of each are present.
+		Parents *[]RestCommit `json:"parents,omitempty"`
+
+		// Properties Additional properties attached to the commit, such as the "change" that describes the rename when a file's history is followed across renames, or properties added by plugins. Only present when the commit has any.
+		Properties *map[string]interface{} `json:"properties,omitempty"`
 	} `json:"latestCommit,omitempty"`
 	PomXml *struct {
+		// Author The author of the commit. When the author's email address matches a Bitbucket user, this is that user and includes the user fields; otherwise only the name and email address recorded on the commit are present.
 		Author *struct {
+			Active       *bool   `json:"active,omitempty"`
 			AvatarUrl    *string `json:"avatarUrl,omitempty"`
+			DisplayName  *string `json:"displayName,omitempty"`
 			EmailAddress *string `json:"emailAddress,omitempty"`
-			Name         string  `json:"name"`
+			Id           *int32  `json:"id,omitempty"`
+			Links        *struct {
+				Clone       *[]RestNamedLink `json:"clone,omitempty"`
+				MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+				Self        *[]RestNamedLink `json:"self,omitempty"`
+			} `json:"links,omitempty"`
+			Name *string                                          `json:"name,omitempty"`
+			Slug *string                                          `json:"slug,omitempty"`
+			Type *ExampleJsonLastModifiedCallbackPomXmlAuthorType `json:"type,omitempty"`
 		} `json:"author,omitempty"`
 		AuthorTimestamp *int64 `json:"authorTimestamp,omitempty"`
-		Committer       *struct {
+
+		// Committer The committer of the commit. When the committer's email address matches a Bitbucket user, this is that user and includes the user fields; otherwise only the name and email address recorded on the commit are present.
+		Committer *struct {
+			Active       *bool   `json:"active,omitempty"`
 			AvatarUrl    *string `json:"avatarUrl,omitempty"`
+			DisplayName  *string `json:"displayName,omitempty"`
 			EmailAddress *string `json:"emailAddress,omitempty"`
-			Name         string  `json:"name"`
+			Id           *int32  `json:"id,omitempty"`
+			Links        *struct {
+				Clone       *[]RestNamedLink `json:"clone,omitempty"`
+				MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+				Self        *[]RestNamedLink `json:"self,omitempty"`
+			} `json:"links,omitempty"`
+			Name *string                                             `json:"name,omitempty"`
+			Slug *string                                             `json:"slug,omitempty"`
+			Type *ExampleJsonLastModifiedCallbackPomXmlCommitterType `json:"type,omitempty"`
 		} `json:"committer,omitempty"`
-		CommitterTimestamp *int64               `json:"committerTimestamp,omitempty"`
-		DisplayId          *string              `json:"displayId,omitempty"`
-		Id                 *string              `json:"id,omitempty"`
-		Message            *string              `json:"message,omitempty"`
-		Parents            *[]RestMinimalCommit `json:"parents,omitempty"`
+		CommitterTimestamp *int64  `json:"committerTimestamp,omitempty"`
+		DisplayId          *string `json:"displayId,omitempty"`
+		Id                 *string `json:"id,omitempty"`
+
+		// Message The commit message. Null when the commit was loaded without its message.
+		Message *string `json:"message,omitempty"`
+
+		// Parents The parents of the commit. The full parent commits are returned when a single commit is loaded; otherwise only the id and displayId of each are present.
+		Parents *[]RestCommit `json:"parents,omitempty"`
+
+		// Properties Additional properties attached to the commit, such as the "change" that describes the rename when a file's history is followed across renames, or properties added by plugins. Only present when the commit has any.
+		Properties *map[string]interface{} `json:"properties,omitempty"`
 	} `json:"pomXml,omitempty"`
 	ReadmeMd *struct {
+		// Author The author of the commit. When the author's email address matches a Bitbucket user, this is that user and includes the user fields; otherwise only the name and email address recorded on the commit are present.
 		Author *struct {
+			Active       *bool   `json:"active,omitempty"`
 			AvatarUrl    *string `json:"avatarUrl,omitempty"`
+			DisplayName  *string `json:"displayName,omitempty"`
 			EmailAddress *string `json:"emailAddress,omitempty"`
-			Name         string  `json:"name"`
+			Id           *int32  `json:"id,omitempty"`
+			Links        *struct {
+				Clone       *[]RestNamedLink `json:"clone,omitempty"`
+				MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+				Self        *[]RestNamedLink `json:"self,omitempty"`
+			} `json:"links,omitempty"`
+			Name *string                                            `json:"name,omitempty"`
+			Slug *string                                            `json:"slug,omitempty"`
+			Type *ExampleJsonLastModifiedCallbackReadmeMdAuthorType `json:"type,omitempty"`
 		} `json:"author,omitempty"`
 		AuthorTimestamp *int64 `json:"authorTimestamp,omitempty"`
-		Committer       *struct {
+
+		// Committer The committer of the commit. When the committer's email address matches a Bitbucket user, this is that user and includes the user fields; otherwise only the name and email address recorded on the commit are present.
+		Committer *struct {
+			Active       *bool   `json:"active,omitempty"`
 			AvatarUrl    *string `json:"avatarUrl,omitempty"`
+			DisplayName  *string `json:"displayName,omitempty"`
 			EmailAddress *string `json:"emailAddress,omitempty"`
-			Name         string  `json:"name"`
+			Id           *int32  `json:"id,omitempty"`
+			Links        *struct {
+				Clone       *[]RestNamedLink `json:"clone,omitempty"`
+				MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+				Self        *[]RestNamedLink `json:"self,omitempty"`
+			} `json:"links,omitempty"`
+			Name *string                                               `json:"name,omitempty"`
+			Slug *string                                               `json:"slug,omitempty"`
+			Type *ExampleJsonLastModifiedCallbackReadmeMdCommitterType `json:"type,omitempty"`
 		} `json:"committer,omitempty"`
-		CommitterTimestamp *int64               `json:"committerTimestamp,omitempty"`
-		DisplayId          *string              `json:"displayId,omitempty"`
-		Id                 *string              `json:"id,omitempty"`
-		Message            *string              `json:"message,omitempty"`
-		Parents            *[]RestMinimalCommit `json:"parents,omitempty"`
+		CommitterTimestamp *int64  `json:"committerTimestamp,omitempty"`
+		DisplayId          *string `json:"displayId,omitempty"`
+		Id                 *string `json:"id,omitempty"`
+
+		// Message The commit message. Null when the commit was loaded without its message.
+		Message *string `json:"message,omitempty"`
+
+		// Parents The parents of the commit. The full parent commits are returned when a single commit is loaded; otherwise only the id and displayId of each are present.
+		Parents *[]RestCommit `json:"parents,omitempty"`
+
+		// Properties Additional properties attached to the commit, such as the "change" that describes the rename when a file's history is followed across renames, or properties added by plugins. Only present when the commit has any.
+		Properties *map[string]interface{} `json:"properties,omitempty"`
 	} `json:"readmeMd,omitempty"`
 }
+
+// ExampleJsonLastModifiedCallbackLatestCommitAuthorType defines model for ExampleJsonLastModifiedCallback.LatestCommit.Author.Type.
+type ExampleJsonLastModifiedCallbackLatestCommitAuthorType string
+
+// ExampleJsonLastModifiedCallbackLatestCommitCommitterType defines model for ExampleJsonLastModifiedCallback.LatestCommit.Committer.Type.
+type ExampleJsonLastModifiedCallbackLatestCommitCommitterType string
+
+// ExampleJsonLastModifiedCallbackPomXmlAuthorType defines model for ExampleJsonLastModifiedCallback.PomXml.Author.Type.
+type ExampleJsonLastModifiedCallbackPomXmlAuthorType string
+
+// ExampleJsonLastModifiedCallbackPomXmlCommitterType defines model for ExampleJsonLastModifiedCallback.PomXml.Committer.Type.
+type ExampleJsonLastModifiedCallbackPomXmlCommitterType string
+
+// ExampleJsonLastModifiedCallbackReadmeMdAuthorType defines model for ExampleJsonLastModifiedCallback.ReadmeMd.Author.Type.
+type ExampleJsonLastModifiedCallbackReadmeMdAuthorType string
+
+// ExampleJsonLastModifiedCallbackReadmeMdCommitterType defines model for ExampleJsonLastModifiedCallback.ReadmeMd.Committer.Type.
+type ExampleJsonLastModifiedCallbackReadmeMdCommitterType string
 
 // ExampleMultipartFormData defines model for ExampleMultipartFormData.
 type ExampleMultipartFormData struct {
@@ -2913,11 +2931,37 @@ type RepositoryHookDetailsType string
 
 // RestAccessToken defines model for RestAccessToken.
 type RestAccessToken struct {
-	// CreatedDate Epoch milliseconds. Upstream spec declares string/date-time; the server returns a number.
-	CreatedDate *int64  `json:"createdDate,omitempty"`
-	Id          *string `json:"id,omitempty"`
-	Name        *string `json:"name,omitempty"`
+	// CreatedDate Epoch milliseconds. Upstream spec declares a bare number, which does not survive a float32 round trip.
+	CreatedDate *int64   `json:"createdDate,omitempty"`
+	ExpiryDate  *float32 `json:"expiryDate,omitempty"`
+	Id          *string  `json:"id,omitempty"`
+
+	// LastAuthenticated Epoch milliseconds. Upstream spec declares a bare number, which does not survive a float32 round trip.
+	LastAuthenticated *int64                        `json:"lastAuthenticated,omitempty"`
+	Name              *string                       `json:"name,omitempty"`
+	Permissions       *[]RestAccessTokenPermissions `json:"permissions,omitempty"`
+	User              *struct {
+		Active       *bool   `json:"active,omitempty"`
+		AvatarUrl    *string `json:"avatarUrl,omitempty"`
+		DisplayName  string  `json:"displayName"`
+		EmailAddress *string `json:"emailAddress,omitempty"`
+		Id           *int32  `json:"id,omitempty"`
+		Links        *struct {
+			Clone       *[]RestNamedLink `json:"clone,omitempty"`
+			MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+			Self        *[]RestNamedLink `json:"self,omitempty"`
+		} `json:"links,omitempty"`
+		Name string                  `json:"name"`
+		Slug string                  `json:"slug"`
+		Type RestAccessTokenUserType `json:"type"`
+	} `json:"user,omitempty"`
 }
+
+// RestAccessTokenPermissions defines model for RestAccessToken.Permissions.
+type RestAccessTokenPermissions string
+
+// RestAccessTokenUserType defines model for RestAccessToken.User.Type.
+type RestAccessTokenUserType string
 
 // RestAccessTokenRequest defines model for RestAccessTokenRequest.
 type RestAccessTokenRequest struct {
@@ -2931,15 +2975,19 @@ type RestAggregateRejectCounter struct {
 	LastRejectTime *float32 `json:"lastRejectTime,omitempty"`
 	RejectCount    *int64   `json:"rejectCount,omitempty"`
 	User           *struct {
-		Active       *bool                              `json:"active,omitempty"`
-		AvatarUrl    *string                            `json:"avatarUrl,omitempty"`
-		DisplayName  string                             `json:"displayName"`
-		EmailAddress *string                            `json:"emailAddress,omitempty"`
-		Id           *int32                             `json:"id,omitempty"`
-		Links        *map[string]interface{}            `json:"links,omitempty"`
-		Name         string                             `json:"name"`
-		Slug         string                             `json:"slug"`
-		Type         RestAggregateRejectCounterUserType `json:"type"`
+		Active       *bool   `json:"active,omitempty"`
+		AvatarUrl    *string `json:"avatarUrl,omitempty"`
+		DisplayName  string  `json:"displayName"`
+		EmailAddress *string `json:"emailAddress,omitempty"`
+		Id           *int32  `json:"id,omitempty"`
+		Links        *struct {
+			Clone       *[]RestNamedLink `json:"clone,omitempty"`
+			MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+			Self        *[]RestNamedLink `json:"self,omitempty"`
+		} `json:"links,omitempty"`
+		Name string                             `json:"name"`
+		Slug string                             `json:"slug"`
+		Type RestAggregateRejectCounterUserType `json:"type"`
 	} `json:"user,omitempty"`
 }
 
@@ -2973,15 +3021,19 @@ type RestApplicationProperties struct {
 
 // RestApplicationUser defines model for RestApplicationUser.
 type RestApplicationUser struct {
-	Active       *bool                    `json:"active,omitempty"`
-	AvatarUrl    *string                  `json:"avatarUrl,omitempty"`
-	DisplayName  *string                  `json:"displayName,omitempty"`
-	EmailAddress *string                  `json:"emailAddress,omitempty"`
-	Id           *int32                   `json:"id,omitempty"`
-	Links        *map[string]interface{}  `json:"links,omitempty"`
-	Name         *string                  `json:"name,omitempty"`
-	Slug         *string                  `json:"slug,omitempty"`
-	Type         *RestApplicationUserType `json:"type,omitempty"`
+	Active       *bool   `json:"active,omitempty"`
+	AvatarUrl    *string `json:"avatarUrl,omitempty"`
+	DisplayName  *string `json:"displayName,omitempty"`
+	EmailAddress *string `json:"emailAddress,omitempty"`
+	Id           *int32  `json:"id,omitempty"`
+	Links        *struct {
+		Clone       *[]RestNamedLink `json:"clone,omitempty"`
+		MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+		Self        *[]RestNamedLink `json:"self,omitempty"`
+	} `json:"links,omitempty"`
+	Name *string                  `json:"name,omitempty"`
+	Slug *string                  `json:"slug,omitempty"`
+	Type *RestApplicationUserType `json:"type,omitempty"`
 }
 
 // RestApplicationUserType defines model for RestApplicationUser.Type.
@@ -2989,16 +3041,20 @@ type RestApplicationUserType string
 
 // RestApplicationUserWithPermissions defines model for RestApplicationUserWithPermissions.
 type RestApplicationUserWithPermissions struct {
-	Active               *bool                                   `json:"active,omitempty"`
-	AvatarUrl            *string                                 `json:"avatarUrl,omitempty"`
-	DisplayName          *string                                 `json:"displayName,omitempty"`
-	EffectivePermissions *map[string]interface{}                 `json:"effectivePermissions,omitempty"`
-	EmailAddress         *string                                 `json:"emailAddress,omitempty"`
-	Id                   *int32                                  `json:"id,omitempty"`
-	Links                *map[string]interface{}                 `json:"links,omitempty"`
-	Name                 *string                                 `json:"name,omitempty"`
-	Slug                 *string                                 `json:"slug,omitempty"`
-	Type                 *RestApplicationUserWithPermissionsType `json:"type,omitempty"`
+	Active               *bool                   `json:"active,omitempty"`
+	AvatarUrl            *string                 `json:"avatarUrl,omitempty"`
+	DisplayName          *string                 `json:"displayName,omitempty"`
+	EffectivePermissions *map[string]interface{} `json:"effectivePermissions,omitempty"`
+	EmailAddress         *string                 `json:"emailAddress,omitempty"`
+	Id                   *int32                  `json:"id,omitempty"`
+	Links                *struct {
+		Clone       *[]RestNamedLink `json:"clone,omitempty"`
+		MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+		Self        *[]RestNamedLink `json:"self,omitempty"`
+	} `json:"links,omitempty"`
+	Name *string                                 `json:"name,omitempty"`
+	Slug *string                                 `json:"slug,omitempty"`
+	Type *RestApplicationUserWithPermissionsType `json:"type,omitempty"`
 }
 
 // RestApplicationUserWithPermissionsType defines model for RestApplicationUserWithPermissions.Type.
@@ -3061,15 +3117,19 @@ type RestAutoMergeProcessingResult struct {
 			Role               *RestAutoMergeProcessingResultPullRequestAuthorRole   `json:"role,omitempty"`
 			Status             *RestAutoMergeProcessingResultPullRequestAuthorStatus `json:"status,omitempty"`
 			User               *struct {
-				Active       *bool                                                  `json:"active,omitempty"`
-				AvatarUrl    *string                                                `json:"avatarUrl,omitempty"`
-				DisplayName  string                                                 `json:"displayName"`
-				EmailAddress *string                                                `json:"emailAddress,omitempty"`
-				Id           *int32                                                 `json:"id,omitempty"`
-				Links        *map[string]interface{}                                `json:"links,omitempty"`
-				Name         string                                                 `json:"name"`
-				Slug         string                                                 `json:"slug"`
-				Type         RestAutoMergeProcessingResultPullRequestAuthorUserType `json:"type"`
+				Active       *bool   `json:"active,omitempty"`
+				AvatarUrl    *string `json:"avatarUrl,omitempty"`
+				DisplayName  string  `json:"displayName"`
+				EmailAddress *string `json:"emailAddress,omitempty"`
+				Id           *int32  `json:"id,omitempty"`
+				Links        *struct {
+					Clone       *[]RestNamedLink `json:"clone,omitempty"`
+					MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+					Self        *[]RestNamedLink `json:"self,omitempty"`
+				} `json:"links,omitempty"`
+				Name string                                                 `json:"name"`
+				Slug string                                                 `json:"slug"`
+				Type RestAutoMergeProcessingResultPullRequestAuthorUserType `json:"type"`
 			} `json:"user,omitempty"`
 		} `json:"author,omitempty"`
 		Closed      *bool  `json:"closed,omitempty"`
@@ -3081,15 +3141,19 @@ type RestAutoMergeProcessingResult struct {
 			Role               *RestAutoMergeProcessingResultPullRequestCreatorRole   `json:"role,omitempty"`
 			Status             *RestAutoMergeProcessingResultPullRequestCreatorStatus `json:"status,omitempty"`
 			User               *struct {
-				Active       *bool                                                   `json:"active,omitempty"`
-				AvatarUrl    *string                                                 `json:"avatarUrl,omitempty"`
-				DisplayName  string                                                  `json:"displayName"`
-				EmailAddress *string                                                 `json:"emailAddress,omitempty"`
-				Id           *int32                                                  `json:"id,omitempty"`
-				Links        *map[string]interface{}                                 `json:"links,omitempty"`
-				Name         string                                                  `json:"name"`
-				Slug         string                                                  `json:"slug"`
-				Type         RestAutoMergeProcessingResultPullRequestCreatorUserType `json:"type"`
+				Active       *bool   `json:"active,omitempty"`
+				AvatarUrl    *string `json:"avatarUrl,omitempty"`
+				DisplayName  string  `json:"displayName"`
+				EmailAddress *string `json:"emailAddress,omitempty"`
+				Id           *int32  `json:"id,omitempty"`
+				Links        *struct {
+					Clone       *[]RestNamedLink `json:"clone,omitempty"`
+					MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+					Self        *[]RestNamedLink `json:"self,omitempty"`
+				} `json:"links,omitempty"`
+				Name string                                                  `json:"name"`
+				Slug string                                                  `json:"slug"`
+				Type RestAutoMergeProcessingResultPullRequestCreatorUserType `json:"type"`
 			} `json:"user,omitempty"`
 		} `json:"creator,omitempty"`
 		Description       *string `json:"description,omitempty"`
@@ -3100,59 +3164,45 @@ type RestAutoMergeProcessingResult struct {
 			Id           string `json:"id"`
 			LatestCommit string `json:"latestCommit"`
 			Repository   *struct {
-				Archived      *bool                   `json:"archived,omitempty"`
-				DefaultBranch *string                 `json:"defaultBranch,omitempty"`
-				Description   *string                 `json:"description,omitempty"`
-				Forkable      *bool                   `json:"forkable,omitempty"`
-				HierarchyId   *string                 `json:"hierarchyId,omitempty"`
-				Id            *int32                  `json:"id,omitempty"`
-				Links         *map[string]interface{} `json:"links,omitempty"`
-				Name          *string                 `json:"name,omitempty"`
-				Origin        *struct {
-					Archived      *bool                   `json:"archived,omitempty"`
-					DefaultBranch *string                 `json:"defaultBranch,omitempty"`
-					Description   *string                 `json:"description,omitempty"`
-					Forkable      *bool                   `json:"forkable,omitempty"`
-					HierarchyId   *string                 `json:"hierarchyId,omitempty"`
-					Id            *int32                  `json:"id,omitempty"`
-					Links         *map[string]interface{} `json:"links,omitempty"`
-					Name          *string                 `json:"name,omitempty"`
-					Partition     *int32                  `json:"partition,omitempty"`
-					Project       *struct {
-						Avatar      *string                                                                     `json:"avatar,omitempty"`
-						AvatarUrl   *string                                                                     `json:"avatarUrl,omitempty"`
-						Description *string                                                                     `json:"description,omitempty"`
-						Id          *int32                                                                      `json:"id,omitempty"`
-						Key         string                                                                      `json:"key"`
-						Links       *map[string]interface{}                                                     `json:"links,omitempty"`
-						Name        *string                                                                     `json:"name,omitempty"`
-						Public      *bool                                                                       `json:"public,omitempty"`
-						Scope       *string                                                                     `json:"scope,omitempty"`
-						Type        *RestAutoMergeProcessingResultPullRequestFromRefRepositoryOriginProjectType `json:"type,omitempty"`
-					} `json:"project,omitempty"`
-					Public        *bool                                                                 `json:"public,omitempty"`
-					RelatedLinks  *map[string]interface{}                                               `json:"relatedLinks,omitempty"`
-					ScmId         *string                                                               `json:"scmId,omitempty"`
-					Scope         *string                                                               `json:"scope,omitempty"`
-					Slug          *string                                                               `json:"slug,omitempty"`
-					State         *RestAutoMergeProcessingResultPullRequestFromRefRepositoryOriginState `json:"state,omitempty"`
-					StatusMessage *string                                                               `json:"statusMessage,omitempty"`
-				} `json:"origin,omitempty"`
-				Partition *int32 `json:"partition,omitempty"`
-				Project   *struct {
-					Avatar      *string                                                               `json:"avatar,omitempty"`
-					AvatarUrl   *string                                                               `json:"avatarUrl,omitempty"`
-					Description *string                                                               `json:"description,omitempty"`
-					Id          *int32                                                                `json:"id,omitempty"`
-					Key         string                                                                `json:"key"`
-					Links       *map[string]interface{}                                               `json:"links,omitempty"`
-					Name        *string                                                               `json:"name,omitempty"`
-					Public      *bool                                                                 `json:"public,omitempty"`
-					Scope       *string                                                               `json:"scope,omitempty"`
-					Type        *RestAutoMergeProcessingResultPullRequestFromRefRepositoryProjectType `json:"type,omitempty"`
+				Archived      *bool   `json:"archived,omitempty"`
+				DefaultBranch *string `json:"defaultBranch,omitempty"`
+				Description   *string `json:"description,omitempty"`
+				Forkable      *bool   `json:"forkable,omitempty"`
+				HierarchyId   *string `json:"hierarchyId,omitempty"`
+				Id            *int32  `json:"id,omitempty"`
+				Links         *struct {
+					Clone       *[]RestNamedLink `json:"clone,omitempty"`
+					MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+					Self        *[]RestNamedLink `json:"self,omitempty"`
+				} `json:"links,omitempty"`
+				Name      *string         `json:"name,omitempty"`
+				Origin    *RestRepository `json:"origin,omitempty"`
+				Partition *int32          `json:"partition,omitempty"`
+
+				// Project The project the repository belongs to. For a repository in a personal project, this is a personal project and includes its owner.
+				Project *struct {
+					Avatar      *string `json:"avatar,omitempty"`
+					AvatarUrl   *string `json:"avatarUrl,omitempty"`
+					Description *string `json:"description,omitempty"`
+					Id          *int32  `json:"id,omitempty"`
+					Key         *string `json:"key,omitempty"`
+					Links       *struct {
+						Clone       *[]RestNamedLink `json:"clone,omitempty"`
+						MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+						Self        *[]RestNamedLink `json:"self,omitempty"`
+					} `json:"links,omitempty"`
+					Name   *string                                                               `json:"name,omitempty"`
+					Owner  *RestApplicationUser                                                  `json:"owner,omitempty"`
+					Public *bool                                                                 `json:"public,omitempty"`
+					Scope  *string                                                               `json:"scope,omitempty"`
+					Type   *RestAutoMergeProcessingResultPullRequestFromRefRepositoryProjectType `json:"type,omitempty"`
 				} `json:"project,omitempty"`
-				Public        *bool                                                           `json:"public,omitempty"`
-				RelatedLinks  *map[string]interface{}                                         `json:"relatedLinks,omitempty"`
+				Public       *bool `json:"public,omitempty"`
+				RelatedLinks *struct {
+					Clone       *[]RestNamedLink `json:"clone,omitempty"`
+					MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+					Self        *[]RestNamedLink `json:"self,omitempty"`
+				} `json:"relatedLinks,omitempty"`
 				ScmId         *string                                                         `json:"scmId,omitempty"`
 				Scope         *string                                                         `json:"scope,omitempty"`
 				Slug          *string                                                         `json:"slug,omitempty"`
@@ -3161,73 +3211,63 @@ type RestAutoMergeProcessingResult struct {
 			} `json:"repository,omitempty"`
 			Type *RestAutoMergeProcessingResultPullRequestFromRefType `json:"type,omitempty"`
 		} `json:"fromRef,omitempty"`
-		HtmlDescription *string                                        `json:"htmlDescription,omitempty"`
-		Id              *int64                                         `json:"id,omitempty"`
-		Links           *map[string]interface{}                        `json:"links,omitempty"`
-		Locked          *bool                                          `json:"locked,omitempty"`
-		Open            *bool                                          `json:"open,omitempty"`
-		Participants    *[]RestPullRequestParticipant                  `json:"participants,omitempty"`
-		Reviewers       *[]RestPullRequestParticipant                  `json:"reviewers,omitempty"`
-		State           *RestAutoMergeProcessingResultPullRequestState `json:"state,omitempty"`
-		Title           *string                                        `json:"title,omitempty"`
-		ToRef           *struct {
+		HtmlDescription *string `json:"htmlDescription,omitempty"`
+		Id              *int64  `json:"id,omitempty"`
+		Links           *struct {
+			Clone       *[]RestNamedLink `json:"clone,omitempty"`
+			MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+			Self        *[]RestNamedLink `json:"self,omitempty"`
+		} `json:"links,omitempty"`
+		Locked       *bool                                          `json:"locked,omitempty"`
+		Open         *bool                                          `json:"open,omitempty"`
+		Participants *[]RestPullRequestParticipant                  `json:"participants,omitempty"`
+		Reviewers    *[]RestPullRequestParticipant                  `json:"reviewers,omitempty"`
+		State        *RestAutoMergeProcessingResultPullRequestState `json:"state,omitempty"`
+		Title        *string                                        `json:"title,omitempty"`
+		ToRef        *struct {
 			DisplayId    string `json:"displayId"`
 			Id           string `json:"id"`
 			LatestCommit string `json:"latestCommit"`
 			Repository   *struct {
-				Archived      *bool                   `json:"archived,omitempty"`
-				DefaultBranch *string                 `json:"defaultBranch,omitempty"`
-				Description   *string                 `json:"description,omitempty"`
-				Forkable      *bool                   `json:"forkable,omitempty"`
-				HierarchyId   *string                 `json:"hierarchyId,omitempty"`
-				Id            *int32                  `json:"id,omitempty"`
-				Links         *map[string]interface{} `json:"links,omitempty"`
-				Name          *string                 `json:"name,omitempty"`
-				Origin        *struct {
-					Archived      *bool                   `json:"archived,omitempty"`
-					DefaultBranch *string                 `json:"defaultBranch,omitempty"`
-					Description   *string                 `json:"description,omitempty"`
-					Forkable      *bool                   `json:"forkable,omitempty"`
-					HierarchyId   *string                 `json:"hierarchyId,omitempty"`
-					Id            *int32                  `json:"id,omitempty"`
-					Links         *map[string]interface{} `json:"links,omitempty"`
-					Name          *string                 `json:"name,omitempty"`
-					Partition     *int32                  `json:"partition,omitempty"`
-					Project       *struct {
-						Avatar      *string                                                                   `json:"avatar,omitempty"`
-						AvatarUrl   *string                                                                   `json:"avatarUrl,omitempty"`
-						Description *string                                                                   `json:"description,omitempty"`
-						Id          *int32                                                                    `json:"id,omitempty"`
-						Key         string                                                                    `json:"key"`
-						Links       *map[string]interface{}                                                   `json:"links,omitempty"`
-						Name        *string                                                                   `json:"name,omitempty"`
-						Public      *bool                                                                     `json:"public,omitempty"`
-						Scope       *string                                                                   `json:"scope,omitempty"`
-						Type        *RestAutoMergeProcessingResultPullRequestToRefRepositoryOriginProjectType `json:"type,omitempty"`
-					} `json:"project,omitempty"`
-					Public        *bool                                                               `json:"public,omitempty"`
-					RelatedLinks  *map[string]interface{}                                             `json:"relatedLinks,omitempty"`
-					ScmId         *string                                                             `json:"scmId,omitempty"`
-					Scope         *string                                                             `json:"scope,omitempty"`
-					Slug          *string                                                             `json:"slug,omitempty"`
-					State         *RestAutoMergeProcessingResultPullRequestToRefRepositoryOriginState `json:"state,omitempty"`
-					StatusMessage *string                                                             `json:"statusMessage,omitempty"`
-				} `json:"origin,omitempty"`
-				Partition *int32 `json:"partition,omitempty"`
-				Project   *struct {
-					Avatar      *string                                                             `json:"avatar,omitempty"`
-					AvatarUrl   *string                                                             `json:"avatarUrl,omitempty"`
-					Description *string                                                             `json:"description,omitempty"`
-					Id          *int32                                                              `json:"id,omitempty"`
-					Key         string                                                              `json:"key"`
-					Links       *map[string]interface{}                                             `json:"links,omitempty"`
-					Name        *string                                                             `json:"name,omitempty"`
-					Public      *bool                                                               `json:"public,omitempty"`
-					Scope       *string                                                             `json:"scope,omitempty"`
-					Type        *RestAutoMergeProcessingResultPullRequestToRefRepositoryProjectType `json:"type,omitempty"`
+				Archived      *bool   `json:"archived,omitempty"`
+				DefaultBranch *string `json:"defaultBranch,omitempty"`
+				Description   *string `json:"description,omitempty"`
+				Forkable      *bool   `json:"forkable,omitempty"`
+				HierarchyId   *string `json:"hierarchyId,omitempty"`
+				Id            *int32  `json:"id,omitempty"`
+				Links         *struct {
+					Clone       *[]RestNamedLink `json:"clone,omitempty"`
+					MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+					Self        *[]RestNamedLink `json:"self,omitempty"`
+				} `json:"links,omitempty"`
+				Name      *string         `json:"name,omitempty"`
+				Origin    *RestRepository `json:"origin,omitempty"`
+				Partition *int32          `json:"partition,omitempty"`
+
+				// Project The project the repository belongs to. For a repository in a personal project, this is a personal project and includes its owner.
+				Project *struct {
+					Avatar      *string `json:"avatar,omitempty"`
+					AvatarUrl   *string `json:"avatarUrl,omitempty"`
+					Description *string `json:"description,omitempty"`
+					Id          *int32  `json:"id,omitempty"`
+					Key         *string `json:"key,omitempty"`
+					Links       *struct {
+						Clone       *[]RestNamedLink `json:"clone,omitempty"`
+						MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+						Self        *[]RestNamedLink `json:"self,omitempty"`
+					} `json:"links,omitempty"`
+					Name   *string                                                             `json:"name,omitempty"`
+					Owner  *RestApplicationUser                                                `json:"owner,omitempty"`
+					Public *bool                                                               `json:"public,omitempty"`
+					Scope  *string                                                             `json:"scope,omitempty"`
+					Type   *RestAutoMergeProcessingResultPullRequestToRefRepositoryProjectType `json:"type,omitempty"`
 				} `json:"project,omitempty"`
-				Public        *bool                                                         `json:"public,omitempty"`
-				RelatedLinks  *map[string]interface{}                                       `json:"relatedLinks,omitempty"`
+				Public       *bool `json:"public,omitempty"`
+				RelatedLinks *struct {
+					Clone       *[]RestNamedLink `json:"clone,omitempty"`
+					MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+					Self        *[]RestNamedLink `json:"self,omitempty"`
+				} `json:"relatedLinks,omitempty"`
 				ScmId         *string                                                       `json:"scmId,omitempty"`
 				Scope         *string                                                       `json:"scope,omitempty"`
 				Slug          *string                                                       `json:"slug,omitempty"`
@@ -3262,12 +3302,6 @@ type RestAutoMergeProcessingResultPullRequestCreatorStatus string
 // RestAutoMergeProcessingResultPullRequestCreatorUserType defines model for RestAutoMergeProcessingResult.PullRequest.Creator.User.Type.
 type RestAutoMergeProcessingResultPullRequestCreatorUserType string
 
-// RestAutoMergeProcessingResultPullRequestFromRefRepositoryOriginProjectType defines model for RestAutoMergeProcessingResult.PullRequest.FromRef.Repository.Origin.Project.Type.
-type RestAutoMergeProcessingResultPullRequestFromRefRepositoryOriginProjectType string
-
-// RestAutoMergeProcessingResultPullRequestFromRefRepositoryOriginState defines model for RestAutoMergeProcessingResult.PullRequest.FromRef.Repository.Origin.State.
-type RestAutoMergeProcessingResultPullRequestFromRefRepositoryOriginState string
-
 // RestAutoMergeProcessingResultPullRequestFromRefRepositoryProjectType defines model for RestAutoMergeProcessingResult.PullRequest.FromRef.Repository.Project.Type.
 type RestAutoMergeProcessingResultPullRequestFromRefRepositoryProjectType string
 
@@ -3279,12 +3313,6 @@ type RestAutoMergeProcessingResultPullRequestFromRefType string
 
 // RestAutoMergeProcessingResultPullRequestState defines model for RestAutoMergeProcessingResult.PullRequest.State.
 type RestAutoMergeProcessingResultPullRequestState string
-
-// RestAutoMergeProcessingResultPullRequestToRefRepositoryOriginProjectType defines model for RestAutoMergeProcessingResult.PullRequest.ToRef.Repository.Origin.Project.Type.
-type RestAutoMergeProcessingResultPullRequestToRefRepositoryOriginProjectType string
-
-// RestAutoMergeProcessingResultPullRequestToRefRepositoryOriginState defines model for RestAutoMergeProcessingResult.PullRequest.ToRef.Repository.Origin.State.
-type RestAutoMergeProcessingResultPullRequestToRefRepositoryOriginState string
 
 // RestAutoMergeProcessingResultPullRequestToRefRepositoryProjectType defines model for RestAutoMergeProcessingResult.PullRequest.ToRef.Repository.Project.Type.
 type RestAutoMergeProcessingResultPullRequestToRefRepositoryProjectType string
@@ -3397,107 +3425,6 @@ type RestBranchDeleteRequest struct {
 	Name *string `json:"name,omitempty"`
 }
 
-// RestBrokenIndexStatusRepository defines model for RestBrokenIndexStatusRepository.
-type RestBrokenIndexStatusRepository struct {
-	// Details Details about the last index attempt for the given repository
-	Details *struct {
-		// IndexingError Additional detail about the <b>BROKEN</b> status if available, meant for informational purposes only. This nullable, free-form text field should not be used for automation; rely on status instead.
-		IndexingError *string `json:"indexingError,omitempty"`
-
-		// LastIndexedCommitId The commit hash of the last indexed commit in the repository.
-		LastIndexedCommitId *string `json:"lastIndexedCommitId,omitempty"`
-
-		// LastIndexedTimestamp The timestamp in epoch milliseconds of the last time the repository successfully was indexed
-		LastIndexedTimestamp *int64 `json:"lastIndexedTimestamp,omitempty"`
-
-		// ProjectKey The project key that the repository belongs to
-		ProjectKey string `json:"projectKey"`
-
-		// RepositorySlug The repository slug
-		RepositorySlug string `json:"repositorySlug"`
-
-		// Status The current indexing status of the repository.
-		Status RestBrokenIndexStatusRepositoryDetailsStatus `json:"status"`
-	} `json:"details,omitempty"`
-
-	// Repository The repository which has entered a broken status
-	Repository *struct {
-		Archived      *bool                   `json:"archived,omitempty"`
-		DefaultBranch *string                 `json:"defaultBranch,omitempty"`
-		Description   *string                 `json:"description,omitempty"`
-		Forkable      *bool                   `json:"forkable,omitempty"`
-		HierarchyId   *string                 `json:"hierarchyId,omitempty"`
-		Id            *int32                  `json:"id,omitempty"`
-		Links         *map[string]interface{} `json:"links,omitempty"`
-		Name          *string                 `json:"name,omitempty"`
-		Origin        *struct {
-			Archived      *bool                   `json:"archived,omitempty"`
-			DefaultBranch *string                 `json:"defaultBranch,omitempty"`
-			Description   *string                 `json:"description,omitempty"`
-			Forkable      *bool                   `json:"forkable,omitempty"`
-			HierarchyId   *string                 `json:"hierarchyId,omitempty"`
-			Id            *int32                  `json:"id,omitempty"`
-			Links         *map[string]interface{} `json:"links,omitempty"`
-			Name          *string                 `json:"name,omitempty"`
-			Partition     *int32                  `json:"partition,omitempty"`
-			Project       *struct {
-				Avatar      *string                                                     `json:"avatar,omitempty"`
-				AvatarUrl   *string                                                     `json:"avatarUrl,omitempty"`
-				Description *string                                                     `json:"description,omitempty"`
-				Id          *int32                                                      `json:"id,omitempty"`
-				Key         string                                                      `json:"key"`
-				Links       *map[string]interface{}                                     `json:"links,omitempty"`
-				Name        *string                                                     `json:"name,omitempty"`
-				Public      *bool                                                       `json:"public,omitempty"`
-				Scope       *string                                                     `json:"scope,omitempty"`
-				Type        *RestBrokenIndexStatusRepositoryRepositoryOriginProjectType `json:"type,omitempty"`
-			} `json:"project,omitempty"`
-			Public        *bool                                                 `json:"public,omitempty"`
-			RelatedLinks  *map[string]interface{}                               `json:"relatedLinks,omitempty"`
-			ScmId         *string                                               `json:"scmId,omitempty"`
-			Scope         *string                                               `json:"scope,omitempty"`
-			Slug          *string                                               `json:"slug,omitempty"`
-			State         *RestBrokenIndexStatusRepositoryRepositoryOriginState `json:"state,omitempty"`
-			StatusMessage *string                                               `json:"statusMessage,omitempty"`
-		} `json:"origin,omitempty"`
-		Partition *int32 `json:"partition,omitempty"`
-		Project   *struct {
-			Avatar      *string                                               `json:"avatar,omitempty"`
-			AvatarUrl   *string                                               `json:"avatarUrl,omitempty"`
-			Description *string                                               `json:"description,omitempty"`
-			Id          *int32                                                `json:"id,omitempty"`
-			Key         string                                                `json:"key"`
-			Links       *map[string]interface{}                               `json:"links,omitempty"`
-			Name        *string                                               `json:"name,omitempty"`
-			Public      *bool                                                 `json:"public,omitempty"`
-			Scope       *string                                               `json:"scope,omitempty"`
-			Type        *RestBrokenIndexStatusRepositoryRepositoryProjectType `json:"type,omitempty"`
-		} `json:"project,omitempty"`
-		Public        *bool                                           `json:"public,omitempty"`
-		RelatedLinks  *map[string]interface{}                         `json:"relatedLinks,omitempty"`
-		ScmId         *string                                         `json:"scmId,omitempty"`
-		Scope         *string                                         `json:"scope,omitempty"`
-		Slug          *string                                         `json:"slug,omitempty"`
-		State         *RestBrokenIndexStatusRepositoryRepositoryState `json:"state,omitempty"`
-		StatusMessage *string                                         `json:"statusMessage,omitempty"`
-	} `json:"repository,omitempty"`
-}
-
-// RestBrokenIndexStatusRepositoryDetailsStatus The current indexing status of the repository.
-type RestBrokenIndexStatusRepositoryDetailsStatus string
-
-// RestBrokenIndexStatusRepositoryRepositoryOriginProjectType defines model for RestBrokenIndexStatusRepository.Repository.Origin.Project.Type.
-type RestBrokenIndexStatusRepositoryRepositoryOriginProjectType string
-
-// RestBrokenIndexStatusRepositoryRepositoryOriginState defines model for RestBrokenIndexStatusRepository.Repository.Origin.State.
-type RestBrokenIndexStatusRepositoryRepositoryOriginState string
-
-// RestBrokenIndexStatusRepositoryRepositoryProjectType defines model for RestBrokenIndexStatusRepository.Repository.Project.Type.
-type RestBrokenIndexStatusRepositoryRepositoryProjectType string
-
-// RestBrokenIndexStatusRepositoryRepositoryState defines model for RestBrokenIndexStatusRepository.Repository.State.
-type RestBrokenIndexStatusRepositoryRepositoryState string
-
 // RestBuildCapabilities defines model for RestBuildCapabilities.
 type RestBuildCapabilities struct {
 	BuildStatus *[]string `json:"buildStatus,omitempty"`
@@ -3583,12 +3510,14 @@ type RestChange struct {
 				Extension  *string   `json:"extension,omitempty"`
 				Name       *string   `json:"name,omitempty"`
 				Parent     *string   `json:"parent,omitempty"`
+				ToString   *string   `json:"toString,omitempty"`
 			} `json:"path,omitempty"`
 			SrcPath *struct {
 				Components *[]string `json:"components,omitempty"`
 				Extension  *string   `json:"extension,omitempty"`
 				Name       *string   `json:"name,omitempty"`
 				Parent     *string   `json:"parent,omitempty"`
+				ToString   *string   `json:"toString,omitempty"`
 			} `json:"srcPath,omitempty"`
 			Type *RestChangeConflictOurChangeType `json:"type,omitempty"`
 		} `json:"ourChange,omitempty"`
@@ -3598,34 +3527,45 @@ type RestChange struct {
 				Extension  *string   `json:"extension,omitempty"`
 				Name       *string   `json:"name,omitempty"`
 				Parent     *string   `json:"parent,omitempty"`
+				ToString   *string   `json:"toString,omitempty"`
 			} `json:"path,omitempty"`
 			SrcPath *struct {
 				Components *[]string `json:"components,omitempty"`
 				Extension  *string   `json:"extension,omitempty"`
 				Name       *string   `json:"name,omitempty"`
 				Parent     *string   `json:"parent,omitempty"`
+				ToString   *string   `json:"toString,omitempty"`
 			} `json:"srcPath,omitempty"`
 			Type *RestChangeConflictTheirChangeType `json:"type,omitempty"`
 		} `json:"theirChange,omitempty"`
 	} `json:"conflict,omitempty"`
-	ContentId     *string                 `json:"contentId,omitempty"`
-	Executable    *bool                   `json:"executable,omitempty"`
-	FromContentId *string                 `json:"fromContentId,omitempty"`
-	Links         *map[string]interface{} `json:"links,omitempty"`
-	NodeType      *RestChangeNodeType     `json:"nodeType,omitempty"`
-	Path          *struct {
+	ContentId     *string `json:"contentId,omitempty"`
+	Executable    *bool   `json:"executable,omitempty"`
+	FromContentId *string `json:"fromContentId,omitempty"`
+	Links         *struct {
+		Clone       *[]RestNamedLink `json:"clone,omitempty"`
+		MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+		Self        *[]RestNamedLink `json:"self,omitempty"`
+	} `json:"links,omitempty"`
+	NodeType *RestChangeNodeType `json:"nodeType,omitempty"`
+	Path     *struct {
 		Components *[]string `json:"components,omitempty"`
 		Extension  *string   `json:"extension,omitempty"`
 		Name       *string   `json:"name,omitempty"`
 		Parent     *string   `json:"parent,omitempty"`
+		ToString   *string   `json:"toString,omitempty"`
 	} `json:"path,omitempty"`
 	PercentUnchanged *int32 `json:"percentUnchanged,omitempty"`
-	SrcExecutable    *bool  `json:"srcExecutable,omitempty"`
-	SrcPath          *struct {
+
+	// Properties Additional properties attached to the change, such as the activeComments and orphanedComments counts when comments were requested, or properties added by plugins. Only present when the change has any.
+	Properties    *map[string]interface{} `json:"properties,omitempty"`
+	SrcExecutable *bool                   `json:"srcExecutable,omitempty"`
+	SrcPath       *struct {
 		Components *[]string `json:"components,omitempty"`
 		Extension  *string   `json:"extension,omitempty"`
 		Name       *string   `json:"name,omitempty"`
 		Parent     *string   `json:"parent,omitempty"`
+		ToString   *string   `json:"toString,omitempty"`
 	} `json:"srcPath,omitempty"`
 	Type *RestChangeType `json:"type,omitempty"`
 }
@@ -3678,11 +3618,43 @@ type RestChangePullRequestAuthorSettingsRequest struct {
 	Enabled *bool `json:"enabled,omitempty"`
 }
 
+// RestChanges defines model for RestChanges.
+type RestChanges struct {
+	// FromHash The commit the changes are computed from. null when there is no base commit, such as the changes of a root commit.
+	FromHash *string `json:"fromHash,omitempty"`
+
+	// IsLastPage true if this page holds the last of the changes; false if the changes were truncated to the page limit or to the server's internal maximum.
+	IsLastPage *bool `json:"isLastPage,omitempty"`
+
+	// Limit The page limit that was applied.
+	Limit *int32 `json:"limit,omitempty"`
+
+	// NextPageStart The start of the next page of changes. null on the last page, and when the changes were truncated by the server's internal maximum rather than by the page limit.
+	NextPageStart *int32 `json:"nextPageStart,omitempty"`
+
+	// Properties Properties describing how the changes were computed, such as the changeScope applied to pull request changes, plus any added by plugins.
+	Properties *map[string]interface{} `json:"properties,omitempty"`
+
+	// Size The number of changes in this page.
+	Size *int32 `json:"size,omitempty"`
+
+	// Start The start of this page.
+	Start *int32 `json:"start,omitempty"`
+
+	// ToHash The commit the changes are computed to.
+	ToHash *string `json:"toHash,omitempty"`
+
+	// Values A change for each changed file.
+	Values *[]RestChange `json:"values,omitempty"`
+}
+
 // RestChangeset defines model for RestChangeset.
 type RestChangeset struct {
 	Changes *struct {
-		IsLastPage    *bool                   `json:"isLastPage,omitempty"`
-		Limit         *int32                  `json:"limit,omitempty"`
+		IsLastPage *bool  `json:"isLastPage,omitempty"`
+		Limit      *int32 `json:"limit,omitempty"`
+
+		// NextPageStart The start parameter for the next page. Absent for last page.
 		NextPageStart *int32                  `json:"nextPageStart,omitempty"`
 		Size          *int32                  `json:"size,omitempty"`
 		Start         *int32                  `json:"start,omitempty"`
@@ -3692,61 +3664,51 @@ type RestChangeset struct {
 		DisplayId *string `json:"displayId,omitempty"`
 		Id        *string `json:"id,omitempty"`
 	} `json:"fromCommit,omitempty"`
-	Links      *map[string]interface{} `json:"links,omitempty"`
+	Links *struct {
+		Clone       *[]RestNamedLink `json:"clone,omitempty"`
+		MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+		Self        *[]RestNamedLink `json:"self,omitempty"`
+	} `json:"links,omitempty"`
 	Repository *struct {
-		Archived      *bool                   `json:"archived,omitempty"`
-		DefaultBranch *string                 `json:"defaultBranch,omitempty"`
-		Description   *string                 `json:"description,omitempty"`
-		Forkable      *bool                   `json:"forkable,omitempty"`
-		HierarchyId   *string                 `json:"hierarchyId,omitempty"`
-		Id            *int32                  `json:"id,omitempty"`
-		Links         *map[string]interface{} `json:"links,omitempty"`
-		Name          *string                 `json:"name,omitempty"`
-		Origin        *struct {
-			Archived      *bool                   `json:"archived,omitempty"`
-			DefaultBranch *string                 `json:"defaultBranch,omitempty"`
-			Description   *string                 `json:"description,omitempty"`
-			Forkable      *bool                   `json:"forkable,omitempty"`
-			HierarchyId   *string                 `json:"hierarchyId,omitempty"`
-			Id            *int32                  `json:"id,omitempty"`
-			Links         *map[string]interface{} `json:"links,omitempty"`
-			Name          *string                 `json:"name,omitempty"`
-			Partition     *int32                  `json:"partition,omitempty"`
-			Project       *struct {
-				Avatar      *string                                   `json:"avatar,omitempty"`
-				AvatarUrl   *string                                   `json:"avatarUrl,omitempty"`
-				Description *string                                   `json:"description,omitempty"`
-				Id          *int32                                    `json:"id,omitempty"`
-				Key         string                                    `json:"key"`
-				Links       *map[string]interface{}                   `json:"links,omitempty"`
-				Name        *string                                   `json:"name,omitempty"`
-				Public      *bool                                     `json:"public,omitempty"`
-				Scope       *string                                   `json:"scope,omitempty"`
-				Type        *RestChangesetRepositoryOriginProjectType `json:"type,omitempty"`
-			} `json:"project,omitempty"`
-			Public        *bool                               `json:"public,omitempty"`
-			RelatedLinks  *map[string]interface{}             `json:"relatedLinks,omitempty"`
-			ScmId         *string                             `json:"scmId,omitempty"`
-			Scope         *string                             `json:"scope,omitempty"`
-			Slug          *string                             `json:"slug,omitempty"`
-			State         *RestChangesetRepositoryOriginState `json:"state,omitempty"`
-			StatusMessage *string                             `json:"statusMessage,omitempty"`
-		} `json:"origin,omitempty"`
-		Partition *int32 `json:"partition,omitempty"`
-		Project   *struct {
-			Avatar      *string                             `json:"avatar,omitempty"`
-			AvatarUrl   *string                             `json:"avatarUrl,omitempty"`
-			Description *string                             `json:"description,omitempty"`
-			Id          *int32                              `json:"id,omitempty"`
-			Key         string                              `json:"key"`
-			Links       *map[string]interface{}             `json:"links,omitempty"`
-			Name        *string                             `json:"name,omitempty"`
-			Public      *bool                               `json:"public,omitempty"`
-			Scope       *string                             `json:"scope,omitempty"`
-			Type        *RestChangesetRepositoryProjectType `json:"type,omitempty"`
+		Archived      *bool   `json:"archived,omitempty"`
+		DefaultBranch *string `json:"defaultBranch,omitempty"`
+		Description   *string `json:"description,omitempty"`
+		Forkable      *bool   `json:"forkable,omitempty"`
+		HierarchyId   *string `json:"hierarchyId,omitempty"`
+		Id            *int32  `json:"id,omitempty"`
+		Links         *struct {
+			Clone       *[]RestNamedLink `json:"clone,omitempty"`
+			MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+			Self        *[]RestNamedLink `json:"self,omitempty"`
+		} `json:"links,omitempty"`
+		Name      *string         `json:"name,omitempty"`
+		Origin    *RestRepository `json:"origin,omitempty"`
+		Partition *int32          `json:"partition,omitempty"`
+
+		// Project The project the repository belongs to. For a repository in a personal project, this is a personal project and includes its owner.
+		Project *struct {
+			Avatar      *string `json:"avatar,omitempty"`
+			AvatarUrl   *string `json:"avatarUrl,omitempty"`
+			Description *string `json:"description,omitempty"`
+			Id          *int32  `json:"id,omitempty"`
+			Key         *string `json:"key,omitempty"`
+			Links       *struct {
+				Clone       *[]RestNamedLink `json:"clone,omitempty"`
+				MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+				Self        *[]RestNamedLink `json:"self,omitempty"`
+			} `json:"links,omitempty"`
+			Name   *string                             `json:"name,omitempty"`
+			Owner  *RestApplicationUser                `json:"owner,omitempty"`
+			Public *bool                               `json:"public,omitempty"`
+			Scope  *string                             `json:"scope,omitempty"`
+			Type   *RestChangesetRepositoryProjectType `json:"type,omitempty"`
 		} `json:"project,omitempty"`
-		Public        *bool                         `json:"public,omitempty"`
-		RelatedLinks  *map[string]interface{}       `json:"relatedLinks,omitempty"`
+		Public       *bool `json:"public,omitempty"`
+		RelatedLinks *struct {
+			Clone       *[]RestNamedLink `json:"clone,omitempty"`
+			MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+			Self        *[]RestNamedLink `json:"self,omitempty"`
+		} `json:"relatedLinks,omitempty"`
 		ScmId         *string                       `json:"scmId,omitempty"`
 		Scope         *string                       `json:"scope,omitempty"`
 		Slug          *string                       `json:"slug,omitempty"`
@@ -3754,36 +3716,66 @@ type RestChangeset struct {
 		StatusMessage *string                       `json:"statusMessage,omitempty"`
 	} `json:"repository,omitempty"`
 	ToCommit *struct {
+		// Author The author of the commit. When the author's email address matches a Bitbucket user, this is that user and includes the user fields; otherwise only the name and email address recorded on the commit are present.
 		Author *struct {
+			Active       *bool   `json:"active,omitempty"`
 			AvatarUrl    *string `json:"avatarUrl,omitempty"`
+			DisplayName  *string `json:"displayName,omitempty"`
 			EmailAddress *string `json:"emailAddress,omitempty"`
-			Name         string  `json:"name"`
+			Id           *int32  `json:"id,omitempty"`
+			Links        *struct {
+				Clone       *[]RestNamedLink `json:"clone,omitempty"`
+				MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+				Self        *[]RestNamedLink `json:"self,omitempty"`
+			} `json:"links,omitempty"`
+			Name *string                          `json:"name,omitempty"`
+			Slug *string                          `json:"slug,omitempty"`
+			Type *RestChangesetToCommitAuthorType `json:"type,omitempty"`
 		} `json:"author,omitempty"`
 		AuthorTimestamp *int64 `json:"authorTimestamp,omitempty"`
-		Committer       *struct {
+
+		// Committer The committer of the commit. When the committer's email address matches a Bitbucket user, this is that user and includes the user fields; otherwise only the name and email address recorded on the commit are present.
+		Committer *struct {
+			Active       *bool   `json:"active,omitempty"`
 			AvatarUrl    *string `json:"avatarUrl,omitempty"`
+			DisplayName  *string `json:"displayName,omitempty"`
 			EmailAddress *string `json:"emailAddress,omitempty"`
-			Name         string  `json:"name"`
+			Id           *int32  `json:"id,omitempty"`
+			Links        *struct {
+				Clone       *[]RestNamedLink `json:"clone,omitempty"`
+				MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+				Self        *[]RestNamedLink `json:"self,omitempty"`
+			} `json:"links,omitempty"`
+			Name *string                             `json:"name,omitempty"`
+			Slug *string                             `json:"slug,omitempty"`
+			Type *RestChangesetToCommitCommitterType `json:"type,omitempty"`
 		} `json:"committer,omitempty"`
-		CommitterTimestamp *int64               `json:"committerTimestamp,omitempty"`
-		DisplayId          *string              `json:"displayId,omitempty"`
-		Id                 *string              `json:"id,omitempty"`
-		Message            *string              `json:"message,omitempty"`
-		Parents            *[]RestMinimalCommit `json:"parents,omitempty"`
+		CommitterTimestamp *int64  `json:"committerTimestamp,omitempty"`
+		DisplayId          *string `json:"displayId,omitempty"`
+		Id                 *string `json:"id,omitempty"`
+
+		// Message The commit message. Null when the commit was loaded without its message.
+		Message *string `json:"message,omitempty"`
+
+		// Parents The parents of the commit. The full parent commits are returned when a single commit is loaded; otherwise only the id and displayId of each are present.
+		Parents *[]RestCommit `json:"parents,omitempty"`
+
+		// Properties Additional properties attached to the commit, such as the "change" that describes the rename when a file's history is followed across renames, or properties added by plugins. Only present when the commit has any.
+		Properties *map[string]interface{} `json:"properties,omitempty"`
 	} `json:"toCommit,omitempty"`
 }
-
-// RestChangesetRepositoryOriginProjectType defines model for RestChangeset.Repository.Origin.Project.Type.
-type RestChangesetRepositoryOriginProjectType string
-
-// RestChangesetRepositoryOriginState defines model for RestChangeset.Repository.Origin.State.
-type RestChangesetRepositoryOriginState string
 
 // RestChangesetRepositoryProjectType defines model for RestChangeset.Repository.Project.Type.
 type RestChangesetRepositoryProjectType string
 
 // RestChangesetRepositoryState defines model for RestChangeset.Repository.State.
 type RestChangesetRepositoryState string
+
+// RestChangesetToCommitAuthorType defines model for RestChangeset.ToCommit.Author.Type.
+type RestChangesetToCommitAuthorType string
+
+// RestChangesetToCommitCommitterType defines model for RestChangeset.ToCommit.Committer.Type.
+type RestChangesetToCommitCommitterType string
 
 // RestClusterInformation defines model for RestClusterInformation.
 type RestClusterInformation struct {
@@ -3830,23 +3822,21 @@ type RestComment struct {
 		} `json:"multilineMarker,omitempty"`
 		MultilineSpan *struct {
 			// DstSpanEnd The line number of the last line on the right-hand side of the diff that the comment spans
-			DstSpanEnd *int32 `json:"dstSpanEnd,omitempty"`
+			DstSpanEnd int32 `json:"dstSpanEnd"`
 
 			// DstSpanStart The line number of the first line on the right-hand side of the diff that the comment spans
-			DstSpanStart *int32 `json:"dstSpanStart,omitempty"`
+			DstSpanStart int32 `json:"dstSpanStart"`
 
 			// SrcSpanEnd The line number of the last line on the left-hand side of the diff that the comment spans
-			SrcSpanEnd *int32 `json:"srcSpanEnd,omitempty"`
+			SrcSpanEnd int32 `json:"srcSpanEnd"`
 
 			// SrcSpanStart The line number of the first line on the left-hand side of the diff that the comment spans
-			SrcSpanStart *int32 `json:"srcSpanStart,omitempty"`
+			SrcSpanStart int32 `json:"srcSpanStart"`
 		} `json:"multilineSpan,omitempty"`
-		Path *struct {
-			Components *[]string `json:"components,omitempty"`
-			Extension  *string   `json:"extension,omitempty"`
-			Name       *string   `json:"name,omitempty"`
-			Parent     *string   `json:"parent,omitempty"`
-		} `json:"path,omitempty"`
+
+		// Orphaned Whether the anchor is out of date in the current state of the diff, for example because the changes it points to have been reverted on the source branch.
+		Orphaned    *bool   `json:"orphaned,omitempty"`
+		Path        *string `json:"path,omitempty"`
 		PullRequest *struct {
 			Author *struct {
 				Approved           *bool                                     `json:"approved,omitempty"`
@@ -3854,15 +3844,19 @@ type RestComment struct {
 				Role               *RestCommentAnchorPullRequestAuthorRole   `json:"role,omitempty"`
 				Status             *RestCommentAnchorPullRequestAuthorStatus `json:"status,omitempty"`
 				User               *struct {
-					Active       *bool                                      `json:"active,omitempty"`
-					AvatarUrl    *string                                    `json:"avatarUrl,omitempty"`
-					DisplayName  string                                     `json:"displayName"`
-					EmailAddress *string                                    `json:"emailAddress,omitempty"`
-					Id           *int32                                     `json:"id,omitempty"`
-					Links        *map[string]interface{}                    `json:"links,omitempty"`
-					Name         string                                     `json:"name"`
-					Slug         string                                     `json:"slug"`
-					Type         RestCommentAnchorPullRequestAuthorUserType `json:"type"`
+					Active       *bool   `json:"active,omitempty"`
+					AvatarUrl    *string `json:"avatarUrl,omitempty"`
+					DisplayName  string  `json:"displayName"`
+					EmailAddress *string `json:"emailAddress,omitempty"`
+					Id           *int32  `json:"id,omitempty"`
+					Links        *struct {
+						Clone       *[]RestNamedLink `json:"clone,omitempty"`
+						MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+						Self        *[]RestNamedLink `json:"self,omitempty"`
+					} `json:"links,omitempty"`
+					Name string                                     `json:"name"`
+					Slug string                                     `json:"slug"`
+					Type RestCommentAnchorPullRequestAuthorUserType `json:"type"`
 				} `json:"user,omitempty"`
 			} `json:"author,omitempty"`
 			Closed      *bool  `json:"closed,omitempty"`
@@ -3874,15 +3868,19 @@ type RestComment struct {
 				Role               *RestCommentAnchorPullRequestCreatorRole   `json:"role,omitempty"`
 				Status             *RestCommentAnchorPullRequestCreatorStatus `json:"status,omitempty"`
 				User               *struct {
-					Active       *bool                                       `json:"active,omitempty"`
-					AvatarUrl    *string                                     `json:"avatarUrl,omitempty"`
-					DisplayName  string                                      `json:"displayName"`
-					EmailAddress *string                                     `json:"emailAddress,omitempty"`
-					Id           *int32                                      `json:"id,omitempty"`
-					Links        *map[string]interface{}                     `json:"links,omitempty"`
-					Name         string                                      `json:"name"`
-					Slug         string                                      `json:"slug"`
-					Type         RestCommentAnchorPullRequestCreatorUserType `json:"type"`
+					Active       *bool   `json:"active,omitempty"`
+					AvatarUrl    *string `json:"avatarUrl,omitempty"`
+					DisplayName  string  `json:"displayName"`
+					EmailAddress *string `json:"emailAddress,omitempty"`
+					Id           *int32  `json:"id,omitempty"`
+					Links        *struct {
+						Clone       *[]RestNamedLink `json:"clone,omitempty"`
+						MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+						Self        *[]RestNamedLink `json:"self,omitempty"`
+					} `json:"links,omitempty"`
+					Name string                                      `json:"name"`
+					Slug string                                      `json:"slug"`
+					Type RestCommentAnchorPullRequestCreatorUserType `json:"type"`
 				} `json:"user,omitempty"`
 			} `json:"creator,omitempty"`
 			Description       *string `json:"description,omitempty"`
@@ -3893,59 +3891,45 @@ type RestComment struct {
 				Id           string `json:"id"`
 				LatestCommit string `json:"latestCommit"`
 				Repository   *struct {
-					Archived      *bool                   `json:"archived,omitempty"`
-					DefaultBranch *string                 `json:"defaultBranch,omitempty"`
-					Description   *string                 `json:"description,omitempty"`
-					Forkable      *bool                   `json:"forkable,omitempty"`
-					HierarchyId   *string                 `json:"hierarchyId,omitempty"`
-					Id            *int32                  `json:"id,omitempty"`
-					Links         *map[string]interface{} `json:"links,omitempty"`
-					Name          *string                 `json:"name,omitempty"`
-					Origin        *struct {
-						Archived      *bool                   `json:"archived,omitempty"`
-						DefaultBranch *string                 `json:"defaultBranch,omitempty"`
-						Description   *string                 `json:"description,omitempty"`
-						Forkable      *bool                   `json:"forkable,omitempty"`
-						HierarchyId   *string                 `json:"hierarchyId,omitempty"`
-						Id            *int32                  `json:"id,omitempty"`
-						Links         *map[string]interface{} `json:"links,omitempty"`
-						Name          *string                 `json:"name,omitempty"`
-						Partition     *int32                  `json:"partition,omitempty"`
-						Project       *struct {
-							Avatar      *string                                                         `json:"avatar,omitempty"`
-							AvatarUrl   *string                                                         `json:"avatarUrl,omitempty"`
-							Description *string                                                         `json:"description,omitempty"`
-							Id          *int32                                                          `json:"id,omitempty"`
-							Key         string                                                          `json:"key"`
-							Links       *map[string]interface{}                                         `json:"links,omitempty"`
-							Name        *string                                                         `json:"name,omitempty"`
-							Public      *bool                                                           `json:"public,omitempty"`
-							Scope       *string                                                         `json:"scope,omitempty"`
-							Type        *RestCommentAnchorPullRequestFromRefRepositoryOriginProjectType `json:"type,omitempty"`
-						} `json:"project,omitempty"`
-						Public        *bool                                                     `json:"public,omitempty"`
-						RelatedLinks  *map[string]interface{}                                   `json:"relatedLinks,omitempty"`
-						ScmId         *string                                                   `json:"scmId,omitempty"`
-						Scope         *string                                                   `json:"scope,omitempty"`
-						Slug          *string                                                   `json:"slug,omitempty"`
-						State         *RestCommentAnchorPullRequestFromRefRepositoryOriginState `json:"state,omitempty"`
-						StatusMessage *string                                                   `json:"statusMessage,omitempty"`
-					} `json:"origin,omitempty"`
-					Partition *int32 `json:"partition,omitempty"`
-					Project   *struct {
-						Avatar      *string                                                   `json:"avatar,omitempty"`
-						AvatarUrl   *string                                                   `json:"avatarUrl,omitempty"`
-						Description *string                                                   `json:"description,omitempty"`
-						Id          *int32                                                    `json:"id,omitempty"`
-						Key         string                                                    `json:"key"`
-						Links       *map[string]interface{}                                   `json:"links,omitempty"`
-						Name        *string                                                   `json:"name,omitempty"`
-						Public      *bool                                                     `json:"public,omitempty"`
-						Scope       *string                                                   `json:"scope,omitempty"`
-						Type        *RestCommentAnchorPullRequestFromRefRepositoryProjectType `json:"type,omitempty"`
+					Archived      *bool   `json:"archived,omitempty"`
+					DefaultBranch *string `json:"defaultBranch,omitempty"`
+					Description   *string `json:"description,omitempty"`
+					Forkable      *bool   `json:"forkable,omitempty"`
+					HierarchyId   *string `json:"hierarchyId,omitempty"`
+					Id            *int32  `json:"id,omitempty"`
+					Links         *struct {
+						Clone       *[]RestNamedLink `json:"clone,omitempty"`
+						MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+						Self        *[]RestNamedLink `json:"self,omitempty"`
+					} `json:"links,omitempty"`
+					Name      *string         `json:"name,omitempty"`
+					Origin    *RestRepository `json:"origin,omitempty"`
+					Partition *int32          `json:"partition,omitempty"`
+
+					// Project The project the repository belongs to. For a repository in a personal project, this is a personal project and includes its owner.
+					Project *struct {
+						Avatar      *string `json:"avatar,omitempty"`
+						AvatarUrl   *string `json:"avatarUrl,omitempty"`
+						Description *string `json:"description,omitempty"`
+						Id          *int32  `json:"id,omitempty"`
+						Key         *string `json:"key,omitempty"`
+						Links       *struct {
+							Clone       *[]RestNamedLink `json:"clone,omitempty"`
+							MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+							Self        *[]RestNamedLink `json:"self,omitempty"`
+						} `json:"links,omitempty"`
+						Name   *string                                                   `json:"name,omitempty"`
+						Owner  *RestApplicationUser                                      `json:"owner,omitempty"`
+						Public *bool                                                     `json:"public,omitempty"`
+						Scope  *string                                                   `json:"scope,omitempty"`
+						Type   *RestCommentAnchorPullRequestFromRefRepositoryProjectType `json:"type,omitempty"`
 					} `json:"project,omitempty"`
-					Public        *bool                                               `json:"public,omitempty"`
-					RelatedLinks  *map[string]interface{}                             `json:"relatedLinks,omitempty"`
+					Public       *bool `json:"public,omitempty"`
+					RelatedLinks *struct {
+						Clone       *[]RestNamedLink `json:"clone,omitempty"`
+						MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+						Self        *[]RestNamedLink `json:"self,omitempty"`
+					} `json:"relatedLinks,omitempty"`
 					ScmId         *string                                             `json:"scmId,omitempty"`
 					Scope         *string                                             `json:"scope,omitempty"`
 					Slug          *string                                             `json:"slug,omitempty"`
@@ -3954,73 +3938,63 @@ type RestComment struct {
 				} `json:"repository,omitempty"`
 				Type *RestCommentAnchorPullRequestFromRefType `json:"type,omitempty"`
 			} `json:"fromRef,omitempty"`
-			HtmlDescription *string                            `json:"htmlDescription,omitempty"`
-			Id              *int64                             `json:"id,omitempty"`
-			Links           *map[string]interface{}            `json:"links,omitempty"`
-			Locked          *bool                              `json:"locked,omitempty"`
-			Open            *bool                              `json:"open,omitempty"`
-			Participants    *[]RestPullRequestParticipant      `json:"participants,omitempty"`
-			Reviewers       *[]RestPullRequestParticipant      `json:"reviewers,omitempty"`
-			State           *RestCommentAnchorPullRequestState `json:"state,omitempty"`
-			Title           *string                            `json:"title,omitempty"`
-			ToRef           *struct {
+			HtmlDescription *string `json:"htmlDescription,omitempty"`
+			Id              *int64  `json:"id,omitempty"`
+			Links           *struct {
+				Clone       *[]RestNamedLink `json:"clone,omitempty"`
+				MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+				Self        *[]RestNamedLink `json:"self,omitempty"`
+			} `json:"links,omitempty"`
+			Locked       *bool                              `json:"locked,omitempty"`
+			Open         *bool                              `json:"open,omitempty"`
+			Participants *[]RestPullRequestParticipant      `json:"participants,omitempty"`
+			Reviewers    *[]RestPullRequestParticipant      `json:"reviewers,omitempty"`
+			State        *RestCommentAnchorPullRequestState `json:"state,omitempty"`
+			Title        *string                            `json:"title,omitempty"`
+			ToRef        *struct {
 				DisplayId    string `json:"displayId"`
 				Id           string `json:"id"`
 				LatestCommit string `json:"latestCommit"`
 				Repository   *struct {
-					Archived      *bool                   `json:"archived,omitempty"`
-					DefaultBranch *string                 `json:"defaultBranch,omitempty"`
-					Description   *string                 `json:"description,omitempty"`
-					Forkable      *bool                   `json:"forkable,omitempty"`
-					HierarchyId   *string                 `json:"hierarchyId,omitempty"`
-					Id            *int32                  `json:"id,omitempty"`
-					Links         *map[string]interface{} `json:"links,omitempty"`
-					Name          *string                 `json:"name,omitempty"`
-					Origin        *struct {
-						Archived      *bool                   `json:"archived,omitempty"`
-						DefaultBranch *string                 `json:"defaultBranch,omitempty"`
-						Description   *string                 `json:"description,omitempty"`
-						Forkable      *bool                   `json:"forkable,omitempty"`
-						HierarchyId   *string                 `json:"hierarchyId,omitempty"`
-						Id            *int32                  `json:"id,omitempty"`
-						Links         *map[string]interface{} `json:"links,omitempty"`
-						Name          *string                 `json:"name,omitempty"`
-						Partition     *int32                  `json:"partition,omitempty"`
-						Project       *struct {
-							Avatar      *string                                                       `json:"avatar,omitempty"`
-							AvatarUrl   *string                                                       `json:"avatarUrl,omitempty"`
-							Description *string                                                       `json:"description,omitempty"`
-							Id          *int32                                                        `json:"id,omitempty"`
-							Key         string                                                        `json:"key"`
-							Links       *map[string]interface{}                                       `json:"links,omitempty"`
-							Name        *string                                                       `json:"name,omitempty"`
-							Public      *bool                                                         `json:"public,omitempty"`
-							Scope       *string                                                       `json:"scope,omitempty"`
-							Type        *RestCommentAnchorPullRequestToRefRepositoryOriginProjectType `json:"type,omitempty"`
-						} `json:"project,omitempty"`
-						Public        *bool                                                   `json:"public,omitempty"`
-						RelatedLinks  *map[string]interface{}                                 `json:"relatedLinks,omitempty"`
-						ScmId         *string                                                 `json:"scmId,omitempty"`
-						Scope         *string                                                 `json:"scope,omitempty"`
-						Slug          *string                                                 `json:"slug,omitempty"`
-						State         *RestCommentAnchorPullRequestToRefRepositoryOriginState `json:"state,omitempty"`
-						StatusMessage *string                                                 `json:"statusMessage,omitempty"`
-					} `json:"origin,omitempty"`
-					Partition *int32 `json:"partition,omitempty"`
-					Project   *struct {
-						Avatar      *string                                                 `json:"avatar,omitempty"`
-						AvatarUrl   *string                                                 `json:"avatarUrl,omitempty"`
-						Description *string                                                 `json:"description,omitempty"`
-						Id          *int32                                                  `json:"id,omitempty"`
-						Key         string                                                  `json:"key"`
-						Links       *map[string]interface{}                                 `json:"links,omitempty"`
-						Name        *string                                                 `json:"name,omitempty"`
-						Public      *bool                                                   `json:"public,omitempty"`
-						Scope       *string                                                 `json:"scope,omitempty"`
-						Type        *RestCommentAnchorPullRequestToRefRepositoryProjectType `json:"type,omitempty"`
+					Archived      *bool   `json:"archived,omitempty"`
+					DefaultBranch *string `json:"defaultBranch,omitempty"`
+					Description   *string `json:"description,omitempty"`
+					Forkable      *bool   `json:"forkable,omitempty"`
+					HierarchyId   *string `json:"hierarchyId,omitempty"`
+					Id            *int32  `json:"id,omitempty"`
+					Links         *struct {
+						Clone       *[]RestNamedLink `json:"clone,omitempty"`
+						MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+						Self        *[]RestNamedLink `json:"self,omitempty"`
+					} `json:"links,omitempty"`
+					Name      *string         `json:"name,omitempty"`
+					Origin    *RestRepository `json:"origin,omitempty"`
+					Partition *int32          `json:"partition,omitempty"`
+
+					// Project The project the repository belongs to. For a repository in a personal project, this is a personal project and includes its owner.
+					Project *struct {
+						Avatar      *string `json:"avatar,omitempty"`
+						AvatarUrl   *string `json:"avatarUrl,omitempty"`
+						Description *string `json:"description,omitempty"`
+						Id          *int32  `json:"id,omitempty"`
+						Key         *string `json:"key,omitempty"`
+						Links       *struct {
+							Clone       *[]RestNamedLink `json:"clone,omitempty"`
+							MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+							Self        *[]RestNamedLink `json:"self,omitempty"`
+						} `json:"links,omitempty"`
+						Name   *string                                                 `json:"name,omitempty"`
+						Owner  *RestApplicationUser                                    `json:"owner,omitempty"`
+						Public *bool                                                   `json:"public,omitempty"`
+						Scope  *string                                                 `json:"scope,omitempty"`
+						Type   *RestCommentAnchorPullRequestToRefRepositoryProjectType `json:"type,omitempty"`
 					} `json:"project,omitempty"`
-					Public        *bool                                             `json:"public,omitempty"`
-					RelatedLinks  *map[string]interface{}                           `json:"relatedLinks,omitempty"`
+					Public       *bool `json:"public,omitempty"`
+					RelatedLinks *struct {
+						Clone       *[]RestNamedLink `json:"clone,omitempty"`
+						MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+						Self        *[]RestNamedLink `json:"self,omitempty"`
+					} `json:"relatedLinks,omitempty"`
 					ScmId         *string                                           `json:"scmId,omitempty"`
 					Scope         *string                                           `json:"scope,omitempty"`
 					Slug          *string                                           `json:"slug,omitempty"`
@@ -4032,317 +4006,233 @@ type RestComment struct {
 			UpdatedDate *int64 `json:"updatedDate,omitempty"`
 			Version     *int32 `json:"version,omitempty"`
 		} `json:"pullRequest,omitempty"`
-		SrcPath *struct {
-			Components *[]string `json:"components,omitempty"`
-			Extension  *string   `json:"extension,omitempty"`
-			Name       *string   `json:"name,omitempty"`
-			Parent     *string   `json:"parent,omitempty"`
-		} `json:"srcPath,omitempty"`
-		ToHash *string `json:"toHash,omitempty"`
+		SrcPath *string `json:"srcPath,omitempty"`
+		ToHash  *string `json:"toHash,omitempty"`
 	} `json:"anchor,omitempty"`
 	Author *struct {
-		Active       *bool                   `json:"active,omitempty"`
-		AvatarUrl    *string                 `json:"avatarUrl,omitempty"`
-		DisplayName  string                  `json:"displayName"`
-		EmailAddress *string                 `json:"emailAddress,omitempty"`
-		Id           *int32                  `json:"id,omitempty"`
-		Links        *map[string]interface{} `json:"links,omitempty"`
-		Name         string                  `json:"name"`
-		Slug         string                  `json:"slug"`
-		Type         RestCommentAuthorType   `json:"type"`
+		Active       *bool   `json:"active,omitempty"`
+		AvatarUrl    *string `json:"avatarUrl,omitempty"`
+		DisplayName  string  `json:"displayName"`
+		EmailAddress *string `json:"emailAddress,omitempty"`
+		Id           *int32  `json:"id,omitempty"`
+		Links        *struct {
+			Clone       *[]RestNamedLink `json:"clone,omitempty"`
+			MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+			Self        *[]RestNamedLink `json:"self,omitempty"`
+		} `json:"links,omitempty"`
+		Name string                `json:"name"`
+		Slug string                `json:"slug"`
+		Type RestCommentAuthorType `json:"type"`
 	} `json:"author,omitempty"`
 	Comments    *[]RestComment `json:"comments,omitempty"`
 	CreatedDate *int64         `json:"createdDate,omitempty"`
 	Html        *string        `json:"html,omitempty"`
 	Id          *int64         `json:"id,omitempty"`
-	Parent      *struct {
-		Anchor *struct {
-			DiffType        *RestCommentParentAnchorDiffType `json:"diffType,omitempty"`
-			FileType        *RestCommentParentAnchorFileType `json:"fileType,omitempty"`
-			FromHash        *string                          `json:"fromHash,omitempty"`
-			Line            *int32                           `json:"line,omitempty"`
-			LineType        *RestCommentParentAnchorLineType `json:"lineType,omitempty"`
-			MultilineMarker *struct {
-				// StartLine The line number where the multiline comment will begin
-				StartLine *int32 `json:"startLine,omitempty"`
 
-				// StartLineType The segment type of the start line of the multiline comment
-				StartLineType RestCommentParentAnchorMultilineMarkerStartLineType `json:"startLineType"`
-			} `json:"multilineMarker,omitempty"`
-			MultilineSpan *struct {
-				// DstSpanEnd The line number of the last line on the right-hand side of the diff that the comment spans
-				DstSpanEnd *int32 `json:"dstSpanEnd,omitempty"`
+	// Parent The parent comment to reply to. Replies inherit the parent thread's anchor.
+	Parent *struct {
+		Id int64 `json:"id"`
+	} `json:"parent,omitempty"`
 
-				// DstSpanStart The line number of the first line on the right-hand side of the diff that the comment spans
-				DstSpanStart *int32 `json:"dstSpanStart,omitempty"`
+	// PermittedOperations The operations the authenticated user may perform on this comment.
+	PermittedOperations *struct {
+		// Deletable Whether the authenticated user may delete the comment
+		Deletable *bool `json:"deletable,omitempty"`
 
-				// SrcSpanEnd The line number of the last line on the left-hand side of the diff that the comment spans
-				SrcSpanEnd *int32 `json:"srcSpanEnd,omitempty"`
+		// Editable Whether the authenticated user may edit the comment
+		Editable *bool `json:"editable,omitempty"`
 
-				// SrcSpanStart The line number of the first line on the left-hand side of the diff that the comment spans
-				SrcSpanStart *int32 `json:"srcSpanStart,omitempty"`
-			} `json:"multilineSpan,omitempty"`
-			Path *struct {
-				Components *[]string `json:"components,omitempty"`
-				Extension  *string   `json:"extension,omitempty"`
-				Name       *string   `json:"name,omitempty"`
-				Parent     *string   `json:"parent,omitempty"`
-			} `json:"path,omitempty"`
-			PullRequest *struct {
-				Author *struct {
-					Approved           *bool                                           `json:"approved,omitempty"`
-					LastReviewedCommit *string                                         `json:"lastReviewedCommit,omitempty"`
-					Role               *RestCommentParentAnchorPullRequestAuthorRole   `json:"role,omitempty"`
-					Status             *RestCommentParentAnchorPullRequestAuthorStatus `json:"status,omitempty"`
-					User               *struct {
-						Active       *bool                                            `json:"active,omitempty"`
-						AvatarUrl    *string                                          `json:"avatarUrl,omitempty"`
-						DisplayName  string                                           `json:"displayName"`
-						EmailAddress *string                                          `json:"emailAddress,omitempty"`
-						Id           *int32                                           `json:"id,omitempty"`
-						Links        *map[string]interface{}                          `json:"links,omitempty"`
-						Name         string                                           `json:"name"`
-						Slug         string                                           `json:"slug"`
-						Type         RestCommentParentAnchorPullRequestAuthorUserType `json:"type"`
-					} `json:"user,omitempty"`
-				} `json:"author,omitempty"`
-				Closed      *bool  `json:"closed,omitempty"`
-				ClosedDate  *int64 `json:"closedDate,omitempty"`
-				CreatedDate *int64 `json:"createdDate,omitempty"`
-				Creator     *struct {
-					Approved           *bool                                            `json:"approved,omitempty"`
-					LastReviewedCommit *string                                          `json:"lastReviewedCommit,omitempty"`
-					Role               *RestCommentParentAnchorPullRequestCreatorRole   `json:"role,omitempty"`
-					Status             *RestCommentParentAnchorPullRequestCreatorStatus `json:"status,omitempty"`
-					User               *struct {
-						Active       *bool                                             `json:"active,omitempty"`
-						AvatarUrl    *string                                           `json:"avatarUrl,omitempty"`
-						DisplayName  string                                            `json:"displayName"`
-						EmailAddress *string                                           `json:"emailAddress,omitempty"`
-						Id           *int32                                            `json:"id,omitempty"`
-						Links        *map[string]interface{}                           `json:"links,omitempty"`
-						Name         string                                            `json:"name"`
-						Slug         string                                            `json:"slug"`
-						Type         RestCommentParentAnchorPullRequestCreatorUserType `json:"type"`
-					} `json:"user,omitempty"`
-				} `json:"creator,omitempty"`
-				Description       *string `json:"description,omitempty"`
-				DescriptionAsHtml *string `json:"descriptionAsHtml,omitempty"`
-				Draft             *bool   `json:"draft,omitempty"`
-				FromRef           *struct {
-					DisplayId    string `json:"displayId"`
-					Id           string `json:"id"`
-					LatestCommit string `json:"latestCommit"`
-					Repository   *struct {
-						Archived      *bool                   `json:"archived,omitempty"`
-						DefaultBranch *string                 `json:"defaultBranch,omitempty"`
-						Description   *string                 `json:"description,omitempty"`
-						Forkable      *bool                   `json:"forkable,omitempty"`
-						HierarchyId   *string                 `json:"hierarchyId,omitempty"`
-						Id            *int32                  `json:"id,omitempty"`
-						Links         *map[string]interface{} `json:"links,omitempty"`
-						Name          *string                 `json:"name,omitempty"`
-						Origin        *struct {
-							Archived      *bool                   `json:"archived,omitempty"`
-							DefaultBranch *string                 `json:"defaultBranch,omitempty"`
-							Description   *string                 `json:"description,omitempty"`
-							Forkable      *bool                   `json:"forkable,omitempty"`
-							HierarchyId   *string                 `json:"hierarchyId,omitempty"`
-							Id            *int32                  `json:"id,omitempty"`
-							Links         *map[string]interface{} `json:"links,omitempty"`
-							Name          *string                 `json:"name,omitempty"`
-							Partition     *int32                  `json:"partition,omitempty"`
-							Project       *struct {
-								Avatar      *string                                                               `json:"avatar,omitempty"`
-								AvatarUrl   *string                                                               `json:"avatarUrl,omitempty"`
-								Description *string                                                               `json:"description,omitempty"`
-								Id          *int32                                                                `json:"id,omitempty"`
-								Key         string                                                                `json:"key"`
-								Links       *map[string]interface{}                                               `json:"links,omitempty"`
-								Name        *string                                                               `json:"name,omitempty"`
-								Public      *bool                                                                 `json:"public,omitempty"`
-								Scope       *string                                                               `json:"scope,omitempty"`
-								Type        *RestCommentParentAnchorPullRequestFromRefRepositoryOriginProjectType `json:"type,omitempty"`
-							} `json:"project,omitempty"`
-							Public        *bool                                                           `json:"public,omitempty"`
-							RelatedLinks  *map[string]interface{}                                         `json:"relatedLinks,omitempty"`
-							ScmId         *string                                                         `json:"scmId,omitempty"`
-							Scope         *string                                                         `json:"scope,omitempty"`
-							Slug          *string                                                         `json:"slug,omitempty"`
-							State         *RestCommentParentAnchorPullRequestFromRefRepositoryOriginState `json:"state,omitempty"`
-							StatusMessage *string                                                         `json:"statusMessage,omitempty"`
-						} `json:"origin,omitempty"`
-						Partition *int32 `json:"partition,omitempty"`
-						Project   *struct {
-							Avatar      *string                                                         `json:"avatar,omitempty"`
-							AvatarUrl   *string                                                         `json:"avatarUrl,omitempty"`
-							Description *string                                                         `json:"description,omitempty"`
-							Id          *int32                                                          `json:"id,omitempty"`
-							Key         string                                                          `json:"key"`
-							Links       *map[string]interface{}                                         `json:"links,omitempty"`
-							Name        *string                                                         `json:"name,omitempty"`
-							Public      *bool                                                           `json:"public,omitempty"`
-							Scope       *string                                                         `json:"scope,omitempty"`
-							Type        *RestCommentParentAnchorPullRequestFromRefRepositoryProjectType `json:"type,omitempty"`
-						} `json:"project,omitempty"`
-						Public        *bool                                                     `json:"public,omitempty"`
-						RelatedLinks  *map[string]interface{}                                   `json:"relatedLinks,omitempty"`
-						ScmId         *string                                                   `json:"scmId,omitempty"`
-						Scope         *string                                                   `json:"scope,omitempty"`
-						Slug          *string                                                   `json:"slug,omitempty"`
-						State         *RestCommentParentAnchorPullRequestFromRefRepositoryState `json:"state,omitempty"`
-						StatusMessage *string                                                   `json:"statusMessage,omitempty"`
-					} `json:"repository,omitempty"`
-					Type *RestCommentParentAnchorPullRequestFromRefType `json:"type,omitempty"`
-				} `json:"fromRef,omitempty"`
-				HtmlDescription *string                                  `json:"htmlDescription,omitempty"`
-				Id              *int64                                   `json:"id,omitempty"`
-				Links           *map[string]interface{}                  `json:"links,omitempty"`
-				Locked          *bool                                    `json:"locked,omitempty"`
-				Open            *bool                                    `json:"open,omitempty"`
-				Participants    *[]RestPullRequestParticipant            `json:"participants,omitempty"`
-				Reviewers       *[]RestPullRequestParticipant            `json:"reviewers,omitempty"`
-				State           *RestCommentParentAnchorPullRequestState `json:"state,omitempty"`
-				Title           *string                                  `json:"title,omitempty"`
-				ToRef           *struct {
-					DisplayId    string `json:"displayId"`
-					Id           string `json:"id"`
-					LatestCommit string `json:"latestCommit"`
-					Repository   *struct {
-						Archived      *bool                   `json:"archived,omitempty"`
-						DefaultBranch *string                 `json:"defaultBranch,omitempty"`
-						Description   *string                 `json:"description,omitempty"`
-						Forkable      *bool                   `json:"forkable,omitempty"`
-						HierarchyId   *string                 `json:"hierarchyId,omitempty"`
-						Id            *int32                  `json:"id,omitempty"`
-						Links         *map[string]interface{} `json:"links,omitempty"`
-						Name          *string                 `json:"name,omitempty"`
-						Origin        *struct {
-							Archived      *bool                   `json:"archived,omitempty"`
-							DefaultBranch *string                 `json:"defaultBranch,omitempty"`
-							Description   *string                 `json:"description,omitempty"`
-							Forkable      *bool                   `json:"forkable,omitempty"`
-							HierarchyId   *string                 `json:"hierarchyId,omitempty"`
-							Id            *int32                  `json:"id,omitempty"`
-							Links         *map[string]interface{} `json:"links,omitempty"`
-							Name          *string                 `json:"name,omitempty"`
-							Partition     *int32                  `json:"partition,omitempty"`
-							Project       *struct {
-								Avatar      *string                                                             `json:"avatar,omitempty"`
-								AvatarUrl   *string                                                             `json:"avatarUrl,omitempty"`
-								Description *string                                                             `json:"description,omitempty"`
-								Id          *int32                                                              `json:"id,omitempty"`
-								Key         string                                                              `json:"key"`
-								Links       *map[string]interface{}                                             `json:"links,omitempty"`
-								Name        *string                                                             `json:"name,omitempty"`
-								Public      *bool                                                               `json:"public,omitempty"`
-								Scope       *string                                                             `json:"scope,omitempty"`
-								Type        *RestCommentParentAnchorPullRequestToRefRepositoryOriginProjectType `json:"type,omitempty"`
-							} `json:"project,omitempty"`
-							Public        *bool                                                         `json:"public,omitempty"`
-							RelatedLinks  *map[string]interface{}                                       `json:"relatedLinks,omitempty"`
-							ScmId         *string                                                       `json:"scmId,omitempty"`
-							Scope         *string                                                       `json:"scope,omitempty"`
-							Slug          *string                                                       `json:"slug,omitempty"`
-							State         *RestCommentParentAnchorPullRequestToRefRepositoryOriginState `json:"state,omitempty"`
-							StatusMessage *string                                                       `json:"statusMessage,omitempty"`
-						} `json:"origin,omitempty"`
-						Partition *int32 `json:"partition,omitempty"`
-						Project   *struct {
-							Avatar      *string                                                       `json:"avatar,omitempty"`
-							AvatarUrl   *string                                                       `json:"avatarUrl,omitempty"`
-							Description *string                                                       `json:"description,omitempty"`
-							Id          *int32                                                        `json:"id,omitempty"`
-							Key         string                                                        `json:"key"`
-							Links       *map[string]interface{}                                       `json:"links,omitempty"`
-							Name        *string                                                       `json:"name,omitempty"`
-							Public      *bool                                                         `json:"public,omitempty"`
-							Scope       *string                                                       `json:"scope,omitempty"`
-							Type        *RestCommentParentAnchorPullRequestToRefRepositoryProjectType `json:"type,omitempty"`
-						} `json:"project,omitempty"`
-						Public        *bool                                                   `json:"public,omitempty"`
-						RelatedLinks  *map[string]interface{}                                 `json:"relatedLinks,omitempty"`
-						ScmId         *string                                                 `json:"scmId,omitempty"`
-						Scope         *string                                                 `json:"scope,omitempty"`
-						Slug          *string                                                 `json:"slug,omitempty"`
-						State         *RestCommentParentAnchorPullRequestToRefRepositoryState `json:"state,omitempty"`
-						StatusMessage *string                                                 `json:"statusMessage,omitempty"`
-					} `json:"repository,omitempty"`
-					Type *RestCommentParentAnchorPullRequestToRefType `json:"type,omitempty"`
-				} `json:"toRef,omitempty"`
-				UpdatedDate *int64 `json:"updatedDate,omitempty"`
-				Version     *int32 `json:"version,omitempty"`
-			} `json:"pullRequest,omitempty"`
-			SrcPath *struct {
-				Components *[]string `json:"components,omitempty"`
-				Extension  *string   `json:"extension,omitempty"`
-				Name       *string   `json:"name,omitempty"`
-				Parent     *string   `json:"parent,omitempty"`
-			} `json:"srcPath,omitempty"`
-			ToHash *string `json:"toHash,omitempty"`
-		} `json:"anchor,omitempty"`
+		// Transitionable Whether the authenticated user may change the state of the comment
+		Transitionable *bool `json:"transitionable,omitempty"`
+	} `json:"permittedOperations,omitempty"`
+	Properties *map[string]interface{} `json:"properties,omitempty"`
+
+	// PullRequest The pull request the comment is on.
+	PullRequest *struct {
 		Author *struct {
-			Active       *bool                       `json:"active,omitempty"`
-			AvatarUrl    *string                     `json:"avatarUrl,omitempty"`
-			DisplayName  string                      `json:"displayName"`
-			EmailAddress *string                     `json:"emailAddress,omitempty"`
-			Id           *int32                      `json:"id,omitempty"`
-			Links        *map[string]interface{}     `json:"links,omitempty"`
-			Name         string                      `json:"name"`
-			Slug         string                      `json:"slug"`
-			Type         RestCommentParentAuthorType `json:"type"`
+			Approved           *bool                               `json:"approved,omitempty"`
+			LastReviewedCommit *string                             `json:"lastReviewedCommit,omitempty"`
+			Role               *RestCommentPullRequestAuthorRole   `json:"role,omitempty"`
+			Status             *RestCommentPullRequestAuthorStatus `json:"status,omitempty"`
+			User               *struct {
+				Active       *bool   `json:"active,omitempty"`
+				AvatarUrl    *string `json:"avatarUrl,omitempty"`
+				DisplayName  string  `json:"displayName"`
+				EmailAddress *string `json:"emailAddress,omitempty"`
+				Id           *int32  `json:"id,omitempty"`
+				Links        *struct {
+					Clone       *[]RestNamedLink `json:"clone,omitempty"`
+					MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+					Self        *[]RestNamedLink `json:"self,omitempty"`
+				} `json:"links,omitempty"`
+				Name string                               `json:"name"`
+				Slug string                               `json:"slug"`
+				Type RestCommentPullRequestAuthorUserType `json:"type"`
+			} `json:"user,omitempty"`
 		} `json:"author,omitempty"`
-		CreatedDate  *int64                  `json:"createdDate,omitempty"`
-		Html         *string                 `json:"html,omitempty"`
-		Id           *int64                  `json:"id,omitempty"`
-		Properties   *map[string]interface{} `json:"properties,omitempty"`
-		Reply        *bool                   `json:"reply,omitempty"`
-		ResolvedDate *int64                  `json:"resolvedDate,omitempty"`
-		Resolver     *struct {
-			Active       *bool                         `json:"active,omitempty"`
-			AvatarUrl    *string                       `json:"avatarUrl,omitempty"`
-			DisplayName  string                        `json:"displayName"`
-			EmailAddress *string                       `json:"emailAddress,omitempty"`
-			Id           *int32                        `json:"id,omitempty"`
-			Links        *map[string]interface{}       `json:"links,omitempty"`
-			Name         string                        `json:"name"`
-			Slug         string                        `json:"slug"`
-			Type         RestCommentParentResolverType `json:"type"`
-		} `json:"resolver,omitempty"`
-		Severity *string `json:"severity,omitempty"`
-		State    *string `json:"state,omitempty"`
-		Text     *string `json:"text,omitempty"`
+		Closed      *bool  `json:"closed,omitempty"`
+		ClosedDate  *int64 `json:"closedDate,omitempty"`
+		CreatedDate *int64 `json:"createdDate,omitempty"`
+		Creator     *struct {
+			Approved           *bool                                `json:"approved,omitempty"`
+			LastReviewedCommit *string                              `json:"lastReviewedCommit,omitempty"`
+			Role               *RestCommentPullRequestCreatorRole   `json:"role,omitempty"`
+			Status             *RestCommentPullRequestCreatorStatus `json:"status,omitempty"`
+			User               *struct {
+				Active       *bool   `json:"active,omitempty"`
+				AvatarUrl    *string `json:"avatarUrl,omitempty"`
+				DisplayName  string  `json:"displayName"`
+				EmailAddress *string `json:"emailAddress,omitempty"`
+				Id           *int32  `json:"id,omitempty"`
+				Links        *struct {
+					Clone       *[]RestNamedLink `json:"clone,omitempty"`
+					MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+					Self        *[]RestNamedLink `json:"self,omitempty"`
+				} `json:"links,omitempty"`
+				Name string                                `json:"name"`
+				Slug string                                `json:"slug"`
+				Type RestCommentPullRequestCreatorUserType `json:"type"`
+			} `json:"user,omitempty"`
+		} `json:"creator,omitempty"`
+		Description       *string `json:"description,omitempty"`
+		DescriptionAsHtml *string `json:"descriptionAsHtml,omitempty"`
+		Draft             *bool   `json:"draft,omitempty"`
+		FromRef           *struct {
+			DisplayId    string `json:"displayId"`
+			Id           string `json:"id"`
+			LatestCommit string `json:"latestCommit"`
+			Repository   *struct {
+				Archived      *bool   `json:"archived,omitempty"`
+				DefaultBranch *string `json:"defaultBranch,omitempty"`
+				Description   *string `json:"description,omitempty"`
+				Forkable      *bool   `json:"forkable,omitempty"`
+				HierarchyId   *string `json:"hierarchyId,omitempty"`
+				Id            *int32  `json:"id,omitempty"`
+				Links         *struct {
+					Clone       *[]RestNamedLink `json:"clone,omitempty"`
+					MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+					Self        *[]RestNamedLink `json:"self,omitempty"`
+				} `json:"links,omitempty"`
+				Name      *string         `json:"name,omitempty"`
+				Origin    *RestRepository `json:"origin,omitempty"`
+				Partition *int32          `json:"partition,omitempty"`
 
-		// ThreadResolved Indicates if this comment thread has been marked as resolved or not
-		ThreadResolved     *bool  `json:"threadResolved,omitempty"`
-		ThreadResolvedDate *int64 `json:"threadResolvedDate,omitempty"`
-		ThreadResolver     *struct {
-			Active       *bool                               `json:"active,omitempty"`
-			AvatarUrl    *string                             `json:"avatarUrl,omitempty"`
-			DisplayName  string                              `json:"displayName"`
-			EmailAddress *string                             `json:"emailAddress,omitempty"`
-			Id           *int32                              `json:"id,omitempty"`
-			Links        *map[string]interface{}             `json:"links,omitempty"`
-			Name         string                              `json:"name"`
-			Slug         string                              `json:"slug"`
-			Type         RestCommentParentThreadResolverType `json:"type"`
-		} `json:"threadResolver,omitempty"`
+				// Project The project the repository belongs to. For a repository in a personal project, this is a personal project and includes its owner.
+				Project *struct {
+					Avatar      *string `json:"avatar,omitempty"`
+					AvatarUrl   *string `json:"avatarUrl,omitempty"`
+					Description *string `json:"description,omitempty"`
+					Id          *int32  `json:"id,omitempty"`
+					Key         *string `json:"key,omitempty"`
+					Links       *struct {
+						Clone       *[]RestNamedLink `json:"clone,omitempty"`
+						MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+						Self        *[]RestNamedLink `json:"self,omitempty"`
+					} `json:"links,omitempty"`
+					Name   *string                                             `json:"name,omitempty"`
+					Owner  *RestApplicationUser                                `json:"owner,omitempty"`
+					Public *bool                                               `json:"public,omitempty"`
+					Scope  *string                                             `json:"scope,omitempty"`
+					Type   *RestCommentPullRequestFromRefRepositoryProjectType `json:"type,omitempty"`
+				} `json:"project,omitempty"`
+				Public       *bool `json:"public,omitempty"`
+				RelatedLinks *struct {
+					Clone       *[]RestNamedLink `json:"clone,omitempty"`
+					MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+					Self        *[]RestNamedLink `json:"self,omitempty"`
+				} `json:"relatedLinks,omitempty"`
+				ScmId         *string                                       `json:"scmId,omitempty"`
+				Scope         *string                                       `json:"scope,omitempty"`
+				Slug          *string                                       `json:"slug,omitempty"`
+				State         *RestCommentPullRequestFromRefRepositoryState `json:"state,omitempty"`
+				StatusMessage *string                                       `json:"statusMessage,omitempty"`
+			} `json:"repository,omitempty"`
+			Type *RestCommentPullRequestFromRefType `json:"type,omitempty"`
+		} `json:"fromRef,omitempty"`
+		HtmlDescription *string `json:"htmlDescription,omitempty"`
+		Id              *int64  `json:"id,omitempty"`
+		Links           *struct {
+			Clone       *[]RestNamedLink `json:"clone,omitempty"`
+			MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+			Self        *[]RestNamedLink `json:"self,omitempty"`
+		} `json:"links,omitempty"`
+		Locked       *bool                         `json:"locked,omitempty"`
+		Open         *bool                         `json:"open,omitempty"`
+		Participants *[]RestPullRequestParticipant `json:"participants,omitempty"`
+		Reviewers    *[]RestPullRequestParticipant `json:"reviewers,omitempty"`
+		State        *RestCommentPullRequestState  `json:"state,omitempty"`
+		Title        *string                       `json:"title,omitempty"`
+		ToRef        *struct {
+			DisplayId    string `json:"displayId"`
+			Id           string `json:"id"`
+			LatestCommit string `json:"latestCommit"`
+			Repository   *struct {
+				Archived      *bool   `json:"archived,omitempty"`
+				DefaultBranch *string `json:"defaultBranch,omitempty"`
+				Description   *string `json:"description,omitempty"`
+				Forkable      *bool   `json:"forkable,omitempty"`
+				HierarchyId   *string `json:"hierarchyId,omitempty"`
+				Id            *int32  `json:"id,omitempty"`
+				Links         *struct {
+					Clone       *[]RestNamedLink `json:"clone,omitempty"`
+					MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+					Self        *[]RestNamedLink `json:"self,omitempty"`
+				} `json:"links,omitempty"`
+				Name      *string         `json:"name,omitempty"`
+				Origin    *RestRepository `json:"origin,omitempty"`
+				Partition *int32          `json:"partition,omitempty"`
+
+				// Project The project the repository belongs to. For a repository in a personal project, this is a personal project and includes its owner.
+				Project *struct {
+					Avatar      *string `json:"avatar,omitempty"`
+					AvatarUrl   *string `json:"avatarUrl,omitempty"`
+					Description *string `json:"description,omitempty"`
+					Id          *int32  `json:"id,omitempty"`
+					Key         *string `json:"key,omitempty"`
+					Links       *struct {
+						Clone       *[]RestNamedLink `json:"clone,omitempty"`
+						MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+						Self        *[]RestNamedLink `json:"self,omitempty"`
+					} `json:"links,omitempty"`
+					Name   *string                                           `json:"name,omitempty"`
+					Owner  *RestApplicationUser                              `json:"owner,omitempty"`
+					Public *bool                                             `json:"public,omitempty"`
+					Scope  *string                                           `json:"scope,omitempty"`
+					Type   *RestCommentPullRequestToRefRepositoryProjectType `json:"type,omitempty"`
+				} `json:"project,omitempty"`
+				Public       *bool `json:"public,omitempty"`
+				RelatedLinks *struct {
+					Clone       *[]RestNamedLink `json:"clone,omitempty"`
+					MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+					Self        *[]RestNamedLink `json:"self,omitempty"`
+				} `json:"relatedLinks,omitempty"`
+				ScmId         *string                                     `json:"scmId,omitempty"`
+				Scope         *string                                     `json:"scope,omitempty"`
+				Slug          *string                                     `json:"slug,omitempty"`
+				State         *RestCommentPullRequestToRefRepositoryState `json:"state,omitempty"`
+				StatusMessage *string                                     `json:"statusMessage,omitempty"`
+			} `json:"repository,omitempty"`
+			Type *RestCommentPullRequestToRefType `json:"type,omitempty"`
+		} `json:"toRef,omitempty"`
 		UpdatedDate *int64 `json:"updatedDate,omitempty"`
 		Version     *int32 `json:"version,omitempty"`
-	} `json:"parent,omitempty"`
-	Properties   *map[string]interface{} `json:"properties,omitempty"`
-	Reply        *bool                   `json:"reply,omitempty"`
-	ResolvedDate *int64                  `json:"resolvedDate,omitempty"`
+	} `json:"pullRequest,omitempty"`
+	Reply        *bool  `json:"reply,omitempty"`
+	ResolvedDate *int64 `json:"resolvedDate,omitempty"`
 	Resolver     *struct {
-		Active       *bool                   `json:"active,omitempty"`
-		AvatarUrl    *string                 `json:"avatarUrl,omitempty"`
-		DisplayName  string                  `json:"displayName"`
-		EmailAddress *string                 `json:"emailAddress,omitempty"`
-		Id           *int32                  `json:"id,omitempty"`
-		Links        *map[string]interface{} `json:"links,omitempty"`
-		Name         string                  `json:"name"`
-		Slug         string                  `json:"slug"`
-		Type         RestCommentResolverType `json:"type"`
+		Active       *bool   `json:"active,omitempty"`
+		AvatarUrl    *string `json:"avatarUrl,omitempty"`
+		DisplayName  string  `json:"displayName"`
+		EmailAddress *string `json:"emailAddress,omitempty"`
+		Id           *int32  `json:"id,omitempty"`
+		Links        *struct {
+			Clone       *[]RestNamedLink `json:"clone,omitempty"`
+			MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+			Self        *[]RestNamedLink `json:"self,omitempty"`
+		} `json:"links,omitempty"`
+		Name string                  `json:"name"`
+		Slug string                  `json:"slug"`
+		Type RestCommentResolverType `json:"type"`
 	} `json:"resolver,omitempty"`
 	Severity *string `json:"severity,omitempty"`
 	State    *string `json:"state,omitempty"`
@@ -4352,15 +4242,19 @@ type RestComment struct {
 	ThreadResolved     *bool  `json:"threadResolved,omitempty"`
 	ThreadResolvedDate *int64 `json:"threadResolvedDate,omitempty"`
 	ThreadResolver     *struct {
-		Active       *bool                         `json:"active,omitempty"`
-		AvatarUrl    *string                       `json:"avatarUrl,omitempty"`
-		DisplayName  string                        `json:"displayName"`
-		EmailAddress *string                       `json:"emailAddress,omitempty"`
-		Id           *int32                        `json:"id,omitempty"`
-		Links        *map[string]interface{}       `json:"links,omitempty"`
-		Name         string                        `json:"name"`
-		Slug         string                        `json:"slug"`
-		Type         RestCommentThreadResolverType `json:"type"`
+		Active       *bool   `json:"active,omitempty"`
+		AvatarUrl    *string `json:"avatarUrl,omitempty"`
+		DisplayName  string  `json:"displayName"`
+		EmailAddress *string `json:"emailAddress,omitempty"`
+		Id           *int32  `json:"id,omitempty"`
+		Links        *struct {
+			Clone       *[]RestNamedLink `json:"clone,omitempty"`
+			MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+			Self        *[]RestNamedLink `json:"self,omitempty"`
+		} `json:"links,omitempty"`
+		Name string                        `json:"name"`
+		Slug string                        `json:"slug"`
+		Type RestCommentThreadResolverType `json:"type"`
 	} `json:"threadResolver,omitempty"`
 	UpdatedDate *int64 `json:"updatedDate,omitempty"`
 	Version     *int32 `json:"version,omitempty"`
@@ -4396,12 +4290,6 @@ type RestCommentAnchorPullRequestCreatorStatus string
 // RestCommentAnchorPullRequestCreatorUserType defines model for RestComment.Anchor.PullRequest.Creator.User.Type.
 type RestCommentAnchorPullRequestCreatorUserType string
 
-// RestCommentAnchorPullRequestFromRefRepositoryOriginProjectType defines model for RestComment.Anchor.PullRequest.FromRef.Repository.Origin.Project.Type.
-type RestCommentAnchorPullRequestFromRefRepositoryOriginProjectType string
-
-// RestCommentAnchorPullRequestFromRefRepositoryOriginState defines model for RestComment.Anchor.PullRequest.FromRef.Repository.Origin.State.
-type RestCommentAnchorPullRequestFromRefRepositoryOriginState string
-
 // RestCommentAnchorPullRequestFromRefRepositoryProjectType defines model for RestComment.Anchor.PullRequest.FromRef.Repository.Project.Type.
 type RestCommentAnchorPullRequestFromRefRepositoryProjectType string
 
@@ -4413,12 +4301,6 @@ type RestCommentAnchorPullRequestFromRefType string
 
 // RestCommentAnchorPullRequestState defines model for RestComment.Anchor.PullRequest.State.
 type RestCommentAnchorPullRequestState string
-
-// RestCommentAnchorPullRequestToRefRepositoryOriginProjectType defines model for RestComment.Anchor.PullRequest.ToRef.Repository.Origin.Project.Type.
-type RestCommentAnchorPullRequestToRefRepositoryOriginProjectType string
-
-// RestCommentAnchorPullRequestToRefRepositoryOriginState defines model for RestComment.Anchor.PullRequest.ToRef.Repository.Origin.State.
-type RestCommentAnchorPullRequestToRefRepositoryOriginState string
 
 // RestCommentAnchorPullRequestToRefRepositoryProjectType defines model for RestComment.Anchor.PullRequest.ToRef.Repository.Project.Type.
 type RestCommentAnchorPullRequestToRefRepositoryProjectType string
@@ -4432,77 +4314,44 @@ type RestCommentAnchorPullRequestToRefType string
 // RestCommentAuthorType defines model for RestComment.Author.Type.
 type RestCommentAuthorType string
 
-// RestCommentParentAnchorDiffType defines model for RestComment.Parent.Anchor.DiffType.
-type RestCommentParentAnchorDiffType string
+// RestCommentPullRequestAuthorRole defines model for RestComment.PullRequest.Author.Role.
+type RestCommentPullRequestAuthorRole string
 
-// RestCommentParentAnchorFileType defines model for RestComment.Parent.Anchor.FileType.
-type RestCommentParentAnchorFileType string
+// RestCommentPullRequestAuthorStatus defines model for RestComment.PullRequest.Author.Status.
+type RestCommentPullRequestAuthorStatus string
 
-// RestCommentParentAnchorLineType defines model for RestComment.Parent.Anchor.LineType.
-type RestCommentParentAnchorLineType string
+// RestCommentPullRequestAuthorUserType defines model for RestComment.PullRequest.Author.User.Type.
+type RestCommentPullRequestAuthorUserType string
 
-// RestCommentParentAnchorMultilineMarkerStartLineType The segment type of the start line of the multiline comment
-type RestCommentParentAnchorMultilineMarkerStartLineType string
+// RestCommentPullRequestCreatorRole defines model for RestComment.PullRequest.Creator.Role.
+type RestCommentPullRequestCreatorRole string
 
-// RestCommentParentAnchorPullRequestAuthorRole defines model for RestComment.Parent.Anchor.PullRequest.Author.Role.
-type RestCommentParentAnchorPullRequestAuthorRole string
+// RestCommentPullRequestCreatorStatus defines model for RestComment.PullRequest.Creator.Status.
+type RestCommentPullRequestCreatorStatus string
 
-// RestCommentParentAnchorPullRequestAuthorStatus defines model for RestComment.Parent.Anchor.PullRequest.Author.Status.
-type RestCommentParentAnchorPullRequestAuthorStatus string
+// RestCommentPullRequestCreatorUserType defines model for RestComment.PullRequest.Creator.User.Type.
+type RestCommentPullRequestCreatorUserType string
 
-// RestCommentParentAnchorPullRequestAuthorUserType defines model for RestComment.Parent.Anchor.PullRequest.Author.User.Type.
-type RestCommentParentAnchorPullRequestAuthorUserType string
+// RestCommentPullRequestFromRefRepositoryProjectType defines model for RestComment.PullRequest.FromRef.Repository.Project.Type.
+type RestCommentPullRequestFromRefRepositoryProjectType string
 
-// RestCommentParentAnchorPullRequestCreatorRole defines model for RestComment.Parent.Anchor.PullRequest.Creator.Role.
-type RestCommentParentAnchorPullRequestCreatorRole string
+// RestCommentPullRequestFromRefRepositoryState defines model for RestComment.PullRequest.FromRef.Repository.State.
+type RestCommentPullRequestFromRefRepositoryState string
 
-// RestCommentParentAnchorPullRequestCreatorStatus defines model for RestComment.Parent.Anchor.PullRequest.Creator.Status.
-type RestCommentParentAnchorPullRequestCreatorStatus string
+// RestCommentPullRequestFromRefType defines model for RestComment.PullRequest.FromRef.Type.
+type RestCommentPullRequestFromRefType string
 
-// RestCommentParentAnchorPullRequestCreatorUserType defines model for RestComment.Parent.Anchor.PullRequest.Creator.User.Type.
-type RestCommentParentAnchorPullRequestCreatorUserType string
+// RestCommentPullRequestState defines model for RestComment.PullRequest.State.
+type RestCommentPullRequestState string
 
-// RestCommentParentAnchorPullRequestFromRefRepositoryOriginProjectType defines model for RestComment.Parent.Anchor.PullRequest.FromRef.Repository.Origin.Project.Type.
-type RestCommentParentAnchorPullRequestFromRefRepositoryOriginProjectType string
+// RestCommentPullRequestToRefRepositoryProjectType defines model for RestComment.PullRequest.ToRef.Repository.Project.Type.
+type RestCommentPullRequestToRefRepositoryProjectType string
 
-// RestCommentParentAnchorPullRequestFromRefRepositoryOriginState defines model for RestComment.Parent.Anchor.PullRequest.FromRef.Repository.Origin.State.
-type RestCommentParentAnchorPullRequestFromRefRepositoryOriginState string
+// RestCommentPullRequestToRefRepositoryState defines model for RestComment.PullRequest.ToRef.Repository.State.
+type RestCommentPullRequestToRefRepositoryState string
 
-// RestCommentParentAnchorPullRequestFromRefRepositoryProjectType defines model for RestComment.Parent.Anchor.PullRequest.FromRef.Repository.Project.Type.
-type RestCommentParentAnchorPullRequestFromRefRepositoryProjectType string
-
-// RestCommentParentAnchorPullRequestFromRefRepositoryState defines model for RestComment.Parent.Anchor.PullRequest.FromRef.Repository.State.
-type RestCommentParentAnchorPullRequestFromRefRepositoryState string
-
-// RestCommentParentAnchorPullRequestFromRefType defines model for RestComment.Parent.Anchor.PullRequest.FromRef.Type.
-type RestCommentParentAnchorPullRequestFromRefType string
-
-// RestCommentParentAnchorPullRequestState defines model for RestComment.Parent.Anchor.PullRequest.State.
-type RestCommentParentAnchorPullRequestState string
-
-// RestCommentParentAnchorPullRequestToRefRepositoryOriginProjectType defines model for RestComment.Parent.Anchor.PullRequest.ToRef.Repository.Origin.Project.Type.
-type RestCommentParentAnchorPullRequestToRefRepositoryOriginProjectType string
-
-// RestCommentParentAnchorPullRequestToRefRepositoryOriginState defines model for RestComment.Parent.Anchor.PullRequest.ToRef.Repository.Origin.State.
-type RestCommentParentAnchorPullRequestToRefRepositoryOriginState string
-
-// RestCommentParentAnchorPullRequestToRefRepositoryProjectType defines model for RestComment.Parent.Anchor.PullRequest.ToRef.Repository.Project.Type.
-type RestCommentParentAnchorPullRequestToRefRepositoryProjectType string
-
-// RestCommentParentAnchorPullRequestToRefRepositoryState defines model for RestComment.Parent.Anchor.PullRequest.ToRef.Repository.State.
-type RestCommentParentAnchorPullRequestToRefRepositoryState string
-
-// RestCommentParentAnchorPullRequestToRefType defines model for RestComment.Parent.Anchor.PullRequest.ToRef.Type.
-type RestCommentParentAnchorPullRequestToRefType string
-
-// RestCommentParentAuthorType defines model for RestComment.Parent.Author.Type.
-type RestCommentParentAuthorType string
-
-// RestCommentParentResolverType defines model for RestComment.Parent.Resolver.Type.
-type RestCommentParentResolverType string
-
-// RestCommentParentThreadResolverType defines model for RestComment.Parent.ThreadResolver.Type.
-type RestCommentParentThreadResolverType string
+// RestCommentPullRequestToRefType defines model for RestComment.PullRequest.ToRef.Type.
+type RestCommentPullRequestToRefType string
 
 // RestCommentResolverType defines model for RestComment.Resolver.Type.
 type RestCommentResolverType string
@@ -4518,23 +4367,59 @@ type RestCommentJiraIssue struct {
 
 // RestCommit defines model for RestCommit.
 type RestCommit struct {
+	// Author The author of the commit. When the author's email address matches a Bitbucket user, this is that user and includes the user fields; otherwise only the name and email address recorded on the commit are present.
 	Author *struct {
+		Active       *bool   `json:"active,omitempty"`
 		AvatarUrl    *string `json:"avatarUrl,omitempty"`
+		DisplayName  *string `json:"displayName,omitempty"`
 		EmailAddress *string `json:"emailAddress,omitempty"`
-		Name         string  `json:"name"`
+		Id           *int32  `json:"id,omitempty"`
+		Links        *struct {
+			Clone       *[]RestNamedLink `json:"clone,omitempty"`
+			MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+			Self        *[]RestNamedLink `json:"self,omitempty"`
+		} `json:"links,omitempty"`
+		Name *string               `json:"name,omitempty"`
+		Slug *string               `json:"slug,omitempty"`
+		Type *RestCommitAuthorType `json:"type,omitempty"`
 	} `json:"author,omitempty"`
 	AuthorTimestamp *int64 `json:"authorTimestamp,omitempty"`
-	Committer       *struct {
+
+	// Committer The committer of the commit. When the committer's email address matches a Bitbucket user, this is that user and includes the user fields; otherwise only the name and email address recorded on the commit are present.
+	Committer *struct {
+		Active       *bool   `json:"active,omitempty"`
 		AvatarUrl    *string `json:"avatarUrl,omitempty"`
+		DisplayName  *string `json:"displayName,omitempty"`
 		EmailAddress *string `json:"emailAddress,omitempty"`
-		Name         string  `json:"name"`
+		Id           *int32  `json:"id,omitempty"`
+		Links        *struct {
+			Clone       *[]RestNamedLink `json:"clone,omitempty"`
+			MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+			Self        *[]RestNamedLink `json:"self,omitempty"`
+		} `json:"links,omitempty"`
+		Name *string                  `json:"name,omitempty"`
+		Slug *string                  `json:"slug,omitempty"`
+		Type *RestCommitCommitterType `json:"type,omitempty"`
 	} `json:"committer,omitempty"`
-	CommitterTimestamp *int64               `json:"committerTimestamp,omitempty"`
-	DisplayId          *string              `json:"displayId,omitempty"`
-	Id                 *string              `json:"id,omitempty"`
-	Message            *string              `json:"message,omitempty"`
-	Parents            *[]RestMinimalCommit `json:"parents,omitempty"`
+	CommitterTimestamp *int64  `json:"committerTimestamp,omitempty"`
+	DisplayId          *string `json:"displayId,omitempty"`
+	Id                 *string `json:"id,omitempty"`
+
+	// Message The commit message. Null when the commit was loaded without its message.
+	Message *string `json:"message,omitempty"`
+
+	// Parents The parents of the commit. The full parent commits are returned when a single commit is loaded; otherwise only the id and displayId of each are present.
+	Parents *[]RestMinimalCommit `json:"parents,omitempty"`
+
+	// Properties Additional properties attached to the commit, such as the "change" that describes the rename when a file's history is followed across renames, or properties added by plugins. Only present when the commit has any.
+	Properties *map[string]interface{} `json:"properties,omitempty"`
 }
+
+// RestCommitAuthorType defines model for RestCommit.Author.Type.
+type RestCommitAuthorType string
+
+// RestCommitCommitterType defines model for RestCommit.Committer.Type.
+type RestCommitCommitterType string
 
 // RestCommitMessageSuggestion defines model for RestCommitMessageSuggestion.
 type RestCommitMessageSuggestion struct {
@@ -4593,20 +4478,49 @@ type RestDefaultTask struct {
 	Description *string `json:"description,omitempty"`
 	Html        *string `json:"html,omitempty"`
 	Id          *int64  `json:"id,omitempty"`
+	Scope       *struct {
+		ResourceId int32                    `json:"resourceId"`
+		Type       RestDefaultTaskScopeType `json:"type"`
+	} `json:"scope,omitempty"`
+	SourceMatcher *struct {
+		DisplayId *string `json:"displayId,omitempty"`
+		Id        *string `json:"id,omitempty"`
+		Type      *struct {
+			Id   RestDefaultTaskSourceMatcherTypeId `json:"id"`
+			Name string                             `json:"name"`
+		} `json:"type,omitempty"`
+	} `json:"sourceMatcher,omitempty"`
+	TargetMatcher *struct {
+		DisplayId *string `json:"displayId,omitempty"`
+		Id        *string `json:"id,omitempty"`
+		Type      *struct {
+			Id   RestDefaultTaskTargetMatcherTypeId `json:"id"`
+			Name string                             `json:"name"`
+		} `json:"type,omitempty"`
+	} `json:"targetMatcher,omitempty"`
 }
+
+// RestDefaultTaskScopeType defines model for RestDefaultTask.Scope.Type.
+type RestDefaultTaskScopeType string
+
+// RestDefaultTaskSourceMatcherTypeId defines model for RestDefaultTask.SourceMatcher.Type.Id.
+type RestDefaultTaskSourceMatcherTypeId string
+
+// RestDefaultTaskTargetMatcherTypeId defines model for RestDefaultTask.TargetMatcher.Type.Id.
+type RestDefaultTaskTargetMatcherTypeId string
 
 // RestDefaultTaskRequest defines model for RestDefaultTaskRequest.
 type RestDefaultTaskRequest struct {
 	Description   string `json:"description"`
-	SourceMatcher *struct {
+	SourceMatcher struct {
 		DisplayId *string `json:"displayId,omitempty"`
 		Id        *string `json:"id,omitempty"`
 		Type      *struct {
 			Id   RestDefaultTaskRequestSourceMatcherTypeId `json:"id"`
 			Name string                                    `json:"name"`
 		} `json:"type,omitempty"`
-	} `json:"sourceMatcher,omitempty"`
-	TargetMatcher *RestRefMatcher `json:"targetMatcher,omitempty"`
+	} `json:"sourceMatcher"`
+	TargetMatcher RestRefMatcher `json:"targetMatcher"`
 }
 
 // RestDefaultTaskRequestSourceMatcherTypeId defines model for RestDefaultTaskRequest.SourceMatcher.Type.Id.
@@ -4630,85 +4544,163 @@ type RestDeployment struct {
 		Type        *string `json:"type,omitempty"`
 		Url         *string `json:"url,omitempty"`
 	} `json:"environment,omitempty"`
+
+	// FromCommit The first commit in this deployment, or null for the first deployment for the environment and key. May be a minimal or a full commit.
 	FromCommit *struct {
-		DisplayId *string `json:"displayId,omitempty"`
-		Id        *string `json:"id,omitempty"`
+		// Author The author of the commit. When the author's email address matches a Bitbucket user, this is that user and includes the user fields; otherwise only the name and email address recorded on the commit are present.
+		Author *struct {
+			Active       *bool   `json:"active,omitempty"`
+			AvatarUrl    *string `json:"avatarUrl,omitempty"`
+			DisplayName  *string `json:"displayName,omitempty"`
+			EmailAddress *string `json:"emailAddress,omitempty"`
+			Id           *int32  `json:"id,omitempty"`
+			Links        *struct {
+				Clone       *[]RestNamedLink `json:"clone,omitempty"`
+				MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+				Self        *[]RestNamedLink `json:"self,omitempty"`
+			} `json:"links,omitempty"`
+			Name *string                             `json:"name,omitempty"`
+			Slug *string                             `json:"slug,omitempty"`
+			Type *RestDeploymentFromCommitAuthorType `json:"type,omitempty"`
+		} `json:"author,omitempty"`
+		AuthorTimestamp *int64 `json:"authorTimestamp,omitempty"`
+
+		// Committer The committer of the commit. When the committer's email address matches a Bitbucket user, this is that user and includes the user fields; otherwise only the name and email address recorded on the commit are present.
+		Committer *struct {
+			Active       *bool   `json:"active,omitempty"`
+			AvatarUrl    *string `json:"avatarUrl,omitempty"`
+			DisplayName  *string `json:"displayName,omitempty"`
+			EmailAddress *string `json:"emailAddress,omitempty"`
+			Id           *int32  `json:"id,omitempty"`
+			Links        *struct {
+				Clone       *[]RestNamedLink `json:"clone,omitempty"`
+				MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+				Self        *[]RestNamedLink `json:"self,omitempty"`
+			} `json:"links,omitempty"`
+			Name *string                                `json:"name,omitempty"`
+			Slug *string                                `json:"slug,omitempty"`
+			Type *RestDeploymentFromCommitCommitterType `json:"type,omitempty"`
+		} `json:"committer,omitempty"`
+		CommitterTimestamp *int64  `json:"committerTimestamp,omitempty"`
+		DisplayId          *string `json:"displayId,omitempty"`
+		Id                 *string `json:"id,omitempty"`
+
+		// Message The commit message. Null when the commit was loaded without its message.
+		Message *string `json:"message,omitempty"`
+
+		// Parents The parents of the commit. The full parent commits are returned when a single commit is loaded; otherwise only the id and displayId of each are present.
+		Parents *[]RestCommit `json:"parents,omitempty"`
+
+		// Properties Additional properties attached to the commit, such as the "change" that describes the rename when a file's history is followed across renames, or properties added by plugins. Only present when the commit has any.
+		Properties *map[string]interface{} `json:"properties,omitempty"`
 	} `json:"fromCommit,omitempty"`
 	Key         *string `json:"key,omitempty"`
 	LastUpdated *int64  `json:"lastUpdated,omitempty"`
 	Repository  *struct {
-		Archived      *bool                   `json:"archived,omitempty"`
-		DefaultBranch *string                 `json:"defaultBranch,omitempty"`
-		Description   *string                 `json:"description,omitempty"`
-		Forkable      *bool                   `json:"forkable,omitempty"`
-		HierarchyId   *string                 `json:"hierarchyId,omitempty"`
-		Id            *int32                  `json:"id,omitempty"`
-		Links         *map[string]interface{} `json:"links,omitempty"`
-		Name          *string                 `json:"name,omitempty"`
-		Origin        *struct {
-			Archived      *bool                   `json:"archived,omitempty"`
-			DefaultBranch *string                 `json:"defaultBranch,omitempty"`
-			Description   *string                 `json:"description,omitempty"`
-			Forkable      *bool                   `json:"forkable,omitempty"`
-			HierarchyId   *string                 `json:"hierarchyId,omitempty"`
-			Id            *int32                  `json:"id,omitempty"`
-			Links         *map[string]interface{} `json:"links,omitempty"`
-			Name          *string                 `json:"name,omitempty"`
-			Partition     *int32                  `json:"partition,omitempty"`
-			Project       *struct {
-				Avatar      *string                                    `json:"avatar,omitempty"`
-				AvatarUrl   *string                                    `json:"avatarUrl,omitempty"`
-				Description *string                                    `json:"description,omitempty"`
-				Id          *int32                                     `json:"id,omitempty"`
-				Key         string                                     `json:"key"`
-				Links       *map[string]interface{}                    `json:"links,omitempty"`
-				Name        *string                                    `json:"name,omitempty"`
-				Public      *bool                                      `json:"public,omitempty"`
-				Scope       *string                                    `json:"scope,omitempty"`
-				Type        *RestDeploymentRepositoryOriginProjectType `json:"type,omitempty"`
-			} `json:"project,omitempty"`
-			Public        *bool                                `json:"public,omitempty"`
-			RelatedLinks  *map[string]interface{}              `json:"relatedLinks,omitempty"`
-			ScmId         *string                              `json:"scmId,omitempty"`
-			Scope         *string                              `json:"scope,omitempty"`
-			Slug          *string                              `json:"slug,omitempty"`
-			State         *RestDeploymentRepositoryOriginState `json:"state,omitempty"`
-			StatusMessage *string                              `json:"statusMessage,omitempty"`
-		} `json:"origin,omitempty"`
-		Partition *int32 `json:"partition,omitempty"`
-		Project   *struct {
-			Avatar      *string                              `json:"avatar,omitempty"`
-			AvatarUrl   *string                              `json:"avatarUrl,omitempty"`
-			Description *string                              `json:"description,omitempty"`
-			Id          *int32                               `json:"id,omitempty"`
-			Key         string                               `json:"key"`
-			Links       *map[string]interface{}              `json:"links,omitempty"`
-			Name        *string                              `json:"name,omitempty"`
-			Public      *bool                                `json:"public,omitempty"`
-			Scope       *string                              `json:"scope,omitempty"`
-			Type        *RestDeploymentRepositoryProjectType `json:"type,omitempty"`
+		Archived      *bool   `json:"archived,omitempty"`
+		DefaultBranch *string `json:"defaultBranch,omitempty"`
+		Description   *string `json:"description,omitempty"`
+		Forkable      *bool   `json:"forkable,omitempty"`
+		HierarchyId   *string `json:"hierarchyId,omitempty"`
+		Id            *int32  `json:"id,omitempty"`
+		Links         *struct {
+			Clone       *[]RestNamedLink `json:"clone,omitempty"`
+			MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+			Self        *[]RestNamedLink `json:"self,omitempty"`
+		} `json:"links,omitempty"`
+		Name      *string         `json:"name,omitempty"`
+		Origin    *RestRepository `json:"origin,omitempty"`
+		Partition *int32          `json:"partition,omitempty"`
+
+		// Project The project the repository belongs to. For a repository in a personal project, this is a personal project and includes its owner.
+		Project *struct {
+			Avatar      *string `json:"avatar,omitempty"`
+			AvatarUrl   *string `json:"avatarUrl,omitempty"`
+			Description *string `json:"description,omitempty"`
+			Id          *int32  `json:"id,omitempty"`
+			Key         *string `json:"key,omitempty"`
+			Links       *struct {
+				Clone       *[]RestNamedLink `json:"clone,omitempty"`
+				MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+				Self        *[]RestNamedLink `json:"self,omitempty"`
+			} `json:"links,omitempty"`
+			Name   *string                              `json:"name,omitempty"`
+			Owner  *RestApplicationUser                 `json:"owner,omitempty"`
+			Public *bool                                `json:"public,omitempty"`
+			Scope  *string                              `json:"scope,omitempty"`
+			Type   *RestDeploymentRepositoryProjectType `json:"type,omitempty"`
 		} `json:"project,omitempty"`
-		Public        *bool                          `json:"public,omitempty"`
-		RelatedLinks  *map[string]interface{}        `json:"relatedLinks,omitempty"`
+		Public       *bool `json:"public,omitempty"`
+		RelatedLinks *struct {
+			Clone       *[]RestNamedLink `json:"clone,omitempty"`
+			MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+			Self        *[]RestNamedLink `json:"self,omitempty"`
+		} `json:"relatedLinks,omitempty"`
 		ScmId         *string                        `json:"scmId,omitempty"`
 		Scope         *string                        `json:"scope,omitempty"`
 		Slug          *string                        `json:"slug,omitempty"`
 		State         *RestDeploymentRepositoryState `json:"state,omitempty"`
 		StatusMessage *string                        `json:"statusMessage,omitempty"`
 	} `json:"repository,omitempty"`
-	State    *RestDeploymentState `json:"state,omitempty"`
+	State *RestDeploymentState `json:"state,omitempty"`
+
+	// ToCommit The commit that was deployed. May be a minimal or a full commit.
 	ToCommit *struct {
-		DisplayId *string `json:"displayId,omitempty"`
-		Id        *string `json:"id,omitempty"`
+		// Author The author of the commit. When the author's email address matches a Bitbucket user, this is that user and includes the user fields; otherwise only the name and email address recorded on the commit are present.
+		Author *struct {
+			Active       *bool   `json:"active,omitempty"`
+			AvatarUrl    *string `json:"avatarUrl,omitempty"`
+			DisplayName  *string `json:"displayName,omitempty"`
+			EmailAddress *string `json:"emailAddress,omitempty"`
+			Id           *int32  `json:"id,omitempty"`
+			Links        *struct {
+				Clone       *[]RestNamedLink `json:"clone,omitempty"`
+				MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+				Self        *[]RestNamedLink `json:"self,omitempty"`
+			} `json:"links,omitempty"`
+			Name *string                           `json:"name,omitempty"`
+			Slug *string                           `json:"slug,omitempty"`
+			Type *RestDeploymentToCommitAuthorType `json:"type,omitempty"`
+		} `json:"author,omitempty"`
+		AuthorTimestamp *int64 `json:"authorTimestamp,omitempty"`
+
+		// Committer The committer of the commit. When the committer's email address matches a Bitbucket user, this is that user and includes the user fields; otherwise only the name and email address recorded on the commit are present.
+		Committer *struct {
+			Active       *bool   `json:"active,omitempty"`
+			AvatarUrl    *string `json:"avatarUrl,omitempty"`
+			DisplayName  *string `json:"displayName,omitempty"`
+			EmailAddress *string `json:"emailAddress,omitempty"`
+			Id           *int32  `json:"id,omitempty"`
+			Links        *struct {
+				Clone       *[]RestNamedLink `json:"clone,omitempty"`
+				MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+				Self        *[]RestNamedLink `json:"self,omitempty"`
+			} `json:"links,omitempty"`
+			Name *string                              `json:"name,omitempty"`
+			Slug *string                              `json:"slug,omitempty"`
+			Type *RestDeploymentToCommitCommitterType `json:"type,omitempty"`
+		} `json:"committer,omitempty"`
+		CommitterTimestamp *int64  `json:"committerTimestamp,omitempty"`
+		DisplayId          *string `json:"displayId,omitempty"`
+		Id                 *string `json:"id,omitempty"`
+
+		// Message The commit message. Null when the commit was loaded without its message.
+		Message *string `json:"message,omitempty"`
+
+		// Parents The parents of the commit. The full parent commits are returned when a single commit is loaded; otherwise only the id and displayId of each are present.
+		Parents *[]RestCommit `json:"parents,omitempty"`
+
+		// Properties Additional properties attached to the commit, such as the "change" that describes the rename when a file's history is followed across renames, or properties added by plugins. Only present when the commit has any.
+		Properties *map[string]interface{} `json:"properties,omitempty"`
 	} `json:"toCommit,omitempty"`
 	Url *string `json:"url,omitempty"`
 }
 
-// RestDeploymentRepositoryOriginProjectType defines model for RestDeployment.Repository.Origin.Project.Type.
-type RestDeploymentRepositoryOriginProjectType string
+// RestDeploymentFromCommitAuthorType defines model for RestDeployment.FromCommit.Author.Type.
+type RestDeploymentFromCommitAuthorType string
 
-// RestDeploymentRepositoryOriginState defines model for RestDeployment.Repository.Origin.State.
-type RestDeploymentRepositoryOriginState string
+// RestDeploymentFromCommitCommitterType defines model for RestDeployment.FromCommit.Committer.Type.
+type RestDeploymentFromCommitCommitterType string
 
 // RestDeploymentRepositoryProjectType defines model for RestDeployment.Repository.Project.Type.
 type RestDeploymentRepositoryProjectType string
@@ -4718,6 +4710,12 @@ type RestDeploymentRepositoryState string
 
 // RestDeploymentState defines model for RestDeployment.State.
 type RestDeploymentState string
+
+// RestDeploymentToCommitAuthorType defines model for RestDeployment.ToCommit.Author.Type.
+type RestDeploymentToCommitAuthorType string
+
+// RestDeploymentToCommitCommitterType defines model for RestDeployment.ToCommit.Committer.Type.
+type RestDeploymentToCommitCommitterType string
 
 // RestDeploymentEnvironment defines model for RestDeploymentEnvironment.
 type RestDeploymentEnvironment struct {
@@ -4765,21 +4763,25 @@ type RestDetailedInvocation struct {
 
 // RestDetailedUser defines model for RestDetailedUser.
 type RestDetailedUser struct {
-	Active                      *bool                   `json:"active,omitempty"`
-	AvatarUrl                   *string                 `json:"avatarUrl,omitempty"`
-	CreatedTimestamp            *float32                `json:"createdTimestamp,omitempty"`
-	Deletable                   *bool                   `json:"deletable,omitempty"`
-	DirectoryName               *string                 `json:"directoryName,omitempty"`
-	DisplayName                 *string                 `json:"displayName,omitempty"`
-	EmailAddress                *string                 `json:"emailAddress,omitempty"`
-	Id                          *int32                  `json:"id,omitempty"`
-	LastAuthenticationTimestamp *float32                `json:"lastAuthenticationTimestamp,omitempty"`
-	Links                       *map[string]interface{} `json:"links,omitempty"`
-	MutableDetails              *bool                   `json:"mutableDetails,omitempty"`
-	MutableGroups               *bool                   `json:"mutableGroups,omitempty"`
-	Name                        *string                 `json:"name,omitempty"`
-	Slug                        *string                 `json:"slug,omitempty"`
-	Type                        *RestDetailedUserType   `json:"type,omitempty"`
+	Active                      *bool    `json:"active,omitempty"`
+	AvatarUrl                   *string  `json:"avatarUrl,omitempty"`
+	CreatedTimestamp            *float32 `json:"createdTimestamp,omitempty"`
+	Deletable                   *bool    `json:"deletable,omitempty"`
+	DirectoryName               *string  `json:"directoryName,omitempty"`
+	DisplayName                 *string  `json:"displayName,omitempty"`
+	EmailAddress                *string  `json:"emailAddress,omitempty"`
+	Id                          *int32   `json:"id,omitempty"`
+	LastAuthenticationTimestamp *float32 `json:"lastAuthenticationTimestamp,omitempty"`
+	Links                       *struct {
+		Clone       *[]RestNamedLink `json:"clone,omitempty"`
+		MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+		Self        *[]RestNamedLink `json:"self,omitempty"`
+	} `json:"links,omitempty"`
+	MutableDetails *bool                 `json:"mutableDetails,omitempty"`
+	MutableGroups  *bool                 `json:"mutableGroups,omitempty"`
+	Name           *string               `json:"name,omitempty"`
+	Slug           *string               `json:"slug,omitempty"`
+	Type           *RestDetailedUserType `json:"type,omitempty"`
 }
 
 // RestDetailedUserType defines model for RestDetailedUser.Type.
@@ -4787,22 +4789,38 @@ type RestDetailedUserType string
 
 // RestDiff defines model for RestDiff.
 type RestDiff struct {
-	Binary      *bool `json:"binary,omitempty"`
+	// Binary true if the file is binary, in which case it has no hunks. Omitted when false.
+	Binary *bool `json:"binary,omitempty"`
+
+	// Destination The path of the file after the change. null if the file was deleted.
 	Destination *struct {
 		Components *[]string `json:"components,omitempty"`
 		Extension  *string   `json:"extension,omitempty"`
 		Name       *string   `json:"name,omitempty"`
 		Parent     *string   `json:"parent,omitempty"`
+		ToString   *string   `json:"toString,omitempty"`
 	} `json:"destination,omitempty"`
-	Hunks        *[]RestDiffHunk         `json:"hunks,omitempty"`
+
+	// FileComments Comments on the file as a whole. Omitted when there are none, or when comments were not requested.
+	FileComments *[]RestComment `json:"fileComments,omitempty"`
+
+	// Hunks The hunks of changed lines. Omitted for binary files.
+	Hunks *[]RestDiffHunk `json:"hunks,omitempty"`
+
+	// LineComments Comments anchored to a line of this diff. Omitted when there are none, or when comments were not requested.
 	LineComments *[]RestComment          `json:"lineComments,omitempty"`
 	Properties   *map[string]interface{} `json:"properties,omitempty"`
-	Source       *struct {
+
+	// Source The path of the file before the change. null if the file was added.
+	Source *struct {
 		Components *[]string `json:"components,omitempty"`
 		Extension  *string   `json:"extension,omitempty"`
 		Name       *string   `json:"name,omitempty"`
 		Parent     *string   `json:"parent,omitempty"`
+		ToString   *string   `json:"toString,omitempty"`
 	} `json:"source,omitempty"`
+
+	// Truncated true if one or more hunks were omitted because the server's limits were exceeded.
 	Truncated *bool `json:"truncated,omitempty"`
 }
 
@@ -4841,7 +4859,40 @@ type RestDiffSegment struct {
 type RestDiffSegmentType string
 
 // RestDiffStatsSummary defines model for RestDiffStatsSummary.
-type RestDiffStatsSummary = interface{}
+type RestDiffStatsSummary struct {
+	// FilesChanged The number of files changed.
+	FilesChanged *int64 `json:"filesChanged,omitempty"`
+
+	// TotalDeletions The total number of lines deleted across all changed files.
+	TotalDeletions *int64 `json:"totalDeletions,omitempty"`
+
+	// TotalInsertions The total number of lines added across all changed files.
+	TotalInsertions *int64 `json:"totalInsertions,omitempty"`
+}
+
+// RestDiffs defines model for RestDiffs.
+type RestDiffs struct {
+	// ContextLines The number of context lines included around each added or removed line.
+	ContextLines *int32 `json:"contextLines,omitempty"`
+
+	// Diffs A diff for each changed file.
+	Diffs *[]RestDiff `json:"diffs,omitempty"`
+
+	// FromHash The commit the changes are diffed from. null when there is no base commit, such as the diff of a root commit.
+	FromHash *string `json:"fromHash,omitempty"`
+
+	// ToHash The commit the changes are diffed to.
+	ToHash *string `json:"toHash,omitempty"`
+
+	// Truncated true if any part of the diff was omitted because the server's limits on lines, segments, hunks or files were exceeded. Each truncated diff, hunk, segment and line is also flagged individually.
+	Truncated *bool `json:"truncated,omitempty"`
+
+	// Whitespace Whether whitespace changes were shown or ignored when the diff was produced.
+	Whitespace *RestDiffsWhitespace `json:"whitespace,omitempty"`
+}
+
+// RestDiffsWhitespace Whether whitespace changes were shown or ignored when the diff was produced.
+type RestDiffsWhitespace string
 
 // RestEnhancedEntityLink defines model for RestEnhancedEntityLink.
 type RestEnhancedEntityLink struct {
@@ -4918,14 +4969,16 @@ type RestGpgSubKey struct {
 
 // RestHookScript defines model for RestHookScript.
 type RestHookScript struct {
-	// CreatedDate Epoch milliseconds. Upstream spec declares string/date-time; the server returns a number.
-	CreatedDate *int64              `json:"createdDate,omitempty"`
-	Description *string             `json:"description,omitempty"`
-	Id          *int64              `json:"id,omitempty"`
-	Name        *string             `json:"name,omitempty"`
-	PluginKey   *string             `json:"pluginKey,omitempty"`
+	CreatedDate *int64  `json:"createdDate,omitempty"`
+	Description *string `json:"description,omitempty"`
+	Id          *int64  `json:"id,omitempty"`
+	Name        *string `json:"name,omitempty"`
+	PluginKey   *string `json:"pluginKey,omitempty"`
+
+	// Size The size of the script in bytes.
+	Size        *int32              `json:"size,omitempty"`
 	Type        *RestHookScriptType `json:"type,omitempty"`
-	UpdatedDate *time.Time          `json:"updatedDate,omitempty"`
+	UpdatedDate *int64              `json:"updatedDate,omitempty"`
 	Version     *int32              `json:"version,omitempty"`
 }
 
@@ -4939,14 +4992,16 @@ type RestHookScriptConfig struct {
 		Type       RestHookScriptConfigScopeType `json:"type"`
 	} `json:"scope,omitempty"`
 	Script *struct {
-		// CreatedDate Epoch milliseconds. Upstream spec declares string/date-time; the server returns a number.
-		CreatedDate *int64                          `json:"createdDate,omitempty"`
-		Description *string                         `json:"description,omitempty"`
-		Id          *int64                          `json:"id,omitempty"`
-		Name        *string                         `json:"name,omitempty"`
-		PluginKey   *string                         `json:"pluginKey,omitempty"`
+		CreatedDate *int64  `json:"createdDate,omitempty"`
+		Description *string `json:"description,omitempty"`
+		Id          *int64  `json:"id,omitempty"`
+		Name        *string `json:"name,omitempty"`
+		PluginKey   *string `json:"pluginKey,omitempty"`
+
+		// Size The size of the script in bytes.
+		Size        *int32                          `json:"size,omitempty"`
 		Type        *RestHookScriptConfigScriptType `json:"type,omitempty"`
-		UpdatedDate *time.Time                      `json:"updatedDate,omitempty"`
+		UpdatedDate *int64                          `json:"updatedDate,omitempty"`
 		Version     *int32                          `json:"version,omitempty"`
 	} `json:"script,omitempty"`
 	TriggerIds *[]string `json:"triggerIds,omitempty"`
@@ -5010,6 +5065,9 @@ type RestIndexingThreadDetails struct {
 		// Description Additional detail about the current state, meant for informational purposes only.
 		Description *string `json:"description,omitempty"`
 	} `json:"state,omitempty"`
+
+	// ThreadName The name of the indexing thread.
+	ThreadName string `json:"threadName"`
 }
 
 // RestIndexingThreadDetailsCurrentProcessEventEventType Retrieves the type of the event, indicating the entity (such as project, repository, or user) that triggered the indexing operation.
@@ -5117,15 +5175,19 @@ type RestJob struct {
 	EndDate   *int64 `json:"endDate,omitempty"`
 	Id        *int64 `json:"id,omitempty"`
 	Initiator *struct {
-		Active       *bool                   `json:"active,omitempty"`
-		AvatarUrl    *string                 `json:"avatarUrl,omitempty"`
-		DisplayName  string                  `json:"displayName"`
-		EmailAddress *string                 `json:"emailAddress,omitempty"`
-		Id           *int32                  `json:"id,omitempty"`
-		Links        *map[string]interface{} `json:"links,omitempty"`
-		Name         string                  `json:"name"`
-		Slug         string                  `json:"slug"`
-		Type         RestJobInitiatorType    `json:"type"`
+		Active       *bool   `json:"active,omitempty"`
+		AvatarUrl    *string `json:"avatarUrl,omitempty"`
+		DisplayName  string  `json:"displayName"`
+		EmailAddress *string `json:"emailAddress,omitempty"`
+		Id           *int32  `json:"id,omitempty"`
+		Links        *struct {
+			Clone       *[]RestNamedLink `json:"clone,omitempty"`
+			MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+			Self        *[]RestNamedLink `json:"self,omitempty"`
+		} `json:"links,omitempty"`
+		Name string               `json:"name"`
+		Slug string               `json:"slug"`
+		Type RestJobInitiatorType `json:"type"`
 	} `json:"initiator,omitempty"`
 	NodeId   *string `json:"nodeId,omitempty"`
 	Progress *struct {
@@ -5171,104 +5233,48 @@ type RestLabelable struct {
 	HierarchyId   *string                     `json:"hierarchyId,omitempty"`
 	Id            *int32                      `json:"id,omitempty"`
 	LabelableType *RestLabelableLabelableType `json:"labelableType,omitempty"`
-	Links         *map[string]interface{}     `json:"links,omitempty"`
-	Name          *string                     `json:"name,omitempty"`
-	Origin        *struct {
-		Archived      *bool                   `json:"archived,omitempty"`
-		DefaultBranch *string                 `json:"defaultBranch,omitempty"`
-		Description   *string                 `json:"description,omitempty"`
-		Forkable      *bool                   `json:"forkable,omitempty"`
-		HierarchyId   *string                 `json:"hierarchyId,omitempty"`
-		Id            *int32                  `json:"id,omitempty"`
-		Links         *map[string]interface{} `json:"links,omitempty"`
-		Name          *string                 `json:"name,omitempty"`
-		Origin        *struct {
-			Archived      *bool                   `json:"archived,omitempty"`
-			DefaultBranch *string                 `json:"defaultBranch,omitempty"`
-			Description   *string                 `json:"description,omitempty"`
-			Forkable      *bool                   `json:"forkable,omitempty"`
-			HierarchyId   *string                 `json:"hierarchyId,omitempty"`
-			Id            *int32                  `json:"id,omitempty"`
-			Links         *map[string]interface{} `json:"links,omitempty"`
-			Name          *string                 `json:"name,omitempty"`
-			Partition     *int32                  `json:"partition,omitempty"`
-			Project       *struct {
-				Avatar      *string                               `json:"avatar,omitempty"`
-				AvatarUrl   *string                               `json:"avatarUrl,omitempty"`
-				Description *string                               `json:"description,omitempty"`
-				Id          *int32                                `json:"id,omitempty"`
-				Key         string                                `json:"key"`
-				Links       *map[string]interface{}               `json:"links,omitempty"`
-				Name        *string                               `json:"name,omitempty"`
-				Public      *bool                                 `json:"public,omitempty"`
-				Scope       *string                               `json:"scope,omitempty"`
-				Type        *RestLabelableOriginOriginProjectType `json:"type,omitempty"`
-			} `json:"project,omitempty"`
-			Public        *bool                           `json:"public,omitempty"`
-			RelatedLinks  *map[string]interface{}         `json:"relatedLinks,omitempty"`
-			ScmId         *string                         `json:"scmId,omitempty"`
-			Scope         *string                         `json:"scope,omitempty"`
-			Slug          *string                         `json:"slug,omitempty"`
-			State         *RestLabelableOriginOriginState `json:"state,omitempty"`
-			StatusMessage *string                         `json:"statusMessage,omitempty"`
-		} `json:"origin,omitempty"`
-		Partition *int32 `json:"partition,omitempty"`
-		Project   *struct {
-			Avatar      *string                         `json:"avatar,omitempty"`
-			AvatarUrl   *string                         `json:"avatarUrl,omitempty"`
-			Description *string                         `json:"description,omitempty"`
-			Id          *int32                          `json:"id,omitempty"`
-			Key         string                          `json:"key"`
-			Links       *map[string]interface{}         `json:"links,omitempty"`
-			Name        *string                         `json:"name,omitempty"`
-			Public      *bool                           `json:"public,omitempty"`
-			Scope       *string                         `json:"scope,omitempty"`
-			Type        *RestLabelableOriginProjectType `json:"type,omitempty"`
-		} `json:"project,omitempty"`
-		Public        *bool                     `json:"public,omitempty"`
-		RelatedLinks  *map[string]interface{}   `json:"relatedLinks,omitempty"`
-		ScmId         *string                   `json:"scmId,omitempty"`
-		Scope         *string                   `json:"scope,omitempty"`
-		Slug          *string                   `json:"slug,omitempty"`
-		State         *RestLabelableOriginState `json:"state,omitempty"`
-		StatusMessage *string                   `json:"statusMessage,omitempty"`
-	} `json:"origin,omitempty"`
-	Partition *int32 `json:"partition,omitempty"`
-	Project   *struct {
-		Avatar      *string                   `json:"avatar,omitempty"`
-		AvatarUrl   *string                   `json:"avatarUrl,omitempty"`
-		Description *string                   `json:"description,omitempty"`
-		Id          *int32                    `json:"id,omitempty"`
-		Key         string                    `json:"key"`
-		Links       *map[string]interface{}   `json:"links,omitempty"`
-		Name        *string                   `json:"name,omitempty"`
-		Public      *bool                     `json:"public,omitempty"`
-		Scope       *string                   `json:"scope,omitempty"`
-		Type        *RestLabelableProjectType `json:"type,omitempty"`
+	Links         *struct {
+		Clone       *[]RestNamedLink `json:"clone,omitempty"`
+		MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+		Self        *[]RestNamedLink `json:"self,omitempty"`
+	} `json:"links,omitempty"`
+	Name      *string         `json:"name,omitempty"`
+	Origin    *RestRepository `json:"origin,omitempty"`
+	Partition *int32          `json:"partition,omitempty"`
+
+	// Project The project the repository belongs to. For a repository in a personal project, this is a personal project and includes its owner.
+	Project *struct {
+		Avatar      *string `json:"avatar,omitempty"`
+		AvatarUrl   *string `json:"avatarUrl,omitempty"`
+		Description *string `json:"description,omitempty"`
+		Id          *int32  `json:"id,omitempty"`
+		Key         *string `json:"key,omitempty"`
+		Links       *struct {
+			Clone       *[]RestNamedLink `json:"clone,omitempty"`
+			MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+			Self        *[]RestNamedLink `json:"self,omitempty"`
+		} `json:"links,omitempty"`
+		Name   *string                   `json:"name,omitempty"`
+		Owner  *RestApplicationUser      `json:"owner,omitempty"`
+		Public *bool                     `json:"public,omitempty"`
+		Scope  *string                   `json:"scope,omitempty"`
+		Type   *RestLabelableProjectType `json:"type,omitempty"`
 	} `json:"project,omitempty"`
-	Public        *bool                   `json:"public,omitempty"`
-	RelatedLinks  *map[string]interface{} `json:"relatedLinks,omitempty"`
-	ScmId         *string                 `json:"scmId,omitempty"`
-	Scope         *string                 `json:"scope,omitempty"`
-	Slug          *string                 `json:"slug,omitempty"`
-	State         *RestLabelableState     `json:"state,omitempty"`
-	StatusMessage *string                 `json:"statusMessage,omitempty"`
+	Public       *bool `json:"public,omitempty"`
+	RelatedLinks *struct {
+		Clone       *[]RestNamedLink `json:"clone,omitempty"`
+		MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+		Self        *[]RestNamedLink `json:"self,omitempty"`
+	} `json:"relatedLinks,omitempty"`
+	ScmId         *string             `json:"scmId,omitempty"`
+	Scope         *string             `json:"scope,omitempty"`
+	Slug          *string             `json:"slug,omitempty"`
+	State         *RestLabelableState `json:"state,omitempty"`
+	StatusMessage *string             `json:"statusMessage,omitempty"`
 }
 
 // RestLabelableLabelableType defines model for RestLabelable.LabelableType.
 type RestLabelableLabelableType string
-
-// RestLabelableOriginOriginProjectType defines model for RestLabelable.Origin.Origin.Project.Type.
-type RestLabelableOriginOriginProjectType string
-
-// RestLabelableOriginOriginState defines model for RestLabelable.Origin.Origin.State.
-type RestLabelableOriginOriginState string
-
-// RestLabelableOriginProjectType defines model for RestLabelable.Origin.Project.Type.
-type RestLabelableOriginProjectType string
-
-// RestLabelableOriginState defines model for RestLabelable.Origin.State.
-type RestLabelableOriginState string
 
 // RestLabelableProjectType defines model for RestLabelable.Project.Type.
 type RestLabelableProjectType string
@@ -5283,22 +5289,22 @@ type RestLogLevel struct {
 
 // RestLoggingSettings defines model for RestLoggingSettings.
 type RestLoggingSettings struct {
-	DebugLoggingEnabled *bool `json:"debugLoggingEnabled,omitempty"`
-	ProfilingEnabled    *bool `json:"profilingEnabled,omitempty"`
+	DebugLogging *bool `json:"debugLogging,omitempty"`
+	Profiling    *bool `json:"profiling,omitempty"`
 }
 
 // RestMailConfiguration defines model for RestMailConfiguration.
 type RestMailConfiguration struct {
-	AuthType         *RestMailConfigurationAuthType `json:"authType,omitempty"`
+	AuthType         *RestMailConfigurationAuthType `json:"auth-type,omitempty"`
 	Hostname         *string                        `json:"hostname,omitempty"`
-	Oauth2ProviderId *string                        `json:"oauth2ProviderId,omitempty"`
+	Oauth2ProviderId *string                        `json:"oauth2-provider-id,omitempty"`
 	Password         *string                        `json:"password,omitempty"`
 	Port             *int32                         `json:"port,omitempty"`
 	Protocol         *RestMailConfigurationProtocol `json:"protocol,omitempty"`
-	RequireStartTls  *bool                          `json:"requireStartTls,omitempty"`
-	SenderAddress    *string                        `json:"senderAddress,omitempty"`
-	TokenId          *string                        `json:"tokenId,omitempty"`
-	UseStartTls      *bool                          `json:"useStartTls,omitempty"`
+	RequireStartTls  *bool                          `json:"require-start-tls,omitempty"`
+	SenderAddress    *string                        `json:"sender-address,omitempty"`
+	TokenId          *string                        `json:"token-id,omitempty"`
+	UseStartTls      *bool                          `json:"use-start-tls,omitempty"`
 	Username         *string                        `json:"username,omitempty"`
 }
 
@@ -5354,59 +5360,45 @@ type RestMeshNodeState string
 type RestMigrationRepository struct {
 	MigrationState *RestMigrationRepositoryMigrationState `json:"migrationState,omitempty"`
 	Repository     *struct {
-		Archived      *bool                   `json:"archived,omitempty"`
-		DefaultBranch *string                 `json:"defaultBranch,omitempty"`
-		Description   *string                 `json:"description,omitempty"`
-		Forkable      *bool                   `json:"forkable,omitempty"`
-		HierarchyId   *string                 `json:"hierarchyId,omitempty"`
-		Id            *int32                  `json:"id,omitempty"`
-		Links         *map[string]interface{} `json:"links,omitempty"`
-		Name          *string                 `json:"name,omitempty"`
-		Origin        *struct {
-			Archived      *bool                   `json:"archived,omitempty"`
-			DefaultBranch *string                 `json:"defaultBranch,omitempty"`
-			Description   *string                 `json:"description,omitempty"`
-			Forkable      *bool                   `json:"forkable,omitempty"`
-			HierarchyId   *string                 `json:"hierarchyId,omitempty"`
-			Id            *int32                  `json:"id,omitempty"`
-			Links         *map[string]interface{} `json:"links,omitempty"`
-			Name          *string                 `json:"name,omitempty"`
-			Partition     *int32                  `json:"partition,omitempty"`
-			Project       *struct {
-				Avatar      *string                                             `json:"avatar,omitempty"`
-				AvatarUrl   *string                                             `json:"avatarUrl,omitempty"`
-				Description *string                                             `json:"description,omitempty"`
-				Id          *int32                                              `json:"id,omitempty"`
-				Key         string                                              `json:"key"`
-				Links       *map[string]interface{}                             `json:"links,omitempty"`
-				Name        *string                                             `json:"name,omitempty"`
-				Public      *bool                                               `json:"public,omitempty"`
-				Scope       *string                                             `json:"scope,omitempty"`
-				Type        *RestMigrationRepositoryRepositoryOriginProjectType `json:"type,omitempty"`
-			} `json:"project,omitempty"`
-			Public        *bool                                         `json:"public,omitempty"`
-			RelatedLinks  *map[string]interface{}                       `json:"relatedLinks,omitempty"`
-			ScmId         *string                                       `json:"scmId,omitempty"`
-			Scope         *string                                       `json:"scope,omitempty"`
-			Slug          *string                                       `json:"slug,omitempty"`
-			State         *RestMigrationRepositoryRepositoryOriginState `json:"state,omitempty"`
-			StatusMessage *string                                       `json:"statusMessage,omitempty"`
-		} `json:"origin,omitempty"`
-		Partition *int32 `json:"partition,omitempty"`
-		Project   *struct {
-			Avatar      *string                                       `json:"avatar,omitempty"`
-			AvatarUrl   *string                                       `json:"avatarUrl,omitempty"`
-			Description *string                                       `json:"description,omitempty"`
-			Id          *int32                                        `json:"id,omitempty"`
-			Key         string                                        `json:"key"`
-			Links       *map[string]interface{}                       `json:"links,omitempty"`
-			Name        *string                                       `json:"name,omitempty"`
-			Public      *bool                                         `json:"public,omitempty"`
-			Scope       *string                                       `json:"scope,omitempty"`
-			Type        *RestMigrationRepositoryRepositoryProjectType `json:"type,omitempty"`
+		Archived      *bool   `json:"archived,omitempty"`
+		DefaultBranch *string `json:"defaultBranch,omitempty"`
+		Description   *string `json:"description,omitempty"`
+		Forkable      *bool   `json:"forkable,omitempty"`
+		HierarchyId   *string `json:"hierarchyId,omitempty"`
+		Id            *int32  `json:"id,omitempty"`
+		Links         *struct {
+			Clone       *[]RestNamedLink `json:"clone,omitempty"`
+			MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+			Self        *[]RestNamedLink `json:"self,omitempty"`
+		} `json:"links,omitempty"`
+		Name      *string         `json:"name,omitempty"`
+		Origin    *RestRepository `json:"origin,omitempty"`
+		Partition *int32          `json:"partition,omitempty"`
+
+		// Project The project the repository belongs to. For a repository in a personal project, this is a personal project and includes its owner.
+		Project *struct {
+			Avatar      *string `json:"avatar,omitempty"`
+			AvatarUrl   *string `json:"avatarUrl,omitempty"`
+			Description *string `json:"description,omitempty"`
+			Id          *int32  `json:"id,omitempty"`
+			Key         *string `json:"key,omitempty"`
+			Links       *struct {
+				Clone       *[]RestNamedLink `json:"clone,omitempty"`
+				MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+				Self        *[]RestNamedLink `json:"self,omitempty"`
+			} `json:"links,omitempty"`
+			Name   *string                                       `json:"name,omitempty"`
+			Owner  *RestApplicationUser                          `json:"owner,omitempty"`
+			Public *bool                                         `json:"public,omitempty"`
+			Scope  *string                                       `json:"scope,omitempty"`
+			Type   *RestMigrationRepositoryRepositoryProjectType `json:"type,omitempty"`
 		} `json:"project,omitempty"`
-		Public        *bool                                   `json:"public,omitempty"`
-		RelatedLinks  *map[string]interface{}                 `json:"relatedLinks,omitempty"`
+		Public       *bool `json:"public,omitempty"`
+		RelatedLinks *struct {
+			Clone       *[]RestNamedLink `json:"clone,omitempty"`
+			MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+			Self        *[]RestNamedLink `json:"self,omitempty"`
+		} `json:"relatedLinks,omitempty"`
 		ScmId         *string                                 `json:"scmId,omitempty"`
 		Scope         *string                                 `json:"scope,omitempty"`
 		Slug          *string                                 `json:"slug,omitempty"`
@@ -5417,12 +5409,6 @@ type RestMigrationRepository struct {
 
 // RestMigrationRepositoryMigrationState defines model for RestMigrationRepository.MigrationState.
 type RestMigrationRepositoryMigrationState string
-
-// RestMigrationRepositoryRepositoryOriginProjectType defines model for RestMigrationRepository.Repository.Origin.Project.Type.
-type RestMigrationRepositoryRepositoryOriginProjectType string
-
-// RestMigrationRepositoryRepositoryOriginState defines model for RestMigrationRepository.Repository.Origin.State.
-type RestMigrationRepositoryRepositoryOriginState string
 
 // RestMigrationRepositoryRepositoryProjectType defines model for RestMigrationRepository.Repository.Project.Type.
 type RestMigrationRepositoryRepositoryProjectType string
@@ -5466,7 +5452,7 @@ type RestMirrorServer struct {
 	BaseUrl        *string                     `json:"baseUrl,omitempty"`
 	Enabled        *bool                       `json:"enabled,omitempty"`
 	Id             *string                     `json:"id,omitempty"`
-	LastSeenDate   *time.Time                  `json:"lastSeenDate,omitempty"`
+	LastSeenDate   *float32                    `json:"lastSeenDate,omitempty"`
 	MirrorType     *RestMirrorServerMirrorType `json:"mirrorType,omitempty"`
 	Name           *string                     `json:"name,omitempty"`
 	ProductVersion *string                     `json:"productVersion,omitempty"`
@@ -5497,12 +5483,16 @@ type RestMirroredRepositoryStatus string
 
 // RestMirroredRepositoryDescriptor defines model for RestMirroredRepositoryDescriptor.
 type RestMirroredRepositoryDescriptor struct {
-	Links        *map[string]interface{} `json:"links,omitempty"`
+	Links *struct {
+		Clone       *[]RestNamedLink `json:"clone,omitempty"`
+		MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+		Self        *[]RestNamedLink `json:"self,omitempty"`
+	} `json:"links,omitempty"`
 	MirrorServer *struct {
 		BaseUrl        string                                                 `json:"baseUrl"`
 		Enabled        *bool                                                  `json:"enabled,omitempty"`
 		Id             string                                                 `json:"id"`
-		LastSeenDate   time.Time                                              `json:"lastSeenDate"`
+		LastSeenDate   *float32                                               `json:"lastSeenDate,omitempty"`
 		MirrorType     RestMirroredRepositoryDescriptorMirrorServerMirrorType `json:"mirrorType"`
 		Name           string                                                 `json:"name"`
 		ProductVersion string                                                 `json:"productVersion"`
@@ -5514,6 +5504,7 @@ type RestMirroredRepositoryDescriptorMirrorServerMirrorType string
 
 // RestMirroringRequest defines model for RestMirroringRequest.
 type RestMirroringRequest struct {
+	CreatedDate    *int64                          `json:"createdDate,omitempty"`
 	Id             *int32                          `json:"id,omitempty"`
 	MirrorBaseUrl  *string                         `json:"mirrorBaseUrl,omitempty"`
 	MirrorId       *string                         `json:"mirrorId,omitempty"`
@@ -5585,15 +5576,19 @@ type RestPermittedGroup struct {
 type RestPermittedUser struct {
 	Permission *RestPermittedUserPermission `json:"permission,omitempty"`
 	User       *struct {
-		Active       *bool                     `json:"active,omitempty"`
-		AvatarUrl    *string                   `json:"avatarUrl,omitempty"`
-		DisplayName  string                    `json:"displayName"`
-		EmailAddress *string                   `json:"emailAddress,omitempty"`
-		Id           *int32                    `json:"id,omitempty"`
-		Links        *map[string]interface{}   `json:"links,omitempty"`
-		Name         string                    `json:"name"`
-		Slug         string                    `json:"slug"`
-		Type         RestPermittedUserUserType `json:"type"`
+		Active       *bool   `json:"active,omitempty"`
+		AvatarUrl    *string `json:"avatarUrl,omitempty"`
+		DisplayName  string  `json:"displayName"`
+		EmailAddress *string `json:"emailAddress,omitempty"`
+		Id           *int32  `json:"id,omitempty"`
+		Links        *struct {
+			Clone       *[]RestNamedLink `json:"clone,omitempty"`
+			MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+			Self        *[]RestNamedLink `json:"self,omitempty"`
+		} `json:"links,omitempty"`
+		Name string                    `json:"name"`
+		Slug string                    `json:"slug"`
+		Type RestPermittedUserUserType `json:"type"`
 	} `json:"user,omitempty"`
 }
 
@@ -5605,16 +5600,20 @@ type RestPermittedUserUserType string
 
 // RestProject defines model for RestProject.
 type RestProject struct {
-	Avatar      *string                 `json:"avatar,omitempty"`
-	AvatarUrl   *string                 `json:"avatarUrl,omitempty"`
-	Description *string                 `json:"description,omitempty"`
-	Id          *int32                  `json:"id,omitempty"`
-	Key         *string                 `json:"key,omitempty"`
-	Links       *map[string]interface{} `json:"links,omitempty"`
-	Name        *string                 `json:"name,omitempty"`
-	Public      *bool                   `json:"public,omitempty"`
-	Scope       *string                 `json:"scope,omitempty"`
-	Type        *RestProjectType        `json:"type,omitempty"`
+	Avatar      *string `json:"avatar,omitempty"`
+	AvatarUrl   *string `json:"avatarUrl,omitempty"`
+	Description *string `json:"description,omitempty"`
+	Id          *int32  `json:"id,omitempty"`
+	Key         *string `json:"key,omitempty"`
+	Links       *struct {
+		Clone       *[]RestNamedLink `json:"clone,omitempty"`
+		MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+		Self        *[]RestNamedLink `json:"self,omitempty"`
+	} `json:"links,omitempty"`
+	Name   *string          `json:"name,omitempty"`
+	Public *bool            `json:"public,omitempty"`
+	Scope  *string          `json:"scope,omitempty"`
+	Type   *RestProjectType `json:"type,omitempty"`
 }
 
 // RestProjectType defines model for RestProject.Type.
@@ -5627,16 +5626,20 @@ type RestProjectSettingsRestriction struct {
 	Namespace      *string                                       `json:"namespace,omitempty"`
 	ProcessedState *RestProjectSettingsRestrictionProcessedState `json:"processedState,omitempty"`
 	Project        *struct {
-		Avatar      *string                                    `json:"avatar,omitempty"`
-		AvatarUrl   *string                                    `json:"avatarUrl,omitempty"`
-		Description *string                                    `json:"description,omitempty"`
-		Id          *int32                                     `json:"id,omitempty"`
-		Key         string                                     `json:"key"`
-		Links       *map[string]interface{}                    `json:"links,omitempty"`
-		Name        *string                                    `json:"name,omitempty"`
-		Public      *bool                                      `json:"public,omitempty"`
-		Scope       *string                                    `json:"scope,omitempty"`
-		Type        *RestProjectSettingsRestrictionProjectType `json:"type,omitempty"`
+		Avatar      *string `json:"avatar,omitempty"`
+		AvatarUrl   *string `json:"avatarUrl,omitempty"`
+		Description *string `json:"description,omitempty"`
+		Id          *int32  `json:"id,omitempty"`
+		Key         string  `json:"key"`
+		Links       *struct {
+			Clone       *[]RestNamedLink `json:"clone,omitempty"`
+			MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+			Self        *[]RestNamedLink `json:"self,omitempty"`
+		} `json:"links,omitempty"`
+		Name   *string                                    `json:"name,omitempty"`
+		Public *bool                                      `json:"public,omitempty"`
+		Scope  *string                                    `json:"scope,omitempty"`
+		Type   *RestProjectSettingsRestrictionProjectType `json:"type,omitempty"`
 	} `json:"project,omitempty"`
 }
 
@@ -5661,15 +5664,19 @@ type RestPullRequest struct {
 		Role               *RestPullRequestAuthorRole   `json:"role,omitempty"`
 		Status             *RestPullRequestAuthorStatus `json:"status,omitempty"`
 		User               *struct {
-			Active       *bool                         `json:"active,omitempty"`
-			AvatarUrl    *string                       `json:"avatarUrl,omitempty"`
-			DisplayName  string                        `json:"displayName"`
-			EmailAddress *string                       `json:"emailAddress,omitempty"`
-			Id           *int32                        `json:"id,omitempty"`
-			Links        *map[string]interface{}       `json:"links,omitempty"`
-			Name         string                        `json:"name"`
-			Slug         string                        `json:"slug"`
-			Type         RestPullRequestAuthorUserType `json:"type"`
+			Active       *bool   `json:"active,omitempty"`
+			AvatarUrl    *string `json:"avatarUrl,omitempty"`
+			DisplayName  string  `json:"displayName"`
+			EmailAddress *string `json:"emailAddress,omitempty"`
+			Id           *int32  `json:"id,omitempty"`
+			Links        *struct {
+				Clone       *[]RestNamedLink `json:"clone,omitempty"`
+				MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+				Self        *[]RestNamedLink `json:"self,omitempty"`
+			} `json:"links,omitempty"`
+			Name string                        `json:"name"`
+			Slug string                        `json:"slug"`
+			Type RestPullRequestAuthorUserType `json:"type"`
 		} `json:"user,omitempty"`
 	} `json:"author,omitempty"`
 	Closed      *bool  `json:"closed,omitempty"`
@@ -5681,15 +5688,19 @@ type RestPullRequest struct {
 		Role               *RestPullRequestCreatorRole   `json:"role,omitempty"`
 		Status             *RestPullRequestCreatorStatus `json:"status,omitempty"`
 		User               *struct {
-			Active       *bool                          `json:"active,omitempty"`
-			AvatarUrl    *string                        `json:"avatarUrl,omitempty"`
-			DisplayName  string                         `json:"displayName"`
-			EmailAddress *string                        `json:"emailAddress,omitempty"`
-			Id           *int32                         `json:"id,omitempty"`
-			Links        *map[string]interface{}        `json:"links,omitempty"`
-			Name         string                         `json:"name"`
-			Slug         string                         `json:"slug"`
-			Type         RestPullRequestCreatorUserType `json:"type"`
+			Active       *bool   `json:"active,omitempty"`
+			AvatarUrl    *string `json:"avatarUrl,omitempty"`
+			DisplayName  string  `json:"displayName"`
+			EmailAddress *string `json:"emailAddress,omitempty"`
+			Id           *int32  `json:"id,omitempty"`
+			Links        *struct {
+				Clone       *[]RestNamedLink `json:"clone,omitempty"`
+				MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+				Self        *[]RestNamedLink `json:"self,omitempty"`
+			} `json:"links,omitempty"`
+			Name string                         `json:"name"`
+			Slug string                         `json:"slug"`
+			Type RestPullRequestCreatorUserType `json:"type"`
 		} `json:"user,omitempty"`
 	} `json:"creator,omitempty"`
 	Description       *string `json:"description,omitempty"`
@@ -5700,59 +5711,45 @@ type RestPullRequest struct {
 		Id           string `json:"id"`
 		LatestCommit string `json:"latestCommit"`
 		Repository   *struct {
-			Archived      *bool                   `json:"archived,omitempty"`
-			DefaultBranch *string                 `json:"defaultBranch,omitempty"`
-			Description   *string                 `json:"description,omitempty"`
-			Forkable      *bool                   `json:"forkable,omitempty"`
-			HierarchyId   *string                 `json:"hierarchyId,omitempty"`
-			Id            *int32                  `json:"id,omitempty"`
-			Links         *map[string]interface{} `json:"links,omitempty"`
-			Name          *string                 `json:"name,omitempty"`
-			Origin        *struct {
-				Archived      *bool                   `json:"archived,omitempty"`
-				DefaultBranch *string                 `json:"defaultBranch,omitempty"`
-				Description   *string                 `json:"description,omitempty"`
-				Forkable      *bool                   `json:"forkable,omitempty"`
-				HierarchyId   *string                 `json:"hierarchyId,omitempty"`
-				Id            *int32                  `json:"id,omitempty"`
-				Links         *map[string]interface{} `json:"links,omitempty"`
-				Name          *string                 `json:"name,omitempty"`
-				Partition     *int32                  `json:"partition,omitempty"`
-				Project       *struct {
-					Avatar      *string                                            `json:"avatar,omitempty"`
-					AvatarUrl   *string                                            `json:"avatarUrl,omitempty"`
-					Description *string                                            `json:"description,omitempty"`
-					Id          *int32                                             `json:"id,omitempty"`
-					Key         string                                             `json:"key"`
-					Links       *map[string]interface{}                            `json:"links,omitempty"`
-					Name        *string                                            `json:"name,omitempty"`
-					Public      *bool                                              `json:"public,omitempty"`
-					Scope       *string                                            `json:"scope,omitempty"`
-					Type        *RestPullRequestFromRefRepositoryOriginProjectType `json:"type,omitempty"`
-				} `json:"project,omitempty"`
-				Public        *bool                                        `json:"public,omitempty"`
-				RelatedLinks  *map[string]interface{}                      `json:"relatedLinks,omitempty"`
-				ScmId         *string                                      `json:"scmId,omitempty"`
-				Scope         *string                                      `json:"scope,omitempty"`
-				Slug          *string                                      `json:"slug,omitempty"`
-				State         *RestPullRequestFromRefRepositoryOriginState `json:"state,omitempty"`
-				StatusMessage *string                                      `json:"statusMessage,omitempty"`
-			} `json:"origin,omitempty"`
-			Partition *int32 `json:"partition,omitempty"`
-			Project   *struct {
-				Avatar      *string                                      `json:"avatar,omitempty"`
-				AvatarUrl   *string                                      `json:"avatarUrl,omitempty"`
-				Description *string                                      `json:"description,omitempty"`
-				Id          *int32                                       `json:"id,omitempty"`
-				Key         string                                       `json:"key"`
-				Links       *map[string]interface{}                      `json:"links,omitempty"`
-				Name        *string                                      `json:"name,omitempty"`
-				Public      *bool                                        `json:"public,omitempty"`
-				Scope       *string                                      `json:"scope,omitempty"`
-				Type        *RestPullRequestFromRefRepositoryProjectType `json:"type,omitempty"`
+			Archived      *bool   `json:"archived,omitempty"`
+			DefaultBranch *string `json:"defaultBranch,omitempty"`
+			Description   *string `json:"description,omitempty"`
+			Forkable      *bool   `json:"forkable,omitempty"`
+			HierarchyId   *string `json:"hierarchyId,omitempty"`
+			Id            *int32  `json:"id,omitempty"`
+			Links         *struct {
+				Clone       *[]RestNamedLink `json:"clone,omitempty"`
+				MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+				Self        *[]RestNamedLink `json:"self,omitempty"`
+			} `json:"links,omitempty"`
+			Name      *string         `json:"name,omitempty"`
+			Origin    *RestRepository `json:"origin,omitempty"`
+			Partition *int32          `json:"partition,omitempty"`
+
+			// Project The project the repository belongs to. For a repository in a personal project, this is a personal project and includes its owner.
+			Project *struct {
+				Avatar      *string `json:"avatar,omitempty"`
+				AvatarUrl   *string `json:"avatarUrl,omitempty"`
+				Description *string `json:"description,omitempty"`
+				Id          *int32  `json:"id,omitempty"`
+				Key         *string `json:"key,omitempty"`
+				Links       *struct {
+					Clone       *[]RestNamedLink `json:"clone,omitempty"`
+					MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+					Self        *[]RestNamedLink `json:"self,omitempty"`
+				} `json:"links,omitempty"`
+				Name   *string                                      `json:"name,omitempty"`
+				Owner  *RestApplicationUser                         `json:"owner,omitempty"`
+				Public *bool                                        `json:"public,omitempty"`
+				Scope  *string                                      `json:"scope,omitempty"`
+				Type   *RestPullRequestFromRefRepositoryProjectType `json:"type,omitempty"`
 			} `json:"project,omitempty"`
-			Public        *bool                                  `json:"public,omitempty"`
-			RelatedLinks  *map[string]interface{}                `json:"relatedLinks,omitempty"`
+			Public       *bool `json:"public,omitempty"`
+			RelatedLinks *struct {
+				Clone       *[]RestNamedLink `json:"clone,omitempty"`
+				MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+				Self        *[]RestNamedLink `json:"self,omitempty"`
+			} `json:"relatedLinks,omitempty"`
 			ScmId         *string                                `json:"scmId,omitempty"`
 			Scope         *string                                `json:"scope,omitempty"`
 			Slug          *string                                `json:"slug,omitempty"`
@@ -5761,73 +5758,63 @@ type RestPullRequest struct {
 		} `json:"repository,omitempty"`
 		Type *RestPullRequestFromRefType `json:"type,omitempty"`
 	} `json:"fromRef,omitempty"`
-	HtmlDescription *string                       `json:"htmlDescription,omitempty"`
-	Id              *int64                        `json:"id,omitempty"`
-	Links           *map[string]interface{}       `json:"links,omitempty"`
-	Locked          *bool                         `json:"locked,omitempty"`
-	Open            *bool                         `json:"open,omitempty"`
-	Participants    *[]RestPullRequestParticipant `json:"participants,omitempty"`
-	Reviewers       *[]RestPullRequestParticipant `json:"reviewers,omitempty"`
-	State           *RestPullRequestState         `json:"state,omitempty"`
-	Title           *string                       `json:"title,omitempty"`
-	ToRef           *struct {
+	HtmlDescription *string `json:"htmlDescription,omitempty"`
+	Id              *int64  `json:"id,omitempty"`
+	Links           *struct {
+		Clone       *[]RestNamedLink `json:"clone,omitempty"`
+		MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+		Self        *[]RestNamedLink `json:"self,omitempty"`
+	} `json:"links,omitempty"`
+	Locked       *bool                         `json:"locked,omitempty"`
+	Open         *bool                         `json:"open,omitempty"`
+	Participants *[]RestPullRequestParticipant `json:"participants,omitempty"`
+	Reviewers    *[]RestPullRequestParticipant `json:"reviewers,omitempty"`
+	State        *RestPullRequestState         `json:"state,omitempty"`
+	Title        *string                       `json:"title,omitempty"`
+	ToRef        *struct {
 		DisplayId    string `json:"displayId"`
 		Id           string `json:"id"`
 		LatestCommit string `json:"latestCommit"`
 		Repository   *struct {
-			Archived      *bool                   `json:"archived,omitempty"`
-			DefaultBranch *string                 `json:"defaultBranch,omitempty"`
-			Description   *string                 `json:"description,omitempty"`
-			Forkable      *bool                   `json:"forkable,omitempty"`
-			HierarchyId   *string                 `json:"hierarchyId,omitempty"`
-			Id            *int32                  `json:"id,omitempty"`
-			Links         *map[string]interface{} `json:"links,omitempty"`
-			Name          *string                 `json:"name,omitempty"`
-			Origin        *struct {
-				Archived      *bool                   `json:"archived,omitempty"`
-				DefaultBranch *string                 `json:"defaultBranch,omitempty"`
-				Description   *string                 `json:"description,omitempty"`
-				Forkable      *bool                   `json:"forkable,omitempty"`
-				HierarchyId   *string                 `json:"hierarchyId,omitempty"`
-				Id            *int32                  `json:"id,omitempty"`
-				Links         *map[string]interface{} `json:"links,omitempty"`
-				Name          *string                 `json:"name,omitempty"`
-				Partition     *int32                  `json:"partition,omitempty"`
-				Project       *struct {
-					Avatar      *string                                          `json:"avatar,omitempty"`
-					AvatarUrl   *string                                          `json:"avatarUrl,omitempty"`
-					Description *string                                          `json:"description,omitempty"`
-					Id          *int32                                           `json:"id,omitempty"`
-					Key         string                                           `json:"key"`
-					Links       *map[string]interface{}                          `json:"links,omitempty"`
-					Name        *string                                          `json:"name,omitempty"`
-					Public      *bool                                            `json:"public,omitempty"`
-					Scope       *string                                          `json:"scope,omitempty"`
-					Type        *RestPullRequestToRefRepositoryOriginProjectType `json:"type,omitempty"`
-				} `json:"project,omitempty"`
-				Public        *bool                                      `json:"public,omitempty"`
-				RelatedLinks  *map[string]interface{}                    `json:"relatedLinks,omitempty"`
-				ScmId         *string                                    `json:"scmId,omitempty"`
-				Scope         *string                                    `json:"scope,omitempty"`
-				Slug          *string                                    `json:"slug,omitempty"`
-				State         *RestPullRequestToRefRepositoryOriginState `json:"state,omitempty"`
-				StatusMessage *string                                    `json:"statusMessage,omitempty"`
-			} `json:"origin,omitempty"`
-			Partition *int32 `json:"partition,omitempty"`
-			Project   *struct {
-				Avatar      *string                                    `json:"avatar,omitempty"`
-				AvatarUrl   *string                                    `json:"avatarUrl,omitempty"`
-				Description *string                                    `json:"description,omitempty"`
-				Id          *int32                                     `json:"id,omitempty"`
-				Key         string                                     `json:"key"`
-				Links       *map[string]interface{}                    `json:"links,omitempty"`
-				Name        *string                                    `json:"name,omitempty"`
-				Public      *bool                                      `json:"public,omitempty"`
-				Scope       *string                                    `json:"scope,omitempty"`
-				Type        *RestPullRequestToRefRepositoryProjectType `json:"type,omitempty"`
+			Archived      *bool   `json:"archived,omitempty"`
+			DefaultBranch *string `json:"defaultBranch,omitempty"`
+			Description   *string `json:"description,omitempty"`
+			Forkable      *bool   `json:"forkable,omitempty"`
+			HierarchyId   *string `json:"hierarchyId,omitempty"`
+			Id            *int32  `json:"id,omitempty"`
+			Links         *struct {
+				Clone       *[]RestNamedLink `json:"clone,omitempty"`
+				MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+				Self        *[]RestNamedLink `json:"self,omitempty"`
+			} `json:"links,omitempty"`
+			Name      *string         `json:"name,omitempty"`
+			Origin    *RestRepository `json:"origin,omitempty"`
+			Partition *int32          `json:"partition,omitempty"`
+
+			// Project The project the repository belongs to. For a repository in a personal project, this is a personal project and includes its owner.
+			Project *struct {
+				Avatar      *string `json:"avatar,omitempty"`
+				AvatarUrl   *string `json:"avatarUrl,omitempty"`
+				Description *string `json:"description,omitempty"`
+				Id          *int32  `json:"id,omitempty"`
+				Key         *string `json:"key,omitempty"`
+				Links       *struct {
+					Clone       *[]RestNamedLink `json:"clone,omitempty"`
+					MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+					Self        *[]RestNamedLink `json:"self,omitempty"`
+				} `json:"links,omitempty"`
+				Name   *string                                    `json:"name,omitempty"`
+				Owner  *RestApplicationUser                       `json:"owner,omitempty"`
+				Public *bool                                      `json:"public,omitempty"`
+				Scope  *string                                    `json:"scope,omitempty"`
+				Type   *RestPullRequestToRefRepositoryProjectType `json:"type,omitempty"`
 			} `json:"project,omitempty"`
-			Public        *bool                                `json:"public,omitempty"`
-			RelatedLinks  *map[string]interface{}              `json:"relatedLinks,omitempty"`
+			Public       *bool `json:"public,omitempty"`
+			RelatedLinks *struct {
+				Clone       *[]RestNamedLink `json:"clone,omitempty"`
+				MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+				Self        *[]RestNamedLink `json:"self,omitempty"`
+			} `json:"relatedLinks,omitempty"`
 			ScmId         *string                              `json:"scmId,omitempty"`
 			Scope         *string                              `json:"scope,omitempty"`
 			Slug          *string                              `json:"slug,omitempty"`
@@ -5858,12 +5845,6 @@ type RestPullRequestCreatorStatus string
 // RestPullRequestCreatorUserType defines model for RestPullRequest.Creator.User.Type.
 type RestPullRequestCreatorUserType string
 
-// RestPullRequestFromRefRepositoryOriginProjectType defines model for RestPullRequest.FromRef.Repository.Origin.Project.Type.
-type RestPullRequestFromRefRepositoryOriginProjectType string
-
-// RestPullRequestFromRefRepositoryOriginState defines model for RestPullRequest.FromRef.Repository.Origin.State.
-type RestPullRequestFromRefRepositoryOriginState string
-
 // RestPullRequestFromRefRepositoryProjectType defines model for RestPullRequest.FromRef.Repository.Project.Type.
 type RestPullRequestFromRefRepositoryProjectType string
 
@@ -5876,12 +5857,6 @@ type RestPullRequestFromRefType string
 // RestPullRequestState defines model for RestPullRequest.State.
 type RestPullRequestState string
 
-// RestPullRequestToRefRepositoryOriginProjectType defines model for RestPullRequest.ToRef.Repository.Origin.Project.Type.
-type RestPullRequestToRefRepositoryOriginProjectType string
-
-// RestPullRequestToRefRepositoryOriginState defines model for RestPullRequest.ToRef.Repository.Origin.State.
-type RestPullRequestToRefRepositoryOriginState string
-
 // RestPullRequestToRefRepositoryProjectType defines model for RestPullRequest.ToRef.Repository.Project.Type.
 type RestPullRequestToRefRepositoryProjectType string
 
@@ -5891,43 +5866,973 @@ type RestPullRequestToRefRepositoryState string
 // RestPullRequestToRefType defines model for RestPullRequest.ToRef.Type.
 type RestPullRequestToRefType string
 
-// RestPullRequestActivity defines model for RestPullRequestActivity.
-type RestPullRequestActivity struct {
-	Action      *RestPullRequestActivityAction `json:"action,omitempty"`
-	CreatedDate *int64                         `json:"createdDate,omitempty"`
-	Id          *int64                         `json:"id,omitempty"`
-	User        *struct {
-		Active       *bool                           `json:"active,omitempty"`
-		AvatarUrl    *string                         `json:"avatarUrl,omitempty"`
-		DisplayName  string                          `json:"displayName"`
-		EmailAddress *string                         `json:"emailAddress,omitempty"`
-		Id           *int32                          `json:"id,omitempty"`
-		Links        *map[string]interface{}         `json:"links,omitempty"`
-		Name         string                          `json:"name"`
-		Slug         string                          `json:"slug"`
-		Type         RestPullRequestActivityUserType `json:"type"`
-	} `json:"user,omitempty"`
+// RestPullRequestActivityPage defines model for RestPullRequestActivityPage.
+type RestPullRequestActivityPage struct {
+	IsFirstPage *bool    `json:"isFirstPage,omitempty"`
+	IsLastPage  *bool    `json:"isLastPage,omitempty"`
+	Limit       *float32 `json:"limit,omitempty"`
+
+	// NextPageStart The start parameter for the next page. Absent for last page.
+	NextPageStart       *int32   `json:"nextPageStart,omitempty"`
+	PreviousPageStartId *int64   `json:"previousPageStartId,omitempty"`
+	Size                *float32 `json:"size,omitempty"`
+	Start               *int32   `json:"start,omitempty"`
+	Values              *[]struct {
+		Action *RestPullRequestActivityPageValuesAction `json:"action,omitempty"`
+		Added  *struct {
+			Commits *[]RestCommit `json:"commits,omitempty"`
+			Total   *int32        `json:"total,omitempty"`
+		} `json:"added,omitempty"`
+		AddedReviewers   *[]RestApplicationUser                            `json:"addedReviewers,omitempty"`
+		AutoMerge        *bool                                             `json:"autoMerge,omitempty"`
+		BypassMergeQueue *bool                                             `json:"bypassMergeQueue,omitempty"`
+		CancelledReason  *RestPullRequestActivityPageValuesCancelledReason `json:"cancelledReason,omitempty"`
+		CascadeMerge     *bool                                             `json:"cascadeMerge,omitempty"`
+		Comment          *struct {
+			Anchor *struct {
+				DiffType        *RestPullRequestActivityPageValuesCommentAnchorDiffType `json:"diffType,omitempty"`
+				FileType        *RestPullRequestActivityPageValuesCommentAnchorFileType `json:"fileType,omitempty"`
+				FromHash        *string                                                 `json:"fromHash,omitempty"`
+				Line            *int32                                                  `json:"line,omitempty"`
+				LineType        *RestPullRequestActivityPageValuesCommentAnchorLineType `json:"lineType,omitempty"`
+				MultilineMarker *struct {
+					// StartLine The line number where the multiline comment will begin
+					StartLine *int32 `json:"startLine,omitempty"`
+
+					// StartLineType The segment type of the start line of the multiline comment
+					StartLineType RestPullRequestActivityPageValuesCommentAnchorMultilineMarkerStartLineType `json:"startLineType"`
+				} `json:"multilineMarker,omitempty"`
+				MultilineSpan *struct {
+					// DstSpanEnd The line number of the last line on the right-hand side of the diff that the comment spans
+					DstSpanEnd int32 `json:"dstSpanEnd"`
+
+					// DstSpanStart The line number of the first line on the right-hand side of the diff that the comment spans
+					DstSpanStart int32 `json:"dstSpanStart"`
+
+					// SrcSpanEnd The line number of the last line on the left-hand side of the diff that the comment spans
+					SrcSpanEnd int32 `json:"srcSpanEnd"`
+
+					// SrcSpanStart The line number of the first line on the left-hand side of the diff that the comment spans
+					SrcSpanStart int32 `json:"srcSpanStart"`
+				} `json:"multilineSpan,omitempty"`
+
+				// Orphaned Whether the anchor is out of date in the current state of the diff, for example because the changes it points to have been reverted on the source branch.
+				Orphaned    *bool   `json:"orphaned,omitempty"`
+				Path        *string `json:"path,omitempty"`
+				PullRequest *struct {
+					Author *struct {
+						Approved           *bool                                                                  `json:"approved,omitempty"`
+						LastReviewedCommit *string                                                                `json:"lastReviewedCommit,omitempty"`
+						Role               *RestPullRequestActivityPageValuesCommentAnchorPullRequestAuthorRole   `json:"role,omitempty"`
+						Status             *RestPullRequestActivityPageValuesCommentAnchorPullRequestAuthorStatus `json:"status,omitempty"`
+						User               *struct {
+							Active       *bool   `json:"active,omitempty"`
+							AvatarUrl    *string `json:"avatarUrl,omitempty"`
+							DisplayName  string  `json:"displayName"`
+							EmailAddress *string `json:"emailAddress,omitempty"`
+							Id           *int32  `json:"id,omitempty"`
+							Links        *struct {
+								Clone       *[]RestNamedLink `json:"clone,omitempty"`
+								MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+								Self        *[]RestNamedLink `json:"self,omitempty"`
+							} `json:"links,omitempty"`
+							Name string                                                                  `json:"name"`
+							Slug string                                                                  `json:"slug"`
+							Type RestPullRequestActivityPageValuesCommentAnchorPullRequestAuthorUserType `json:"type"`
+						} `json:"user,omitempty"`
+					} `json:"author,omitempty"`
+					Closed      *bool  `json:"closed,omitempty"`
+					ClosedDate  *int64 `json:"closedDate,omitempty"`
+					CreatedDate *int64 `json:"createdDate,omitempty"`
+					Creator     *struct {
+						Approved           *bool                                                                   `json:"approved,omitempty"`
+						LastReviewedCommit *string                                                                 `json:"lastReviewedCommit,omitempty"`
+						Role               *RestPullRequestActivityPageValuesCommentAnchorPullRequestCreatorRole   `json:"role,omitempty"`
+						Status             *RestPullRequestActivityPageValuesCommentAnchorPullRequestCreatorStatus `json:"status,omitempty"`
+						User               *struct {
+							Active       *bool   `json:"active,omitempty"`
+							AvatarUrl    *string `json:"avatarUrl,omitempty"`
+							DisplayName  string  `json:"displayName"`
+							EmailAddress *string `json:"emailAddress,omitempty"`
+							Id           *int32  `json:"id,omitempty"`
+							Links        *struct {
+								Clone       *[]RestNamedLink `json:"clone,omitempty"`
+								MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+								Self        *[]RestNamedLink `json:"self,omitempty"`
+							} `json:"links,omitempty"`
+							Name string                                                                   `json:"name"`
+							Slug string                                                                   `json:"slug"`
+							Type RestPullRequestActivityPageValuesCommentAnchorPullRequestCreatorUserType `json:"type"`
+						} `json:"user,omitempty"`
+					} `json:"creator,omitempty"`
+					Description       *string `json:"description,omitempty"`
+					DescriptionAsHtml *string `json:"descriptionAsHtml,omitempty"`
+					Draft             *bool   `json:"draft,omitempty"`
+					FromRef           *struct {
+						DisplayId    string `json:"displayId"`
+						Id           string `json:"id"`
+						LatestCommit string `json:"latestCommit"`
+						Repository   *struct {
+							Archived      *bool   `json:"archived,omitempty"`
+							DefaultBranch *string `json:"defaultBranch,omitempty"`
+							Description   *string `json:"description,omitempty"`
+							Forkable      *bool   `json:"forkable,omitempty"`
+							HierarchyId   *string `json:"hierarchyId,omitempty"`
+							Id            *int32  `json:"id,omitempty"`
+							Links         *struct {
+								Clone       *[]RestNamedLink `json:"clone,omitempty"`
+								MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+								Self        *[]RestNamedLink `json:"self,omitempty"`
+							} `json:"links,omitempty"`
+							Name      *string         `json:"name,omitempty"`
+							Origin    *RestRepository `json:"origin,omitempty"`
+							Partition *int32          `json:"partition,omitempty"`
+
+							// Project The project the repository belongs to. For a repository in a personal project, this is a personal project and includes its owner.
+							Project *struct {
+								Avatar      *string `json:"avatar,omitempty"`
+								AvatarUrl   *string `json:"avatarUrl,omitempty"`
+								Description *string `json:"description,omitempty"`
+								Id          *int32  `json:"id,omitempty"`
+								Key         *string `json:"key,omitempty"`
+								Links       *struct {
+									Clone       *[]RestNamedLink `json:"clone,omitempty"`
+									MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+									Self        *[]RestNamedLink `json:"self,omitempty"`
+								} `json:"links,omitempty"`
+								Name   *string                                                                                `json:"name,omitempty"`
+								Owner  *RestApplicationUser                                                                   `json:"owner,omitempty"`
+								Public *bool                                                                                  `json:"public,omitempty"`
+								Scope  *string                                                                                `json:"scope,omitempty"`
+								Type   *RestPullRequestActivityPageValuesCommentAnchorPullRequestFromRefRepositoryProjectType `json:"type,omitempty"`
+							} `json:"project,omitempty"`
+							Public       *bool `json:"public,omitempty"`
+							RelatedLinks *struct {
+								Clone       *[]RestNamedLink `json:"clone,omitempty"`
+								MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+								Self        *[]RestNamedLink `json:"self,omitempty"`
+							} `json:"relatedLinks,omitempty"`
+							ScmId         *string                                                                          `json:"scmId,omitempty"`
+							Scope         *string                                                                          `json:"scope,omitempty"`
+							Slug          *string                                                                          `json:"slug,omitempty"`
+							State         *RestPullRequestActivityPageValuesCommentAnchorPullRequestFromRefRepositoryState `json:"state,omitempty"`
+							StatusMessage *string                                                                          `json:"statusMessage,omitempty"`
+						} `json:"repository,omitempty"`
+						Type *RestPullRequestActivityPageValuesCommentAnchorPullRequestFromRefType `json:"type,omitempty"`
+					} `json:"fromRef,omitempty"`
+					HtmlDescription *string `json:"htmlDescription,omitempty"`
+					Id              *int64  `json:"id,omitempty"`
+					Links           *struct {
+						Clone       *[]RestNamedLink `json:"clone,omitempty"`
+						MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+						Self        *[]RestNamedLink `json:"self,omitempty"`
+					} `json:"links,omitempty"`
+					Locked       *bool                                                           `json:"locked,omitempty"`
+					Open         *bool                                                           `json:"open,omitempty"`
+					Participants *[]RestPullRequestParticipant                                   `json:"participants,omitempty"`
+					Reviewers    *[]RestPullRequestParticipant                                   `json:"reviewers,omitempty"`
+					State        *RestPullRequestActivityPageValuesCommentAnchorPullRequestState `json:"state,omitempty"`
+					Title        *string                                                         `json:"title,omitempty"`
+					ToRef        *struct {
+						DisplayId    string `json:"displayId"`
+						Id           string `json:"id"`
+						LatestCommit string `json:"latestCommit"`
+						Repository   *struct {
+							Archived      *bool   `json:"archived,omitempty"`
+							DefaultBranch *string `json:"defaultBranch,omitempty"`
+							Description   *string `json:"description,omitempty"`
+							Forkable      *bool   `json:"forkable,omitempty"`
+							HierarchyId   *string `json:"hierarchyId,omitempty"`
+							Id            *int32  `json:"id,omitempty"`
+							Links         *struct {
+								Clone       *[]RestNamedLink `json:"clone,omitempty"`
+								MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+								Self        *[]RestNamedLink `json:"self,omitempty"`
+							} `json:"links,omitempty"`
+							Name      *string         `json:"name,omitempty"`
+							Origin    *RestRepository `json:"origin,omitempty"`
+							Partition *int32          `json:"partition,omitempty"`
+
+							// Project The project the repository belongs to. For a repository in a personal project, this is a personal project and includes its owner.
+							Project *struct {
+								Avatar      *string `json:"avatar,omitempty"`
+								AvatarUrl   *string `json:"avatarUrl,omitempty"`
+								Description *string `json:"description,omitempty"`
+								Id          *int32  `json:"id,omitempty"`
+								Key         *string `json:"key,omitempty"`
+								Links       *struct {
+									Clone       *[]RestNamedLink `json:"clone,omitempty"`
+									MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+									Self        *[]RestNamedLink `json:"self,omitempty"`
+								} `json:"links,omitempty"`
+								Name   *string                                                                              `json:"name,omitempty"`
+								Owner  *RestApplicationUser                                                                 `json:"owner,omitempty"`
+								Public *bool                                                                                `json:"public,omitempty"`
+								Scope  *string                                                                              `json:"scope,omitempty"`
+								Type   *RestPullRequestActivityPageValuesCommentAnchorPullRequestToRefRepositoryProjectType `json:"type,omitempty"`
+							} `json:"project,omitempty"`
+							Public       *bool `json:"public,omitempty"`
+							RelatedLinks *struct {
+								Clone       *[]RestNamedLink `json:"clone,omitempty"`
+								MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+								Self        *[]RestNamedLink `json:"self,omitempty"`
+							} `json:"relatedLinks,omitempty"`
+							ScmId         *string                                                                        `json:"scmId,omitempty"`
+							Scope         *string                                                                        `json:"scope,omitempty"`
+							Slug          *string                                                                        `json:"slug,omitempty"`
+							State         *RestPullRequestActivityPageValuesCommentAnchorPullRequestToRefRepositoryState `json:"state,omitempty"`
+							StatusMessage *string                                                                        `json:"statusMessage,omitempty"`
+						} `json:"repository,omitempty"`
+						Type *RestPullRequestActivityPageValuesCommentAnchorPullRequestToRefType `json:"type,omitempty"`
+					} `json:"toRef,omitempty"`
+					UpdatedDate *int64 `json:"updatedDate,omitempty"`
+					Version     *int32 `json:"version,omitempty"`
+				} `json:"pullRequest,omitempty"`
+				SrcPath *string `json:"srcPath,omitempty"`
+				ToHash  *string `json:"toHash,omitempty"`
+			} `json:"anchor,omitempty"`
+			Anchored *bool `json:"anchored,omitempty"`
+			Author   *struct {
+				Active       *bool   `json:"active,omitempty"`
+				AvatarUrl    *string `json:"avatarUrl,omitempty"`
+				DisplayName  string  `json:"displayName"`
+				EmailAddress *string `json:"emailAddress,omitempty"`
+				Id           *int32  `json:"id,omitempty"`
+				Links        *struct {
+					Clone       *[]RestNamedLink `json:"clone,omitempty"`
+					MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+					Self        *[]RestNamedLink `json:"self,omitempty"`
+				} `json:"links,omitempty"`
+				Name string                                             `json:"name"`
+				Slug string                                             `json:"slug"`
+				Type RestPullRequestActivityPageValuesCommentAuthorType `json:"type"`
+			} `json:"author,omitempty"`
+			Comments    *[]RestComment `json:"comments,omitempty"`
+			CreatedDate *int64         `json:"createdDate,omitempty"`
+			Html        *string        `json:"html,omitempty"`
+			Id          *int64         `json:"id,omitempty"`
+
+			// Parent The parent comment to reply to. Replies inherit the parent thread's anchor.
+			Parent *struct {
+				Id int64 `json:"id"`
+			} `json:"parent,omitempty"`
+			Pending *bool `json:"pending,omitempty"`
+
+			// PermittedOperations The operations the authenticated user may perform on this comment.
+			PermittedOperations *struct {
+				// Deletable Whether the authenticated user may delete the comment
+				Deletable *bool `json:"deletable,omitempty"`
+
+				// Editable Whether the authenticated user may edit the comment
+				Editable *bool `json:"editable,omitempty"`
+
+				// Transitionable Whether the authenticated user may change the state of the comment
+				Transitionable *bool `json:"transitionable,omitempty"`
+			} `json:"permittedOperations,omitempty"`
+			Properties *map[string]interface{} `json:"properties,omitempty"`
+
+			// PullRequest The pull request the comment is on.
+			PullRequest *struct {
+				Author *struct {
+					Approved           *bool                                                            `json:"approved,omitempty"`
+					LastReviewedCommit *string                                                          `json:"lastReviewedCommit,omitempty"`
+					Role               *RestPullRequestActivityPageValuesCommentPullRequestAuthorRole   `json:"role,omitempty"`
+					Status             *RestPullRequestActivityPageValuesCommentPullRequestAuthorStatus `json:"status,omitempty"`
+					User               *struct {
+						Active       *bool   `json:"active,omitempty"`
+						AvatarUrl    *string `json:"avatarUrl,omitempty"`
+						DisplayName  string  `json:"displayName"`
+						EmailAddress *string `json:"emailAddress,omitempty"`
+						Id           *int32  `json:"id,omitempty"`
+						Links        *struct {
+							Clone       *[]RestNamedLink `json:"clone,omitempty"`
+							MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+							Self        *[]RestNamedLink `json:"self,omitempty"`
+						} `json:"links,omitempty"`
+						Name string                                                            `json:"name"`
+						Slug string                                                            `json:"slug"`
+						Type RestPullRequestActivityPageValuesCommentPullRequestAuthorUserType `json:"type"`
+					} `json:"user,omitempty"`
+				} `json:"author,omitempty"`
+				Closed      *bool  `json:"closed,omitempty"`
+				ClosedDate  *int64 `json:"closedDate,omitempty"`
+				CreatedDate *int64 `json:"createdDate,omitempty"`
+				Creator     *struct {
+					Approved           *bool                                                             `json:"approved,omitempty"`
+					LastReviewedCommit *string                                                           `json:"lastReviewedCommit,omitempty"`
+					Role               *RestPullRequestActivityPageValuesCommentPullRequestCreatorRole   `json:"role,omitempty"`
+					Status             *RestPullRequestActivityPageValuesCommentPullRequestCreatorStatus `json:"status,omitempty"`
+					User               *struct {
+						Active       *bool   `json:"active,omitempty"`
+						AvatarUrl    *string `json:"avatarUrl,omitempty"`
+						DisplayName  string  `json:"displayName"`
+						EmailAddress *string `json:"emailAddress,omitempty"`
+						Id           *int32  `json:"id,omitempty"`
+						Links        *struct {
+							Clone       *[]RestNamedLink `json:"clone,omitempty"`
+							MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+							Self        *[]RestNamedLink `json:"self,omitempty"`
+						} `json:"links,omitempty"`
+						Name string                                                             `json:"name"`
+						Slug string                                                             `json:"slug"`
+						Type RestPullRequestActivityPageValuesCommentPullRequestCreatorUserType `json:"type"`
+					} `json:"user,omitempty"`
+				} `json:"creator,omitempty"`
+				Description       *string `json:"description,omitempty"`
+				DescriptionAsHtml *string `json:"descriptionAsHtml,omitempty"`
+				Draft             *bool   `json:"draft,omitempty"`
+				FromRef           *struct {
+					DisplayId    string `json:"displayId"`
+					Id           string `json:"id"`
+					LatestCommit string `json:"latestCommit"`
+					Repository   *struct {
+						Archived      *bool   `json:"archived,omitempty"`
+						DefaultBranch *string `json:"defaultBranch,omitempty"`
+						Description   *string `json:"description,omitempty"`
+						Forkable      *bool   `json:"forkable,omitempty"`
+						HierarchyId   *string `json:"hierarchyId,omitempty"`
+						Id            *int32  `json:"id,omitempty"`
+						Links         *struct {
+							Clone       *[]RestNamedLink `json:"clone,omitempty"`
+							MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+							Self        *[]RestNamedLink `json:"self,omitempty"`
+						} `json:"links,omitempty"`
+						Name      *string         `json:"name,omitempty"`
+						Origin    *RestRepository `json:"origin,omitempty"`
+						Partition *int32          `json:"partition,omitempty"`
+
+						// Project The project the repository belongs to. For a repository in a personal project, this is a personal project and includes its owner.
+						Project *struct {
+							Avatar      *string `json:"avatar,omitempty"`
+							AvatarUrl   *string `json:"avatarUrl,omitempty"`
+							Description *string `json:"description,omitempty"`
+							Id          *int32  `json:"id,omitempty"`
+							Key         *string `json:"key,omitempty"`
+							Links       *struct {
+								Clone       *[]RestNamedLink `json:"clone,omitempty"`
+								MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+								Self        *[]RestNamedLink `json:"self,omitempty"`
+							} `json:"links,omitempty"`
+							Name   *string                                                                          `json:"name,omitempty"`
+							Owner  *RestApplicationUser                                                             `json:"owner,omitempty"`
+							Public *bool                                                                            `json:"public,omitempty"`
+							Scope  *string                                                                          `json:"scope,omitempty"`
+							Type   *RestPullRequestActivityPageValuesCommentPullRequestFromRefRepositoryProjectType `json:"type,omitempty"`
+						} `json:"project,omitempty"`
+						Public       *bool `json:"public,omitempty"`
+						RelatedLinks *struct {
+							Clone       *[]RestNamedLink `json:"clone,omitempty"`
+							MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+							Self        *[]RestNamedLink `json:"self,omitempty"`
+						} `json:"relatedLinks,omitempty"`
+						ScmId         *string                                                                    `json:"scmId,omitempty"`
+						Scope         *string                                                                    `json:"scope,omitempty"`
+						Slug          *string                                                                    `json:"slug,omitempty"`
+						State         *RestPullRequestActivityPageValuesCommentPullRequestFromRefRepositoryState `json:"state,omitempty"`
+						StatusMessage *string                                                                    `json:"statusMessage,omitempty"`
+					} `json:"repository,omitempty"`
+					Type *RestPullRequestActivityPageValuesCommentPullRequestFromRefType `json:"type,omitempty"`
+				} `json:"fromRef,omitempty"`
+				HtmlDescription *string `json:"htmlDescription,omitempty"`
+				Id              *int64  `json:"id,omitempty"`
+				Links           *struct {
+					Clone       *[]RestNamedLink `json:"clone,omitempty"`
+					MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+					Self        *[]RestNamedLink `json:"self,omitempty"`
+				} `json:"links,omitempty"`
+				Locked       *bool                                                     `json:"locked,omitempty"`
+				Open         *bool                                                     `json:"open,omitempty"`
+				Participants *[]RestPullRequestParticipant                             `json:"participants,omitempty"`
+				Reviewers    *[]RestPullRequestParticipant                             `json:"reviewers,omitempty"`
+				State        *RestPullRequestActivityPageValuesCommentPullRequestState `json:"state,omitempty"`
+				Title        *string                                                   `json:"title,omitempty"`
+				ToRef        *struct {
+					DisplayId    string `json:"displayId"`
+					Id           string `json:"id"`
+					LatestCommit string `json:"latestCommit"`
+					Repository   *struct {
+						Archived      *bool   `json:"archived,omitempty"`
+						DefaultBranch *string `json:"defaultBranch,omitempty"`
+						Description   *string `json:"description,omitempty"`
+						Forkable      *bool   `json:"forkable,omitempty"`
+						HierarchyId   *string `json:"hierarchyId,omitempty"`
+						Id            *int32  `json:"id,omitempty"`
+						Links         *struct {
+							Clone       *[]RestNamedLink `json:"clone,omitempty"`
+							MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+							Self        *[]RestNamedLink `json:"self,omitempty"`
+						} `json:"links,omitempty"`
+						Name      *string         `json:"name,omitempty"`
+						Origin    *RestRepository `json:"origin,omitempty"`
+						Partition *int32          `json:"partition,omitempty"`
+
+						// Project The project the repository belongs to. For a repository in a personal project, this is a personal project and includes its owner.
+						Project *struct {
+							Avatar      *string `json:"avatar,omitempty"`
+							AvatarUrl   *string `json:"avatarUrl,omitempty"`
+							Description *string `json:"description,omitempty"`
+							Id          *int32  `json:"id,omitempty"`
+							Key         *string `json:"key,omitempty"`
+							Links       *struct {
+								Clone       *[]RestNamedLink `json:"clone,omitempty"`
+								MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+								Self        *[]RestNamedLink `json:"self,omitempty"`
+							} `json:"links,omitempty"`
+							Name   *string                                                                        `json:"name,omitempty"`
+							Owner  *RestApplicationUser                                                           `json:"owner,omitempty"`
+							Public *bool                                                                          `json:"public,omitempty"`
+							Scope  *string                                                                        `json:"scope,omitempty"`
+							Type   *RestPullRequestActivityPageValuesCommentPullRequestToRefRepositoryProjectType `json:"type,omitempty"`
+						} `json:"project,omitempty"`
+						Public       *bool `json:"public,omitempty"`
+						RelatedLinks *struct {
+							Clone       *[]RestNamedLink `json:"clone,omitempty"`
+							MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+							Self        *[]RestNamedLink `json:"self,omitempty"`
+						} `json:"relatedLinks,omitempty"`
+						ScmId         *string                                                                  `json:"scmId,omitempty"`
+						Scope         *string                                                                  `json:"scope,omitempty"`
+						Slug          *string                                                                  `json:"slug,omitempty"`
+						State         *RestPullRequestActivityPageValuesCommentPullRequestToRefRepositoryState `json:"state,omitempty"`
+						StatusMessage *string                                                                  `json:"statusMessage,omitempty"`
+					} `json:"repository,omitempty"`
+					Type *RestPullRequestActivityPageValuesCommentPullRequestToRefType `json:"type,omitempty"`
+				} `json:"toRef,omitempty"`
+				UpdatedDate *int64 `json:"updatedDate,omitempty"`
+				Version     *int32 `json:"version,omitempty"`
+			} `json:"pullRequest,omitempty"`
+			Reply        *bool  `json:"reply,omitempty"`
+			ResolvedDate *int64 `json:"resolvedDate,omitempty"`
+			Resolver     *struct {
+				Active       *bool   `json:"active,omitempty"`
+				AvatarUrl    *string `json:"avatarUrl,omitempty"`
+				DisplayName  string  `json:"displayName"`
+				EmailAddress *string `json:"emailAddress,omitempty"`
+				Id           *int32  `json:"id,omitempty"`
+				Links        *struct {
+					Clone       *[]RestNamedLink `json:"clone,omitempty"`
+					MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+					Self        *[]RestNamedLink `json:"self,omitempty"`
+				} `json:"links,omitempty"`
+				Name string                                               `json:"name"`
+				Slug string                                               `json:"slug"`
+				Type RestPullRequestActivityPageValuesCommentResolverType `json:"type"`
+			} `json:"resolver,omitempty"`
+			Severity *string `json:"severity,omitempty"`
+			State    *string `json:"state,omitempty"`
+			Text     *string `json:"text,omitempty"`
+
+			// ThreadResolved Indicates if this comment thread has been marked as resolved or not
+			ThreadResolved     *bool  `json:"threadResolved,omitempty"`
+			ThreadResolvedDate *int64 `json:"threadResolvedDate,omitempty"`
+			ThreadResolver     *struct {
+				Active       *bool   `json:"active,omitempty"`
+				AvatarUrl    *string `json:"avatarUrl,omitempty"`
+				DisplayName  string  `json:"displayName"`
+				EmailAddress *string `json:"emailAddress,omitempty"`
+				Id           *int32  `json:"id,omitempty"`
+				Links        *struct {
+					Clone       *[]RestNamedLink `json:"clone,omitempty"`
+					MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+					Self        *[]RestNamedLink `json:"self,omitempty"`
+				} `json:"links,omitempty"`
+				Name string                                                     `json:"name"`
+				Slug string                                                     `json:"slug"`
+				Type RestPullRequestActivityPageValuesCommentThreadResolverType `json:"type"`
+			} `json:"threadResolver,omitempty"`
+			UpdatedDate *int64 `json:"updatedDate,omitempty"`
+			Version     *int32 `json:"version,omitempty"`
+		} `json:"comment,omitempty"`
+		CommentAction *RestPullRequestActivityPageValuesCommentAction `json:"commentAction,omitempty"`
+		CommentAnchor *struct {
+			DiffType        *RestPullRequestActivityPageValuesCommentAnchorDiffType `json:"diffType,omitempty"`
+			FileType        *RestPullRequestActivityPageValuesCommentAnchorFileType `json:"fileType,omitempty"`
+			FromHash        *string                                                 `json:"fromHash,omitempty"`
+			Line            *int32                                                  `json:"line,omitempty"`
+			LineType        *RestPullRequestActivityPageValuesCommentAnchorLineType `json:"lineType,omitempty"`
+			MultilineMarker *struct {
+				// StartLine The line number where the multiline comment will begin
+				StartLine *int32 `json:"startLine,omitempty"`
+
+				// StartLineType The segment type of the start line of the multiline comment
+				StartLineType RestPullRequestActivityPageValuesCommentAnchorMultilineMarkerStartLineType `json:"startLineType"`
+			} `json:"multilineMarker,omitempty"`
+			MultilineSpan *struct {
+				// DstSpanEnd The line number of the last line on the right-hand side of the diff that the comment spans
+				DstSpanEnd int32 `json:"dstSpanEnd"`
+
+				// DstSpanStart The line number of the first line on the right-hand side of the diff that the comment spans
+				DstSpanStart int32 `json:"dstSpanStart"`
+
+				// SrcSpanEnd The line number of the last line on the left-hand side of the diff that the comment spans
+				SrcSpanEnd int32 `json:"srcSpanEnd"`
+
+				// SrcSpanStart The line number of the first line on the left-hand side of the diff that the comment spans
+				SrcSpanStart int32 `json:"srcSpanStart"`
+			} `json:"multilineSpan,omitempty"`
+
+			// Orphaned Whether the anchor is out of date in the current state of the diff, for example because the changes it points to have been reverted on the source branch.
+			Orphaned    *bool   `json:"orphaned,omitempty"`
+			Path        *string `json:"path,omitempty"`
+			PullRequest *struct {
+				Author *struct {
+					Approved           *bool                                                                  `json:"approved,omitempty"`
+					LastReviewedCommit *string                                                                `json:"lastReviewedCommit,omitempty"`
+					Role               *RestPullRequestActivityPageValuesCommentAnchorPullRequestAuthorRole   `json:"role,omitempty"`
+					Status             *RestPullRequestActivityPageValuesCommentAnchorPullRequestAuthorStatus `json:"status,omitempty"`
+					User               *struct {
+						Active       *bool   `json:"active,omitempty"`
+						AvatarUrl    *string `json:"avatarUrl,omitempty"`
+						DisplayName  string  `json:"displayName"`
+						EmailAddress *string `json:"emailAddress,omitempty"`
+						Id           *int32  `json:"id,omitempty"`
+						Links        *struct {
+							Clone       *[]RestNamedLink `json:"clone,omitempty"`
+							MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+							Self        *[]RestNamedLink `json:"self,omitempty"`
+						} `json:"links,omitempty"`
+						Name string                                                                  `json:"name"`
+						Slug string                                                                  `json:"slug"`
+						Type RestPullRequestActivityPageValuesCommentAnchorPullRequestAuthorUserType `json:"type"`
+					} `json:"user,omitempty"`
+				} `json:"author,omitempty"`
+				Closed      *bool  `json:"closed,omitempty"`
+				ClosedDate  *int64 `json:"closedDate,omitempty"`
+				CreatedDate *int64 `json:"createdDate,omitempty"`
+				Creator     *struct {
+					Approved           *bool                                                                   `json:"approved,omitempty"`
+					LastReviewedCommit *string                                                                 `json:"lastReviewedCommit,omitempty"`
+					Role               *RestPullRequestActivityPageValuesCommentAnchorPullRequestCreatorRole   `json:"role,omitempty"`
+					Status             *RestPullRequestActivityPageValuesCommentAnchorPullRequestCreatorStatus `json:"status,omitempty"`
+					User               *struct {
+						Active       *bool   `json:"active,omitempty"`
+						AvatarUrl    *string `json:"avatarUrl,omitempty"`
+						DisplayName  string  `json:"displayName"`
+						EmailAddress *string `json:"emailAddress,omitempty"`
+						Id           *int32  `json:"id,omitempty"`
+						Links        *struct {
+							Clone       *[]RestNamedLink `json:"clone,omitempty"`
+							MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+							Self        *[]RestNamedLink `json:"self,omitempty"`
+						} `json:"links,omitempty"`
+						Name string                                                                   `json:"name"`
+						Slug string                                                                   `json:"slug"`
+						Type RestPullRequestActivityPageValuesCommentAnchorPullRequestCreatorUserType `json:"type"`
+					} `json:"user,omitempty"`
+				} `json:"creator,omitempty"`
+				Description       *string `json:"description,omitempty"`
+				DescriptionAsHtml *string `json:"descriptionAsHtml,omitempty"`
+				Draft             *bool   `json:"draft,omitempty"`
+				FromRef           *struct {
+					DisplayId    string `json:"displayId"`
+					Id           string `json:"id"`
+					LatestCommit string `json:"latestCommit"`
+					Repository   *struct {
+						Archived      *bool   `json:"archived,omitempty"`
+						DefaultBranch *string `json:"defaultBranch,omitempty"`
+						Description   *string `json:"description,omitempty"`
+						Forkable      *bool   `json:"forkable,omitempty"`
+						HierarchyId   *string `json:"hierarchyId,omitempty"`
+						Id            *int32  `json:"id,omitempty"`
+						Links         *struct {
+							Clone       *[]RestNamedLink `json:"clone,omitempty"`
+							MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+							Self        *[]RestNamedLink `json:"self,omitempty"`
+						} `json:"links,omitempty"`
+						Name      *string         `json:"name,omitempty"`
+						Origin    *RestRepository `json:"origin,omitempty"`
+						Partition *int32          `json:"partition,omitempty"`
+
+						// Project The project the repository belongs to. For a repository in a personal project, this is a personal project and includes its owner.
+						Project *struct {
+							Avatar      *string `json:"avatar,omitempty"`
+							AvatarUrl   *string `json:"avatarUrl,omitempty"`
+							Description *string `json:"description,omitempty"`
+							Id          *int32  `json:"id,omitempty"`
+							Key         *string `json:"key,omitempty"`
+							Links       *struct {
+								Clone       *[]RestNamedLink `json:"clone,omitempty"`
+								MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+								Self        *[]RestNamedLink `json:"self,omitempty"`
+							} `json:"links,omitempty"`
+							Name   *string                                                                                `json:"name,omitempty"`
+							Owner  *RestApplicationUser                                                                   `json:"owner,omitempty"`
+							Public *bool                                                                                  `json:"public,omitempty"`
+							Scope  *string                                                                                `json:"scope,omitempty"`
+							Type   *RestPullRequestActivityPageValuesCommentAnchorPullRequestFromRefRepositoryProjectType `json:"type,omitempty"`
+						} `json:"project,omitempty"`
+						Public       *bool `json:"public,omitempty"`
+						RelatedLinks *struct {
+							Clone       *[]RestNamedLink `json:"clone,omitempty"`
+							MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+							Self        *[]RestNamedLink `json:"self,omitempty"`
+						} `json:"relatedLinks,omitempty"`
+						ScmId         *string                                                                          `json:"scmId,omitempty"`
+						Scope         *string                                                                          `json:"scope,omitempty"`
+						Slug          *string                                                                          `json:"slug,omitempty"`
+						State         *RestPullRequestActivityPageValuesCommentAnchorPullRequestFromRefRepositoryState `json:"state,omitempty"`
+						StatusMessage *string                                                                          `json:"statusMessage,omitempty"`
+					} `json:"repository,omitempty"`
+					Type *RestPullRequestActivityPageValuesCommentAnchorPullRequestFromRefType `json:"type,omitempty"`
+				} `json:"fromRef,omitempty"`
+				HtmlDescription *string `json:"htmlDescription,omitempty"`
+				Id              *int64  `json:"id,omitempty"`
+				Links           *struct {
+					Clone       *[]RestNamedLink `json:"clone,omitempty"`
+					MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+					Self        *[]RestNamedLink `json:"self,omitempty"`
+				} `json:"links,omitempty"`
+				Locked       *bool                                                           `json:"locked,omitempty"`
+				Open         *bool                                                           `json:"open,omitempty"`
+				Participants *[]RestPullRequestParticipant                                   `json:"participants,omitempty"`
+				Reviewers    *[]RestPullRequestParticipant                                   `json:"reviewers,omitempty"`
+				State        *RestPullRequestActivityPageValuesCommentAnchorPullRequestState `json:"state,omitempty"`
+				Title        *string                                                         `json:"title,omitempty"`
+				ToRef        *struct {
+					DisplayId    string `json:"displayId"`
+					Id           string `json:"id"`
+					LatestCommit string `json:"latestCommit"`
+					Repository   *struct {
+						Archived      *bool   `json:"archived,omitempty"`
+						DefaultBranch *string `json:"defaultBranch,omitempty"`
+						Description   *string `json:"description,omitempty"`
+						Forkable      *bool   `json:"forkable,omitempty"`
+						HierarchyId   *string `json:"hierarchyId,omitempty"`
+						Id            *int32  `json:"id,omitempty"`
+						Links         *struct {
+							Clone       *[]RestNamedLink `json:"clone,omitempty"`
+							MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+							Self        *[]RestNamedLink `json:"self,omitempty"`
+						} `json:"links,omitempty"`
+						Name      *string         `json:"name,omitempty"`
+						Origin    *RestRepository `json:"origin,omitempty"`
+						Partition *int32          `json:"partition,omitempty"`
+
+						// Project The project the repository belongs to. For a repository in a personal project, this is a personal project and includes its owner.
+						Project *struct {
+							Avatar      *string `json:"avatar,omitempty"`
+							AvatarUrl   *string `json:"avatarUrl,omitempty"`
+							Description *string `json:"description,omitempty"`
+							Id          *int32  `json:"id,omitempty"`
+							Key         *string `json:"key,omitempty"`
+							Links       *struct {
+								Clone       *[]RestNamedLink `json:"clone,omitempty"`
+								MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+								Self        *[]RestNamedLink `json:"self,omitempty"`
+							} `json:"links,omitempty"`
+							Name   *string                                                                              `json:"name,omitempty"`
+							Owner  *RestApplicationUser                                                                 `json:"owner,omitempty"`
+							Public *bool                                                                                `json:"public,omitempty"`
+							Scope  *string                                                                              `json:"scope,omitempty"`
+							Type   *RestPullRequestActivityPageValuesCommentAnchorPullRequestToRefRepositoryProjectType `json:"type,omitempty"`
+						} `json:"project,omitempty"`
+						Public       *bool `json:"public,omitempty"`
+						RelatedLinks *struct {
+							Clone       *[]RestNamedLink `json:"clone,omitempty"`
+							MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+							Self        *[]RestNamedLink `json:"self,omitempty"`
+						} `json:"relatedLinks,omitempty"`
+						ScmId         *string                                                                        `json:"scmId,omitempty"`
+						Scope         *string                                                                        `json:"scope,omitempty"`
+						Slug          *string                                                                        `json:"slug,omitempty"`
+						State         *RestPullRequestActivityPageValuesCommentAnchorPullRequestToRefRepositoryState `json:"state,omitempty"`
+						StatusMessage *string                                                                        `json:"statusMessage,omitempty"`
+					} `json:"repository,omitempty"`
+					Type *RestPullRequestActivityPageValuesCommentAnchorPullRequestToRefType `json:"type,omitempty"`
+				} `json:"toRef,omitempty"`
+				UpdatedDate *int64 `json:"updatedDate,omitempty"`
+				Version     *int32 `json:"version,omitempty"`
+			} `json:"pullRequest,omitempty"`
+			SrcPath *string `json:"srcPath,omitempty"`
+			ToHash  *string `json:"toHash,omitempty"`
+		} `json:"commentAnchor,omitempty"`
+		Commit *struct {
+			// Author The author of the commit. When the author's email address matches a Bitbucket user, this is that user and includes the user fields; otherwise only the name and email address recorded on the commit are present.
+			Author *struct {
+				Active       *bool   `json:"active,omitempty"`
+				AvatarUrl    *string `json:"avatarUrl,omitempty"`
+				DisplayName  *string `json:"displayName,omitempty"`
+				EmailAddress *string `json:"emailAddress,omitempty"`
+				Id           *int32  `json:"id,omitempty"`
+				Links        *struct {
+					Clone       *[]RestNamedLink `json:"clone,omitempty"`
+					MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+					Self        *[]RestNamedLink `json:"self,omitempty"`
+				} `json:"links,omitempty"`
+				Name *string                                            `json:"name,omitempty"`
+				Slug *string                                            `json:"slug,omitempty"`
+				Type *RestPullRequestActivityPageValuesCommitAuthorType `json:"type,omitempty"`
+			} `json:"author,omitempty"`
+			AuthorTimestamp *int64 `json:"authorTimestamp,omitempty"`
+
+			// Committer The committer of the commit. When the committer's email address matches a Bitbucket user, this is that user and includes the user fields; otherwise only the name and email address recorded on the commit are present.
+			Committer *struct {
+				Active       *bool   `json:"active,omitempty"`
+				AvatarUrl    *string `json:"avatarUrl,omitempty"`
+				DisplayName  *string `json:"displayName,omitempty"`
+				EmailAddress *string `json:"emailAddress,omitempty"`
+				Id           *int32  `json:"id,omitempty"`
+				Links        *struct {
+					Clone       *[]RestNamedLink `json:"clone,omitempty"`
+					MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+					Self        *[]RestNamedLink `json:"self,omitempty"`
+				} `json:"links,omitempty"`
+				Name *string                                               `json:"name,omitempty"`
+				Slug *string                                               `json:"slug,omitempty"`
+				Type *RestPullRequestActivityPageValuesCommitCommitterType `json:"type,omitempty"`
+			} `json:"committer,omitempty"`
+			CommitterTimestamp *int64  `json:"committerTimestamp,omitempty"`
+			DisplayId          *string `json:"displayId,omitempty"`
+			Id                 *string `json:"id,omitempty"`
+
+			// Message The commit message. Null when the commit was loaded without its message.
+			Message *string `json:"message,omitempty"`
+
+			// Parents The parents of the commit. The full parent commits are returned when a single commit is loaded; otherwise only the id and displayId of each are present.
+			Parents *[]RestCommit `json:"parents,omitempty"`
+
+			// Properties Additional properties attached to the commit, such as the "change" that describes the rename when a file's history is followed across renames, or properties added by plugins. Only present when the commit has any.
+			Properties *map[string]interface{} `json:"properties,omitempty"`
+		} `json:"commit,omitempty"`
+		CreatedDate *int64  `json:"createdDate,omitempty"`
+		DetailsUrl  *string `json:"detailsUrl,omitempty"`
+		Diff        *struct {
+			// Binary true if the file is binary, in which case it has no hunks. Omitted when false.
+			Binary *bool `json:"binary,omitempty"`
+
+			// Destination The path of the file after the change. null if the file was deleted.
+			Destination *struct {
+				Components *[]string `json:"components,omitempty"`
+				Extension  *string   `json:"extension,omitempty"`
+				Name       *string   `json:"name,omitempty"`
+				Parent     *string   `json:"parent,omitempty"`
+				ToString   *string   `json:"toString,omitempty"`
+			} `json:"destination,omitempty"`
+
+			// FileComments Comments on the file as a whole. Omitted when there are none, or when comments were not requested.
+			FileComments []RestComment `json:"fileComments"`
+
+			// Hunks The hunks of changed lines. Omitted for binary files.
+			Hunks []RestDiffHunk `json:"hunks"`
+
+			// LineComments Comments anchored to a line of this diff. Omitted when there are none, or when comments were not requested.
+			LineComments []RestComment           `json:"lineComments"`
+			Properties   *map[string]interface{} `json:"properties,omitempty"`
+
+			// Source The path of the file before the change. null if the file was added.
+			Source *struct {
+				Components *[]string `json:"components,omitempty"`
+				Extension  *string   `json:"extension,omitempty"`
+				Name       *string   `json:"name,omitempty"`
+				Parent     *string   `json:"parent,omitempty"`
+				ToString   *string   `json:"toString,omitempty"`
+			} `json:"source,omitempty"`
+
+			// Truncated true if one or more hunks were omitted because the server's limits were exceeded.
+			Truncated *bool `json:"truncated,omitempty"`
+		} `json:"diff,omitempty"`
+		Draft                *bool   `json:"draft,omitempty"`
+		FromHash             *string `json:"fromHash,omitempty"`
+		Id                   *int64  `json:"id,omitempty"`
+		MergeQueueDurationMs *int64  `json:"mergeQueueDurationMs,omitempty"`
+		NewAuthor            *struct {
+			Active       *bool   `json:"active,omitempty"`
+			AvatarUrl    *string `json:"avatarUrl,omitempty"`
+			DisplayName  string  `json:"displayName"`
+			EmailAddress *string `json:"emailAddress,omitempty"`
+			Id           *int32  `json:"id,omitempty"`
+			Links        *struct {
+				Clone       *[]RestNamedLink `json:"clone,omitempty"`
+				MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+				Self        *[]RestNamedLink `json:"self,omitempty"`
+			} `json:"links,omitempty"`
+			Name string                                         `json:"name"`
+			Slug string                                         `json:"slug"`
+			Type RestPullRequestActivityPageValuesNewAuthorType `json:"type"`
+		} `json:"newAuthor,omitempty"`
+		PreviousAuthor *struct {
+			Active       *bool   `json:"active,omitempty"`
+			AvatarUrl    *string `json:"avatarUrl,omitempty"`
+			DisplayName  string  `json:"displayName"`
+			EmailAddress *string `json:"emailAddress,omitempty"`
+			Id           *int32  `json:"id,omitempty"`
+			Links        *struct {
+				Clone       *[]RestNamedLink `json:"clone,omitempty"`
+				MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+				Self        *[]RestNamedLink `json:"self,omitempty"`
+			} `json:"links,omitempty"`
+			Name string                                              `json:"name"`
+			Slug string                                              `json:"slug"`
+			Type RestPullRequestActivityPageValuesPreviousAuthorType `json:"type"`
+		} `json:"previousAuthor,omitempty"`
+		PreviousFromHash *string `json:"previousFromHash,omitempty"`
+		PreviousToHash   *string `json:"previousToHash,omitempty"`
+		Reason           *string `json:"reason,omitempty"`
+		Removed          *struct {
+			Commits *[]RestCommit `json:"commits,omitempty"`
+			Total   *int32        `json:"total,omitempty"`
+		} `json:"removed,omitempty"`
+		RemovedReviewers *[]RestApplicationUser `json:"removedReviewers,omitempty"`
+		StrategyId       *string                `json:"strategyId,omitempty"`
+		ToHash           *string                `json:"toHash,omitempty"`
+		User             *struct {
+			Active       *bool   `json:"active,omitempty"`
+			AvatarUrl    *string `json:"avatarUrl,omitempty"`
+			DisplayName  string  `json:"displayName"`
+			EmailAddress *string `json:"emailAddress,omitempty"`
+			Id           *int32  `json:"id,omitempty"`
+			Links        *struct {
+				Clone       *[]RestNamedLink `json:"clone,omitempty"`
+				MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+				Self        *[]RestNamedLink `json:"self,omitempty"`
+			} `json:"links,omitempty"`
+			Name string                                    `json:"name"`
+			Slug string                                    `json:"slug"`
+			Type RestPullRequestActivityPageValuesUserType `json:"type"`
+		} `json:"user,omitempty"`
+	} `json:"values,omitempty"`
 }
 
-// RestPullRequestActivityAction defines model for RestPullRequestActivity.Action.
-type RestPullRequestActivityAction string
+// RestPullRequestActivityPageValuesAction defines model for RestPullRequestActivityPage.Values.Action.
+type RestPullRequestActivityPageValuesAction string
 
-// RestPullRequestActivityUserType defines model for RestPullRequestActivity.User.Type.
-type RestPullRequestActivityUserType string
+// RestPullRequestActivityPageValuesCancelledReason defines model for RestPullRequestActivityPage.Values.CancelledReason.
+type RestPullRequestActivityPageValuesCancelledReason string
+
+// RestPullRequestActivityPageValuesCommentAnchorDiffType defines model for RestPullRequestActivityPage.Values.Comment.Anchor.DiffType.
+type RestPullRequestActivityPageValuesCommentAnchorDiffType string
+
+// RestPullRequestActivityPageValuesCommentAnchorFileType defines model for RestPullRequestActivityPage.Values.Comment.Anchor.FileType.
+type RestPullRequestActivityPageValuesCommentAnchorFileType string
+
+// RestPullRequestActivityPageValuesCommentAnchorLineType defines model for RestPullRequestActivityPage.Values.Comment.Anchor.LineType.
+type RestPullRequestActivityPageValuesCommentAnchorLineType string
+
+// RestPullRequestActivityPageValuesCommentAnchorMultilineMarkerStartLineType The segment type of the start line of the multiline comment
+type RestPullRequestActivityPageValuesCommentAnchorMultilineMarkerStartLineType string
+
+// RestPullRequestActivityPageValuesCommentAnchorPullRequestAuthorRole defines model for RestPullRequestActivityPage.Values.Comment.Anchor.PullRequest.Author.Role.
+type RestPullRequestActivityPageValuesCommentAnchorPullRequestAuthorRole string
+
+// RestPullRequestActivityPageValuesCommentAnchorPullRequestAuthorStatus defines model for RestPullRequestActivityPage.Values.Comment.Anchor.PullRequest.Author.Status.
+type RestPullRequestActivityPageValuesCommentAnchorPullRequestAuthorStatus string
+
+// RestPullRequestActivityPageValuesCommentAnchorPullRequestAuthorUserType defines model for RestPullRequestActivityPage.Values.Comment.Anchor.PullRequest.Author.User.Type.
+type RestPullRequestActivityPageValuesCommentAnchorPullRequestAuthorUserType string
+
+// RestPullRequestActivityPageValuesCommentAnchorPullRequestCreatorRole defines model for RestPullRequestActivityPage.Values.Comment.Anchor.PullRequest.Creator.Role.
+type RestPullRequestActivityPageValuesCommentAnchorPullRequestCreatorRole string
+
+// RestPullRequestActivityPageValuesCommentAnchorPullRequestCreatorStatus defines model for RestPullRequestActivityPage.Values.Comment.Anchor.PullRequest.Creator.Status.
+type RestPullRequestActivityPageValuesCommentAnchorPullRequestCreatorStatus string
+
+// RestPullRequestActivityPageValuesCommentAnchorPullRequestCreatorUserType defines model for RestPullRequestActivityPage.Values.Comment.Anchor.PullRequest.Creator.User.Type.
+type RestPullRequestActivityPageValuesCommentAnchorPullRequestCreatorUserType string
+
+// RestPullRequestActivityPageValuesCommentAnchorPullRequestFromRefRepositoryProjectType defines model for RestPullRequestActivityPage.Values.Comment.Anchor.PullRequest.FromRef.Repository.Project.Type.
+type RestPullRequestActivityPageValuesCommentAnchorPullRequestFromRefRepositoryProjectType string
+
+// RestPullRequestActivityPageValuesCommentAnchorPullRequestFromRefRepositoryState defines model for RestPullRequestActivityPage.Values.Comment.Anchor.PullRequest.FromRef.Repository.State.
+type RestPullRequestActivityPageValuesCommentAnchorPullRequestFromRefRepositoryState string
+
+// RestPullRequestActivityPageValuesCommentAnchorPullRequestFromRefType defines model for RestPullRequestActivityPage.Values.Comment.Anchor.PullRequest.FromRef.Type.
+type RestPullRequestActivityPageValuesCommentAnchorPullRequestFromRefType string
+
+// RestPullRequestActivityPageValuesCommentAnchorPullRequestState defines model for RestPullRequestActivityPage.Values.Comment.Anchor.PullRequest.State.
+type RestPullRequestActivityPageValuesCommentAnchorPullRequestState string
+
+// RestPullRequestActivityPageValuesCommentAnchorPullRequestToRefRepositoryProjectType defines model for RestPullRequestActivityPage.Values.Comment.Anchor.PullRequest.ToRef.Repository.Project.Type.
+type RestPullRequestActivityPageValuesCommentAnchorPullRequestToRefRepositoryProjectType string
+
+// RestPullRequestActivityPageValuesCommentAnchorPullRequestToRefRepositoryState defines model for RestPullRequestActivityPage.Values.Comment.Anchor.PullRequest.ToRef.Repository.State.
+type RestPullRequestActivityPageValuesCommentAnchorPullRequestToRefRepositoryState string
+
+// RestPullRequestActivityPageValuesCommentAnchorPullRequestToRefType defines model for RestPullRequestActivityPage.Values.Comment.Anchor.PullRequest.ToRef.Type.
+type RestPullRequestActivityPageValuesCommentAnchorPullRequestToRefType string
+
+// RestPullRequestActivityPageValuesCommentAuthorType defines model for RestPullRequestActivityPage.Values.Comment.Author.Type.
+type RestPullRequestActivityPageValuesCommentAuthorType string
+
+// RestPullRequestActivityPageValuesCommentPullRequestAuthorRole defines model for RestPullRequestActivityPage.Values.Comment.PullRequest.Author.Role.
+type RestPullRequestActivityPageValuesCommentPullRequestAuthorRole string
+
+// RestPullRequestActivityPageValuesCommentPullRequestAuthorStatus defines model for RestPullRequestActivityPage.Values.Comment.PullRequest.Author.Status.
+type RestPullRequestActivityPageValuesCommentPullRequestAuthorStatus string
+
+// RestPullRequestActivityPageValuesCommentPullRequestAuthorUserType defines model for RestPullRequestActivityPage.Values.Comment.PullRequest.Author.User.Type.
+type RestPullRequestActivityPageValuesCommentPullRequestAuthorUserType string
+
+// RestPullRequestActivityPageValuesCommentPullRequestCreatorRole defines model for RestPullRequestActivityPage.Values.Comment.PullRequest.Creator.Role.
+type RestPullRequestActivityPageValuesCommentPullRequestCreatorRole string
+
+// RestPullRequestActivityPageValuesCommentPullRequestCreatorStatus defines model for RestPullRequestActivityPage.Values.Comment.PullRequest.Creator.Status.
+type RestPullRequestActivityPageValuesCommentPullRequestCreatorStatus string
+
+// RestPullRequestActivityPageValuesCommentPullRequestCreatorUserType defines model for RestPullRequestActivityPage.Values.Comment.PullRequest.Creator.User.Type.
+type RestPullRequestActivityPageValuesCommentPullRequestCreatorUserType string
+
+// RestPullRequestActivityPageValuesCommentPullRequestFromRefRepositoryProjectType defines model for RestPullRequestActivityPage.Values.Comment.PullRequest.FromRef.Repository.Project.Type.
+type RestPullRequestActivityPageValuesCommentPullRequestFromRefRepositoryProjectType string
+
+// RestPullRequestActivityPageValuesCommentPullRequestFromRefRepositoryState defines model for RestPullRequestActivityPage.Values.Comment.PullRequest.FromRef.Repository.State.
+type RestPullRequestActivityPageValuesCommentPullRequestFromRefRepositoryState string
+
+// RestPullRequestActivityPageValuesCommentPullRequestFromRefType defines model for RestPullRequestActivityPage.Values.Comment.PullRequest.FromRef.Type.
+type RestPullRequestActivityPageValuesCommentPullRequestFromRefType string
+
+// RestPullRequestActivityPageValuesCommentPullRequestState defines model for RestPullRequestActivityPage.Values.Comment.PullRequest.State.
+type RestPullRequestActivityPageValuesCommentPullRequestState string
+
+// RestPullRequestActivityPageValuesCommentPullRequestToRefRepositoryProjectType defines model for RestPullRequestActivityPage.Values.Comment.PullRequest.ToRef.Repository.Project.Type.
+type RestPullRequestActivityPageValuesCommentPullRequestToRefRepositoryProjectType string
+
+// RestPullRequestActivityPageValuesCommentPullRequestToRefRepositoryState defines model for RestPullRequestActivityPage.Values.Comment.PullRequest.ToRef.Repository.State.
+type RestPullRequestActivityPageValuesCommentPullRequestToRefRepositoryState string
+
+// RestPullRequestActivityPageValuesCommentPullRequestToRefType defines model for RestPullRequestActivityPage.Values.Comment.PullRequest.ToRef.Type.
+type RestPullRequestActivityPageValuesCommentPullRequestToRefType string
+
+// RestPullRequestActivityPageValuesCommentResolverType defines model for RestPullRequestActivityPage.Values.Comment.Resolver.Type.
+type RestPullRequestActivityPageValuesCommentResolverType string
+
+// RestPullRequestActivityPageValuesCommentThreadResolverType defines model for RestPullRequestActivityPage.Values.Comment.ThreadResolver.Type.
+type RestPullRequestActivityPageValuesCommentThreadResolverType string
+
+// RestPullRequestActivityPageValuesCommentAction defines model for RestPullRequestActivityPage.Values.CommentAction.
+type RestPullRequestActivityPageValuesCommentAction string
+
+// RestPullRequestActivityPageValuesCommitAuthorType defines model for RestPullRequestActivityPage.Values.Commit.Author.Type.
+type RestPullRequestActivityPageValuesCommitAuthorType string
+
+// RestPullRequestActivityPageValuesCommitCommitterType defines model for RestPullRequestActivityPage.Values.Commit.Committer.Type.
+type RestPullRequestActivityPageValuesCommitCommitterType string
+
+// RestPullRequestActivityPageValuesNewAuthorType defines model for RestPullRequestActivityPage.Values.NewAuthor.Type.
+type RestPullRequestActivityPageValuesNewAuthorType string
+
+// RestPullRequestActivityPageValuesPreviousAuthorType defines model for RestPullRequestActivityPage.Values.PreviousAuthor.Type.
+type RestPullRequestActivityPageValuesPreviousAuthorType string
+
+// RestPullRequestActivityPageValuesUserType defines model for RestPullRequestActivityPage.Values.User.Type.
+type RestPullRequestActivityPageValuesUserType string
 
 // RestPullRequestAssignParticipantRoleRequest defines model for RestPullRequestAssignParticipantRoleRequest.
 type RestPullRequestAssignParticipantRoleRequest struct {
 	Role *RestPullRequestAssignParticipantRoleRequestRole `json:"role,omitempty"`
 	User *struct {
-		Active       *bool                                               `json:"active,omitempty"`
-		AvatarUrl    *string                                             `json:"avatarUrl,omitempty"`
-		DisplayName  string                                              `json:"displayName"`
-		EmailAddress *string                                             `json:"emailAddress,omitempty"`
-		Id           *int32                                              `json:"id,omitempty"`
-		Links        *map[string]interface{}                             `json:"links,omitempty"`
-		Name         string                                              `json:"name"`
-		Slug         string                                              `json:"slug"`
-		Type         RestPullRequestAssignParticipantRoleRequestUserType `json:"type"`
+		Active       *bool   `json:"active,omitempty"`
+		AvatarUrl    *string `json:"avatarUrl,omitempty"`
+		DisplayName  string  `json:"displayName"`
+		EmailAddress *string `json:"emailAddress,omitempty"`
+		Id           *int32  `json:"id,omitempty"`
+		Links        *struct {
+			Clone       *[]RestNamedLink `json:"clone,omitempty"`
+			MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+			Self        *[]RestNamedLink `json:"self,omitempty"`
+		} `json:"links,omitempty"`
+		Name string                                              `json:"name"`
+		Slug string                                              `json:"slug"`
+		Type RestPullRequestAssignParticipantRoleRequestUserType `json:"type"`
 	} `json:"user,omitempty"`
 }
 
@@ -5948,10 +6853,10 @@ type RestPullRequestAssignStatusRequestStatus string
 
 // RestPullRequestCondition defines model for RestPullRequestCondition.
 type RestPullRequestCondition struct {
-	Id                *int32               `json:"id,omitempty"`
-	RequiredApprovals *int32               `json:"requiredApprovals,omitempty"`
-	ReviewerGroups    *[]RestReviewerGroup `json:"reviewerGroups,omitempty"`
-	Reviewers         *[]RestReviewerGroup `json:"reviewers,omitempty"`
+	Id                *int32                 `json:"id,omitempty"`
+	RequiredApprovals *int32                 `json:"requiredApprovals,omitempty"`
+	ReviewerGroups    *[]RestReviewerGroup   `json:"reviewerGroups,omitempty"`
+	Reviewers         *[]RestApplicationUser `json:"reviewers,omitempty"`
 	Scope             *struct {
 		ResourceId int32                             `json:"resourceId"`
 		Type       RestPullRequestConditionScopeType `json:"type"`
@@ -6009,12 +6914,16 @@ type RestPullRequestMergeConfig struct {
 	} `json:"commitMessageTemplate,omitempty"`
 	CommitSummaries *int32 `json:"commitSummaries,omitempty"`
 	DefaultStrategy *struct {
-		Description *string                 `json:"description,omitempty"`
-		Enabled     *bool                   `json:"enabled,omitempty"`
-		Flag        *string                 `json:"flag,omitempty"`
-		Id          *string                 `json:"id,omitempty"`
-		Links       *map[string]interface{} `json:"links,omitempty"`
-		Name        *string                 `json:"name,omitempty"`
+		Description *string `json:"description,omitempty"`
+		Enabled     *bool   `json:"enabled,omitempty"`
+		Flag        *string `json:"flag,omitempty"`
+		Id          *string `json:"id,omitempty"`
+		Links       *struct {
+			Clone       *[]RestNamedLink `json:"clone,omitempty"`
+			MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+			Self        *[]RestNamedLink `json:"self,omitempty"`
+		} `json:"links,omitempty"`
+		Name *string `json:"name,omitempty"`
 	} `json:"defaultStrategy,omitempty"`
 	Strategies *[]RestPullRequestMergeStrategy `json:"strategies,omitempty"`
 	Type       *string                         `json:"type,omitempty"`
@@ -6032,12 +6941,16 @@ type RestPullRequestMergeRequest struct {
 
 // RestPullRequestMergeStrategy defines model for RestPullRequestMergeStrategy.
 type RestPullRequestMergeStrategy struct {
-	Description *string                 `json:"description,omitempty"`
-	Enabled     *bool                   `json:"enabled,omitempty"`
-	Flag        *string                 `json:"flag,omitempty"`
-	Id          *string                 `json:"id,omitempty"`
-	Links       *map[string]interface{} `json:"links,omitempty"`
-	Name        *string                 `json:"name,omitempty"`
+	Description *string `json:"description,omitempty"`
+	Enabled     *bool   `json:"enabled,omitempty"`
+	Flag        *string `json:"flag,omitempty"`
+	Id          *string `json:"id,omitempty"`
+	Links       *struct {
+		Clone       *[]RestNamedLink `json:"clone,omitempty"`
+		MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+		Self        *[]RestNamedLink `json:"self,omitempty"`
+	} `json:"links,omitempty"`
+	Name *string `json:"name,omitempty"`
 }
 
 // RestPullRequestMergeability defines model for RestPullRequestMergeability.
@@ -6057,15 +6970,19 @@ type RestPullRequestParticipant struct {
 	Role               *RestPullRequestParticipantRole   `json:"role,omitempty"`
 	Status             *RestPullRequestParticipantStatus `json:"status,omitempty"`
 	User               *struct {
-		Active       *bool                              `json:"active,omitempty"`
-		AvatarUrl    *string                            `json:"avatarUrl,omitempty"`
-		DisplayName  string                             `json:"displayName"`
-		EmailAddress *string                            `json:"emailAddress,omitempty"`
-		Id           *int32                             `json:"id,omitempty"`
-		Links        *map[string]interface{}            `json:"links,omitempty"`
-		Name         string                             `json:"name"`
-		Slug         string                             `json:"slug"`
-		Type         RestPullRequestParticipantUserType `json:"type"`
+		Active       *bool   `json:"active,omitempty"`
+		AvatarUrl    *string `json:"avatarUrl,omitempty"`
+		DisplayName  string  `json:"displayName"`
+		EmailAddress *string `json:"emailAddress,omitempty"`
+		Id           *int32  `json:"id,omitempty"`
+		Links        *struct {
+			Clone       *[]RestNamedLink `json:"clone,omitempty"`
+			MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+			Self        *[]RestNamedLink `json:"self,omitempty"`
+		} `json:"links,omitempty"`
+		Name string                             `json:"name"`
+		Slug string                             `json:"slug"`
+		Type RestPullRequestParticipantUserType `json:"type"`
 	} `json:"user,omitempty"`
 }
 
@@ -6123,12 +7040,16 @@ type RestPullRequestSettings struct {
 		} `json:"commitMessageTemplate,omitempty"`
 		CommitSummaries *int32 `json:"commitSummaries,omitempty"`
 		DefaultStrategy *struct {
-			Description *string                 `json:"description,omitempty"`
-			Enabled     *bool                   `json:"enabled,omitempty"`
-			Flag        *string                 `json:"flag,omitempty"`
-			Id          *string                 `json:"id,omitempty"`
-			Links       *map[string]interface{} `json:"links,omitempty"`
-			Name        *string                 `json:"name,omitempty"`
+			Description *string `json:"description,omitempty"`
+			Enabled     *bool   `json:"enabled,omitempty"`
+			Flag        *string `json:"flag,omitempty"`
+			Id          *string `json:"id,omitempty"`
+			Links       *struct {
+				Clone       *[]RestNamedLink `json:"clone,omitempty"`
+				MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+				Self        *[]RestNamedLink `json:"self,omitempty"`
+			} `json:"links,omitempty"`
+			Name *string `json:"name,omitempty"`
 		} `json:"defaultStrategy,omitempty"`
 		Strategies []RestPullRequestMergeStrategy `json:"strategies"`
 		Type       *string                        `json:"type,omitempty"`
@@ -6155,59 +7076,45 @@ type RestPullRequestSuggestion struct {
 		Type   *RestPullRequestSuggestionRefChangeType `json:"type,omitempty"`
 	} `json:"refChange,omitempty"`
 	Repository *struct {
-		Archived      *bool                   `json:"archived,omitempty"`
-		DefaultBranch *string                 `json:"defaultBranch,omitempty"`
-		Description   *string                 `json:"description,omitempty"`
-		Forkable      *bool                   `json:"forkable,omitempty"`
-		HierarchyId   *string                 `json:"hierarchyId,omitempty"`
-		Id            *int32                  `json:"id,omitempty"`
-		Links         *map[string]interface{} `json:"links,omitempty"`
-		Name          *string                 `json:"name,omitempty"`
-		Origin        *struct {
-			Archived      *bool                   `json:"archived,omitempty"`
-			DefaultBranch *string                 `json:"defaultBranch,omitempty"`
-			Description   *string                 `json:"description,omitempty"`
-			Forkable      *bool                   `json:"forkable,omitempty"`
-			HierarchyId   *string                 `json:"hierarchyId,omitempty"`
-			Id            *int32                  `json:"id,omitempty"`
-			Links         *map[string]interface{} `json:"links,omitempty"`
-			Name          *string                 `json:"name,omitempty"`
-			Partition     *int32                  `json:"partition,omitempty"`
-			Project       *struct {
-				Avatar      *string                                               `json:"avatar,omitempty"`
-				AvatarUrl   *string                                               `json:"avatarUrl,omitempty"`
-				Description *string                                               `json:"description,omitempty"`
-				Id          *int32                                                `json:"id,omitempty"`
-				Key         string                                                `json:"key"`
-				Links       *map[string]interface{}                               `json:"links,omitempty"`
-				Name        *string                                               `json:"name,omitempty"`
-				Public      *bool                                                 `json:"public,omitempty"`
-				Scope       *string                                               `json:"scope,omitempty"`
-				Type        *RestPullRequestSuggestionRepositoryOriginProjectType `json:"type,omitempty"`
-			} `json:"project,omitempty"`
-			Public        *bool                                           `json:"public,omitempty"`
-			RelatedLinks  *map[string]interface{}                         `json:"relatedLinks,omitempty"`
-			ScmId         *string                                         `json:"scmId,omitempty"`
-			Scope         *string                                         `json:"scope,omitempty"`
-			Slug          *string                                         `json:"slug,omitempty"`
-			State         *RestPullRequestSuggestionRepositoryOriginState `json:"state,omitempty"`
-			StatusMessage *string                                         `json:"statusMessage,omitempty"`
-		} `json:"origin,omitempty"`
-		Partition *int32 `json:"partition,omitempty"`
-		Project   *struct {
-			Avatar      *string                                         `json:"avatar,omitempty"`
-			AvatarUrl   *string                                         `json:"avatarUrl,omitempty"`
-			Description *string                                         `json:"description,omitempty"`
-			Id          *int32                                          `json:"id,omitempty"`
-			Key         string                                          `json:"key"`
-			Links       *map[string]interface{}                         `json:"links,omitempty"`
-			Name        *string                                         `json:"name,omitempty"`
-			Public      *bool                                           `json:"public,omitempty"`
-			Scope       *string                                         `json:"scope,omitempty"`
-			Type        *RestPullRequestSuggestionRepositoryProjectType `json:"type,omitempty"`
+		Archived      *bool   `json:"archived,omitempty"`
+		DefaultBranch *string `json:"defaultBranch,omitempty"`
+		Description   *string `json:"description,omitempty"`
+		Forkable      *bool   `json:"forkable,omitempty"`
+		HierarchyId   *string `json:"hierarchyId,omitempty"`
+		Id            *int32  `json:"id,omitempty"`
+		Links         *struct {
+			Clone       *[]RestNamedLink `json:"clone,omitempty"`
+			MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+			Self        *[]RestNamedLink `json:"self,omitempty"`
+		} `json:"links,omitempty"`
+		Name      *string         `json:"name,omitempty"`
+		Origin    *RestRepository `json:"origin,omitempty"`
+		Partition *int32          `json:"partition,omitempty"`
+
+		// Project The project the repository belongs to. For a repository in a personal project, this is a personal project and includes its owner.
+		Project *struct {
+			Avatar      *string `json:"avatar,omitempty"`
+			AvatarUrl   *string `json:"avatarUrl,omitempty"`
+			Description *string `json:"description,omitempty"`
+			Id          *int32  `json:"id,omitempty"`
+			Key         *string `json:"key,omitempty"`
+			Links       *struct {
+				Clone       *[]RestNamedLink `json:"clone,omitempty"`
+				MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+				Self        *[]RestNamedLink `json:"self,omitempty"`
+			} `json:"links,omitempty"`
+			Name   *string                                         `json:"name,omitempty"`
+			Owner  *RestApplicationUser                            `json:"owner,omitempty"`
+			Public *bool                                           `json:"public,omitempty"`
+			Scope  *string                                         `json:"scope,omitempty"`
+			Type   *RestPullRequestSuggestionRepositoryProjectType `json:"type,omitempty"`
 		} `json:"project,omitempty"`
-		Public        *bool                                     `json:"public,omitempty"`
-		RelatedLinks  *map[string]interface{}                   `json:"relatedLinks,omitempty"`
+		Public       *bool `json:"public,omitempty"`
+		RelatedLinks *struct {
+			Clone       *[]RestNamedLink `json:"clone,omitempty"`
+			MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+			Self        *[]RestNamedLink `json:"self,omitempty"`
+		} `json:"relatedLinks,omitempty"`
 		ScmId         *string                                   `json:"scmId,omitempty"`
 		Scope         *string                                   `json:"scope,omitempty"`
 		Slug          *string                                   `json:"slug,omitempty"`
@@ -6230,12 +7137,6 @@ type RestPullRequestSuggestionRefChangeRefType string
 // RestPullRequestSuggestionRefChangeType defines model for RestPullRequestSuggestion.RefChange.Type.
 type RestPullRequestSuggestionRefChangeType string
 
-// RestPullRequestSuggestionRepositoryOriginProjectType defines model for RestPullRequestSuggestion.Repository.Origin.Project.Type.
-type RestPullRequestSuggestionRepositoryOriginProjectType string
-
-// RestPullRequestSuggestionRepositoryOriginState defines model for RestPullRequestSuggestion.Repository.Origin.State.
-type RestPullRequestSuggestionRepositoryOriginState string
-
 // RestPullRequestSuggestionRepositoryProjectType defines model for RestPullRequestSuggestion.Repository.Project.Type.
 type RestPullRequestSuggestionRepositoryProjectType string
 
@@ -6256,12 +7157,38 @@ type RestRateLimitSettings struct {
 
 // RestRawAccessToken defines model for RestRawAccessToken.
 type RestRawAccessToken struct {
-	// CreatedDate Epoch milliseconds. Upstream spec declares string/date-time; the server returns a number.
-	CreatedDate *int64  `json:"createdDate,omitempty"`
-	Id          *string `json:"id,omitempty"`
-	Name        *string `json:"name,omitempty"`
-	Token       *string `json:"token,omitempty"`
+	// CreatedDate Epoch milliseconds. Upstream spec declares a bare number, which does not survive a float32 round trip.
+	CreatedDate *int64   `json:"createdDate,omitempty"`
+	ExpiryDate  *float32 `json:"expiryDate,omitempty"`
+	Id          *string  `json:"id,omitempty"`
+
+	// LastAuthenticated Epoch milliseconds. Upstream spec declares a bare number, which does not survive a float32 round trip.
+	LastAuthenticated *int64                           `json:"lastAuthenticated,omitempty"`
+	Name              *string                          `json:"name,omitempty"`
+	Permissions       *[]RestRawAccessTokenPermissions `json:"permissions,omitempty"`
+	Token             *string                          `json:"token,omitempty"`
+	User              *struct {
+		Active       *bool   `json:"active,omitempty"`
+		AvatarUrl    *string `json:"avatarUrl,omitempty"`
+		DisplayName  string  `json:"displayName"`
+		EmailAddress *string `json:"emailAddress,omitempty"`
+		Id           *int32  `json:"id,omitempty"`
+		Links        *struct {
+			Clone       *[]RestNamedLink `json:"clone,omitempty"`
+			MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+			Self        *[]RestNamedLink `json:"self,omitempty"`
+		} `json:"links,omitempty"`
+		Name string                     `json:"name"`
+		Slug string                     `json:"slug"`
+		Type RestRawAccessTokenUserType `json:"type"`
+	} `json:"user,omitempty"`
 }
+
+// RestRawAccessTokenPermissions defines model for RestRawAccessToken.Permissions.
+type RestRawAccessTokenPermissions string
+
+// RestRawAccessTokenUserType defines model for RestRawAccessToken.User.Type.
+type RestRawAccessTokenUserType string
 
 // RestRefMatcher defines model for RestRefMatcher.
 type RestRefMatcher struct {
@@ -6320,51 +7247,15 @@ type RestRefSyncRequestAction string
 
 // RestRefSyncStatus defines model for RestRefSyncStatus.
 type RestRefSyncStatus struct {
-	AheadRefs *[]struct {
-		DisplayId string                           `json:"displayId"`
-		Id        string                           `json:"id"`
-		State     *RestRefSyncStatusAheadRefsState `json:"state,omitempty"`
-		Tag       *bool                            `json:"tag,omitempty"`
-		Type      RestRefSyncStatusAheadRefsType   `json:"type"`
-	} `json:"aheadRefs,omitempty"`
-	Available    *bool `json:"available,omitempty"`
-	DivergedRefs *[]struct {
-		DisplayId string                              `json:"displayId"`
-		Id        string                              `json:"id"`
-		State     *RestRefSyncStatusDivergedRefsState `json:"state,omitempty"`
-		Tag       *bool                               `json:"tag,omitempty"`
-		Type      RestRefSyncStatusDivergedRefsType   `json:"type"`
-	} `json:"divergedRefs,omitempty"`
-	Enabled *bool `json:"enabled,omitempty"`
+	AheadRefs    *[]RestRejectedRef `json:"aheadRefs,omitempty"`
+	Available    *bool              `json:"available,omitempty"`
+	DivergedRefs *[]RestRejectedRef `json:"divergedRefs,omitempty"`
+	Enabled      *bool              `json:"enabled,omitempty"`
 
 	// LastSync Epoch milliseconds. Upstream spec declares a bare number, which does not survive a float32 round trip.
-	LastSync     *int64 `json:"lastSync,omitempty"`
-	OrphanedRefs *[]struct {
-		DisplayId string                              `json:"displayId"`
-		Id        string                              `json:"id"`
-		State     *RestRefSyncStatusOrphanedRefsState `json:"state,omitempty"`
-		Tag       *bool                               `json:"tag,omitempty"`
-		Type      RestRefSyncStatusOrphanedRefsType   `json:"type"`
-	} `json:"orphanedRefs,omitempty"`
+	LastSync     *int64             `json:"lastSync,omitempty"`
+	OrphanedRefs *[]RestRejectedRef `json:"orphanedRefs,omitempty"`
 }
-
-// RestRefSyncStatusAheadRefsState defines model for RestRefSyncStatus.AheadRefs.State.
-type RestRefSyncStatusAheadRefsState string
-
-// RestRefSyncStatusAheadRefsType defines model for RestRefSyncStatus.AheadRefs.Type.
-type RestRefSyncStatusAheadRefsType string
-
-// RestRefSyncStatusDivergedRefsState defines model for RestRefSyncStatus.DivergedRefs.State.
-type RestRefSyncStatusDivergedRefsState string
-
-// RestRefSyncStatusDivergedRefsType defines model for RestRefSyncStatus.DivergedRefs.Type.
-type RestRefSyncStatusDivergedRefsType string
-
-// RestRefSyncStatusOrphanedRefsState defines model for RestRefSyncStatus.OrphanedRefs.State.
-type RestRefSyncStatusOrphanedRefsState string
-
-// RestRefSyncStatusOrphanedRefsType defines model for RestRefSyncStatus.OrphanedRefs.Type.
-type RestRefSyncStatusOrphanedRefsType string
 
 // RestRejectedRef defines model for RestRejectedRef.
 type RestRejectedRef struct {
@@ -6383,71 +7274,51 @@ type RestRejectedRefType string
 
 // RestRepository defines model for RestRepository.
 type RestRepository struct {
-	Archived      *bool                   `json:"archived,omitempty"`
-	DefaultBranch *string                 `json:"defaultBranch,omitempty"`
-	Description   *string                 `json:"description,omitempty"`
-	Forkable      *bool                   `json:"forkable,omitempty"`
-	HierarchyId   *string                 `json:"hierarchyId,omitempty"`
-	Id            *int32                  `json:"id,omitempty"`
-	Links         *map[string]interface{} `json:"links,omitempty"`
-	Name          *string                 `json:"name,omitempty"`
-	Origin        *struct {
-		Archived      *bool                   `json:"archived,omitempty"`
-		DefaultBranch *string                 `json:"defaultBranch,omitempty"`
-		Description   *string                 `json:"description,omitempty"`
-		Forkable      *bool                   `json:"forkable,omitempty"`
-		HierarchyId   *string                 `json:"hierarchyId,omitempty"`
-		Id            *int32                  `json:"id,omitempty"`
-		Links         *map[string]interface{} `json:"links,omitempty"`
-		Name          *string                 `json:"name,omitempty"`
-		Partition     *int32                  `json:"partition,omitempty"`
-		Project       *struct {
-			Avatar      *string                          `json:"avatar,omitempty"`
-			AvatarUrl   *string                          `json:"avatarUrl,omitempty"`
-			Description *string                          `json:"description,omitempty"`
-			Id          *int32                           `json:"id,omitempty"`
-			Key         string                           `json:"key"`
-			Links       *map[string]interface{}          `json:"links,omitempty"`
-			Name        *string                          `json:"name,omitempty"`
-			Public      *bool                            `json:"public,omitempty"`
-			Scope       *string                          `json:"scope,omitempty"`
-			Type        *RestRepositoryOriginProjectType `json:"type,omitempty"`
-		} `json:"project,omitempty"`
-		Public        *bool                      `json:"public,omitempty"`
-		RelatedLinks  *map[string]interface{}    `json:"relatedLinks,omitempty"`
-		ScmId         *string                    `json:"scmId,omitempty"`
-		Scope         *string                    `json:"scope,omitempty"`
-		Slug          *string                    `json:"slug,omitempty"`
-		State         *RestRepositoryOriginState `json:"state,omitempty"`
-		StatusMessage *string                    `json:"statusMessage,omitempty"`
-	} `json:"origin,omitempty"`
-	Partition *int32 `json:"partition,omitempty"`
-	Project   *struct {
-		Avatar      *string                    `json:"avatar,omitempty"`
-		AvatarUrl   *string                    `json:"avatarUrl,omitempty"`
-		Description *string                    `json:"description,omitempty"`
-		Id          *int32                     `json:"id,omitempty"`
-		Key         string                     `json:"key"`
-		Links       *map[string]interface{}    `json:"links,omitempty"`
-		Name        *string                    `json:"name,omitempty"`
-		Public      *bool                      `json:"public,omitempty"`
-		Scope       *string                    `json:"scope,omitempty"`
-		Type        *RestRepositoryProjectType `json:"type,omitempty"`
+	Archived      *bool   `json:"archived,omitempty"`
+	DefaultBranch *string `json:"defaultBranch,omitempty"`
+	Description   *string `json:"description,omitempty"`
+	Forkable      *bool   `json:"forkable,omitempty"`
+	HierarchyId   *string `json:"hierarchyId,omitempty"`
+	Id            *int32  `json:"id,omitempty"`
+	Links         *struct {
+		Clone       *[]RestNamedLink `json:"clone,omitempty"`
+		MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+		Self        *[]RestNamedLink `json:"self,omitempty"`
+	} `json:"links,omitempty"`
+	Name      *string         `json:"name,omitempty"`
+	Origin    *RestRepository `json:"origin,omitempty"`
+	Partition *int32          `json:"partition,omitempty"`
+
+	// Project The project the repository belongs to. For a repository in a personal project, this is a personal project and includes its owner.
+	Project *struct {
+		Avatar      *string `json:"avatar,omitempty"`
+		AvatarUrl   *string `json:"avatarUrl,omitempty"`
+		Description *string `json:"description,omitempty"`
+		Id          *int32  `json:"id,omitempty"`
+		Key         *string `json:"key,omitempty"`
+		Links       *struct {
+			Clone       *[]RestNamedLink `json:"clone,omitempty"`
+			MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+			Self        *[]RestNamedLink `json:"self,omitempty"`
+		} `json:"links,omitempty"`
+		Name   *string                    `json:"name,omitempty"`
+		Owner  *RestApplicationUser       `json:"owner,omitempty"`
+		Public *bool                      `json:"public,omitempty"`
+		Scope  *string                    `json:"scope,omitempty"`
+		Type   *RestRepositoryProjectType `json:"type,omitempty"`
 	} `json:"project,omitempty"`
-	Public        *bool                   `json:"public,omitempty"`
-	RelatedLinks  *map[string]interface{} `json:"relatedLinks,omitempty"`
-	ScmId         *string                 `json:"scmId,omitempty"`
-	Scope         *string                 `json:"scope,omitempty"`
-	Slug          *string                 `json:"slug,omitempty"`
-	State         *RestRepositoryState    `json:"state,omitempty"`
-	StatusMessage *string                 `json:"statusMessage,omitempty"`
+	Public       *bool `json:"public,omitempty"`
+	RelatedLinks *struct {
+		Clone       *[]RestNamedLink `json:"clone,omitempty"`
+		MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+		Self        *[]RestNamedLink `json:"self,omitempty"`
+	} `json:"relatedLinks,omitempty"`
+	ScmId         *string              `json:"scmId,omitempty"`
+	Scope         *string              `json:"scope,omitempty"`
+	Slug          *string              `json:"slug,omitempty"`
+	State         *RestRepositoryState `json:"state,omitempty"`
+	StatusMessage *string              `json:"statusMessage,omitempty"`
 }
-
-// RestRepositoryOriginProjectType defines model for RestRepository.Origin.Project.Type.
-type RestRepositoryOriginProjectType string
-
-// RestRepositoryOriginState defines model for RestRepository.Origin.State.
-type RestRepositoryOriginState string
 
 // RestRepositoryProjectType defines model for RestRepository.Project.Type.
 type RestRepositoryProjectType string
@@ -6560,12 +7431,16 @@ type RestRepositoryPullRequestSettings struct {
 		} `json:"commitMessageTemplate,omitempty"`
 		CommitSummaries *int32 `json:"commitSummaries,omitempty"`
 		DefaultStrategy *struct {
-			Description *string                 `json:"description,omitempty"`
-			Enabled     *bool                   `json:"enabled,omitempty"`
-			Flag        *string                 `json:"flag,omitempty"`
-			Id          *string                 `json:"id,omitempty"`
-			Links       *map[string]interface{} `json:"links,omitempty"`
-			Name        *string                 `json:"name,omitempty"`
+			Description *string `json:"description,omitempty"`
+			Enabled     *bool   `json:"enabled,omitempty"`
+			Flag        *string `json:"flag,omitempty"`
+			Id          *string `json:"id,omitempty"`
+			Links       *struct {
+				Clone       *[]RestNamedLink `json:"clone,omitempty"`
+				MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+				Self        *[]RestNamedLink `json:"self,omitempty"`
+			} `json:"links,omitempty"`
+			Name *string `json:"name,omitempty"`
 		} `json:"defaultStrategy,omitempty"`
 		Strategies []RestPullRequestMergeStrategy `json:"strategies"`
 		Type       *string                        `json:"type,omitempty"`
@@ -6601,59 +7476,45 @@ type RestRepositoryRefChangeActivity struct {
 		UpdatedType *RestRepositoryRefChangeActivityRefChangeUpdatedType `json:"updatedType,omitempty"`
 	} `json:"refChange,omitempty"`
 	Repository *struct {
-		Archived      *bool                   `json:"archived,omitempty"`
-		DefaultBranch *string                 `json:"defaultBranch,omitempty"`
-		Description   *string                 `json:"description,omitempty"`
-		Forkable      *bool                   `json:"forkable,omitempty"`
-		HierarchyId   *string                 `json:"hierarchyId,omitempty"`
-		Id            *int32                  `json:"id,omitempty"`
-		Links         *map[string]interface{} `json:"links,omitempty"`
-		Name          *string                 `json:"name,omitempty"`
-		Origin        *struct {
-			Archived      *bool                   `json:"archived,omitempty"`
-			DefaultBranch *string                 `json:"defaultBranch,omitempty"`
-			Description   *string                 `json:"description,omitempty"`
-			Forkable      *bool                   `json:"forkable,omitempty"`
-			HierarchyId   *string                 `json:"hierarchyId,omitempty"`
-			Id            *int32                  `json:"id,omitempty"`
-			Links         *map[string]interface{} `json:"links,omitempty"`
-			Name          *string                 `json:"name,omitempty"`
-			Partition     *int32                  `json:"partition,omitempty"`
-			Project       *struct {
-				Avatar      *string                                                     `json:"avatar,omitempty"`
-				AvatarUrl   *string                                                     `json:"avatarUrl,omitempty"`
-				Description *string                                                     `json:"description,omitempty"`
-				Id          *int32                                                      `json:"id,omitempty"`
-				Key         string                                                      `json:"key"`
-				Links       *map[string]interface{}                                     `json:"links,omitempty"`
-				Name        *string                                                     `json:"name,omitempty"`
-				Public      *bool                                                       `json:"public,omitempty"`
-				Scope       *string                                                     `json:"scope,omitempty"`
-				Type        *RestRepositoryRefChangeActivityRepositoryOriginProjectType `json:"type,omitempty"`
-			} `json:"project,omitempty"`
-			Public        *bool                                                 `json:"public,omitempty"`
-			RelatedLinks  *map[string]interface{}                               `json:"relatedLinks,omitempty"`
-			ScmId         *string                                               `json:"scmId,omitempty"`
-			Scope         *string                                               `json:"scope,omitempty"`
-			Slug          *string                                               `json:"slug,omitempty"`
-			State         *RestRepositoryRefChangeActivityRepositoryOriginState `json:"state,omitempty"`
-			StatusMessage *string                                               `json:"statusMessage,omitempty"`
-		} `json:"origin,omitempty"`
-		Partition *int32 `json:"partition,omitempty"`
-		Project   *struct {
-			Avatar      *string                                               `json:"avatar,omitempty"`
-			AvatarUrl   *string                                               `json:"avatarUrl,omitempty"`
-			Description *string                                               `json:"description,omitempty"`
-			Id          *int32                                                `json:"id,omitempty"`
-			Key         string                                                `json:"key"`
-			Links       *map[string]interface{}                               `json:"links,omitempty"`
-			Name        *string                                               `json:"name,omitempty"`
-			Public      *bool                                                 `json:"public,omitempty"`
-			Scope       *string                                               `json:"scope,omitempty"`
-			Type        *RestRepositoryRefChangeActivityRepositoryProjectType `json:"type,omitempty"`
+		Archived      *bool   `json:"archived,omitempty"`
+		DefaultBranch *string `json:"defaultBranch,omitempty"`
+		Description   *string `json:"description,omitempty"`
+		Forkable      *bool   `json:"forkable,omitempty"`
+		HierarchyId   *string `json:"hierarchyId,omitempty"`
+		Id            *int32  `json:"id,omitempty"`
+		Links         *struct {
+			Clone       *[]RestNamedLink `json:"clone,omitempty"`
+			MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+			Self        *[]RestNamedLink `json:"self,omitempty"`
+		} `json:"links,omitempty"`
+		Name      *string         `json:"name,omitempty"`
+		Origin    *RestRepository `json:"origin,omitempty"`
+		Partition *int32          `json:"partition,omitempty"`
+
+		// Project The project the repository belongs to. For a repository in a personal project, this is a personal project and includes its owner.
+		Project *struct {
+			Avatar      *string `json:"avatar,omitempty"`
+			AvatarUrl   *string `json:"avatarUrl,omitempty"`
+			Description *string `json:"description,omitempty"`
+			Id          *int32  `json:"id,omitempty"`
+			Key         *string `json:"key,omitempty"`
+			Links       *struct {
+				Clone       *[]RestNamedLink `json:"clone,omitempty"`
+				MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+				Self        *[]RestNamedLink `json:"self,omitempty"`
+			} `json:"links,omitempty"`
+			Name   *string                                               `json:"name,omitempty"`
+			Owner  *RestApplicationUser                                  `json:"owner,omitempty"`
+			Public *bool                                                 `json:"public,omitempty"`
+			Scope  *string                                               `json:"scope,omitempty"`
+			Type   *RestRepositoryRefChangeActivityRepositoryProjectType `json:"type,omitempty"`
 		} `json:"project,omitempty"`
-		Public        *bool                                           `json:"public,omitempty"`
-		RelatedLinks  *map[string]interface{}                         `json:"relatedLinks,omitempty"`
+		Public       *bool `json:"public,omitempty"`
+		RelatedLinks *struct {
+			Clone       *[]RestNamedLink `json:"clone,omitempty"`
+			MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+			Self        *[]RestNamedLink `json:"self,omitempty"`
+		} `json:"relatedLinks,omitempty"`
 		ScmId         *string                                         `json:"scmId,omitempty"`
 		Scope         *string                                         `json:"scope,omitempty"`
 		Slug          *string                                         `json:"slug,omitempty"`
@@ -6662,15 +7523,19 @@ type RestRepositoryRefChangeActivity struct {
 	} `json:"repository,omitempty"`
 	Trigger *string `json:"trigger,omitempty"`
 	User    *struct {
-		Active       *bool                                   `json:"active,omitempty"`
-		AvatarUrl    *string                                 `json:"avatarUrl,omitempty"`
-		DisplayName  string                                  `json:"displayName"`
-		EmailAddress *string                                 `json:"emailAddress,omitempty"`
-		Id           *int32                                  `json:"id,omitempty"`
-		Links        *map[string]interface{}                 `json:"links,omitempty"`
-		Name         string                                  `json:"name"`
-		Slug         string                                  `json:"slug"`
-		Type         RestRepositoryRefChangeActivityUserType `json:"type"`
+		Active       *bool   `json:"active,omitempty"`
+		AvatarUrl    *string `json:"avatarUrl,omitempty"`
+		DisplayName  string  `json:"displayName"`
+		EmailAddress *string `json:"emailAddress,omitempty"`
+		Id           *int32  `json:"id,omitempty"`
+		Links        *struct {
+			Clone       *[]RestNamedLink `json:"clone,omitempty"`
+			MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+			Self        *[]RestNamedLink `json:"self,omitempty"`
+		} `json:"links,omitempty"`
+		Name string                                  `json:"name"`
+		Slug string                                  `json:"slug"`
+		Type RestRepositoryRefChangeActivityUserType `json:"type"`
 	} `json:"user,omitempty"`
 }
 
@@ -6682,12 +7547,6 @@ type RestRepositoryRefChangeActivityRefChangeType string
 
 // RestRepositoryRefChangeActivityRefChangeUpdatedType defines model for RestRepositoryRefChangeActivity.RefChange.UpdatedType.
 type RestRepositoryRefChangeActivityRefChangeUpdatedType string
-
-// RestRepositoryRefChangeActivityRepositoryOriginProjectType defines model for RestRepositoryRefChangeActivity.Repository.Origin.Project.Type.
-type RestRepositoryRefChangeActivityRepositoryOriginProjectType string
-
-// RestRepositoryRefChangeActivityRepositoryOriginState defines model for RestRepositoryRefChangeActivity.Repository.Origin.State.
-type RestRepositoryRefChangeActivityRepositoryOriginState string
 
 // RestRepositoryRefChangeActivityRepositoryProjectType defines model for RestRepositoryRefChangeActivity.Repository.Project.Type.
 type RestRepositoryRefChangeActivityRepositoryProjectType string
@@ -6742,16 +7601,16 @@ type RestRequiredBuildConditionRefMatcherTypeId string
 // RestRequiredBuildConditionSetRequest defines model for RestRequiredBuildConditionSetRequest.
 type RestRequiredBuildConditionSetRequest struct {
 	// BuildParentKeys A non-empty list of build parent keys that require green builds for this merge check to pass
-	BuildParentKeys  []string        `json:"buildParentKeys"`
-	ExemptRefMatcher *RestRefMatcher `json:"exemptRefMatcher,omitempty"`
-	RefMatcher       struct {
+	BuildParentKeys  []string `json:"buildParentKeys"`
+	ExemptRefMatcher *struct {
 		DisplayId *string `json:"displayId,omitempty"`
 		Id        *string `json:"id,omitempty"`
 		Type      *struct {
-			Id   RestRequiredBuildConditionSetRequestRefMatcherTypeId `json:"id"`
-			Name string                                               `json:"name"`
+			Id   RestRequiredBuildConditionSetRequestExemptRefMatcherTypeId `json:"id"`
+			Name string                                                     `json:"name"`
 		} `json:"type,omitempty"`
-	} `json:"refMatcher"`
+	} `json:"exemptRefMatcher,omitempty"`
+	RefMatcher RestRefMatcher `json:"refMatcher"`
 
 	// RequiredForMergeQueue Indicates whether this required build condition is enforced for merges via the merge queue. If not specified, defaults to true.
 	RequiredForMergeQueue *bool `json:"requiredForMergeQueue,omitempty"`
@@ -6760,8 +7619,8 @@ type RestRequiredBuildConditionSetRequest struct {
 	RequiredForPullRequest *bool `json:"requiredForPullRequest,omitempty"`
 }
 
-// RestRequiredBuildConditionSetRequestRefMatcherTypeId defines model for RestRequiredBuildConditionSetRequest.RefMatcher.Type.Id.
-type RestRequiredBuildConditionSetRequestRefMatcherTypeId string
+// RestRequiredBuildConditionSetRequestExemptRefMatcherTypeId defines model for RestRequiredBuildConditionSetRequest.ExemptRefMatcher.Type.Id.
+type RestRequiredBuildConditionSetRequestExemptRefMatcherTypeId string
 
 // RestRestrictionRequest defines model for RestRestrictionRequest.
 type RestRestrictionRequest struct {
@@ -6800,6 +7659,7 @@ type RestReviewerGroup struct {
 		ResourceId int32                      `json:"resourceId"`
 		Type       RestReviewerGroupScopeType `json:"type"`
 	} `json:"scope,omitempty"`
+	Type  *string            `json:"type,omitempty"`
 	Users *[]ApplicationUser `json:"users,omitempty"`
 }
 
@@ -6814,7 +7674,11 @@ type RestRollingUpgradeState struct {
 
 // RestScopesExample defines model for RestScopesExample.
 type RestScopesExample struct {
-	Links  *map[string]interface{}   `json:"links,omitempty"`
+	Links *struct {
+		Clone       *[]RestNamedLink `json:"clone,omitempty"`
+		MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+		Self        *[]RestNamedLink `json:"self,omitempty"`
+	} `json:"links,omitempty"`
 	Scopes *[]map[string]interface{} `json:"scopes,omitempty"`
 }
 
@@ -6844,6 +7708,69 @@ type RestSecretScanningAllowlistRuleSetRequest struct {
 	// PathRegex Regular expression matching file names
 	PathRegex *string `json:"pathRegex,omitempty"`
 }
+
+// RestSecretScanningExemptRepository defines model for RestSecretScanningExemptRepository.
+type RestSecretScanningExemptRepository struct {
+	Archived      *bool   `json:"archived,omitempty"`
+	DefaultBranch *string `json:"defaultBranch,omitempty"`
+	Description   *string `json:"description,omitempty"`
+
+	// ExemptRepositoryScope The scope in which this repository was exempted
+	ExemptRepositoryScope *struct {
+		ResourceId int32                                                       `json:"resourceId"`
+		Type       RestSecretScanningExemptRepositoryExemptRepositoryScopeType `json:"type"`
+	} `json:"exemptRepositoryScope,omitempty"`
+	Forkable    *bool   `json:"forkable,omitempty"`
+	HierarchyId *string `json:"hierarchyId,omitempty"`
+	Id          *int32  `json:"id,omitempty"`
+	Links       *struct {
+		Clone       *[]RestNamedLink `json:"clone,omitempty"`
+		MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+		Self        *[]RestNamedLink `json:"self,omitempty"`
+	} `json:"links,omitempty"`
+	Name      *string         `json:"name,omitempty"`
+	Origin    *RestRepository `json:"origin,omitempty"`
+	Partition *int32          `json:"partition,omitempty"`
+
+	// Project The project the repository belongs to. For a repository in a personal project, this is a personal project and includes its owner.
+	Project *struct {
+		Avatar      *string `json:"avatar,omitempty"`
+		AvatarUrl   *string `json:"avatarUrl,omitempty"`
+		Description *string `json:"description,omitempty"`
+		Id          *int32  `json:"id,omitempty"`
+		Key         *string `json:"key,omitempty"`
+		Links       *struct {
+			Clone       *[]RestNamedLink `json:"clone,omitempty"`
+			MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+			Self        *[]RestNamedLink `json:"self,omitempty"`
+		} `json:"links,omitempty"`
+		Name   *string                                        `json:"name,omitempty"`
+		Owner  *RestApplicationUser                           `json:"owner,omitempty"`
+		Public *bool                                          `json:"public,omitempty"`
+		Scope  *string                                        `json:"scope,omitempty"`
+		Type   *RestSecretScanningExemptRepositoryProjectType `json:"type,omitempty"`
+	} `json:"project,omitempty"`
+	Public       *bool `json:"public,omitempty"`
+	RelatedLinks *struct {
+		Clone       *[]RestNamedLink `json:"clone,omitempty"`
+		MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+		Self        *[]RestNamedLink `json:"self,omitempty"`
+	} `json:"relatedLinks,omitempty"`
+	ScmId         *string                                  `json:"scmId,omitempty"`
+	Scope         *string                                  `json:"scope,omitempty"`
+	Slug          *string                                  `json:"slug,omitempty"`
+	State         *RestSecretScanningExemptRepositoryState `json:"state,omitempty"`
+	StatusMessage *string                                  `json:"statusMessage,omitempty"`
+}
+
+// RestSecretScanningExemptRepositoryExemptRepositoryScopeType defines model for RestSecretScanningExemptRepository.ExemptRepositoryScope.Type.
+type RestSecretScanningExemptRepositoryExemptRepositoryScopeType string
+
+// RestSecretScanningExemptRepositoryProjectType defines model for RestSecretScanningExemptRepository.Project.Type.
+type RestSecretScanningExemptRepositoryProjectType string
+
+// RestSecretScanningExemptRepositoryState defines model for RestSecretScanningExemptRepository.State.
+type RestSecretScanningExemptRepositoryState string
 
 // RestSecretScanningRule defines model for RestSecretScanningRule.
 type RestSecretScanningRule struct {
@@ -6911,7 +7838,7 @@ type RestSshAccessKey struct {
 		AlgorithmType *string `json:"algorithmType,omitempty"`
 		BitLength     *int32  `json:"bitLength,omitempty"`
 
-		// CreatedDate Epoch milliseconds. Upstream spec declares string/date-time; the server returns a number.
+		// CreatedDate Epoch milliseconds. Upstream spec declares a bare number, which does not survive a float32 round trip.
 		CreatedDate *int64  `json:"createdDate,omitempty"`
 		ExpiryDays  *int32  `json:"expiryDays,omitempty"`
 		Fingerprint *string `json:"fingerprint,omitempty"`
@@ -6927,71 +7854,61 @@ type RestSshAccessKey struct {
 	} `json:"key,omitempty"`
 	Permission *RestSshAccessKeyPermission `json:"permission,omitempty"`
 	Project    *struct {
-		Avatar      *string                      `json:"avatar,omitempty"`
-		AvatarUrl   *string                      `json:"avatarUrl,omitempty"`
-		Description *string                      `json:"description,omitempty"`
-		Id          *int32                       `json:"id,omitempty"`
-		Key         string                       `json:"key"`
-		Links       *map[string]interface{}      `json:"links,omitempty"`
-		Name        *string                      `json:"name,omitempty"`
-		Public      *bool                        `json:"public,omitempty"`
-		Scope       *string                      `json:"scope,omitempty"`
-		Type        *RestSshAccessKeyProjectType `json:"type,omitempty"`
+		Avatar      *string `json:"avatar,omitempty"`
+		AvatarUrl   *string `json:"avatarUrl,omitempty"`
+		Description *string `json:"description,omitempty"`
+		Id          *int32  `json:"id,omitempty"`
+		Key         string  `json:"key"`
+		Links       *struct {
+			Clone       *[]RestNamedLink `json:"clone,omitempty"`
+			MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+			Self        *[]RestNamedLink `json:"self,omitempty"`
+		} `json:"links,omitempty"`
+		Name   *string                      `json:"name,omitempty"`
+		Public *bool                        `json:"public,omitempty"`
+		Scope  *string                      `json:"scope,omitempty"`
+		Type   *RestSshAccessKeyProjectType `json:"type,omitempty"`
 	} `json:"project,omitempty"`
 	Repository *struct {
-		Archived      *bool                   `json:"archived,omitempty"`
-		DefaultBranch *string                 `json:"defaultBranch,omitempty"`
-		Description   *string                 `json:"description,omitempty"`
-		Forkable      *bool                   `json:"forkable,omitempty"`
-		HierarchyId   *string                 `json:"hierarchyId,omitempty"`
-		Id            *int32                  `json:"id,omitempty"`
-		Links         *map[string]interface{} `json:"links,omitempty"`
-		Name          *string                 `json:"name,omitempty"`
-		Origin        *struct {
-			Archived      *bool                   `json:"archived,omitempty"`
-			DefaultBranch *string                 `json:"defaultBranch,omitempty"`
-			Description   *string                 `json:"description,omitempty"`
-			Forkable      *bool                   `json:"forkable,omitempty"`
-			HierarchyId   *string                 `json:"hierarchyId,omitempty"`
-			Id            *int32                  `json:"id,omitempty"`
-			Links         *map[string]interface{} `json:"links,omitempty"`
-			Name          *string                 `json:"name,omitempty"`
-			Partition     *int32                  `json:"partition,omitempty"`
-			Project       *struct {
-				Avatar      *string                                      `json:"avatar,omitempty"`
-				AvatarUrl   *string                                      `json:"avatarUrl,omitempty"`
-				Description *string                                      `json:"description,omitempty"`
-				Id          *int32                                       `json:"id,omitempty"`
-				Key         string                                       `json:"key"`
-				Links       *map[string]interface{}                      `json:"links,omitempty"`
-				Name        *string                                      `json:"name,omitempty"`
-				Public      *bool                                        `json:"public,omitempty"`
-				Scope       *string                                      `json:"scope,omitempty"`
-				Type        *RestSshAccessKeyRepositoryOriginProjectType `json:"type,omitempty"`
-			} `json:"project,omitempty"`
-			Public        *bool                                  `json:"public,omitempty"`
-			RelatedLinks  *map[string]interface{}                `json:"relatedLinks,omitempty"`
-			ScmId         *string                                `json:"scmId,omitempty"`
-			Scope         *string                                `json:"scope,omitempty"`
-			Slug          *string                                `json:"slug,omitempty"`
-			State         *RestSshAccessKeyRepositoryOriginState `json:"state,omitempty"`
-			StatusMessage *string                                `json:"statusMessage,omitempty"`
-		} `json:"origin,omitempty"`
-		Partition *int32 `json:"partition,omitempty"`
-		Project   *struct {
-			Avatar      *string                                `json:"avatar,omitempty"`
-			AvatarUrl   *string                                `json:"avatarUrl,omitempty"`
-			Description *string                                `json:"description,omitempty"`
-			Id          *int32                                 `json:"id,omitempty"`
-			Key         string                                 `json:"key"`
-			Links       *map[string]interface{}                `json:"links,omitempty"`
-			Name        *string                                `json:"name,omitempty"`
-			Public      *bool                                  `json:"public,omitempty"`
-			Scope       *string                                `json:"scope,omitempty"`
-			Type        *RestSshAccessKeyRepositoryProjectType `json:"type,omitempty"`
+		Archived      *bool   `json:"archived,omitempty"`
+		DefaultBranch *string `json:"defaultBranch,omitempty"`
+		Description   *string `json:"description,omitempty"`
+		Forkable      *bool   `json:"forkable,omitempty"`
+		HierarchyId   *string `json:"hierarchyId,omitempty"`
+		Id            *int32  `json:"id,omitempty"`
+		Links         *struct {
+			Clone       *[]RestNamedLink `json:"clone,omitempty"`
+			MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+			Self        *[]RestNamedLink `json:"self,omitempty"`
+		} `json:"links,omitempty"`
+		Name      *string         `json:"name,omitempty"`
+		Origin    *RestRepository `json:"origin,omitempty"`
+		Partition *int32          `json:"partition,omitempty"`
+
+		// Project The project the repository belongs to. For a repository in a personal project, this is a personal project and includes its owner.
+		Project *struct {
+			Avatar      *string `json:"avatar,omitempty"`
+			AvatarUrl   *string `json:"avatarUrl,omitempty"`
+			Description *string `json:"description,omitempty"`
+			Id          *int32  `json:"id,omitempty"`
+			Key         *string `json:"key,omitempty"`
+			Links       *struct {
+				Clone       *[]RestNamedLink `json:"clone,omitempty"`
+				MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+				Self        *[]RestNamedLink `json:"self,omitempty"`
+			} `json:"links,omitempty"`
+			Name   *string                                `json:"name,omitempty"`
+			Owner  *RestApplicationUser                   `json:"owner,omitempty"`
+			Public *bool                                  `json:"public,omitempty"`
+			Scope  *string                                `json:"scope,omitempty"`
+			Type   *RestSshAccessKeyRepositoryProjectType `json:"type,omitempty"`
 		} `json:"project,omitempty"`
-		Public        *bool                            `json:"public,omitempty"`
-		RelatedLinks  *map[string]interface{}          `json:"relatedLinks,omitempty"`
+		Public       *bool `json:"public,omitempty"`
+		RelatedLinks *struct {
+			Clone       *[]RestNamedLink `json:"clone,omitempty"`
+			MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+			Self        *[]RestNamedLink `json:"self,omitempty"`
+		} `json:"relatedLinks,omitempty"`
 		ScmId         *string                          `json:"scmId,omitempty"`
 		Scope         *string                          `json:"scope,omitempty"`
 		Slug          *string                          `json:"slug,omitempty"`
@@ -7005,12 +7922,6 @@ type RestSshAccessKeyPermission string
 
 // RestSshAccessKeyProjectType defines model for RestSshAccessKey.Project.Type.
 type RestSshAccessKeyProjectType string
-
-// RestSshAccessKeyRepositoryOriginProjectType defines model for RestSshAccessKey.Repository.Origin.Project.Type.
-type RestSshAccessKeyRepositoryOriginProjectType string
-
-// RestSshAccessKeyRepositoryOriginState defines model for RestSshAccessKey.Repository.Origin.State.
-type RestSshAccessKeyRepositoryOriginState string
 
 // RestSshAccessKeyRepositoryProjectType defines model for RestSshAccessKey.Repository.Project.Type.
 type RestSshAccessKeyRepositoryProjectType string
@@ -7033,7 +7944,7 @@ type RestSshKey struct {
 	AlgorithmType *string `json:"algorithmType,omitempty"`
 	BitLength     *int32  `json:"bitLength,omitempty"`
 
-	// CreatedDate Epoch milliseconds. Upstream spec declares string/date-time; the server returns a number.
+	// CreatedDate Epoch milliseconds. Upstream spec declares a bare number, which does not survive a float32 round trip.
 	CreatedDate *int64  `json:"createdDate,omitempty"`
 	ExpiryDays  *int32  `json:"expiryDays,omitempty"`
 	Fingerprint *string `json:"fingerprint,omitempty"`
@@ -7052,6 +7963,12 @@ type RestSshKey struct {
 type RestSshKeySettings struct {
 	KeyTypeRestrictions *[]RestSshKeyTypeRestriction `json:"keyTypeRestrictions,omitempty"`
 	MaxExpiryDays       *int32                       `json:"maxExpiryDays,omitempty"`
+}
+
+// RestSshKeyType defines model for RestSshKeyType.
+type RestSshKeyType struct {
+	Algorithm     *string  `json:"algorithm,omitempty"`
+	MinKeyLengths *[]int32 `json:"minKeyLengths,omitempty"`
 }
 
 // RestSshKeyTypeRestriction defines model for RestSshKeyTypeRestriction.
@@ -7151,15 +8068,19 @@ type RestUserRateLimitSettings struct {
 		FillRate *int32 `json:"fillRate,omitempty"`
 	} `json:"settings,omitempty"`
 	User *struct {
-		Active       *bool                             `json:"active,omitempty"`
-		AvatarUrl    *string                           `json:"avatarUrl,omitempty"`
-		DisplayName  string                            `json:"displayName"`
-		EmailAddress *string                           `json:"emailAddress,omitempty"`
-		Id           *int32                            `json:"id,omitempty"`
-		Links        *map[string]interface{}           `json:"links,omitempty"`
-		Name         string                            `json:"name"`
-		Slug         string                            `json:"slug"`
-		Type         RestUserRateLimitSettingsUserType `json:"type"`
+		Active       *bool   `json:"active,omitempty"`
+		AvatarUrl    *string `json:"avatarUrl,omitempty"`
+		DisplayName  string  `json:"displayName"`
+		EmailAddress *string `json:"emailAddress,omitempty"`
+		Id           *int32  `json:"id,omitempty"`
+		Links        *struct {
+			Clone       *[]RestNamedLink `json:"clone,omitempty"`
+			MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+			Self        *[]RestNamedLink `json:"self,omitempty"`
+		} `json:"links,omitempty"`
+		Name string                            `json:"name"`
+		Slug string                            `json:"slug"`
+		Type RestUserRateLimitSettingsUserType `json:"type"`
 	} `json:"user,omitempty"`
 	Whitelisted *bool `json:"whitelisted,omitempty"`
 }
@@ -7194,23 +8115,21 @@ type RestUserReaction struct {
 			} `json:"multilineMarker,omitempty"`
 			MultilineSpan *struct {
 				// DstSpanEnd The line number of the last line on the right-hand side of the diff that the comment spans
-				DstSpanEnd *int32 `json:"dstSpanEnd,omitempty"`
+				DstSpanEnd int32 `json:"dstSpanEnd"`
 
 				// DstSpanStart The line number of the first line on the right-hand side of the diff that the comment spans
-				DstSpanStart *int32 `json:"dstSpanStart,omitempty"`
+				DstSpanStart int32 `json:"dstSpanStart"`
 
 				// SrcSpanEnd The line number of the last line on the left-hand side of the diff that the comment spans
-				SrcSpanEnd *int32 `json:"srcSpanEnd,omitempty"`
+				SrcSpanEnd int32 `json:"srcSpanEnd"`
 
 				// SrcSpanStart The line number of the first line on the left-hand side of the diff that the comment spans
-				SrcSpanStart *int32 `json:"srcSpanStart,omitempty"`
+				SrcSpanStart int32 `json:"srcSpanStart"`
 			} `json:"multilineSpan,omitempty"`
-			Path *struct {
-				Components *[]string `json:"components,omitempty"`
-				Extension  *string   `json:"extension,omitempty"`
-				Name       *string   `json:"name,omitempty"`
-				Parent     *string   `json:"parent,omitempty"`
-			} `json:"path,omitempty"`
+
+			// Orphaned Whether the anchor is out of date in the current state of the diff, for example because the changes it points to have been reverted on the source branch.
+			Orphaned    *bool   `json:"orphaned,omitempty"`
+			Path        *string `json:"path,omitempty"`
 			PullRequest *struct {
 				Author *struct {
 					Approved           *bool                                                 `json:"approved,omitempty"`
@@ -7218,15 +8137,19 @@ type RestUserReaction struct {
 					Role               *RestUserReactionCommentAnchorPullRequestAuthorRole   `json:"role,omitempty"`
 					Status             *RestUserReactionCommentAnchorPullRequestAuthorStatus `json:"status,omitempty"`
 					User               *struct {
-						Active       *bool                                                  `json:"active,omitempty"`
-						AvatarUrl    *string                                                `json:"avatarUrl,omitempty"`
-						DisplayName  string                                                 `json:"displayName"`
-						EmailAddress *string                                                `json:"emailAddress,omitempty"`
-						Id           *int32                                                 `json:"id,omitempty"`
-						Links        *map[string]interface{}                                `json:"links,omitempty"`
-						Name         string                                                 `json:"name"`
-						Slug         string                                                 `json:"slug"`
-						Type         RestUserReactionCommentAnchorPullRequestAuthorUserType `json:"type"`
+						Active       *bool   `json:"active,omitempty"`
+						AvatarUrl    *string `json:"avatarUrl,omitempty"`
+						DisplayName  string  `json:"displayName"`
+						EmailAddress *string `json:"emailAddress,omitempty"`
+						Id           *int32  `json:"id,omitempty"`
+						Links        *struct {
+							Clone       *[]RestNamedLink `json:"clone,omitempty"`
+							MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+							Self        *[]RestNamedLink `json:"self,omitempty"`
+						} `json:"links,omitempty"`
+						Name string                                                 `json:"name"`
+						Slug string                                                 `json:"slug"`
+						Type RestUserReactionCommentAnchorPullRequestAuthorUserType `json:"type"`
 					} `json:"user,omitempty"`
 				} `json:"author,omitempty"`
 				Closed      *bool  `json:"closed,omitempty"`
@@ -7238,15 +8161,19 @@ type RestUserReaction struct {
 					Role               *RestUserReactionCommentAnchorPullRequestCreatorRole   `json:"role,omitempty"`
 					Status             *RestUserReactionCommentAnchorPullRequestCreatorStatus `json:"status,omitempty"`
 					User               *struct {
-						Active       *bool                                                   `json:"active,omitempty"`
-						AvatarUrl    *string                                                 `json:"avatarUrl,omitempty"`
-						DisplayName  string                                                  `json:"displayName"`
-						EmailAddress *string                                                 `json:"emailAddress,omitempty"`
-						Id           *int32                                                  `json:"id,omitempty"`
-						Links        *map[string]interface{}                                 `json:"links,omitempty"`
-						Name         string                                                  `json:"name"`
-						Slug         string                                                  `json:"slug"`
-						Type         RestUserReactionCommentAnchorPullRequestCreatorUserType `json:"type"`
+						Active       *bool   `json:"active,omitempty"`
+						AvatarUrl    *string `json:"avatarUrl,omitempty"`
+						DisplayName  string  `json:"displayName"`
+						EmailAddress *string `json:"emailAddress,omitempty"`
+						Id           *int32  `json:"id,omitempty"`
+						Links        *struct {
+							Clone       *[]RestNamedLink `json:"clone,omitempty"`
+							MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+							Self        *[]RestNamedLink `json:"self,omitempty"`
+						} `json:"links,omitempty"`
+						Name string                                                  `json:"name"`
+						Slug string                                                  `json:"slug"`
+						Type RestUserReactionCommentAnchorPullRequestCreatorUserType `json:"type"`
 					} `json:"user,omitempty"`
 				} `json:"creator,omitempty"`
 				Description       *string `json:"description,omitempty"`
@@ -7257,59 +8184,45 @@ type RestUserReaction struct {
 					Id           string `json:"id"`
 					LatestCommit string `json:"latestCommit"`
 					Repository   *struct {
-						Archived      *bool                   `json:"archived,omitempty"`
-						DefaultBranch *string                 `json:"defaultBranch,omitempty"`
-						Description   *string                 `json:"description,omitempty"`
-						Forkable      *bool                   `json:"forkable,omitempty"`
-						HierarchyId   *string                 `json:"hierarchyId,omitempty"`
-						Id            *int32                  `json:"id,omitempty"`
-						Links         *map[string]interface{} `json:"links,omitempty"`
-						Name          *string                 `json:"name,omitempty"`
-						Origin        *struct {
-							Archived      *bool                   `json:"archived,omitempty"`
-							DefaultBranch *string                 `json:"defaultBranch,omitempty"`
-							Description   *string                 `json:"description,omitempty"`
-							Forkable      *bool                   `json:"forkable,omitempty"`
-							HierarchyId   *string                 `json:"hierarchyId,omitempty"`
-							Id            *int32                  `json:"id,omitempty"`
-							Links         *map[string]interface{} `json:"links,omitempty"`
-							Name          *string                 `json:"name,omitempty"`
-							Partition     *int32                  `json:"partition,omitempty"`
-							Project       *struct {
-								Avatar      *string                                                                     `json:"avatar,omitempty"`
-								AvatarUrl   *string                                                                     `json:"avatarUrl,omitempty"`
-								Description *string                                                                     `json:"description,omitempty"`
-								Id          *int32                                                                      `json:"id,omitempty"`
-								Key         string                                                                      `json:"key"`
-								Links       *map[string]interface{}                                                     `json:"links,omitempty"`
-								Name        *string                                                                     `json:"name,omitempty"`
-								Public      *bool                                                                       `json:"public,omitempty"`
-								Scope       *string                                                                     `json:"scope,omitempty"`
-								Type        *RestUserReactionCommentAnchorPullRequestFromRefRepositoryOriginProjectType `json:"type,omitempty"`
-							} `json:"project,omitempty"`
-							Public        *bool                                                                 `json:"public,omitempty"`
-							RelatedLinks  *map[string]interface{}                                               `json:"relatedLinks,omitempty"`
-							ScmId         *string                                                               `json:"scmId,omitempty"`
-							Scope         *string                                                               `json:"scope,omitempty"`
-							Slug          *string                                                               `json:"slug,omitempty"`
-							State         *RestUserReactionCommentAnchorPullRequestFromRefRepositoryOriginState `json:"state,omitempty"`
-							StatusMessage *string                                                               `json:"statusMessage,omitempty"`
-						} `json:"origin,omitempty"`
-						Partition *int32 `json:"partition,omitempty"`
-						Project   *struct {
-							Avatar      *string                                                               `json:"avatar,omitempty"`
-							AvatarUrl   *string                                                               `json:"avatarUrl,omitempty"`
-							Description *string                                                               `json:"description,omitempty"`
-							Id          *int32                                                                `json:"id,omitempty"`
-							Key         string                                                                `json:"key"`
-							Links       *map[string]interface{}                                               `json:"links,omitempty"`
-							Name        *string                                                               `json:"name,omitempty"`
-							Public      *bool                                                                 `json:"public,omitempty"`
-							Scope       *string                                                               `json:"scope,omitempty"`
-							Type        *RestUserReactionCommentAnchorPullRequestFromRefRepositoryProjectType `json:"type,omitempty"`
+						Archived      *bool   `json:"archived,omitempty"`
+						DefaultBranch *string `json:"defaultBranch,omitempty"`
+						Description   *string `json:"description,omitempty"`
+						Forkable      *bool   `json:"forkable,omitempty"`
+						HierarchyId   *string `json:"hierarchyId,omitempty"`
+						Id            *int32  `json:"id,omitempty"`
+						Links         *struct {
+							Clone       *[]RestNamedLink `json:"clone,omitempty"`
+							MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+							Self        *[]RestNamedLink `json:"self,omitempty"`
+						} `json:"links,omitempty"`
+						Name      *string         `json:"name,omitempty"`
+						Origin    *RestRepository `json:"origin,omitempty"`
+						Partition *int32          `json:"partition,omitempty"`
+
+						// Project The project the repository belongs to. For a repository in a personal project, this is a personal project and includes its owner.
+						Project *struct {
+							Avatar      *string `json:"avatar,omitempty"`
+							AvatarUrl   *string `json:"avatarUrl,omitempty"`
+							Description *string `json:"description,omitempty"`
+							Id          *int32  `json:"id,omitempty"`
+							Key         *string `json:"key,omitempty"`
+							Links       *struct {
+								Clone       *[]RestNamedLink `json:"clone,omitempty"`
+								MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+								Self        *[]RestNamedLink `json:"self,omitempty"`
+							} `json:"links,omitempty"`
+							Name   *string                                                               `json:"name,omitempty"`
+							Owner  *RestApplicationUser                                                  `json:"owner,omitempty"`
+							Public *bool                                                                 `json:"public,omitempty"`
+							Scope  *string                                                               `json:"scope,omitempty"`
+							Type   *RestUserReactionCommentAnchorPullRequestFromRefRepositoryProjectType `json:"type,omitempty"`
 						} `json:"project,omitempty"`
-						Public        *bool                                                           `json:"public,omitempty"`
-						RelatedLinks  *map[string]interface{}                                         `json:"relatedLinks,omitempty"`
+						Public       *bool `json:"public,omitempty"`
+						RelatedLinks *struct {
+							Clone       *[]RestNamedLink `json:"clone,omitempty"`
+							MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+							Self        *[]RestNamedLink `json:"self,omitempty"`
+						} `json:"relatedLinks,omitempty"`
 						ScmId         *string                                                         `json:"scmId,omitempty"`
 						Scope         *string                                                         `json:"scope,omitempty"`
 						Slug          *string                                                         `json:"slug,omitempty"`
@@ -7318,73 +8231,63 @@ type RestUserReaction struct {
 					} `json:"repository,omitempty"`
 					Type *RestUserReactionCommentAnchorPullRequestFromRefType `json:"type,omitempty"`
 				} `json:"fromRef,omitempty"`
-				HtmlDescription *string                                        `json:"htmlDescription,omitempty"`
-				Id              *int64                                         `json:"id,omitempty"`
-				Links           *map[string]interface{}                        `json:"links,omitempty"`
-				Locked          *bool                                          `json:"locked,omitempty"`
-				Open            *bool                                          `json:"open,omitempty"`
-				Participants    *[]RestPullRequestParticipant                  `json:"participants,omitempty"`
-				Reviewers       *[]RestPullRequestParticipant                  `json:"reviewers,omitempty"`
-				State           *RestUserReactionCommentAnchorPullRequestState `json:"state,omitempty"`
-				Title           *string                                        `json:"title,omitempty"`
-				ToRef           *struct {
+				HtmlDescription *string `json:"htmlDescription,omitempty"`
+				Id              *int64  `json:"id,omitempty"`
+				Links           *struct {
+					Clone       *[]RestNamedLink `json:"clone,omitempty"`
+					MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+					Self        *[]RestNamedLink `json:"self,omitempty"`
+				} `json:"links,omitempty"`
+				Locked       *bool                                          `json:"locked,omitempty"`
+				Open         *bool                                          `json:"open,omitempty"`
+				Participants *[]RestPullRequestParticipant                  `json:"participants,omitempty"`
+				Reviewers    *[]RestPullRequestParticipant                  `json:"reviewers,omitempty"`
+				State        *RestUserReactionCommentAnchorPullRequestState `json:"state,omitempty"`
+				Title        *string                                        `json:"title,omitempty"`
+				ToRef        *struct {
 					DisplayId    string `json:"displayId"`
 					Id           string `json:"id"`
 					LatestCommit string `json:"latestCommit"`
 					Repository   *struct {
-						Archived      *bool                   `json:"archived,omitempty"`
-						DefaultBranch *string                 `json:"defaultBranch,omitempty"`
-						Description   *string                 `json:"description,omitempty"`
-						Forkable      *bool                   `json:"forkable,omitempty"`
-						HierarchyId   *string                 `json:"hierarchyId,omitempty"`
-						Id            *int32                  `json:"id,omitempty"`
-						Links         *map[string]interface{} `json:"links,omitempty"`
-						Name          *string                 `json:"name,omitempty"`
-						Origin        *struct {
-							Archived      *bool                   `json:"archived,omitempty"`
-							DefaultBranch *string                 `json:"defaultBranch,omitempty"`
-							Description   *string                 `json:"description,omitempty"`
-							Forkable      *bool                   `json:"forkable,omitempty"`
-							HierarchyId   *string                 `json:"hierarchyId,omitempty"`
-							Id            *int32                  `json:"id,omitempty"`
-							Links         *map[string]interface{} `json:"links,omitempty"`
-							Name          *string                 `json:"name,omitempty"`
-							Partition     *int32                  `json:"partition,omitempty"`
-							Project       *struct {
-								Avatar      *string                                                                   `json:"avatar,omitempty"`
-								AvatarUrl   *string                                                                   `json:"avatarUrl,omitempty"`
-								Description *string                                                                   `json:"description,omitempty"`
-								Id          *int32                                                                    `json:"id,omitempty"`
-								Key         string                                                                    `json:"key"`
-								Links       *map[string]interface{}                                                   `json:"links,omitempty"`
-								Name        *string                                                                   `json:"name,omitempty"`
-								Public      *bool                                                                     `json:"public,omitempty"`
-								Scope       *string                                                                   `json:"scope,omitempty"`
-								Type        *RestUserReactionCommentAnchorPullRequestToRefRepositoryOriginProjectType `json:"type,omitempty"`
-							} `json:"project,omitempty"`
-							Public        *bool                                                               `json:"public,omitempty"`
-							RelatedLinks  *map[string]interface{}                                             `json:"relatedLinks,omitempty"`
-							ScmId         *string                                                             `json:"scmId,omitempty"`
-							Scope         *string                                                             `json:"scope,omitempty"`
-							Slug          *string                                                             `json:"slug,omitempty"`
-							State         *RestUserReactionCommentAnchorPullRequestToRefRepositoryOriginState `json:"state,omitempty"`
-							StatusMessage *string                                                             `json:"statusMessage,omitempty"`
-						} `json:"origin,omitempty"`
-						Partition *int32 `json:"partition,omitempty"`
-						Project   *struct {
-							Avatar      *string                                                             `json:"avatar,omitempty"`
-							AvatarUrl   *string                                                             `json:"avatarUrl,omitempty"`
-							Description *string                                                             `json:"description,omitempty"`
-							Id          *int32                                                              `json:"id,omitempty"`
-							Key         string                                                              `json:"key"`
-							Links       *map[string]interface{}                                             `json:"links,omitempty"`
-							Name        *string                                                             `json:"name,omitempty"`
-							Public      *bool                                                               `json:"public,omitempty"`
-							Scope       *string                                                             `json:"scope,omitempty"`
-							Type        *RestUserReactionCommentAnchorPullRequestToRefRepositoryProjectType `json:"type,omitempty"`
+						Archived      *bool   `json:"archived,omitempty"`
+						DefaultBranch *string `json:"defaultBranch,omitempty"`
+						Description   *string `json:"description,omitempty"`
+						Forkable      *bool   `json:"forkable,omitempty"`
+						HierarchyId   *string `json:"hierarchyId,omitempty"`
+						Id            *int32  `json:"id,omitempty"`
+						Links         *struct {
+							Clone       *[]RestNamedLink `json:"clone,omitempty"`
+							MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+							Self        *[]RestNamedLink `json:"self,omitempty"`
+						} `json:"links,omitempty"`
+						Name      *string         `json:"name,omitempty"`
+						Origin    *RestRepository `json:"origin,omitempty"`
+						Partition *int32          `json:"partition,omitempty"`
+
+						// Project The project the repository belongs to. For a repository in a personal project, this is a personal project and includes its owner.
+						Project *struct {
+							Avatar      *string `json:"avatar,omitempty"`
+							AvatarUrl   *string `json:"avatarUrl,omitempty"`
+							Description *string `json:"description,omitempty"`
+							Id          *int32  `json:"id,omitempty"`
+							Key         *string `json:"key,omitempty"`
+							Links       *struct {
+								Clone       *[]RestNamedLink `json:"clone,omitempty"`
+								MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+								Self        *[]RestNamedLink `json:"self,omitempty"`
+							} `json:"links,omitempty"`
+							Name   *string                                                             `json:"name,omitempty"`
+							Owner  *RestApplicationUser                                                `json:"owner,omitempty"`
+							Public *bool                                                               `json:"public,omitempty"`
+							Scope  *string                                                             `json:"scope,omitempty"`
+							Type   *RestUserReactionCommentAnchorPullRequestToRefRepositoryProjectType `json:"type,omitempty"`
 						} `json:"project,omitempty"`
-						Public        *bool                                                         `json:"public,omitempty"`
-						RelatedLinks  *map[string]interface{}                                       `json:"relatedLinks,omitempty"`
+						Public       *bool `json:"public,omitempty"`
+						RelatedLinks *struct {
+							Clone       *[]RestNamedLink `json:"clone,omitempty"`
+							MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+							Self        *[]RestNamedLink `json:"self,omitempty"`
+						} `json:"relatedLinks,omitempty"`
 						ScmId         *string                                                       `json:"scmId,omitempty"`
 						Scope         *string                                                       `json:"scope,omitempty"`
 						Slug          *string                                                       `json:"slug,omitempty"`
@@ -7396,317 +8299,233 @@ type RestUserReaction struct {
 				UpdatedDate *int64 `json:"updatedDate,omitempty"`
 				Version     *int32 `json:"version,omitempty"`
 			} `json:"pullRequest,omitempty"`
-			SrcPath *struct {
-				Components *[]string `json:"components,omitempty"`
-				Extension  *string   `json:"extension,omitempty"`
-				Name       *string   `json:"name,omitempty"`
-				Parent     *string   `json:"parent,omitempty"`
-			} `json:"srcPath,omitempty"`
-			ToHash *string `json:"toHash,omitempty"`
+			SrcPath *string `json:"srcPath,omitempty"`
+			ToHash  *string `json:"toHash,omitempty"`
 		} `json:"anchor,omitempty"`
 		Author *struct {
-			Active       *bool                             `json:"active,omitempty"`
-			AvatarUrl    *string                           `json:"avatarUrl,omitempty"`
-			DisplayName  string                            `json:"displayName"`
-			EmailAddress *string                           `json:"emailAddress,omitempty"`
-			Id           *int32                            `json:"id,omitempty"`
-			Links        *map[string]interface{}           `json:"links,omitempty"`
-			Name         string                            `json:"name"`
-			Slug         string                            `json:"slug"`
-			Type         RestUserReactionCommentAuthorType `json:"type"`
+			Active       *bool   `json:"active,omitempty"`
+			AvatarUrl    *string `json:"avatarUrl,omitempty"`
+			DisplayName  string  `json:"displayName"`
+			EmailAddress *string `json:"emailAddress,omitempty"`
+			Id           *int32  `json:"id,omitempty"`
+			Links        *struct {
+				Clone       *[]RestNamedLink `json:"clone,omitempty"`
+				MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+				Self        *[]RestNamedLink `json:"self,omitempty"`
+			} `json:"links,omitempty"`
+			Name string                            `json:"name"`
+			Slug string                            `json:"slug"`
+			Type RestUserReactionCommentAuthorType `json:"type"`
 		} `json:"author,omitempty"`
 		Comments    *[]RestComment `json:"comments,omitempty"`
 		CreatedDate *int64         `json:"createdDate,omitempty"`
 		Html        *string        `json:"html,omitempty"`
 		Id          *int64         `json:"id,omitempty"`
-		Parent      *struct {
-			Anchor *struct {
-				DiffType        *RestUserReactionCommentParentAnchorDiffType `json:"diffType,omitempty"`
-				FileType        *RestUserReactionCommentParentAnchorFileType `json:"fileType,omitempty"`
-				FromHash        *string                                      `json:"fromHash,omitempty"`
-				Line            *int32                                       `json:"line,omitempty"`
-				LineType        *RestUserReactionCommentParentAnchorLineType `json:"lineType,omitempty"`
-				MultilineMarker *struct {
-					// StartLine The line number where the multiline comment will begin
-					StartLine *int32 `json:"startLine,omitempty"`
 
-					// StartLineType The segment type of the start line of the multiline comment
-					StartLineType RestUserReactionCommentParentAnchorMultilineMarkerStartLineType `json:"startLineType"`
-				} `json:"multilineMarker,omitempty"`
-				MultilineSpan *struct {
-					// DstSpanEnd The line number of the last line on the right-hand side of the diff that the comment spans
-					DstSpanEnd *int32 `json:"dstSpanEnd,omitempty"`
+		// Parent The parent comment to reply to. Replies inherit the parent thread's anchor.
+		Parent *struct {
+			Id int64 `json:"id"`
+		} `json:"parent,omitempty"`
 
-					// DstSpanStart The line number of the first line on the right-hand side of the diff that the comment spans
-					DstSpanStart *int32 `json:"dstSpanStart,omitempty"`
+		// PermittedOperations The operations the authenticated user may perform on this comment.
+		PermittedOperations *struct {
+			// Deletable Whether the authenticated user may delete the comment
+			Deletable *bool `json:"deletable,omitempty"`
 
-					// SrcSpanEnd The line number of the last line on the left-hand side of the diff that the comment spans
-					SrcSpanEnd *int32 `json:"srcSpanEnd,omitempty"`
+			// Editable Whether the authenticated user may edit the comment
+			Editable *bool `json:"editable,omitempty"`
 
-					// SrcSpanStart The line number of the first line on the left-hand side of the diff that the comment spans
-					SrcSpanStart *int32 `json:"srcSpanStart,omitempty"`
-				} `json:"multilineSpan,omitempty"`
-				Path *struct {
-					Components *[]string `json:"components,omitempty"`
-					Extension  *string   `json:"extension,omitempty"`
-					Name       *string   `json:"name,omitempty"`
-					Parent     *string   `json:"parent,omitempty"`
-				} `json:"path,omitempty"`
-				PullRequest *struct {
-					Author *struct {
-						Approved           *bool                                                       `json:"approved,omitempty"`
-						LastReviewedCommit *string                                                     `json:"lastReviewedCommit,omitempty"`
-						Role               *RestUserReactionCommentParentAnchorPullRequestAuthorRole   `json:"role,omitempty"`
-						Status             *RestUserReactionCommentParentAnchorPullRequestAuthorStatus `json:"status,omitempty"`
-						User               *struct {
-							Active       *bool                                                        `json:"active,omitempty"`
-							AvatarUrl    *string                                                      `json:"avatarUrl,omitempty"`
-							DisplayName  string                                                       `json:"displayName"`
-							EmailAddress *string                                                      `json:"emailAddress,omitempty"`
-							Id           *int32                                                       `json:"id,omitempty"`
-							Links        *map[string]interface{}                                      `json:"links,omitempty"`
-							Name         string                                                       `json:"name"`
-							Slug         string                                                       `json:"slug"`
-							Type         RestUserReactionCommentParentAnchorPullRequestAuthorUserType `json:"type"`
-						} `json:"user,omitempty"`
-					} `json:"author,omitempty"`
-					Closed      *bool  `json:"closed,omitempty"`
-					ClosedDate  *int64 `json:"closedDate,omitempty"`
-					CreatedDate *int64 `json:"createdDate,omitempty"`
-					Creator     *struct {
-						Approved           *bool                                                        `json:"approved,omitempty"`
-						LastReviewedCommit *string                                                      `json:"lastReviewedCommit,omitempty"`
-						Role               *RestUserReactionCommentParentAnchorPullRequestCreatorRole   `json:"role,omitempty"`
-						Status             *RestUserReactionCommentParentAnchorPullRequestCreatorStatus `json:"status,omitempty"`
-						User               *struct {
-							Active       *bool                                                         `json:"active,omitempty"`
-							AvatarUrl    *string                                                       `json:"avatarUrl,omitempty"`
-							DisplayName  string                                                        `json:"displayName"`
-							EmailAddress *string                                                       `json:"emailAddress,omitempty"`
-							Id           *int32                                                        `json:"id,omitempty"`
-							Links        *map[string]interface{}                                       `json:"links,omitempty"`
-							Name         string                                                        `json:"name"`
-							Slug         string                                                        `json:"slug"`
-							Type         RestUserReactionCommentParentAnchorPullRequestCreatorUserType `json:"type"`
-						} `json:"user,omitempty"`
-					} `json:"creator,omitempty"`
-					Description       *string `json:"description,omitempty"`
-					DescriptionAsHtml *string `json:"descriptionAsHtml,omitempty"`
-					Draft             *bool   `json:"draft,omitempty"`
-					FromRef           *struct {
-						DisplayId    string `json:"displayId"`
-						Id           string `json:"id"`
-						LatestCommit string `json:"latestCommit"`
-						Repository   *struct {
-							Archived      *bool                   `json:"archived,omitempty"`
-							DefaultBranch *string                 `json:"defaultBranch,omitempty"`
-							Description   *string                 `json:"description,omitempty"`
-							Forkable      *bool                   `json:"forkable,omitempty"`
-							HierarchyId   *string                 `json:"hierarchyId,omitempty"`
-							Id            *int32                  `json:"id,omitempty"`
-							Links         *map[string]interface{} `json:"links,omitempty"`
-							Name          *string                 `json:"name,omitempty"`
-							Origin        *struct {
-								Archived      *bool                   `json:"archived,omitempty"`
-								DefaultBranch *string                 `json:"defaultBranch,omitempty"`
-								Description   *string                 `json:"description,omitempty"`
-								Forkable      *bool                   `json:"forkable,omitempty"`
-								HierarchyId   *string                 `json:"hierarchyId,omitempty"`
-								Id            *int32                  `json:"id,omitempty"`
-								Links         *map[string]interface{} `json:"links,omitempty"`
-								Name          *string                 `json:"name,omitempty"`
-								Partition     *int32                  `json:"partition,omitempty"`
-								Project       *struct {
-									Avatar      *string                                                                           `json:"avatar,omitempty"`
-									AvatarUrl   *string                                                                           `json:"avatarUrl,omitempty"`
-									Description *string                                                                           `json:"description,omitempty"`
-									Id          *int32                                                                            `json:"id,omitempty"`
-									Key         string                                                                            `json:"key"`
-									Links       *map[string]interface{}                                                           `json:"links,omitempty"`
-									Name        *string                                                                           `json:"name,omitempty"`
-									Public      *bool                                                                             `json:"public,omitempty"`
-									Scope       *string                                                                           `json:"scope,omitempty"`
-									Type        *RestUserReactionCommentParentAnchorPullRequestFromRefRepositoryOriginProjectType `json:"type,omitempty"`
-								} `json:"project,omitempty"`
-								Public        *bool                                                                       `json:"public,omitempty"`
-								RelatedLinks  *map[string]interface{}                                                     `json:"relatedLinks,omitempty"`
-								ScmId         *string                                                                     `json:"scmId,omitempty"`
-								Scope         *string                                                                     `json:"scope,omitempty"`
-								Slug          *string                                                                     `json:"slug,omitempty"`
-								State         *RestUserReactionCommentParentAnchorPullRequestFromRefRepositoryOriginState `json:"state,omitempty"`
-								StatusMessage *string                                                                     `json:"statusMessage,omitempty"`
-							} `json:"origin,omitempty"`
-							Partition *int32 `json:"partition,omitempty"`
-							Project   *struct {
-								Avatar      *string                                                                     `json:"avatar,omitempty"`
-								AvatarUrl   *string                                                                     `json:"avatarUrl,omitempty"`
-								Description *string                                                                     `json:"description,omitempty"`
-								Id          *int32                                                                      `json:"id,omitempty"`
-								Key         string                                                                      `json:"key"`
-								Links       *map[string]interface{}                                                     `json:"links,omitempty"`
-								Name        *string                                                                     `json:"name,omitempty"`
-								Public      *bool                                                                       `json:"public,omitempty"`
-								Scope       *string                                                                     `json:"scope,omitempty"`
-								Type        *RestUserReactionCommentParentAnchorPullRequestFromRefRepositoryProjectType `json:"type,omitempty"`
-							} `json:"project,omitempty"`
-							Public        *bool                                                                 `json:"public,omitempty"`
-							RelatedLinks  *map[string]interface{}                                               `json:"relatedLinks,omitempty"`
-							ScmId         *string                                                               `json:"scmId,omitempty"`
-							Scope         *string                                                               `json:"scope,omitempty"`
-							Slug          *string                                                               `json:"slug,omitempty"`
-							State         *RestUserReactionCommentParentAnchorPullRequestFromRefRepositoryState `json:"state,omitempty"`
-							StatusMessage *string                                                               `json:"statusMessage,omitempty"`
-						} `json:"repository,omitempty"`
-						Type *RestUserReactionCommentParentAnchorPullRequestFromRefType `json:"type,omitempty"`
-					} `json:"fromRef,omitempty"`
-					HtmlDescription *string                                              `json:"htmlDescription,omitempty"`
-					Id              *int64                                               `json:"id,omitempty"`
-					Links           *map[string]interface{}                              `json:"links,omitempty"`
-					Locked          *bool                                                `json:"locked,omitempty"`
-					Open            *bool                                                `json:"open,omitempty"`
-					Participants    *[]RestPullRequestParticipant                        `json:"participants,omitempty"`
-					Reviewers       *[]RestPullRequestParticipant                        `json:"reviewers,omitempty"`
-					State           *RestUserReactionCommentParentAnchorPullRequestState `json:"state,omitempty"`
-					Title           *string                                              `json:"title,omitempty"`
-					ToRef           *struct {
-						DisplayId    string `json:"displayId"`
-						Id           string `json:"id"`
-						LatestCommit string `json:"latestCommit"`
-						Repository   *struct {
-							Archived      *bool                   `json:"archived,omitempty"`
-							DefaultBranch *string                 `json:"defaultBranch,omitempty"`
-							Description   *string                 `json:"description,omitempty"`
-							Forkable      *bool                   `json:"forkable,omitempty"`
-							HierarchyId   *string                 `json:"hierarchyId,omitempty"`
-							Id            *int32                  `json:"id,omitempty"`
-							Links         *map[string]interface{} `json:"links,omitempty"`
-							Name          *string                 `json:"name,omitempty"`
-							Origin        *struct {
-								Archived      *bool                   `json:"archived,omitempty"`
-								DefaultBranch *string                 `json:"defaultBranch,omitempty"`
-								Description   *string                 `json:"description,omitempty"`
-								Forkable      *bool                   `json:"forkable,omitempty"`
-								HierarchyId   *string                 `json:"hierarchyId,omitempty"`
-								Id            *int32                  `json:"id,omitempty"`
-								Links         *map[string]interface{} `json:"links,omitempty"`
-								Name          *string                 `json:"name,omitempty"`
-								Partition     *int32                  `json:"partition,omitempty"`
-								Project       *struct {
-									Avatar      *string                                                                         `json:"avatar,omitempty"`
-									AvatarUrl   *string                                                                         `json:"avatarUrl,omitempty"`
-									Description *string                                                                         `json:"description,omitempty"`
-									Id          *int32                                                                          `json:"id,omitempty"`
-									Key         string                                                                          `json:"key"`
-									Links       *map[string]interface{}                                                         `json:"links,omitempty"`
-									Name        *string                                                                         `json:"name,omitempty"`
-									Public      *bool                                                                           `json:"public,omitempty"`
-									Scope       *string                                                                         `json:"scope,omitempty"`
-									Type        *RestUserReactionCommentParentAnchorPullRequestToRefRepositoryOriginProjectType `json:"type,omitempty"`
-								} `json:"project,omitempty"`
-								Public        *bool                                                                     `json:"public,omitempty"`
-								RelatedLinks  *map[string]interface{}                                                   `json:"relatedLinks,omitempty"`
-								ScmId         *string                                                                   `json:"scmId,omitempty"`
-								Scope         *string                                                                   `json:"scope,omitempty"`
-								Slug          *string                                                                   `json:"slug,omitempty"`
-								State         *RestUserReactionCommentParentAnchorPullRequestToRefRepositoryOriginState `json:"state,omitempty"`
-								StatusMessage *string                                                                   `json:"statusMessage,omitempty"`
-							} `json:"origin,omitempty"`
-							Partition *int32 `json:"partition,omitempty"`
-							Project   *struct {
-								Avatar      *string                                                                   `json:"avatar,omitempty"`
-								AvatarUrl   *string                                                                   `json:"avatarUrl,omitempty"`
-								Description *string                                                                   `json:"description,omitempty"`
-								Id          *int32                                                                    `json:"id,omitempty"`
-								Key         string                                                                    `json:"key"`
-								Links       *map[string]interface{}                                                   `json:"links,omitempty"`
-								Name        *string                                                                   `json:"name,omitempty"`
-								Public      *bool                                                                     `json:"public,omitempty"`
-								Scope       *string                                                                   `json:"scope,omitempty"`
-								Type        *RestUserReactionCommentParentAnchorPullRequestToRefRepositoryProjectType `json:"type,omitempty"`
-							} `json:"project,omitempty"`
-							Public        *bool                                                               `json:"public,omitempty"`
-							RelatedLinks  *map[string]interface{}                                             `json:"relatedLinks,omitempty"`
-							ScmId         *string                                                             `json:"scmId,omitempty"`
-							Scope         *string                                                             `json:"scope,omitempty"`
-							Slug          *string                                                             `json:"slug,omitempty"`
-							State         *RestUserReactionCommentParentAnchorPullRequestToRefRepositoryState `json:"state,omitempty"`
-							StatusMessage *string                                                             `json:"statusMessage,omitempty"`
-						} `json:"repository,omitempty"`
-						Type *RestUserReactionCommentParentAnchorPullRequestToRefType `json:"type,omitempty"`
-					} `json:"toRef,omitempty"`
-					UpdatedDate *int64 `json:"updatedDate,omitempty"`
-					Version     *int32 `json:"version,omitempty"`
-				} `json:"pullRequest,omitempty"`
-				SrcPath *struct {
-					Components *[]string `json:"components,omitempty"`
-					Extension  *string   `json:"extension,omitempty"`
-					Name       *string   `json:"name,omitempty"`
-					Parent     *string   `json:"parent,omitempty"`
-				} `json:"srcPath,omitempty"`
-				ToHash *string `json:"toHash,omitempty"`
-			} `json:"anchor,omitempty"`
+			// Transitionable Whether the authenticated user may change the state of the comment
+			Transitionable *bool `json:"transitionable,omitempty"`
+		} `json:"permittedOperations,omitempty"`
+		Properties *map[string]interface{} `json:"properties,omitempty"`
+
+		// PullRequest The pull request the comment is on.
+		PullRequest *struct {
 			Author *struct {
-				Active       *bool                                   `json:"active,omitempty"`
-				AvatarUrl    *string                                 `json:"avatarUrl,omitempty"`
-				DisplayName  string                                  `json:"displayName"`
-				EmailAddress *string                                 `json:"emailAddress,omitempty"`
-				Id           *int32                                  `json:"id,omitempty"`
-				Links        *map[string]interface{}                 `json:"links,omitempty"`
-				Name         string                                  `json:"name"`
-				Slug         string                                  `json:"slug"`
-				Type         RestUserReactionCommentParentAuthorType `json:"type"`
+				Approved           *bool                                           `json:"approved,omitempty"`
+				LastReviewedCommit *string                                         `json:"lastReviewedCommit,omitempty"`
+				Role               *RestUserReactionCommentPullRequestAuthorRole   `json:"role,omitempty"`
+				Status             *RestUserReactionCommentPullRequestAuthorStatus `json:"status,omitempty"`
+				User               *struct {
+					Active       *bool   `json:"active,omitempty"`
+					AvatarUrl    *string `json:"avatarUrl,omitempty"`
+					DisplayName  string  `json:"displayName"`
+					EmailAddress *string `json:"emailAddress,omitempty"`
+					Id           *int32  `json:"id,omitempty"`
+					Links        *struct {
+						Clone       *[]RestNamedLink `json:"clone,omitempty"`
+						MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+						Self        *[]RestNamedLink `json:"self,omitempty"`
+					} `json:"links,omitempty"`
+					Name string                                           `json:"name"`
+					Slug string                                           `json:"slug"`
+					Type RestUserReactionCommentPullRequestAuthorUserType `json:"type"`
+				} `json:"user,omitempty"`
 			} `json:"author,omitempty"`
-			CreatedDate  *int64                  `json:"createdDate,omitempty"`
-			Html         *string                 `json:"html,omitempty"`
-			Id           *int64                  `json:"id,omitempty"`
-			Properties   *map[string]interface{} `json:"properties,omitempty"`
-			Reply        *bool                   `json:"reply,omitempty"`
-			ResolvedDate *int64                  `json:"resolvedDate,omitempty"`
-			Resolver     *struct {
-				Active       *bool                                     `json:"active,omitempty"`
-				AvatarUrl    *string                                   `json:"avatarUrl,omitempty"`
-				DisplayName  string                                    `json:"displayName"`
-				EmailAddress *string                                   `json:"emailAddress,omitempty"`
-				Id           *int32                                    `json:"id,omitempty"`
-				Links        *map[string]interface{}                   `json:"links,omitempty"`
-				Name         string                                    `json:"name"`
-				Slug         string                                    `json:"slug"`
-				Type         RestUserReactionCommentParentResolverType `json:"type"`
-			} `json:"resolver,omitempty"`
-			Severity *string `json:"severity,omitempty"`
-			State    *string `json:"state,omitempty"`
-			Text     *string `json:"text,omitempty"`
+			Closed      *bool  `json:"closed,omitempty"`
+			ClosedDate  *int64 `json:"closedDate,omitempty"`
+			CreatedDate *int64 `json:"createdDate,omitempty"`
+			Creator     *struct {
+				Approved           *bool                                            `json:"approved,omitempty"`
+				LastReviewedCommit *string                                          `json:"lastReviewedCommit,omitempty"`
+				Role               *RestUserReactionCommentPullRequestCreatorRole   `json:"role,omitempty"`
+				Status             *RestUserReactionCommentPullRequestCreatorStatus `json:"status,omitempty"`
+				User               *struct {
+					Active       *bool   `json:"active,omitempty"`
+					AvatarUrl    *string `json:"avatarUrl,omitempty"`
+					DisplayName  string  `json:"displayName"`
+					EmailAddress *string `json:"emailAddress,omitempty"`
+					Id           *int32  `json:"id,omitempty"`
+					Links        *struct {
+						Clone       *[]RestNamedLink `json:"clone,omitempty"`
+						MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+						Self        *[]RestNamedLink `json:"self,omitempty"`
+					} `json:"links,omitempty"`
+					Name string                                            `json:"name"`
+					Slug string                                            `json:"slug"`
+					Type RestUserReactionCommentPullRequestCreatorUserType `json:"type"`
+				} `json:"user,omitempty"`
+			} `json:"creator,omitempty"`
+			Description       *string `json:"description,omitempty"`
+			DescriptionAsHtml *string `json:"descriptionAsHtml,omitempty"`
+			Draft             *bool   `json:"draft,omitempty"`
+			FromRef           *struct {
+				DisplayId    string `json:"displayId"`
+				Id           string `json:"id"`
+				LatestCommit string `json:"latestCommit"`
+				Repository   *struct {
+					Archived      *bool   `json:"archived,omitempty"`
+					DefaultBranch *string `json:"defaultBranch,omitempty"`
+					Description   *string `json:"description,omitempty"`
+					Forkable      *bool   `json:"forkable,omitempty"`
+					HierarchyId   *string `json:"hierarchyId,omitempty"`
+					Id            *int32  `json:"id,omitempty"`
+					Links         *struct {
+						Clone       *[]RestNamedLink `json:"clone,omitempty"`
+						MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+						Self        *[]RestNamedLink `json:"self,omitempty"`
+					} `json:"links,omitempty"`
+					Name      *string         `json:"name,omitempty"`
+					Origin    *RestRepository `json:"origin,omitempty"`
+					Partition *int32          `json:"partition,omitempty"`
 
-			// ThreadResolved Indicates if this comment thread has been marked as resolved or not
-			ThreadResolved     *bool  `json:"threadResolved,omitempty"`
-			ThreadResolvedDate *int64 `json:"threadResolvedDate,omitempty"`
-			ThreadResolver     *struct {
-				Active       *bool                                           `json:"active,omitempty"`
-				AvatarUrl    *string                                         `json:"avatarUrl,omitempty"`
-				DisplayName  string                                          `json:"displayName"`
-				EmailAddress *string                                         `json:"emailAddress,omitempty"`
-				Id           *int32                                          `json:"id,omitempty"`
-				Links        *map[string]interface{}                         `json:"links,omitempty"`
-				Name         string                                          `json:"name"`
-				Slug         string                                          `json:"slug"`
-				Type         RestUserReactionCommentParentThreadResolverType `json:"type"`
-			} `json:"threadResolver,omitempty"`
+					// Project The project the repository belongs to. For a repository in a personal project, this is a personal project and includes its owner.
+					Project *struct {
+						Avatar      *string `json:"avatar,omitempty"`
+						AvatarUrl   *string `json:"avatarUrl,omitempty"`
+						Description *string `json:"description,omitempty"`
+						Id          *int32  `json:"id,omitempty"`
+						Key         *string `json:"key,omitempty"`
+						Links       *struct {
+							Clone       *[]RestNamedLink `json:"clone,omitempty"`
+							MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+							Self        *[]RestNamedLink `json:"self,omitempty"`
+						} `json:"links,omitempty"`
+						Name   *string                                                         `json:"name,omitempty"`
+						Owner  *RestApplicationUser                                            `json:"owner,omitempty"`
+						Public *bool                                                           `json:"public,omitempty"`
+						Scope  *string                                                         `json:"scope,omitempty"`
+						Type   *RestUserReactionCommentPullRequestFromRefRepositoryProjectType `json:"type,omitempty"`
+					} `json:"project,omitempty"`
+					Public       *bool `json:"public,omitempty"`
+					RelatedLinks *struct {
+						Clone       *[]RestNamedLink `json:"clone,omitempty"`
+						MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+						Self        *[]RestNamedLink `json:"self,omitempty"`
+					} `json:"relatedLinks,omitempty"`
+					ScmId         *string                                                   `json:"scmId,omitempty"`
+					Scope         *string                                                   `json:"scope,omitempty"`
+					Slug          *string                                                   `json:"slug,omitempty"`
+					State         *RestUserReactionCommentPullRequestFromRefRepositoryState `json:"state,omitempty"`
+					StatusMessage *string                                                   `json:"statusMessage,omitempty"`
+				} `json:"repository,omitempty"`
+				Type *RestUserReactionCommentPullRequestFromRefType `json:"type,omitempty"`
+			} `json:"fromRef,omitempty"`
+			HtmlDescription *string `json:"htmlDescription,omitempty"`
+			Id              *int64  `json:"id,omitempty"`
+			Links           *struct {
+				Clone       *[]RestNamedLink `json:"clone,omitempty"`
+				MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+				Self        *[]RestNamedLink `json:"self,omitempty"`
+			} `json:"links,omitempty"`
+			Locked       *bool                                    `json:"locked,omitempty"`
+			Open         *bool                                    `json:"open,omitempty"`
+			Participants *[]RestPullRequestParticipant            `json:"participants,omitempty"`
+			Reviewers    *[]RestPullRequestParticipant            `json:"reviewers,omitempty"`
+			State        *RestUserReactionCommentPullRequestState `json:"state,omitempty"`
+			Title        *string                                  `json:"title,omitempty"`
+			ToRef        *struct {
+				DisplayId    string `json:"displayId"`
+				Id           string `json:"id"`
+				LatestCommit string `json:"latestCommit"`
+				Repository   *struct {
+					Archived      *bool   `json:"archived,omitempty"`
+					DefaultBranch *string `json:"defaultBranch,omitempty"`
+					Description   *string `json:"description,omitempty"`
+					Forkable      *bool   `json:"forkable,omitempty"`
+					HierarchyId   *string `json:"hierarchyId,omitempty"`
+					Id            *int32  `json:"id,omitempty"`
+					Links         *struct {
+						Clone       *[]RestNamedLink `json:"clone,omitempty"`
+						MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+						Self        *[]RestNamedLink `json:"self,omitempty"`
+					} `json:"links,omitempty"`
+					Name      *string         `json:"name,omitempty"`
+					Origin    *RestRepository `json:"origin,omitempty"`
+					Partition *int32          `json:"partition,omitempty"`
+
+					// Project The project the repository belongs to. For a repository in a personal project, this is a personal project and includes its owner.
+					Project *struct {
+						Avatar      *string `json:"avatar,omitempty"`
+						AvatarUrl   *string `json:"avatarUrl,omitempty"`
+						Description *string `json:"description,omitempty"`
+						Id          *int32  `json:"id,omitempty"`
+						Key         *string `json:"key,omitempty"`
+						Links       *struct {
+							Clone       *[]RestNamedLink `json:"clone,omitempty"`
+							MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+							Self        *[]RestNamedLink `json:"self,omitempty"`
+						} `json:"links,omitempty"`
+						Name   *string                                                       `json:"name,omitempty"`
+						Owner  *RestApplicationUser                                          `json:"owner,omitempty"`
+						Public *bool                                                         `json:"public,omitempty"`
+						Scope  *string                                                       `json:"scope,omitempty"`
+						Type   *RestUserReactionCommentPullRequestToRefRepositoryProjectType `json:"type,omitempty"`
+					} `json:"project,omitempty"`
+					Public       *bool `json:"public,omitempty"`
+					RelatedLinks *struct {
+						Clone       *[]RestNamedLink `json:"clone,omitempty"`
+						MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+						Self        *[]RestNamedLink `json:"self,omitempty"`
+					} `json:"relatedLinks,omitempty"`
+					ScmId         *string                                                 `json:"scmId,omitempty"`
+					Scope         *string                                                 `json:"scope,omitempty"`
+					Slug          *string                                                 `json:"slug,omitempty"`
+					State         *RestUserReactionCommentPullRequestToRefRepositoryState `json:"state,omitempty"`
+					StatusMessage *string                                                 `json:"statusMessage,omitempty"`
+				} `json:"repository,omitempty"`
+				Type *RestUserReactionCommentPullRequestToRefType `json:"type,omitempty"`
+			} `json:"toRef,omitempty"`
 			UpdatedDate *int64 `json:"updatedDate,omitempty"`
 			Version     *int32 `json:"version,omitempty"`
-		} `json:"parent,omitempty"`
-		Properties   *map[string]interface{} `json:"properties,omitempty"`
-		Reply        *bool                   `json:"reply,omitempty"`
-		ResolvedDate *int64                  `json:"resolvedDate,omitempty"`
+		} `json:"pullRequest,omitempty"`
+		Reply        *bool  `json:"reply,omitempty"`
+		ResolvedDate *int64 `json:"resolvedDate,omitempty"`
 		Resolver     *struct {
-			Active       *bool                               `json:"active,omitempty"`
-			AvatarUrl    *string                             `json:"avatarUrl,omitempty"`
-			DisplayName  string                              `json:"displayName"`
-			EmailAddress *string                             `json:"emailAddress,omitempty"`
-			Id           *int32                              `json:"id,omitempty"`
-			Links        *map[string]interface{}             `json:"links,omitempty"`
-			Name         string                              `json:"name"`
-			Slug         string                              `json:"slug"`
-			Type         RestUserReactionCommentResolverType `json:"type"`
+			Active       *bool   `json:"active,omitempty"`
+			AvatarUrl    *string `json:"avatarUrl,omitempty"`
+			DisplayName  string  `json:"displayName"`
+			EmailAddress *string `json:"emailAddress,omitempty"`
+			Id           *int32  `json:"id,omitempty"`
+			Links        *struct {
+				Clone       *[]RestNamedLink `json:"clone,omitempty"`
+				MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+				Self        *[]RestNamedLink `json:"self,omitempty"`
+			} `json:"links,omitempty"`
+			Name string                              `json:"name"`
+			Slug string                              `json:"slug"`
+			Type RestUserReactionCommentResolverType `json:"type"`
 		} `json:"resolver,omitempty"`
 		Severity *string `json:"severity,omitempty"`
 		State    *string `json:"state,omitempty"`
@@ -7716,15 +8535,19 @@ type RestUserReaction struct {
 		ThreadResolved     *bool  `json:"threadResolved,omitempty"`
 		ThreadResolvedDate *int64 `json:"threadResolvedDate,omitempty"`
 		ThreadResolver     *struct {
-			Active       *bool                                     `json:"active,omitempty"`
-			AvatarUrl    *string                                   `json:"avatarUrl,omitempty"`
-			DisplayName  string                                    `json:"displayName"`
-			EmailAddress *string                                   `json:"emailAddress,omitempty"`
-			Id           *int32                                    `json:"id,omitempty"`
-			Links        *map[string]interface{}                   `json:"links,omitempty"`
-			Name         string                                    `json:"name"`
-			Slug         string                                    `json:"slug"`
-			Type         RestUserReactionCommentThreadResolverType `json:"type"`
+			Active       *bool   `json:"active,omitempty"`
+			AvatarUrl    *string `json:"avatarUrl,omitempty"`
+			DisplayName  string  `json:"displayName"`
+			EmailAddress *string `json:"emailAddress,omitempty"`
+			Id           *int32  `json:"id,omitempty"`
+			Links        *struct {
+				Clone       *[]RestNamedLink `json:"clone,omitempty"`
+				MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+				Self        *[]RestNamedLink `json:"self,omitempty"`
+			} `json:"links,omitempty"`
+			Name string                                    `json:"name"`
+			Slug string                                    `json:"slug"`
+			Type RestUserReactionCommentThreadResolverType `json:"type"`
 		} `json:"threadResolver,omitempty"`
 		UpdatedDate *int64 `json:"updatedDate,omitempty"`
 		Version     *int32 `json:"version,omitempty"`
@@ -7735,15 +8558,19 @@ type RestUserReaction struct {
 		Value    *string `json:"value,omitempty"`
 	} `json:"emoticon,omitempty"`
 	User *struct {
-		Active       *bool                    `json:"active,omitempty"`
-		AvatarUrl    *string                  `json:"avatarUrl,omitempty"`
-		DisplayName  string                   `json:"displayName"`
-		EmailAddress *string                  `json:"emailAddress,omitempty"`
-		Id           *int32                   `json:"id,omitempty"`
-		Links        *map[string]interface{}  `json:"links,omitempty"`
-		Name         string                   `json:"name"`
-		Slug         string                   `json:"slug"`
-		Type         RestUserReactionUserType `json:"type"`
+		Active       *bool   `json:"active,omitempty"`
+		AvatarUrl    *string `json:"avatarUrl,omitempty"`
+		DisplayName  string  `json:"displayName"`
+		EmailAddress *string `json:"emailAddress,omitempty"`
+		Id           *int32  `json:"id,omitempty"`
+		Links        *struct {
+			Clone       *[]RestNamedLink `json:"clone,omitempty"`
+			MirrorClone *[]RestNamedLink `json:"mirrorClone,omitempty"`
+			Self        *[]RestNamedLink `json:"self,omitempty"`
+		} `json:"links,omitempty"`
+		Name string                   `json:"name"`
+		Slug string                   `json:"slug"`
+		Type RestUserReactionUserType `json:"type"`
 	} `json:"user,omitempty"`
 }
 
@@ -7777,12 +8604,6 @@ type RestUserReactionCommentAnchorPullRequestCreatorStatus string
 // RestUserReactionCommentAnchorPullRequestCreatorUserType defines model for RestUserReaction.Comment.Anchor.PullRequest.Creator.User.Type.
 type RestUserReactionCommentAnchorPullRequestCreatorUserType string
 
-// RestUserReactionCommentAnchorPullRequestFromRefRepositoryOriginProjectType defines model for RestUserReaction.Comment.Anchor.PullRequest.FromRef.Repository.Origin.Project.Type.
-type RestUserReactionCommentAnchorPullRequestFromRefRepositoryOriginProjectType string
-
-// RestUserReactionCommentAnchorPullRequestFromRefRepositoryOriginState defines model for RestUserReaction.Comment.Anchor.PullRequest.FromRef.Repository.Origin.State.
-type RestUserReactionCommentAnchorPullRequestFromRefRepositoryOriginState string
-
 // RestUserReactionCommentAnchorPullRequestFromRefRepositoryProjectType defines model for RestUserReaction.Comment.Anchor.PullRequest.FromRef.Repository.Project.Type.
 type RestUserReactionCommentAnchorPullRequestFromRefRepositoryProjectType string
 
@@ -7794,12 +8615,6 @@ type RestUserReactionCommentAnchorPullRequestFromRefType string
 
 // RestUserReactionCommentAnchorPullRequestState defines model for RestUserReaction.Comment.Anchor.PullRequest.State.
 type RestUserReactionCommentAnchorPullRequestState string
-
-// RestUserReactionCommentAnchorPullRequestToRefRepositoryOriginProjectType defines model for RestUserReaction.Comment.Anchor.PullRequest.ToRef.Repository.Origin.Project.Type.
-type RestUserReactionCommentAnchorPullRequestToRefRepositoryOriginProjectType string
-
-// RestUserReactionCommentAnchorPullRequestToRefRepositoryOriginState defines model for RestUserReaction.Comment.Anchor.PullRequest.ToRef.Repository.Origin.State.
-type RestUserReactionCommentAnchorPullRequestToRefRepositoryOriginState string
 
 // RestUserReactionCommentAnchorPullRequestToRefRepositoryProjectType defines model for RestUserReaction.Comment.Anchor.PullRequest.ToRef.Repository.Project.Type.
 type RestUserReactionCommentAnchorPullRequestToRefRepositoryProjectType string
@@ -7813,77 +8628,44 @@ type RestUserReactionCommentAnchorPullRequestToRefType string
 // RestUserReactionCommentAuthorType defines model for RestUserReaction.Comment.Author.Type.
 type RestUserReactionCommentAuthorType string
 
-// RestUserReactionCommentParentAnchorDiffType defines model for RestUserReaction.Comment.Parent.Anchor.DiffType.
-type RestUserReactionCommentParentAnchorDiffType string
+// RestUserReactionCommentPullRequestAuthorRole defines model for RestUserReaction.Comment.PullRequest.Author.Role.
+type RestUserReactionCommentPullRequestAuthorRole string
 
-// RestUserReactionCommentParentAnchorFileType defines model for RestUserReaction.Comment.Parent.Anchor.FileType.
-type RestUserReactionCommentParentAnchorFileType string
+// RestUserReactionCommentPullRequestAuthorStatus defines model for RestUserReaction.Comment.PullRequest.Author.Status.
+type RestUserReactionCommentPullRequestAuthorStatus string
 
-// RestUserReactionCommentParentAnchorLineType defines model for RestUserReaction.Comment.Parent.Anchor.LineType.
-type RestUserReactionCommentParentAnchorLineType string
+// RestUserReactionCommentPullRequestAuthorUserType defines model for RestUserReaction.Comment.PullRequest.Author.User.Type.
+type RestUserReactionCommentPullRequestAuthorUserType string
 
-// RestUserReactionCommentParentAnchorMultilineMarkerStartLineType The segment type of the start line of the multiline comment
-type RestUserReactionCommentParentAnchorMultilineMarkerStartLineType string
+// RestUserReactionCommentPullRequestCreatorRole defines model for RestUserReaction.Comment.PullRequest.Creator.Role.
+type RestUserReactionCommentPullRequestCreatorRole string
 
-// RestUserReactionCommentParentAnchorPullRequestAuthorRole defines model for RestUserReaction.Comment.Parent.Anchor.PullRequest.Author.Role.
-type RestUserReactionCommentParentAnchorPullRequestAuthorRole string
+// RestUserReactionCommentPullRequestCreatorStatus defines model for RestUserReaction.Comment.PullRequest.Creator.Status.
+type RestUserReactionCommentPullRequestCreatorStatus string
 
-// RestUserReactionCommentParentAnchorPullRequestAuthorStatus defines model for RestUserReaction.Comment.Parent.Anchor.PullRequest.Author.Status.
-type RestUserReactionCommentParentAnchorPullRequestAuthorStatus string
+// RestUserReactionCommentPullRequestCreatorUserType defines model for RestUserReaction.Comment.PullRequest.Creator.User.Type.
+type RestUserReactionCommentPullRequestCreatorUserType string
 
-// RestUserReactionCommentParentAnchorPullRequestAuthorUserType defines model for RestUserReaction.Comment.Parent.Anchor.PullRequest.Author.User.Type.
-type RestUserReactionCommentParentAnchorPullRequestAuthorUserType string
+// RestUserReactionCommentPullRequestFromRefRepositoryProjectType defines model for RestUserReaction.Comment.PullRequest.FromRef.Repository.Project.Type.
+type RestUserReactionCommentPullRequestFromRefRepositoryProjectType string
 
-// RestUserReactionCommentParentAnchorPullRequestCreatorRole defines model for RestUserReaction.Comment.Parent.Anchor.PullRequest.Creator.Role.
-type RestUserReactionCommentParentAnchorPullRequestCreatorRole string
+// RestUserReactionCommentPullRequestFromRefRepositoryState defines model for RestUserReaction.Comment.PullRequest.FromRef.Repository.State.
+type RestUserReactionCommentPullRequestFromRefRepositoryState string
 
-// RestUserReactionCommentParentAnchorPullRequestCreatorStatus defines model for RestUserReaction.Comment.Parent.Anchor.PullRequest.Creator.Status.
-type RestUserReactionCommentParentAnchorPullRequestCreatorStatus string
+// RestUserReactionCommentPullRequestFromRefType defines model for RestUserReaction.Comment.PullRequest.FromRef.Type.
+type RestUserReactionCommentPullRequestFromRefType string
 
-// RestUserReactionCommentParentAnchorPullRequestCreatorUserType defines model for RestUserReaction.Comment.Parent.Anchor.PullRequest.Creator.User.Type.
-type RestUserReactionCommentParentAnchorPullRequestCreatorUserType string
+// RestUserReactionCommentPullRequestState defines model for RestUserReaction.Comment.PullRequest.State.
+type RestUserReactionCommentPullRequestState string
 
-// RestUserReactionCommentParentAnchorPullRequestFromRefRepositoryOriginProjectType defines model for RestUserReaction.Comment.Parent.Anchor.PullRequest.FromRef.Repository.Origin.Project.Type.
-type RestUserReactionCommentParentAnchorPullRequestFromRefRepositoryOriginProjectType string
+// RestUserReactionCommentPullRequestToRefRepositoryProjectType defines model for RestUserReaction.Comment.PullRequest.ToRef.Repository.Project.Type.
+type RestUserReactionCommentPullRequestToRefRepositoryProjectType string
 
-// RestUserReactionCommentParentAnchorPullRequestFromRefRepositoryOriginState defines model for RestUserReaction.Comment.Parent.Anchor.PullRequest.FromRef.Repository.Origin.State.
-type RestUserReactionCommentParentAnchorPullRequestFromRefRepositoryOriginState string
+// RestUserReactionCommentPullRequestToRefRepositoryState defines model for RestUserReaction.Comment.PullRequest.ToRef.Repository.State.
+type RestUserReactionCommentPullRequestToRefRepositoryState string
 
-// RestUserReactionCommentParentAnchorPullRequestFromRefRepositoryProjectType defines model for RestUserReaction.Comment.Parent.Anchor.PullRequest.FromRef.Repository.Project.Type.
-type RestUserReactionCommentParentAnchorPullRequestFromRefRepositoryProjectType string
-
-// RestUserReactionCommentParentAnchorPullRequestFromRefRepositoryState defines model for RestUserReaction.Comment.Parent.Anchor.PullRequest.FromRef.Repository.State.
-type RestUserReactionCommentParentAnchorPullRequestFromRefRepositoryState string
-
-// RestUserReactionCommentParentAnchorPullRequestFromRefType defines model for RestUserReaction.Comment.Parent.Anchor.PullRequest.FromRef.Type.
-type RestUserReactionCommentParentAnchorPullRequestFromRefType string
-
-// RestUserReactionCommentParentAnchorPullRequestState defines model for RestUserReaction.Comment.Parent.Anchor.PullRequest.State.
-type RestUserReactionCommentParentAnchorPullRequestState string
-
-// RestUserReactionCommentParentAnchorPullRequestToRefRepositoryOriginProjectType defines model for RestUserReaction.Comment.Parent.Anchor.PullRequest.ToRef.Repository.Origin.Project.Type.
-type RestUserReactionCommentParentAnchorPullRequestToRefRepositoryOriginProjectType string
-
-// RestUserReactionCommentParentAnchorPullRequestToRefRepositoryOriginState defines model for RestUserReaction.Comment.Parent.Anchor.PullRequest.ToRef.Repository.Origin.State.
-type RestUserReactionCommentParentAnchorPullRequestToRefRepositoryOriginState string
-
-// RestUserReactionCommentParentAnchorPullRequestToRefRepositoryProjectType defines model for RestUserReaction.Comment.Parent.Anchor.PullRequest.ToRef.Repository.Project.Type.
-type RestUserReactionCommentParentAnchorPullRequestToRefRepositoryProjectType string
-
-// RestUserReactionCommentParentAnchorPullRequestToRefRepositoryState defines model for RestUserReaction.Comment.Parent.Anchor.PullRequest.ToRef.Repository.State.
-type RestUserReactionCommentParentAnchorPullRequestToRefRepositoryState string
-
-// RestUserReactionCommentParentAnchorPullRequestToRefType defines model for RestUserReaction.Comment.Parent.Anchor.PullRequest.ToRef.Type.
-type RestUserReactionCommentParentAnchorPullRequestToRefType string
-
-// RestUserReactionCommentParentAuthorType defines model for RestUserReaction.Comment.Parent.Author.Type.
-type RestUserReactionCommentParentAuthorType string
-
-// RestUserReactionCommentParentResolverType defines model for RestUserReaction.Comment.Parent.Resolver.Type.
-type RestUserReactionCommentParentResolverType string
-
-// RestUserReactionCommentParentThreadResolverType defines model for RestUserReaction.Comment.Parent.ThreadResolver.Type.
-type RestUserReactionCommentParentThreadResolverType string
+// RestUserReactionCommentPullRequestToRefType defines model for RestUserReaction.Comment.PullRequest.ToRef.Type.
+type RestUserReactionCommentPullRequestToRefType string
 
 // RestUserReactionCommentResolverType defines model for RestUserReaction.Comment.Resolver.Type.
 type RestUserReactionCommentResolverType string
@@ -8030,8 +8812,8 @@ type UserUpdateWithCredentials struct {
 	Password *string `json:"password,omitempty"`
 }
 
-// GetAllAccessTokensParams defines parameters for GetAllAccessTokens.
-type GetAllAccessTokensParams struct {
+// GetAllProjectAccessTokensParams defines parameters for GetAllProjectAccessTokens.
+type GetAllProjectAccessTokensParams struct {
 	// Start Start number for the page (inclusive). If not passed, first page is assumed.
 	Start *float32 `form:"start,omitempty" json:"start,omitempty"`
 
@@ -8039,8 +8821,8 @@ type GetAllAccessTokensParams struct {
 	Limit *float32 `form:"limit,omitempty" json:"limit,omitempty"`
 }
 
-// GetAllAccessTokens1Params defines parameters for GetAllAccessTokens1.
-type GetAllAccessTokens1Params struct {
+// GetAllRepositoryAccessTokensParams defines parameters for GetAllRepositoryAccessTokens.
+type GetAllRepositoryAccessTokensParams struct {
 	// Start Start number for the page (inclusive). If not passed, first page is assumed.
 	Start *float32 `form:"start,omitempty" json:"start,omitempty"`
 
@@ -8048,8 +8830,8 @@ type GetAllAccessTokens1Params struct {
 	Limit *float32 `form:"limit,omitempty" json:"limit,omitempty"`
 }
 
-// GetAllAccessTokens2Params defines parameters for GetAllAccessTokens2.
-type GetAllAccessTokens2Params struct {
+// GetAllUserAccessTokensParams defines parameters for GetAllUserAccessTokens.
+type GetAllUserAccessTokensParams struct {
 	// Start Start number for the page (inclusive). If not passed, first page is assumed.
 	Start *float32 `form:"start,omitempty" json:"start,omitempty"`
 
@@ -8057,8 +8839,8 @@ type GetAllAccessTokens2Params struct {
 	Limit *float32 `form:"limit,omitempty" json:"limit,omitempty"`
 }
 
-// Delete1Params defines parameters for Delete1.
-type Delete1Params struct {
+// DeleteMeshNodeParams defines parameters for DeleteMeshNode.
+type DeleteMeshNodeParams struct {
 	Force *bool `form:"force,omitempty" json:"force,omitempty"`
 }
 
@@ -8068,8 +8850,8 @@ type DeleteGroupParams struct {
 	Name string `form:"name" json:"name"`
 }
 
-// GetGroups1Params defines parameters for GetGroups1.
-type GetGroups1Params struct {
+// AdminGetGroupsParams defines parameters for AdminGetGroups.
+type AdminGetGroupsParams struct {
 	// Filter If specified only group names containing the supplied string will be returned.
 	Filter *string `form:"filter,omitempty" json:"filter,omitempty"`
 
@@ -8119,14 +8901,14 @@ type FindUsersNotInGroupParams struct {
 // SetSenderAddressJSONBody defines parameters for SetSenderAddress.
 type SetSenderAddressJSONBody = string
 
-// RevokePermissionsForGroupParams defines parameters for RevokePermissionsForGroup.
-type RevokePermissionsForGroupParams struct {
+// RevokeGlobalPermissionsForGroupParams defines parameters for RevokeGlobalPermissionsForGroup.
+type RevokeGlobalPermissionsForGroupParams struct {
 	// Name The name of the group
 	Name string `form:"name" json:"name"`
 }
 
-// GetGroupsWithAnyPermissionParams defines parameters for GetGroupsWithAnyPermission.
-type GetGroupsWithAnyPermissionParams struct {
+// GetGroupsWithGlobalPermissionParams defines parameters for GetGroupsWithGlobalPermission.
+type GetGroupsWithGlobalPermissionParams struct {
 	// Filter If specified only group names containing the supplied string will be returned
 	Filter *string `form:"filter,omitempty" json:"filter,omitempty"`
 
@@ -8137,20 +8919,20 @@ type GetGroupsWithAnyPermissionParams struct {
 	Limit *float32 `form:"limit,omitempty" json:"limit,omitempty"`
 }
 
-// SetPermissionForGroupsParams defines parameters for SetPermissionForGroups.
-type SetPermissionForGroupsParams struct {
+// SetGlobalPermissionForGroupsParams defines parameters for SetGlobalPermissionForGroups.
+type SetGlobalPermissionForGroupsParams struct {
 	// Name The names of the groups
 	Name []string `form:"name" json:"name"`
 
 	// Permission The permission to grant
-	Permission SetPermissionForGroupsParamsPermission `form:"permission" json:"permission"`
+	Permission SetGlobalPermissionForGroupsParamsPermission `form:"permission" json:"permission"`
 }
 
-// SetPermissionForGroupsParamsPermission defines parameters for SetPermissionForGroups.
-type SetPermissionForGroupsParamsPermission string
+// SetGlobalPermissionForGroupsParamsPermission defines parameters for SetGlobalPermissionForGroups.
+type SetGlobalPermissionForGroupsParamsPermission string
 
-// GetGroupsWithoutAnyPermissionParams defines parameters for GetGroupsWithoutAnyPermission.
-type GetGroupsWithoutAnyPermissionParams struct {
+// GetGroupsWithoutGlobalPermissionParams defines parameters for GetGroupsWithoutGlobalPermission.
+type GetGroupsWithoutGlobalPermissionParams struct {
 	// Filter If specified only user names containing the supplied string will be returned
 	Filter *string `form:"filter,omitempty" json:"filter,omitempty"`
 
@@ -8161,14 +8943,14 @@ type GetGroupsWithoutAnyPermissionParams struct {
 	Limit *float32 `form:"limit,omitempty" json:"limit,omitempty"`
 }
 
-// RevokePermissionsForUserParams defines parameters for RevokePermissionsForUser.
-type RevokePermissionsForUserParams struct {
+// RevokeGlobalPermissionsForUserParams defines parameters for RevokeGlobalPermissionsForUser.
+type RevokeGlobalPermissionsForUserParams struct {
 	// Name The name of the user
 	Name string `form:"name" json:"name"`
 }
 
-// GetUsersWithAnyPermissionParams defines parameters for GetUsersWithAnyPermission.
-type GetUsersWithAnyPermissionParams struct {
+// GetUsersWithGlobalPermissionParams defines parameters for GetUsersWithGlobalPermission.
+type GetUsersWithGlobalPermissionParams struct {
 	// Filter If specified only user names containing the supplied string will be returned
 	Filter *string `form:"filter,omitempty" json:"filter,omitempty"`
 
@@ -8179,20 +8961,20 @@ type GetUsersWithAnyPermissionParams struct {
 	Limit *float32 `form:"limit,omitempty" json:"limit,omitempty"`
 }
 
-// SetPermissionForUsersParams defines parameters for SetPermissionForUsers.
-type SetPermissionForUsersParams struct {
+// SetGlobalPermissionForUsersParams defines parameters for SetGlobalPermissionForUsers.
+type SetGlobalPermissionForUsersParams struct {
 	// Name The names of the users
 	Name []string `form:"name" json:"name"`
 
 	// Permission The permission to grant
-	Permission SetPermissionForUsersParamsPermission `form:"permission" json:"permission"`
+	Permission SetGlobalPermissionForUsersParamsPermission `form:"permission" json:"permission"`
 }
 
-// SetPermissionForUsersParamsPermission defines parameters for SetPermissionForUsers.
-type SetPermissionForUsersParamsPermission string
+// SetGlobalPermissionForUsersParamsPermission defines parameters for SetGlobalPermissionForUsers.
+type SetGlobalPermissionForUsersParamsPermission string
 
-// GetUsersWithoutAnyPermissionParams defines parameters for GetUsersWithoutAnyPermission.
-type GetUsersWithoutAnyPermissionParams struct {
+// GetUsersWithoutGlobalPermissionParams defines parameters for GetUsersWithoutGlobalPermission.
+type GetUsersWithoutGlobalPermissionParams struct {
 	// Filter If specified only user names containing the supplied string will be returned
 	Filter *string `form:"filter,omitempty" json:"filter,omitempty"`
 
@@ -8203,10 +8985,10 @@ type GetUsersWithoutAnyPermissionParams struct {
 	Limit *float32 `form:"limit,omitempty" json:"limit,omitempty"`
 }
 
-// GetHistoryParams defines parameters for GetHistory.
-type GetHistoryParams struct {
+// GetRateLimitHistoryParams defines parameters for GetRateLimitHistory.
+type GetRateLimitHistoryParams struct {
 	// Order An optional sort category to arrange the results in descending order
-	Order *GetHistoryParamsOrder `form:"order,omitempty" json:"order,omitempty"`
+	Order *GetRateLimitHistoryParamsOrder `form:"order,omitempty" json:"order,omitempty"`
 
 	// Start Start number for the page (inclusive). If not passed, first page is assumed.
 	Start *float32 `form:"start,omitempty" json:"start,omitempty"`
@@ -8215,8 +8997,8 @@ type GetHistoryParams struct {
 	Limit *float32 `form:"limit,omitempty" json:"limit,omitempty"`
 }
 
-// GetHistoryParamsOrder defines parameters for GetHistory.
-type GetHistoryParamsOrder string
+// GetRateLimitHistoryParamsOrder defines parameters for GetRateLimitHistory.
+type GetRateLimitHistoryParamsOrder string
 
 // GetAllRateLimitSettingsParams defines parameters for GetAllRateLimitSettings.
 type GetAllRateLimitSettingsParams struct {
@@ -8242,8 +9024,8 @@ type DeleteUserParams struct {
 	Name string `form:"name" json:"name"`
 }
 
-// GetUsers1Params defines parameters for GetUsers1.
-type GetUsers1Params struct {
+// AdminGetUsersParams defines parameters for AdminGetUsers.
+type AdminGetUsersParams struct {
 	// Filter If specified only users with usernames, display name or email addresses containing the supplied string will be returned.
 	Filter *string `form:"filter,omitempty" json:"filter,omitempty"`
 
@@ -8332,8 +9114,8 @@ type GetPullRequestSuggestionsParams struct {
 	Limit *string `form:"limit,omitempty" json:"limit,omitempty"`
 }
 
-// GetPullRequests1Params defines parameters for GetPullRequests1.
-type GetPullRequests1Params struct {
+// GetDashboardPullRequestsParams defines parameters for GetDashboardPullRequests.
+type GetDashboardPullRequestsParams struct {
 	// ClosedSince (optional, defaults to returning pull requests regardless of closed since date). Permits returning only pull requests with a closed timestamp set more recently that (now - closedSince). Units are in seconds. So for example if closed since 86400 is set only pull requests closed in the previous 24 hours will be returned.
 	ClosedSince *string `form:"closedSince,omitempty" json:"closedSince,omitempty"`
 
@@ -8376,8 +9158,8 @@ type GetAvatarParams struct {
 	Version *string `form:"version,omitempty" json:"version,omitempty"`
 }
 
-// GetPullRequests2Params defines parameters for GetPullRequests2.
-type GetPullRequests2Params struct {
+// GetInboxPullRequestsParams defines parameters for GetInboxPullRequests.
+type GetInboxPullRequestsParams struct {
 	Role  *string `form:"role,omitempty" json:"role,omitempty"`
 	Limit *int32  `form:"limit,omitempty" json:"limit,omitempty"`
 	Start *int32  `form:"start,omitempty" json:"start,omitempty"`
@@ -8407,14 +9189,14 @@ type GetLabelablesParams struct {
 	Limit *float32 `form:"limit,omitempty" json:"limit,omitempty"`
 }
 
-// SetSettings2JSONBody defines parameters for SetSettings2.
-type SetSettings2JSONBody struct {
-	DebugLoggingEnabled bool `json:"debugLoggingEnabled"`
-	ProfilingEnabled    bool `json:"profilingEnabled"`
+// SetLoggingSettingsJSONBody defines parameters for SetLoggingSettings.
+type SetLoggingSettingsJSONBody struct {
+	DebugLogging bool `json:"debugLogging"`
+	Profiling    bool `json:"profiling"`
 }
 
-// PreviewParams defines parameters for Preview.
-type PreviewParams struct {
+// PreviewMarkupParams defines parameters for PreviewMarkup.
+type PreviewMarkupParams struct {
 	// HtmlEscape (Optional) true if HTML should be escaped in the input markup, false otherwise.
 	HtmlEscape *string `form:"htmlEscape,omitempty" json:"htmlEscape,omitempty"`
 
@@ -8539,8 +9321,8 @@ type GetProjectAvatarParams struct {
 	S *string `form:"s,omitempty" json:"s,omitempty"`
 }
 
-// GetConfigurationsParams defines parameters for GetConfigurations.
-type GetConfigurationsParams struct {
+// GetProjectHookScriptConfigurationsParams defines parameters for GetProjectHookScriptConfigurations.
+type GetProjectHookScriptConfigurationsParams struct {
 	// Start Start number for the page (inclusive). If not passed, first page is assumed.
 	Start *float32 `form:"start,omitempty" json:"start,omitempty"`
 
@@ -8548,8 +9330,8 @@ type GetConfigurationsParams struct {
 	Limit *float32 `form:"limit,omitempty" json:"limit,omitempty"`
 }
 
-// RevokePermissionsParams defines parameters for RevokePermissions.
-type RevokePermissionsParams struct {
+// RevokeProjectPermissionsForPrincipalsParams defines parameters for RevokeProjectPermissionsForPrincipals.
+type RevokeProjectPermissionsForPrincipalsParams struct {
 	// User The names of the users
 	User *string `form:"user,omitempty" json:"user,omitempty"`
 
@@ -8557,14 +9339,14 @@ type RevokePermissionsParams struct {
 	Group *string `form:"group,omitempty" json:"group,omitempty"`
 }
 
-// RevokePermissionsForGroup1Params defines parameters for RevokePermissionsForGroup1.
-type RevokePermissionsForGroup1Params struct {
+// RevokeProjectPermissionsForGroupParams defines parameters for RevokeProjectPermissionsForGroup.
+type RevokeProjectPermissionsForGroupParams struct {
 	// Name The name of the group
 	Name *string `form:"name,omitempty" json:"name,omitempty"`
 }
 
-// GetGroupsWithAnyPermission1Params defines parameters for GetGroupsWithAnyPermission1.
-type GetGroupsWithAnyPermission1Params struct {
+// GetGroupsWithProjectPermissionParams defines parameters for GetGroupsWithProjectPermission.
+type GetGroupsWithProjectPermissionParams struct {
 	// Filter If specified only group names containing the supplied string will be returned
 	Filter *string `form:"filter,omitempty" json:"filter,omitempty"`
 
@@ -8575,8 +9357,8 @@ type GetGroupsWithAnyPermission1Params struct {
 	Limit *float32 `form:"limit,omitempty" json:"limit,omitempty"`
 }
 
-// SetPermissionForGroups1Params defines parameters for SetPermissionForGroups1.
-type SetPermissionForGroups1Params struct {
+// SetProjectPermissionForGroupsParams defines parameters for SetProjectPermissionForGroups.
+type SetProjectPermissionForGroupsParams struct {
 	// Name The names of the groups
 	Name *string `form:"name,omitempty" json:"name,omitempty"`
 
@@ -8590,8 +9372,8 @@ type SetPermissionForGroups1Params struct {
 	Permission *string `form:"permission,omitempty" json:"permission,omitempty"`
 }
 
-// GetGroupsWithoutAnyPermission1Params defines parameters for GetGroupsWithoutAnyPermission1.
-type GetGroupsWithoutAnyPermission1Params struct {
+// GetGroupsWithoutProjectPermissionParams defines parameters for GetGroupsWithoutProjectPermission.
+type GetGroupsWithoutProjectPermissionParams struct {
 	// Filter If specified only group names containing the supplied string will be returned
 	Filter *string `form:"filter,omitempty" json:"filter,omitempty"`
 
@@ -8602,8 +9384,8 @@ type GetGroupsWithoutAnyPermission1Params struct {
 	Limit *float32 `form:"limit,omitempty" json:"limit,omitempty"`
 }
 
-// SearchPermissionsParams defines parameters for SearchPermissions.
-type SearchPermissionsParams struct {
+// SearchProjectPermissionsParams defines parameters for SearchProjectPermissions.
+type SearchProjectPermissionsParams struct {
 	// Permission Permissions to filter by. See the [permissions documentation](https://confluence.atlassian.com/display/BitbucketServer/Using+project+permissions)for a detailed explanation of what each permission entails. This parameter can be specified multiple times to filter by more than one permission, and can contain global and project permissions.
 	//
 	Permission *string `form:"permission,omitempty" json:"permission,omitempty"`
@@ -8617,14 +9399,14 @@ type SearchPermissionsParams struct {
 	Type *string `form:"type,omitempty" json:"type,omitempty"`
 }
 
-// RevokePermissionsForUser1Params defines parameters for RevokePermissionsForUser1.
-type RevokePermissionsForUser1Params struct {
+// RevokeProjectPermissionsForUserParams defines parameters for RevokeProjectPermissionsForUser.
+type RevokeProjectPermissionsForUserParams struct {
 	// Name The name of the user
 	Name *string `form:"name,omitempty" json:"name,omitempty"`
 }
 
-// GetUsersWithAnyPermission1Params defines parameters for GetUsersWithAnyPermission1.
-type GetUsersWithAnyPermission1Params struct {
+// GetUsersWithProjectPermissionParams defines parameters for GetUsersWithProjectPermission.
+type GetUsersWithProjectPermissionParams struct {
 	// Filter If specified only user names containing the supplied string will be returned
 	Filter *string `form:"filter,omitempty" json:"filter,omitempty"`
 
@@ -8635,8 +9417,8 @@ type GetUsersWithAnyPermission1Params struct {
 	Limit *float32 `form:"limit,omitempty" json:"limit,omitempty"`
 }
 
-// SetPermissionForUsers1Params defines parameters for SetPermissionForUsers1.
-type SetPermissionForUsers1Params struct {
+// SetProjectPermissionForUsersParams defines parameters for SetProjectPermissionForUsers.
+type SetProjectPermissionForUsersParams struct {
 	// Name The names of the users
 	Name *string `form:"name,omitempty" json:"name,omitempty"`
 
@@ -8650,8 +9432,8 @@ type SetPermissionForUsers1Params struct {
 	Permission *string `form:"permission,omitempty" json:"permission,omitempty"`
 }
 
-// GetUsersWithoutPermissionParams defines parameters for GetUsersWithoutPermission.
-type GetUsersWithoutPermissionParams struct {
+// GetUsersWithoutProjectPermissionParams defines parameters for GetUsersWithoutProjectPermission.
+type GetUsersWithoutProjectPermissionParams struct {
 	// Filter If specified only user names containing the supplied string will be returned
 	Filter *string `form:"filter,omitempty" json:"filter,omitempty"`
 
@@ -8668,8 +9450,8 @@ type ModifyAllUserPermissionParams struct {
 	Allow *string `form:"allow,omitempty" json:"allow,omitempty"`
 }
 
-// GetRepositoriesParams defines parameters for GetRepositories.
-type GetRepositoriesParams struct {
+// GetRepositoriesForProjectParams defines parameters for GetRepositoriesForProject.
+type GetRepositoriesForProjectParams struct {
 	// Start Start number for the page (inclusive). If not passed, first page is assumed.
 	Start *float32 `form:"start,omitempty" json:"start,omitempty"`
 
@@ -8732,8 +9514,8 @@ type GetBranchesParams struct {
 // GetBranchesParamsOrderBy defines parameters for GetBranches.
 type GetBranchesParamsOrderBy string
 
-// GetContentParams defines parameters for GetContent.
-type GetContentParams struct {
+// GetRootContentParams defines parameters for GetRootContent.
+type GetRootContentParams struct {
 	// NoContent If blame&amp;noContent only the blame is retrieved instead of the contents
 	NoContent *string `form:"noContent,omitempty" json:"noContent,omitempty"`
 
@@ -8746,12 +9528,18 @@ type GetContentParams struct {
 	// Blame If present and not equal to 'false', the blame will be returned for the file as well
 	Blame *string `form:"blame,omitempty" json:"blame,omitempty"`
 
+	// Limit Number of items to return. If not passed, a page size of 500 is used.
+	Limit *int32 `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// Start Start number for the page (inclusive). If not passed, first page is assumed.
+	Start *int32 `form:"start,omitempty" json:"start,omitempty"`
+
 	// Type If true only the type will be returned for the file path instead of the contents
 	Type *string `form:"type,omitempty" json:"type,omitempty"`
 }
 
-// GetContent1Params defines parameters for GetContent1.
-type GetContent1Params struct {
+// GetContentForPathParams defines parameters for GetContentForPath.
+type GetContentForPathParams struct {
 	// NoContent If blame&amp;noContent only the blame is retrieved instead of the contents
 	NoContent *string `form:"noContent,omitempty" json:"noContent,omitempty"`
 
@@ -8764,23 +9552,29 @@ type GetContent1Params struct {
 	// Blame If present and not equal to 'false', the blame will be returned for the file as well
 	Blame *string `form:"blame,omitempty" json:"blame,omitempty"`
 
+	// Limit Number of items to return. If not passed, a page size of 500 is used.
+	Limit *int32 `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// Start Start number for the page (inclusive). If not passed, first page is assumed.
+	Start *int32 `form:"start,omitempty" json:"start,omitempty"`
+
 	// Type If true only the type will be returned for the file path instead of the contents
 	Type *string `form:"type,omitempty" json:"type,omitempty"`
 }
 
-// GetChanges1Params defines parameters for GetChanges1.
-type GetChanges1Params struct {
+// GetContentChangesParams defines parameters for GetContentChanges.
+type GetContentChangesParams struct {
+	// Start Start number for the page (inclusive). If not passed, first page is assumed.
+	Start *int32 `form:"start,omitempty" json:"start,omitempty"`
+
+	// Limit Number of changes to return. If not passed, a page size of 25 is used.
+	Limit *int32 `form:"limit,omitempty" json:"limit,omitempty"`
+
 	// Until The commit to retrieve changes for
 	Until *string `form:"until,omitempty" json:"until,omitempty"`
 
 	// Since The commit to which <code>until</code> should be compared to produce a page of changes. If not specified the commit's first parent is assumed (if one exists)
 	Since *string `form:"since,omitempty" json:"since,omitempty"`
-
-	// Start Start number for the page (inclusive). If not passed, first page is assumed.
-	Start *float32 `form:"start,omitempty" json:"start,omitempty"`
-
-	// Limit Number of items to return. If not passed, a page size of 25 is used.
-	Limit *float32 `form:"limit,omitempty" json:"limit,omitempty"`
 }
 
 // GetCommitsParams defines parameters for GetCommits.
@@ -8792,10 +9586,10 @@ type GetCommitsParams struct {
 	Path *string `form:"path,omitempty" json:"path,omitempty"`
 
 	// WithCounts Optionally include the total number of commits and total number of unique authors
-	WithCounts *string `form:"withCounts,omitempty" json:"withCounts,omitempty"`
+	WithCounts *bool `form:"withCounts,omitempty" json:"withCounts,omitempty"`
 
 	// FollowRenames If <code>true</code>, the commit history of the specified file will be followed past renames. Only valid for a path to a single file.
-	FollowRenames *string `form:"followRenames,omitempty" json:"followRenames,omitempty"`
+	FollowRenames *bool `form:"followRenames,omitempty" json:"followRenames,omitempty"`
 
 	// Until The commit ID (SHA1) or ref (inclusively) to retrieve commits before
 	Until *string `form:"until,omitempty" json:"until,omitempty"`
@@ -8810,7 +9604,7 @@ type GetCommitsParams struct {
 	Merges *string `form:"merges,omitempty" json:"merges,omitempty"`
 
 	// IgnoreMissing <code>true</code> to ignore missing commits, <code>false</code> otherwise
-	IgnoreMissing *string `form:"ignoreMissing,omitempty" json:"ignoreMissing,omitempty"`
+	IgnoreMissing *bool `form:"ignoreMissing,omitempty" json:"ignoreMissing,omitempty"`
 
 	// Start Start number for the page (inclusive). If not passed, first page is assumed.
 	Start *float32 `form:"start,omitempty" json:"start,omitempty"`
@@ -8837,25 +9631,28 @@ type GetRepositoryBuildStatusParams struct {
 	Key string `form:"key" json:"key"`
 }
 
-// GetChangesParams defines parameters for GetChanges.
-type GetChangesParams struct {
+// GetCommitChangesParams defines parameters for GetCommitChanges.
+type GetCommitChangesParams struct {
+	// Start Start number for the page (inclusive). If not passed, first page is assumed.
+	Start *int32 `form:"start,omitempty" json:"start,omitempty"`
+
+	// Limit Number of changes to return. If not passed, a page size of 25 is used.
+	Limit *int32 `form:"limit,omitempty" json:"limit,omitempty"`
+
 	// WithComments <code>true</code> to apply comment counts in the changes (the default); otherwise, <code>false</code> to stream changes without comment counts
 	WithComments *string `form:"withComments,omitempty" json:"withComments,omitempty"`
 
 	// Since The commit to which <code>until</code> should be compared to produce a page of changes. If not specified the commit's first parent is assumed (if one exists)
 	Since *string `form:"since,omitempty" json:"since,omitempty"`
-
-	// Start Start number for the page (inclusive). If not passed, first page is assumed.
-	Start *float32 `form:"start,omitempty" json:"start,omitempty"`
-
-	// Limit Number of items to return. If not passed, a page size of 25 is used.
-	Limit *float32 `form:"limit,omitempty" json:"limit,omitempty"`
 }
 
-// GetCommentsParams defines parameters for GetComments.
-type GetCommentsParams struct {
+// GetCommitCommentsParams defines parameters for GetCommitComments.
+type GetCommitCommentsParams struct {
 	// Path The path to the file on which comments were made
 	Path *string `form:"path,omitempty" json:"path,omitempty"`
+
+	// Markup If present or <code>true</code>, the <code>text</code> of each comment is also rendered to HTML in its <code>html</code> property
+	Markup *string `form:"markup,omitempty" json:"markup,omitempty"`
 
 	// Since For a merge commit, a parent can be provided to specify which diff the comments are on. For a commit range, a sinceId can be provided to specify where the comments are anchored from.
 	Since *string `form:"since,omitempty" json:"since,omitempty"`
@@ -8867,20 +9664,35 @@ type GetCommentsParams struct {
 	Limit *float32 `form:"limit,omitempty" json:"limit,omitempty"`
 }
 
-// CreateCommentParams defines parameters for CreateComment.
-type CreateCommentParams struct {
+// CreateCommitCommentParams defines parameters for CreateCommitComment.
+type CreateCommitCommentParams struct {
+	// Markup If present or <code>true</code>, the <code>text</code> of the created comment is also rendered to HTML in its <code>html</code> property
+	Markup *string `form:"markup,omitempty" json:"markup,omitempty"`
+
 	// Since For a merge commit, a parent can be provided to specify which diff the comments should be on. For a commit range, a sinceId can be provided to specify where the comments should be anchored from.
 	Since *string `form:"since,omitempty" json:"since,omitempty"`
 }
 
-// DeleteCommentParams defines parameters for DeleteComment.
-type DeleteCommentParams struct {
+// DeleteCommitCommentParams defines parameters for DeleteCommitComment.
+type DeleteCommitCommentParams struct {
 	// Version The expected version of the comment. This must match the server's version of the comment or the delete will fail. To determine the current version of the comment, the comment should be fetched from the server prior to the delete. Look for the 'version' attribute in the returned JSON structure.
 	Version *string `form:"version,omitempty" json:"version,omitempty"`
 }
 
-// DeleteParams defines parameters for Delete.
-type DeleteParams struct {
+// GetCommitCommentParams defines parameters for GetCommitComment.
+type GetCommitCommentParams struct {
+	// Markup If present or <code>true</code>, the <code>text</code> of the comment is also rendered to HTML in its <code>html</code> property
+	Markup *string `form:"markup,omitempty" json:"markup,omitempty"`
+}
+
+// UpdateCommitCommentParams defines parameters for UpdateCommitComment.
+type UpdateCommitCommentParams struct {
+	// Markup If present or <code>true</code>, the <code>text</code> of the updated comment is also rendered to HTML in its <code>html</code> property
+	Markup *string `form:"markup,omitempty" json:"markup,omitempty"`
+}
+
+// DeleteDeploymentParams defines parameters for DeleteDeployment.
+type DeleteDeploymentParams struct {
 	// DeploymentSequenceNumber the sequence number of the deployment, as detailed by the query parameter
 	DeploymentSequenceNumber *string `form:"deploymentSequenceNumber,omitempty" json:"deploymentSequenceNumber,omitempty"`
 
@@ -8891,8 +9703,8 @@ type DeleteParams struct {
 	EnvironmentKey *string `form:"environmentKey,omitempty" json:"environmentKey,omitempty"`
 }
 
-// GetParams defines parameters for Get.
-type GetParams struct {
+// GetDeploymentParams defines parameters for GetDeployment.
+type GetDeploymentParams struct {
 	// DeploymentSequenceNumber the sequence number of the deployment, as detailed by the query param
 	DeploymentSequenceNumber *string `form:"deploymentSequenceNumber,omitempty" json:"deploymentSequenceNumber,omitempty"`
 
@@ -8903,8 +9715,8 @@ type GetParams struct {
 	EnvironmentKey *string `form:"environmentKey,omitempty" json:"environmentKey,omitempty"`
 }
 
-// GetDiffStatsSummaryParams defines parameters for GetDiffStatsSummary.
-type GetDiffStatsSummaryParams struct {
+// GetCommitDiffStatsSummaryParams defines parameters for GetCommitDiffStatsSummary.
+type GetCommitDiffStatsSummaryParams struct {
 	// SrcPath The source path for the file, if it was copied, moved or renamed
 	SrcPath *string `form:"srcPath,omitempty" json:"srcPath,omitempty"`
 
@@ -8918,8 +9730,8 @@ type GetDiffStatsSummaryParams struct {
 	Since *string `form:"since,omitempty" json:"since,omitempty"`
 }
 
-// StreamDiffParams defines parameters for StreamDiff.
-type StreamDiffParams struct {
+// StreamCommitDiffParams defines parameters for StreamCommitDiff.
+type StreamCommitDiffParams struct {
 	// SrcPath The source path for the file, if it was copied, moved or renamed
 	SrcPath *string `form:"srcPath,omitempty" json:"srcPath,omitempty"`
 
@@ -8948,14 +9760,14 @@ type StreamDiffParams struct {
 	Since *string `form:"since,omitempty" json:"since,omitempty"`
 }
 
-// GetMergeBaseParams defines parameters for GetMergeBase.
-type GetMergeBaseParams struct {
+// GetCommitMergeBaseParams defines parameters for GetCommitMergeBase.
+type GetCommitMergeBaseParams struct {
 	// OtherCommitId The other commit id to calculate the merge-base on
 	OtherCommitId *string `form:"otherCommitId,omitempty" json:"otherCommitId,omitempty"`
 }
 
-// GetPullRequestsParams defines parameters for GetPullRequests.
-type GetPullRequestsParams struct {
+// GetPullRequestsForCommitParams defines parameters for GetPullRequestsForCommit.
+type GetPullRequestsForCommitParams struct {
 	// Start Start number for the page (inclusive). If not passed, first page is assumed.
 	Start *float32 `form:"start,omitempty" json:"start,omitempty"`
 
@@ -8963,8 +9775,26 @@ type GetPullRequestsParams struct {
 	Limit *float32 `form:"limit,omitempty" json:"limit,omitempty"`
 }
 
-// StreamChangesParams defines parameters for StreamChanges.
-type StreamChangesParams struct {
+// StreamCompareChangesParams defines parameters for StreamCompareChanges.
+type StreamCompareChangesParams struct {
+	// FromRepo an optional parameter specifying the source repository containing the source commit if that commit is not present in the current repository; the repository can be specified by either its ID <em>fromRepo=42</em> or by its project key plus its repo slug separated by a slash: <em>fromRepo=projectKey/repoSlug</em>
+	FromRepo *string `form:"fromRepo,omitempty" json:"fromRepo,omitempty"`
+
+	// Start Start number for the page (inclusive). If not passed, first page is assumed.
+	Start *int32 `form:"start,omitempty" json:"start,omitempty"`
+
+	// Limit Number of changes to return. If not passed, a page size of 25 is used.
+	Limit *int32 `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// From the source commit (can be a partial/full commit ID or qualified/unqualified ref name)
+	From *string `form:"from,omitempty" json:"from,omitempty"`
+
+	// To the target commit (can be a partial/full commit ID or qualified/unqualified ref name)
+	To *string `form:"to,omitempty" json:"to,omitempty"`
+}
+
+// StreamCompareCommitsParams defines parameters for StreamCompareCommits.
+type StreamCompareCommitsParams struct {
 	// FromRepo an optional parameter specifying the source repository containing the source commit if that commit is not present in the current repository; the repository can be specified by either its ID <em>fromRepo=42</em> or by its project key plus its repo slug separated by a slash: <em>fromRepo=projectKey/repoSlug</em>
 	FromRepo *string `form:"fromRepo,omitempty" json:"fromRepo,omitempty"`
 
@@ -8981,26 +9811,8 @@ type StreamChangesParams struct {
 	Limit *float32 `form:"limit,omitempty" json:"limit,omitempty"`
 }
 
-// StreamCommitsParams defines parameters for StreamCommits.
-type StreamCommitsParams struct {
-	// FromRepo an optional parameter specifying the source repository containing the source commit if that commit is not present in the current repository; the repository can be specified by either its ID <em>fromRepo=42</em> or by its project key plus its repo slug separated by a slash: <em>fromRepo=projectKey/repoSlug</em>
-	FromRepo *string `form:"fromRepo,omitempty" json:"fromRepo,omitempty"`
-
-	// From the source commit (can be a partial/full commit ID or qualified/unqualified ref name)
-	From *string `form:"from,omitempty" json:"from,omitempty"`
-
-	// To the target commit (can be a partial/full commit ID or qualified/unqualified ref name)
-	To *string `form:"to,omitempty" json:"to,omitempty"`
-
-	// Start Start number for the page (inclusive). If not passed, first page is assumed.
-	Start *float32 `form:"start,omitempty" json:"start,omitempty"`
-
-	// Limit Number of items to return. If not passed, a page size of 25 is used.
-	Limit *float32 `form:"limit,omitempty" json:"limit,omitempty"`
-}
-
-// GetDiffStatsSummary1Params defines parameters for GetDiffStatsSummary1.
-type GetDiffStatsSummary1Params struct {
+// GetCompareDiffStatsSummaryParams defines parameters for GetCompareDiffStatsSummary.
+type GetCompareDiffStatsSummaryParams struct {
 	// FromRepo an optional parameter specifying the source repository containing the source commit if that commit is not present in the current repository; the repository can be specified by either its ID <em>fromRepo=42</em> or by its project key plus its repo slug separated by a slash: <em>fromRepo=projectKey/repoSlug</em>
 	FromRepo *string `form:"fromRepo,omitempty" json:"fromRepo,omitempty"`
 
@@ -9017,13 +9829,19 @@ type GetDiffStatsSummary1Params struct {
 	Whitespace *string `form:"whitespace,omitempty" json:"whitespace,omitempty"`
 }
 
-// StreamDiff1Params defines parameters for StreamDiff1.
-type StreamDiff1Params struct {
+// StreamCompareDiffParams defines parameters for StreamCompareDiff.
+type StreamCompareDiffParams struct {
+	// Filter an optional text filter; only lines containing the text, and the files, hunks and segments that contain those lines, are included in the diff
+	Filter *string `form:"filter,omitempty" json:"filter,omitempty"`
+
 	// ContextLines an optional number of context lines to include around each added or removed lines in the diff
 	ContextLines *string `form:"contextLines,omitempty" json:"contextLines,omitempty"`
 
 	// FromRepo an optional parameter specifying the source repository containing the source commit if that commit is not present in the current repository; the repository can be specified by either its ID <em>fromRepo=42</em> or by its project key plus its repo slug separated by a slash: <em>fromRepo=projectKey/repoSlug</em>
 	FromRepo *string `form:"fromRepo,omitempty" json:"fromRepo,omitempty"`
+
+	// CaseSensitive <code>true</code> to match the <code>filter</code> text case-sensitively; otherwise, the default, the match is case-insensitive
+	CaseSensitive *string `form:"caseSensitive,omitempty" json:"caseSensitive,omitempty"`
 
 	// SrcPath source path
 	SrcPath *string `form:"srcPath,omitempty" json:"srcPath,omitempty"`
@@ -9056,8 +9874,8 @@ type StreamContributingParams struct {
 	Hardwrap *string `form:"hardwrap,omitempty" json:"hardwrap,omitempty"`
 }
 
-// StreamRawDiffParams defines parameters for StreamRawDiff.
-type StreamRawDiffParams struct {
+// StreamRawCommitDiffParams defines parameters for StreamRawCommitDiff.
+type StreamRawCommitDiffParams struct {
 	// ContextLines The number of context lines to include around added/removed lines in the diff
 	ContextLines *string `form:"contextLines,omitempty" json:"contextLines,omitempty"`
 
@@ -9074,8 +9892,8 @@ type StreamRawDiffParams struct {
 	Since *string `form:"since,omitempty" json:"since,omitempty"`
 }
 
-// StreamRawDiff1Params defines parameters for StreamRawDiff1.
-type StreamRawDiff1Params struct {
+// StreamRawPathDiffParams defines parameters for StreamRawPathDiff.
+type StreamRawPathDiffParams struct {
 	// ContextLines The number of context lines to include around added/removed lines in the diff
 	ContextLines *string `form:"contextLines,omitempty" json:"contextLines,omitempty"`
 
@@ -9092,8 +9910,8 @@ type StreamRawDiff1Params struct {
 	Since *string `form:"since,omitempty" json:"since,omitempty"`
 }
 
-// StreamFilesParams defines parameters for StreamFiles.
-type StreamFilesParams struct {
+// StreamRootFilesParams defines parameters for StreamRootFiles.
+type StreamRootFilesParams struct {
 	// At The commit ID or ref (e.g. a branch or tag) to list the files at. If not specified the default branch will be used instead.
 	At *string `form:"at,omitempty" json:"at,omitempty"`
 
@@ -9104,8 +9922,8 @@ type StreamFilesParams struct {
 	Limit *float32 `form:"limit,omitempty" json:"limit,omitempty"`
 }
 
-// StreamFiles1Params defines parameters for StreamFiles1.
-type StreamFiles1Params struct {
+// StreamFilesForPathParams defines parameters for StreamFilesForPath.
+type StreamFilesForPathParams struct {
 	// At The commit ID or ref (e.g. a branch or tag) to list the files at. If not specified the default branch will be used instead.
 	At *string `form:"at,omitempty" json:"at,omitempty"`
 
@@ -9125,8 +9943,8 @@ type GetForkedRepositoriesParams struct {
 	Limit *float32 `form:"limit,omitempty" json:"limit,omitempty"`
 }
 
-// GetConfigurations1Params defines parameters for GetConfigurations1.
-type GetConfigurations1Params struct {
+// GetRepositoryHookScriptConfigurationsParams defines parameters for GetRepositoryHookScriptConfigurations.
+type GetRepositoryHookScriptConfigurationsParams struct {
 	// Start Start number for the page (inclusive). If not passed, first page is assumed.
 	Start *float32 `form:"start,omitempty" json:"start,omitempty"`
 
@@ -9134,14 +9952,23 @@ type GetConfigurations1Params struct {
 	Limit *float32 `form:"limit,omitempty" json:"limit,omitempty"`
 }
 
-// StreamParams defines parameters for Stream.
-type StreamParams struct {
+// GetAllLabelsForRepositoryParams defines parameters for GetAllLabelsForRepository.
+type GetAllLabelsForRepositoryParams struct {
+	// Start Start number for the page (inclusive). If not passed, first page is assumed.
+	Start *float32 `form:"start,omitempty" json:"start,omitempty"`
+
+	// Limit Number of items to return. If not passed, a page size of 25 is used.
+	Limit *float32 `form:"limit,omitempty" json:"limit,omitempty"`
+}
+
+// StreamLastModifiedForRootParams defines parameters for StreamLastModifiedForRoot.
+type StreamLastModifiedForRootParams struct {
 	// At The commit to use as the starting point when listing files and calculating modifications
 	At *string `form:"at,omitempty" json:"at,omitempty"`
 }
 
-// Stream1Params defines parameters for Stream1.
-type Stream1Params struct {
+// StreamLastModifiedForPathParams defines parameters for StreamLastModifiedForPath.
+type StreamLastModifiedForPathParams struct {
 	// At The commit to use as the starting point when listing files and calculating modifications
 	At *string `form:"at,omitempty" json:"at,omitempty"`
 }
@@ -9164,8 +9991,8 @@ type StreamLicenseParams struct {
 	Hardwrap *string `form:"hardwrap,omitempty" json:"hardwrap,omitempty"`
 }
 
-// SearchParams defines parameters for Search.
-type SearchParams struct {
+// SearchPullRequestParticipantsParams defines parameters for SearchPullRequestParticipants.
+type SearchPullRequestParticipantsParams struct {
 	// Filter (optional) Return only users, whose username, name or email address <i>contain</i> the filter value
 	Filter *string `form:"filter,omitempty" json:"filter,omitempty"`
 
@@ -9194,8 +10021,8 @@ type StreamPatchParams struct {
 	Since *string `form:"since,omitempty" json:"since,omitempty"`
 }
 
-// RevokePermissions1Params defines parameters for RevokePermissions1.
-type RevokePermissions1Params struct {
+// RevokeRepositoryPermissionsForPrincipalsParams defines parameters for RevokeRepositoryPermissionsForPrincipals.
+type RevokeRepositoryPermissionsForPrincipalsParams struct {
 	// User The names of the users
 	User *string `form:"user,omitempty" json:"user,omitempty"`
 
@@ -9203,14 +10030,14 @@ type RevokePermissions1Params struct {
 	Group *string `form:"group,omitempty" json:"group,omitempty"`
 }
 
-// RevokePermissionsForGroup2Params defines parameters for RevokePermissionsForGroup2.
-type RevokePermissionsForGroup2Params struct {
+// RevokeRepositoryPermissionsForGroupParams defines parameters for RevokeRepositoryPermissionsForGroup.
+type RevokeRepositoryPermissionsForGroupParams struct {
 	// Name The name of the group.
 	Name string `form:"name" json:"name"`
 }
 
-// GetGroupsWithAnyPermission2Params defines parameters for GetGroupsWithAnyPermission2.
-type GetGroupsWithAnyPermission2Params struct {
+// GetGroupsWithRepositoryPermissionParams defines parameters for GetGroupsWithRepositoryPermission.
+type GetGroupsWithRepositoryPermissionParams struct {
 	// Filter If specified only group names containing the supplied string will be returned.
 	Filter *string `form:"filter,omitempty" json:"filter,omitempty"`
 
@@ -9221,20 +10048,20 @@ type GetGroupsWithAnyPermission2Params struct {
 	Limit *float32 `form:"limit,omitempty" json:"limit,omitempty"`
 }
 
-// SetPermissionForGroupParams defines parameters for SetPermissionForGroup.
-type SetPermissionForGroupParams struct {
+// SetRepositoryPermissionForGroupParams defines parameters for SetRepositoryPermissionForGroup.
+type SetRepositoryPermissionForGroupParams struct {
 	// Name The names of the groups.
 	Name []string `form:"name" json:"name"`
 
 	// Permission The permission to grant
-	Permission SetPermissionForGroupParamsPermission `form:"permission" json:"permission"`
+	Permission SetRepositoryPermissionForGroupParamsPermission `form:"permission" json:"permission"`
 }
 
-// SetPermissionForGroupParamsPermission defines parameters for SetPermissionForGroup.
-type SetPermissionForGroupParamsPermission string
+// SetRepositoryPermissionForGroupParamsPermission defines parameters for SetRepositoryPermissionForGroup.
+type SetRepositoryPermissionForGroupParamsPermission string
 
-// GetGroupsWithoutAnyPermission2Params defines parameters for GetGroupsWithoutAnyPermission2.
-type GetGroupsWithoutAnyPermission2Params struct {
+// GetGroupsWithoutRepositoryPermissionParams defines parameters for GetGroupsWithoutRepositoryPermission.
+type GetGroupsWithoutRepositoryPermissionParams struct {
 	// Filter If specified only group names containing the supplied string will be returned.
 	Filter *string `form:"filter,omitempty" json:"filter,omitempty"`
 
@@ -9245,8 +10072,8 @@ type GetGroupsWithoutAnyPermission2Params struct {
 	Limit *float32 `form:"limit,omitempty" json:"limit,omitempty"`
 }
 
-// SearchPermissions1Params defines parameters for SearchPermissions1.
-type SearchPermissions1Params struct {
+// SearchRepositoryPermissionsParams defines parameters for SearchRepositoryPermissions.
+type SearchRepositoryPermissionsParams struct {
 	// Permission Permissions to filter by. See the [permissions documentation](https://confluence.atlassian.com/display/BitbucketServer/Using+repository+permissions)for a detailed explanation of what each permission entails. This parameter can be specified multiple times to filter by more than one permission, and can contain repository, project, and global permissions.
 	//
 	Permission *string `form:"permission,omitempty" json:"permission,omitempty"`
@@ -9260,14 +10087,14 @@ type SearchPermissions1Params struct {
 	Type *string `form:"type,omitempty" json:"type,omitempty"`
 }
 
-// RevokePermissionsForUser2Params defines parameters for RevokePermissionsForUser2.
-type RevokePermissionsForUser2Params struct {
+// RevokeRepositoryPermissionsForUserParams defines parameters for RevokeRepositoryPermissionsForUser.
+type RevokeRepositoryPermissionsForUserParams struct {
 	// Name The name of the user.
 	Name string `form:"name" json:"name"`
 }
 
-// GetUsersWithAnyPermission2Params defines parameters for GetUsersWithAnyPermission2.
-type GetUsersWithAnyPermission2Params struct {
+// GetUsersWithRepositoryPermissionParams defines parameters for GetUsersWithRepositoryPermission.
+type GetUsersWithRepositoryPermissionParams struct {
 	// Filter If specified only user names containing the supplied string will be returned.
 	Filter *string `form:"filter,omitempty" json:"filter,omitempty"`
 
@@ -9278,20 +10105,20 @@ type GetUsersWithAnyPermission2Params struct {
 	Limit *float32 `form:"limit,omitempty" json:"limit,omitempty"`
 }
 
-// SetPermissionForUserParams defines parameters for SetPermissionForUser.
-type SetPermissionForUserParams struct {
+// SetRepositoryPermissionForUserParams defines parameters for SetRepositoryPermissionForUser.
+type SetRepositoryPermissionForUserParams struct {
 	// Name The names of the users.
 	Name []string `form:"name" json:"name"`
 
 	// Permission The permission to grant
-	Permission SetPermissionForUserParamsPermission `form:"permission" json:"permission"`
+	Permission SetRepositoryPermissionForUserParamsPermission `form:"permission" json:"permission"`
 }
 
-// SetPermissionForUserParamsPermission defines parameters for SetPermissionForUser.
-type SetPermissionForUserParamsPermission string
+// SetRepositoryPermissionForUserParamsPermission defines parameters for SetRepositoryPermissionForUser.
+type SetRepositoryPermissionForUserParamsPermission string
 
-// GetUsersWithoutPermission1Params defines parameters for GetUsersWithoutPermission1.
-type GetUsersWithoutPermission1Params struct {
+// GetUsersWithoutRepositoryPermissionParams defines parameters for GetUsersWithoutRepositoryPermission.
+type GetUsersWithoutRepositoryPermissionParams struct {
 	// Filter If specified only user names containing the supplied string will be returned.
 	Filter *string `form:"filter,omitempty" json:"filter,omitempty"`
 
@@ -9302,8 +10129,8 @@ type GetUsersWithoutPermission1Params struct {
 	Limit *float32 `form:"limit,omitempty" json:"limit,omitempty"`
 }
 
-// GetPageParams defines parameters for GetPage.
-type GetPageParams struct {
+// GetPullRequestsParams defines parameters for GetPullRequests.
+type GetPullRequestsParams struct {
 	// WithAttributes (optional) defaults to true, whether to return additional pull request attributes
 	WithAttributes *string `form:"withAttributes,omitempty" json:"withAttributes,omitempty"`
 
@@ -9335,14 +10162,17 @@ type GetPageParams struct {
 	Limit *float32 `form:"limit,omitempty" json:"limit,omitempty"`
 }
 
-// Get2Params defines parameters for Get2.
-type Get2Params struct {
+// GetPullRequestParams defines parameters for GetPullRequest.
+type GetPullRequestParams struct {
+	// Markup If present or <code>true</code>, the pull request's <code>description</code> is also rendered to HTML in its <code>descriptionAsHtml</code> property
+	Markup *string `form:"markup,omitempty" json:"markup,omitempty"`
+
 	// WithProperties (optional) defaults to false, whether to return additional pull request properties
 	WithProperties *string `form:"withProperties,omitempty" json:"withProperties,omitempty"`
 }
 
-// StreamRawDiff2Params defines parameters for StreamRawDiff2.
-type StreamRawDiff2Params struct {
+// StreamRawDiffParams defines parameters for StreamRawDiff.
+type StreamRawDiffParams struct {
 	// ContextLines The number of context lines to include around added/removed lines in the diff
 	ContextLines *string `form:"contextLines,omitempty" json:"contextLines,omitempty"`
 
@@ -9355,6 +10185,9 @@ type GetActivitiesParams struct {
 	// FromType (required if <strong>fromId</strong> is present) the type of the activity item specified by <strong>fromId</strong> (either <strong>COMMENT</strong> or <strong>ACTIVITY</strong>)
 	FromType *string `form:"fromType,omitempty" json:"fromType,omitempty"`
 
+	// Type (optional) the type(s) of activity to return, e.g. <strong>COMMENT</strong>. May be repeated to return more than one type. When omitted, every type of activity is returned. Cannot be combined with <strong>fromId</strong>.
+	Type *[]string `form:"type,omitempty" json:"type,omitempty"`
+
 	// FromId (optional) the ID of the activity item to use as the first item in the returned page
 	FromId *string `form:"fromId,omitempty" json:"fromId,omitempty"`
 
@@ -9365,14 +10198,13 @@ type GetActivitiesParams struct {
 	Limit *float32 `form:"limit,omitempty" json:"limit,omitempty"`
 }
 
-// GetComments1Params defines parameters for GetComments1.
-type GetComments1Params struct {
+// SearchBlockerCommentsParams defines parameters for SearchBlockerComments.
+type SearchBlockerCommentsParams struct {
 	// Count If true only the count of the comments by state will be returned (and not the body of the comments).
-	Count *string   `form:"count,omitempty" json:"count,omitempty"`
-	State *[]string `form:"state,omitempty" json:"state,omitempty"`
+	Count *string `form:"count,omitempty" json:"count,omitempty"`
 
-	// States (optional). If supplied, only comments with a state in the given list will be returned. The state can be OPEN or RESOLVED.
-	States *string `form:"states,omitempty" json:"states,omitempty"`
+	// State (optional). If supplied, only comments with a state in the given list will be returned. The state can be OPEN or RESOLVED.
+	State *string `form:"state,omitempty" json:"state,omitempty"`
 
 	// Start Start number for the page (inclusive). If not passed, first page is assumed.
 	Start *float32 `form:"start,omitempty" json:"start,omitempty"`
@@ -9381,54 +10213,55 @@ type GetComments1Params struct {
 	Limit *float32 `form:"limit,omitempty" json:"limit,omitempty"`
 }
 
-// DeleteComment1Params defines parameters for DeleteComment1.
-type DeleteComment1Params struct {
+// DeleteBlockerCommentParams defines parameters for DeleteBlockerComment.
+type DeleteBlockerCommentParams struct {
 	// Version The expected version of the comment. This must match the server's version of the comment or the delete will fail. To determine the current version of the comment, the comment should be fetched from the server prior to the delete. Look for the 'version' attribute in the returned JSON structure.
 	Version *string `form:"version,omitempty" json:"version,omitempty"`
 }
 
-// StreamChanges1Params defines parameters for StreamChanges1.
-type StreamChanges1Params struct {
+// StreamChangesParams defines parameters for StreamChanges.
+type StreamChangesParams struct {
 	// SinceId The since commit hash to stream changes for a RANGE arbitrary change scope
 	SinceId *string `form:"sinceId,omitempty" json:"sinceId,omitempty"`
 
 	// ChangeScope UNREVIEWED to stream the unreviewed changes for the current user (if they exist); RANGE to stream changes between two arbitrary commits (requires 'sinceId' and 'untilId'); otherwise ALL to stream all changes (the default)
 	ChangeScope *string `form:"changeScope,omitempty" json:"changeScope,omitempty"`
 
+	// Start Start number for the page (inclusive). If not passed, first page is assumed. Currently ignored by this resource
+	Start *int32 `form:"start,omitempty" json:"start,omitempty"`
+
+	// Limit Number of changes to return. If not passed, a page size of 25 is used.
+	Limit *int32 `form:"limit,omitempty" json:"limit,omitempty"`
+
 	// UntilId The until commit hash to stream changes for a RANGE arbitrary change scope
 	UntilId *string `form:"untilId,omitempty" json:"untilId,omitempty"`
 
 	// WithComments true to apply comment counts in the changes (the default); otherwise, false to stream changes without comment counts
 	WithComments *string `form:"withComments,omitempty" json:"withComments,omitempty"`
-
-	// Start Start number for the page (inclusive). If not passed, first page is assumed.
-	Start *float32 `form:"start,omitempty" json:"start,omitempty"`
-
-	// Limit Number of items to return. If not passed, a page size of 25 is used.
-	Limit *float32 `form:"limit,omitempty" json:"limit,omitempty"`
 }
 
-// GetComments2Params defines parameters for GetComments2.
-type GetComments2Params struct {
+// GetPullRequestCommentsForPathParams defines parameters for GetPullRequestCommentsForPath.
+type GetPullRequestCommentsForPathParams struct {
 	// Path The path to stream comments for a given path
 	Path string `form:"path" json:"path"`
 
 	// FromHash The from commit hash to stream comments for a RANGE or COMMIT arbitrary change scope
 	FromHash *string `form:"fromHash,omitempty" json:"fromHash,omitempty"`
 
+	// Markup If present or <code>true</code>, the <code>text</code> of each comment is also rendered to HTML in its <code>html</code> property
+	Markup *string `form:"markup,omitempty" json:"markup,omitempty"`
+
 	// AnchorState ACTIVE to stream the active comments; ORPHANED to stream the orphaned comments; ALL to stream both the active and the orphaned comments;
-	AnchorState *string   `form:"anchorState,omitempty" json:"anchorState,omitempty"`
-	DiffType    *[]string `form:"diffType,omitempty" json:"diffType,omitempty"`
+	AnchorState *string `form:"anchorState,omitempty" json:"anchorState,omitempty"`
+
+	// DiffType EFFECTIVE to stream the comments related to the effective diff of the pull request; RANGE to stream comments related to a commit range between two arbitrary commits (requires 'fromHash' and 'toHash'); COMMIT to stream comments related to a commit between two arbitrary commits (requires 'fromHash' and 'toHash')
+	DiffType *string `form:"diffType,omitempty" json:"diffType,omitempty"`
 
 	// ToHash The to commit hash to stream comments for a RANGE or COMMIT arbitrary change scope
-	ToHash *string   `form:"toHash,omitempty" json:"toHash,omitempty"`
-	State  *[]string `form:"state,omitempty" json:"state,omitempty"`
+	ToHash *string `form:"toHash,omitempty" json:"toHash,omitempty"`
 
-	// DiffTypes EFFECTIVE to stream the comments related to the effective diff of the pull request; RANGE to stream comments related to a commit range between two arbitrary commits (requires 'fromHash' and 'toHash'); COMMIT to stream comments related to a commit between two arbitrary commits (requires 'fromHash' and 'toHash')
-	DiffTypes *string `form:"diffTypes,omitempty" json:"diffTypes,omitempty"`
-
-	// States (optional). If supplied, only comments with a state in the given list will be returned. The state can be OPEN or RESOLVED.
-	States *string `form:"states,omitempty" json:"states,omitempty"`
+	// State (optional). If supplied, only comments with a state in the given list will be returned. The state can be OPEN or RESOLVED.
+	State *string `form:"state,omitempty" json:"state,omitempty"`
 
 	// Start Start number for the page (inclusive). If not passed, first page is assumed.
 	Start *float32 `form:"start,omitempty" json:"start,omitempty"`
@@ -9437,21 +10270,39 @@ type GetComments2Params struct {
 	Limit *float32 `form:"limit,omitempty" json:"limit,omitempty"`
 }
 
-// DeleteComment2Params defines parameters for DeleteComment2.
-type DeleteComment2Params struct {
+// CreatePullRequestCommentParams defines parameters for CreatePullRequestComment.
+type CreatePullRequestCommentParams struct {
+	// Markup If present or <code>true</code>, the <code>text</code> of the created comment is also rendered to HTML in its <code>html</code> property
+	Markup *string `form:"markup,omitempty" json:"markup,omitempty"`
+}
+
+// DeletePullRequestCommentParams defines parameters for DeletePullRequestComment.
+type DeletePullRequestCommentParams struct {
 	// Version The expected version of the comment. This must match the server's version of the comment or the delete will fail. To determine the current version of the comment, the comment should be fetched from the server prior to the delete. Look for the 'version' attribute in the returned JSON structure.
 	Version *string `form:"version,omitempty" json:"version,omitempty"`
 }
 
-// GetCommits1Params defines parameters for GetCommits1.
-type GetCommits1Params struct {
+// GetPullRequestCommentParams defines parameters for GetPullRequestComment.
+type GetPullRequestCommentParams struct {
+	// Markup If present or <code>true</code>, the <code>text</code> of the comment is also rendered to HTML in its <code>html</code> property
+	Markup *string `form:"markup,omitempty" json:"markup,omitempty"`
+}
+
+// UpdatePullRequestCommentParams defines parameters for UpdatePullRequestComment.
+type UpdatePullRequestCommentParams struct {
+	// Markup If present or <code>true</code>, the <code>text</code> of the updated comment is also rendered to HTML in its <code>html</code> property
+	Markup *string `form:"markup,omitempty" json:"markup,omitempty"`
+}
+
+// GetPullRequestCommitsParams defines parameters for GetPullRequestCommits.
+type GetPullRequestCommitsParams struct {
 	// AvatarScheme The desired scheme for the avatar URL. If the parameter is not present URLs will use the same scheme as this request
 	AvatarScheme *string `form:"avatarScheme,omitempty" json:"avatarScheme,omitempty"`
 
 	// WithCounts If set to true, the service will add "authorCount" and "totalCount" at the end of the page. "authorCount" is the number of different authors and "totalCount" is the total number of commits.
-	WithCounts *string `form:"withCounts,omitempty" json:"withCounts,omitempty"`
+	WithCounts *bool `form:"withCounts,omitempty" json:"withCounts,omitempty"`
 
-	// AvatarSize If present the service adds avatar URLs for commit authors. Should be an integer specifying the desired size in pixels. If the parameter is not present, avatar URLs will not be setCOMMIT to stream comments related to a commit between two arbitrary commits (requires 'fromHash' and 'toHash')
+	// AvatarSize If present the service adds avatar URLs for commit authors. Should be an integer specifying the desired size in pixels. If the parameter is not present, avatar URLs will not be set
 	AvatarSize *string `form:"avatarSize,omitempty" json:"avatarSize,omitempty"`
 
 	// Start Start number for the page (inclusive). If not passed, first page is assumed.
@@ -9461,14 +10312,14 @@ type GetCommits1Params struct {
 	Limit *float32 `form:"limit,omitempty" json:"limit,omitempty"`
 }
 
-// DeclineParams defines parameters for Decline.
-type DeclineParams struct {
+// DeclinePullRequestParams defines parameters for DeclinePullRequest.
+type DeclinePullRequestParams struct {
 	// Version The current version of the pull request. If the server's version isn't the same as the specified version the operation will fail. To determine the current version of the pull request it should be fetched from the server prior to this operation. Look for the 'version' attribute in the returned JSON structure.
 	Version *string `form:"version,omitempty" json:"version,omitempty"`
 }
 
-// GetDiffStatsSummary2Params defines parameters for GetDiffStatsSummary2.
-type GetDiffStatsSummary2Params struct {
+// GetDiffStatsSummaryParams defines parameters for GetDiffStatsSummary.
+type GetDiffStatsSummaryParams struct {
 	// SinceId The since commit hash to stream a diff between two arbitrary hashes
 	SinceId *string `form:"sinceId,omitempty" json:"sinceId,omitempty"`
 
@@ -9482,22 +10333,34 @@ type GetDiffStatsSummary2Params struct {
 	Whitespace *string `form:"whitespace,omitempty" json:"whitespace,omitempty"`
 }
 
-// StreamDiff2Params defines parameters for StreamDiff2.
-type StreamDiff2Params struct {
-	// AvatarScheme The security scheme for avatar URLs. If the scheme is not present then it is inherited from the request. It can be set to "https" to force the use of secure URLs. Not applicable if streaming raw diff
-	AvatarScheme *string `form:"avatarScheme,omitempty" json:"avatarScheme,omitempty"`
-
-	// ContextLines The number of context lines to include around added/removed lines in the diff
-	ContextLines *string `form:"contextLines,omitempty" json:"contextLines,omitempty"`
-
+// StreamDiffParams defines parameters for StreamDiff.
+type StreamDiffParams struct {
 	// SinceId The since commit hash to stream a diff between two arbitrary hashes
 	SinceId *string `form:"sinceId,omitempty" json:"sinceId,omitempty"`
+
+	// Markup If present or <code>true</code>, the <code>text</code> of each comment embedded in the diff is also rendered to HTML in its <code>html</code> property. Only applies when withComments is true. Not applicable if streaming raw diff
+	Markup *string `form:"markup,omitempty" json:"markup,omitempty"`
+
+	// CaseSensitive <code>true</code> to match the <code>filter</code> text case-sensitively; otherwise, the default, the match is case-insensitive. Not applicable if streaming raw diff
+	CaseSensitive *string `form:"caseSensitive,omitempty" json:"caseSensitive,omitempty"`
 
 	// SrcPath The previous path to the file, if the file has been copied, moved or renamed
 	SrcPath *string `form:"srcPath,omitempty" json:"srcPath,omitempty"`
 
 	// DiffType The type of diff being requested. When withComments is true this works as a hint to the system to attach the correct set of comments to the diff. Not applicable if streaming raw diff
 	DiffType *string `form:"diffType,omitempty" json:"diffType,omitempty"`
+
+	// AvatarSize If present the service adds avatar URLs for comment authors where the provided value specifies the desired avatar size in pixels. Not applicable if streaming raw diff
+	AvatarSize *string `form:"avatarSize,omitempty" json:"avatarSize,omitempty"`
+
+	// Filter An optional text filter; only lines containing the text, and the files, hunks and segments that contain those lines, are included in the diff. Not applicable if streaming raw diff
+	Filter *string `form:"filter,omitempty" json:"filter,omitempty"`
+
+	// AvatarScheme The security scheme for avatar URLs. If the scheme is not present then it is inherited from the request. It can be set to "https" to force the use of secure URLs. Not applicable if streaming raw diff
+	AvatarScheme *string `form:"avatarScheme,omitempty" json:"avatarScheme,omitempty"`
+
+	// ContextLines The number of context lines to include around added/removed lines in the diff
+	ContextLines *string `form:"contextLines,omitempty" json:"contextLines,omitempty"`
 
 	// UntilId The until commit hash to stream a diff between two arbitrary hashes
 	UntilId *string `form:"untilId,omitempty" json:"untilId,omitempty"`
@@ -9507,19 +10370,16 @@ type StreamDiff2Params struct {
 
 	// WithComments <code>true</code> to embed comments in the diff (the default); otherwise, <code>false</code> to stream the diff without comments. Not applicable if streaming raw diff
 	WithComments *string `form:"withComments,omitempty" json:"withComments,omitempty"`
-
-	// AvatarSize If present the service adds avatar URLs for comment authors where the provided value specifies the desired avatar size in pixels. Not applicable if streaming raw diff
-	AvatarSize *string `form:"avatarSize,omitempty" json:"avatarSize,omitempty"`
 }
 
-// MergeParams defines parameters for Merge.
-type MergeParams struct {
+// MergePullRequestParams defines parameters for MergePullRequest.
+type MergePullRequestParams struct {
 	// Version The current version of the pull request. If the server's version isn't the same as the specified version the operation will fail. To determine the current version of the pull request it should be fetched from the server prior to this operation. Look for the 'version' attribute in the returned JSON structure.
 	Version *string `form:"version,omitempty" json:"version,omitempty"`
 }
 
-// UnassignParticipantRole1Params defines parameters for UnassignParticipantRole1.
-type UnassignParticipantRole1Params struct {
+// UnassignParticipantRoleByUsernameParams defines parameters for UnassignParticipantRoleByUsername.
+type UnassignParticipantRoleByUsernameParams struct {
 	Username *string `form:"username,omitempty" json:"username,omitempty"`
 }
 
@@ -9532,14 +10392,14 @@ type ListParticipantsParams struct {
 	Limit *float32 `form:"limit,omitempty" json:"limit,omitempty"`
 }
 
-// UpdateStatusParams defines parameters for UpdateStatus.
-type UpdateStatusParams struct {
+// UpdateParticipantStatusParams defines parameters for UpdateParticipantStatus.
+type UpdateParticipantStatusParams struct {
 	// Version The current version of the pull request. If the server's version isn't the same as the specified version the operation will fail. To determine the current version of the pull request it should be fetched from the server prior to this operation. Look for the 'version' attribute in the returned JSON structure. Note: This parameter is deprecated. Use last reviewed commit in request body instead
 	Version *string `form:"version,omitempty" json:"version,omitempty"`
 }
 
-// ReopenParams defines parameters for Reopen.
-type ReopenParams struct {
+// ReopenPullRequestParams defines parameters for ReopenPullRequest.
+type ReopenPullRequestParams struct {
 	// Version The current version of the pull request. If the server's version isn't the same as the specified version the operation will fail. To determine the current version of the pull request it should be fetched from the server prior to this operation. Look for the 'version' attribute in the returned JSON structure.
 	Version *string `form:"version,omitempty" json:"version,omitempty"`
 }
@@ -9559,8 +10419,8 @@ type FinishReviewParams struct {
 	Version *string `form:"version,omitempty" json:"version,omitempty"`
 }
 
-// StreamRawParams defines parameters for StreamRaw.
-type StreamRawParams struct {
+// StreamRawContentParams defines parameters for StreamRawContent.
+type StreamRawContentParams struct {
 	// At A specific commit or ref to retrieve the raw content at, or the default branch if not specified
 	At *string `form:"at,omitempty" json:"at,omitempty"`
 
@@ -9634,13 +10494,13 @@ type GetRelatedRepositoriesParams struct {
 // GetRelatedRepositoriesParamsPermission defines parameters for GetRelatedRepositories.
 type GetRelatedRepositoriesParamsPermission string
 
-// Search2Params defines parameters for Search2.
-type Search2Params struct {
+// SearchRepositorySecretScanningAllowlistRulesParams defines parameters for SearchRepositorySecretScanningAllowlistRules.
+type SearchRepositorySecretScanningAllowlistRulesParams struct {
 	// Filter Filter names by the provided text
 	Filter *string `form:"filter,omitempty" json:"filter,omitempty"`
 
 	// Order Order by
-	Order *Search2ParamsOrder `form:"order,omitempty" json:"order,omitempty"`
+	Order *SearchRepositorySecretScanningAllowlistRulesParamsOrder `form:"order,omitempty" json:"order,omitempty"`
 
 	// Start Start number for the page (inclusive). If not passed, first page is assumed.
 	Start *float32 `form:"start,omitempty" json:"start,omitempty"`
@@ -9649,16 +10509,16 @@ type Search2Params struct {
 	Limit *float32 `form:"limit,omitempty" json:"limit,omitempty"`
 }
 
-// Search2ParamsOrder defines parameters for Search2.
-type Search2ParamsOrder string
+// SearchRepositorySecretScanningAllowlistRulesParamsOrder defines parameters for SearchRepositorySecretScanningAllowlistRules.
+type SearchRepositorySecretScanningAllowlistRulesParamsOrder string
 
-// Search3Params defines parameters for Search3.
-type Search3Params struct {
+// SearchRepositorySecretScanningRulesParams defines parameters for SearchRepositorySecretScanningRules.
+type SearchRepositorySecretScanningRulesParams struct {
 	// Filter Filter names by the provided text
 	Filter *string `form:"filter,omitempty" json:"filter,omitempty"`
 
 	// Order Order by
-	Order *Search3ParamsOrder `form:"order,omitempty" json:"order,omitempty"`
+	Order *SearchRepositorySecretScanningRulesParamsOrder `form:"order,omitempty" json:"order,omitempty"`
 
 	// Start Start number for the page (inclusive). If not passed, first page is assumed.
 	Start *float32 `form:"start,omitempty" json:"start,omitempty"`
@@ -9667,13 +10527,13 @@ type Search3Params struct {
 	Limit *float32 `form:"limit,omitempty" json:"limit,omitempty"`
 }
 
-// Search3ParamsOrder defines parameters for Search3.
-type Search3ParamsOrder string
+// SearchRepositorySecretScanningRulesParamsOrder defines parameters for SearchRepositorySecretScanningRules.
+type SearchRepositorySecretScanningRulesParamsOrder string
 
-// GetRepositoryHooks1Params defines parameters for GetRepositoryHooks1.
-type GetRepositoryHooks1Params struct {
+// GetRepositoryHooksParams defines parameters for GetRepositoryHooks.
+type GetRepositoryHooksParams struct {
 	// Type The optional type to filter by.
-	Type *GetRepositoryHooks1ParamsType `form:"type,omitempty" json:"type,omitempty"`
+	Type *GetRepositoryHooksParamsType `form:"type,omitempty" json:"type,omitempty"`
 
 	// Start Start number for the page (inclusive). If not passed, first page is assumed.
 	Start *float32 `form:"start,omitempty" json:"start,omitempty"`
@@ -9682,17 +10542,17 @@ type GetRepositoryHooks1Params struct {
 	Limit *float32 `form:"limit,omitempty" json:"limit,omitempty"`
 }
 
-// GetRepositoryHooks1ParamsType defines parameters for GetRepositoryHooks1.
-type GetRepositoryHooks1ParamsType string
+// GetRepositoryHooksParamsType defines parameters for GetRepositoryHooks.
+type GetRepositoryHooksParamsType string
 
-// EnableHook1Params defines parameters for EnableHook1.
-type EnableHook1Params struct {
+// EnableRepositoryHookParams defines parameters for EnableRepositoryHook.
+type EnableRepositoryHookParams struct {
 	// ContentLength The content length.
 	ContentLength *string `json:"Content-Length,omitempty"`
 }
 
-// GetReviewerGroups1Params defines parameters for GetReviewerGroups1.
-type GetReviewerGroups1Params struct {
+// GetRepositoryReviewerGroupsParams defines parameters for GetRepositoryReviewerGroups.
+type GetRepositoryReviewerGroupsParams struct {
 	// Start Start number for the page (inclusive). If not passed, first page is assumed.
 	Start *float32 `form:"start,omitempty" json:"start,omitempty"`
 
@@ -9715,8 +10575,8 @@ type GetTagsParams struct {
 	Limit *float32 `form:"limit,omitempty" json:"limit,omitempty"`
 }
 
-// FindWebhooks1Params defines parameters for FindWebhooks1.
-type FindWebhooks1Params struct {
+// FindRepositoryWebhooksParams defines parameters for FindRepositoryWebhooks.
+type FindRepositoryWebhooksParams struct {
 	// Event List of <code>com.atlassian.webhooks.WebhookEvent</code> IDs to filter for
 	Event *string `form:"event,omitempty" json:"event,omitempty"`
 
@@ -9736,8 +10596,8 @@ type SearchWebhooksParams struct {
 	Statistics *bool `form:"statistics,omitempty" json:"statistics,omitempty"`
 }
 
-// TestWebhook1Params defines parameters for TestWebhook1.
-type TestWebhook1Params struct {
+// TestRepositoryWebhookParams defines parameters for TestRepositoryWebhook.
+type TestRepositoryWebhookParams struct {
 	WebhookId *int32 `form:"webhookId,omitempty" json:"webhookId,omitempty"`
 
 	// SslVerificationRequired Whether SSL verification is required for the specified webhook URL. Default value is  <code>true</code>.
@@ -9747,14 +10607,14 @@ type TestWebhook1Params struct {
 	Url *string `form:"url,omitempty" json:"url,omitempty"`
 }
 
-// GetWebhook1Params defines parameters for GetWebhook1.
-type GetWebhook1Params struct {
+// GetRepositoryWebhookParams defines parameters for GetRepositoryWebhook.
+type GetRepositoryWebhookParams struct {
 	// Statistics <code>true</code> if statistics should be provided for the webhook
 	Statistics *string `form:"statistics,omitempty" json:"statistics,omitempty"`
 }
 
-// GetLatestInvocation1Params defines parameters for GetLatestInvocation1.
-type GetLatestInvocation1Params struct {
+// GetRepositoryWebhookLatestInvocationParams defines parameters for GetRepositoryWebhookLatestInvocation.
+type GetRepositoryWebhookLatestInvocationParams struct {
 	// Event The string ID of a specific event to retrieve the last invocation for.
 	Event *string `form:"event,omitempty" json:"event,omitempty"`
 
@@ -9762,19 +10622,19 @@ type GetLatestInvocation1Params struct {
 	Outcome *string `form:"outcome,omitempty" json:"outcome,omitempty"`
 }
 
-// GetStatistics1Params defines parameters for GetStatistics1.
-type GetStatistics1Params struct {
+// GetRepositoryWebhookStatisticsParams defines parameters for GetRepositoryWebhookStatistics.
+type GetRepositoryWebhookStatisticsParams struct {
 	// Event The string ID of a specific event to retrieve the last invocation for. May be empty, in which case all events are considered
 	Event *string `form:"event,omitempty" json:"event,omitempty"`
 }
 
-// SearchAllowlistRuleParams defines parameters for SearchAllowlistRule.
-type SearchAllowlistRuleParams struct {
+// SearchProjectSecretScanningAllowlistRulesParams defines parameters for SearchProjectSecretScanningAllowlistRules.
+type SearchProjectSecretScanningAllowlistRulesParams struct {
 	// Filter Filter names by the provided text
 	Filter *string `form:"filter,omitempty" json:"filter,omitempty"`
 
 	// Order Order by
-	Order *SearchAllowlistRuleParamsOrder `form:"order,omitempty" json:"order,omitempty"`
+	Order *SearchProjectSecretScanningAllowlistRulesParamsOrder `form:"order,omitempty" json:"order,omitempty"`
 
 	// Start Start number for the page (inclusive). If not passed, first page is assumed.
 	Start *float32 `form:"start,omitempty" json:"start,omitempty"`
@@ -9783,8 +10643,8 @@ type SearchAllowlistRuleParams struct {
 	Limit *float32 `form:"limit,omitempty" json:"limit,omitempty"`
 }
 
-// SearchAllowlistRuleParamsOrder defines parameters for SearchAllowlistRule.
-type SearchAllowlistRuleParamsOrder string
+// SearchProjectSecretScanningAllowlistRulesParamsOrder defines parameters for SearchProjectSecretScanningAllowlistRules.
+type SearchProjectSecretScanningAllowlistRulesParamsOrder string
 
 // FindExemptReposByProjectParams defines parameters for FindExemptReposByProject.
 type FindExemptReposByProjectParams struct {
@@ -9801,13 +10661,13 @@ type FindExemptReposByProjectParams struct {
 // FindExemptReposByProjectParamsOrder defines parameters for FindExemptReposByProject.
 type FindExemptReposByProjectParamsOrder string
 
-// Search1Params defines parameters for Search1.
-type Search1Params struct {
+// SearchProjectSecretScanningRulesParams defines parameters for SearchProjectSecretScanningRules.
+type SearchProjectSecretScanningRulesParams struct {
 	// Filter Filter names by the provided text
 	Filter *string `form:"filter,omitempty" json:"filter,omitempty"`
 
 	// Order Order by
-	Order *Search1ParamsOrder `form:"order,omitempty" json:"order,omitempty"`
+	Order *SearchProjectSecretScanningRulesParamsOrder `form:"order,omitempty" json:"order,omitempty"`
 
 	// Start Start number for the page (inclusive). If not passed, first page is assumed.
 	Start *float32 `form:"start,omitempty" json:"start,omitempty"`
@@ -9816,11 +10676,11 @@ type Search1Params struct {
 	Limit *float32 `form:"limit,omitempty" json:"limit,omitempty"`
 }
 
-// Search1ParamsOrder defines parameters for Search1.
-type Search1ParamsOrder string
+// SearchProjectSecretScanningRulesParamsOrder defines parameters for SearchProjectSecretScanningRules.
+type SearchProjectSecretScanningRulesParamsOrder string
 
-// Delete10Params defines parameters for Delete10.
-type Delete10Params struct {
+// DeleteProjectSettingsRestrictionParams defines parameters for DeleteProjectSettingsRestriction.
+type DeleteProjectSettingsRestrictionParams struct {
 	// Namespace A namespace used to identify the provider of the feature
 	Namespace string `form:"namespace" json:"namespace"`
 
@@ -9831,8 +10691,8 @@ type Delete10Params struct {
 	FeatureKey string `form:"featureKey" json:"featureKey"`
 }
 
-// Get8Params defines parameters for Get8.
-type Get8Params struct {
+// GetProjectSettingsRestrictionParams defines parameters for GetProjectSettingsRestriction.
+type GetProjectSettingsRestrictionParams struct {
 	// Namespace The namespace used to identify the provider of the feature
 	Namespace string `form:"namespace" json:"namespace"`
 
@@ -9843,8 +10703,8 @@ type Get8Params struct {
 	FeatureKey string `form:"featureKey" json:"featureKey"`
 }
 
-// GetAllParams defines parameters for GetAll.
-type GetAllParams struct {
+// GetAllProjectSettingsRestrictionsParams defines parameters for GetAllProjectSettingsRestrictions.
+type GetAllProjectSettingsRestrictionsParams struct {
 	// Namespace A namespace used to identify the provider of the feature
 	Namespace string `form:"namespace" json:"namespace"`
 
@@ -9858,10 +10718,10 @@ type GetAllParams struct {
 	Limit *float32 `form:"limit,omitempty" json:"limit,omitempty"`
 }
 
-// GetRepositoryHooksParams defines parameters for GetRepositoryHooks.
-type GetRepositoryHooksParams struct {
+// GetProjectHooksParams defines parameters for GetProjectHooks.
+type GetProjectHooksParams struct {
 	// Type The optional type to filter by.
-	Type *GetRepositoryHooksParamsType `form:"type,omitempty" json:"type,omitempty"`
+	Type *GetProjectHooksParamsType `form:"type,omitempty" json:"type,omitempty"`
 
 	// Start Start number for the page (inclusive). If not passed, first page is assumed.
 	Start *float32 `form:"start,omitempty" json:"start,omitempty"`
@@ -9870,17 +10730,17 @@ type GetRepositoryHooksParams struct {
 	Limit *float32 `form:"limit,omitempty" json:"limit,omitempty"`
 }
 
-// GetRepositoryHooksParamsType defines parameters for GetRepositoryHooks.
-type GetRepositoryHooksParamsType string
+// GetProjectHooksParamsType defines parameters for GetProjectHooks.
+type GetProjectHooksParamsType string
 
-// EnableHookParams defines parameters for EnableHook.
-type EnableHookParams struct {
+// EnableProjectHookParams defines parameters for EnableProjectHook.
+type EnableProjectHookParams struct {
 	// ContentLength The content length.
 	ContentLength *int64 `json:"Content-Length,omitempty"`
 }
 
-// GetReviewerGroupsParams defines parameters for GetReviewerGroups.
-type GetReviewerGroupsParams struct {
+// GetProjectReviewerGroupsParams defines parameters for GetProjectReviewerGroups.
+type GetProjectReviewerGroupsParams struct {
 	// Start Start number for the page (inclusive). If not passed, first page is assumed.
 	Start *float32 `form:"start,omitempty" json:"start,omitempty"`
 
@@ -9888,8 +10748,8 @@ type GetReviewerGroupsParams struct {
 	Limit *float32 `form:"limit,omitempty" json:"limit,omitempty"`
 }
 
-// FindWebhooksParams defines parameters for FindWebhooks.
-type FindWebhooksParams struct {
+// FindProjectWebhooksParams defines parameters for FindProjectWebhooks.
+type FindProjectWebhooksParams struct {
 	// Event List of <code>com.atlassian.webhooks.WebhookEvent</code> IDs to filter for
 	Event *string `form:"event,omitempty" json:"event,omitempty"`
 
@@ -9897,8 +10757,8 @@ type FindWebhooksParams struct {
 	Statistics *bool `form:"statistics,omitempty" json:"statistics,omitempty"`
 }
 
-// TestWebhookParams defines parameters for TestWebhook.
-type TestWebhookParams struct {
+// TestProjectWebhookParams defines parameters for TestProjectWebhook.
+type TestProjectWebhookParams struct {
 	WebhookId               *int32 `form:"webhookId,omitempty" json:"webhookId,omitempty"`
 	SslVerificationRequired *bool  `form:"sslVerificationRequired,omitempty" json:"sslVerificationRequired,omitempty"`
 
@@ -9906,14 +10766,14 @@ type TestWebhookParams struct {
 	Url *string `form:"url,omitempty" json:"url,omitempty"`
 }
 
-// GetWebhookParams defines parameters for GetWebhook.
-type GetWebhookParams struct {
+// GetProjectWebhookParams defines parameters for GetProjectWebhook.
+type GetProjectWebhookParams struct {
 	// Statistics <code>true</code> if statistics should be provided for the webhook
 	Statistics *string `form:"statistics,omitempty" json:"statistics,omitempty"`
 }
 
-// GetLatestInvocationParams defines parameters for GetLatestInvocation.
-type GetLatestInvocationParams struct {
+// GetProjectWebhookLatestInvocationParams defines parameters for GetProjectWebhookLatestInvocation.
+type GetProjectWebhookLatestInvocationParams struct {
 	// Event The string ID of a specific event to retrieve the last invocation for.
 	Event *string `form:"event,omitempty" json:"event,omitempty"`
 
@@ -9921,14 +10781,14 @@ type GetLatestInvocationParams struct {
 	Outcome *string `form:"outcome,omitempty" json:"outcome,omitempty"`
 }
 
-// GetStatisticsParams defines parameters for GetStatistics.
-type GetStatisticsParams struct {
+// GetProjectWebhookStatisticsParams defines parameters for GetProjectWebhookStatistics.
+type GetProjectWebhookStatisticsParams struct {
 	// Event The string ID of a specific event to retrieve the last invocation for. May be empty, in which case all events are considered
 	Event *string `form:"event,omitempty" json:"event,omitempty"`
 }
 
-// GetRepositories1Params defines parameters for GetRepositories1.
-type GetRepositories1Params struct {
+// SearchRepositoriesParams defines parameters for SearchRepositories.
+type SearchRepositoriesParams struct {
 	// Archived (optional) if specified, this will limit the resulting repository list to ones whose are <tt>ACTIVE</tt>, <tt>ARCHIVED</tt> or <tt>ALL</tt> for both. The match performed is case-insensitive. This filter defaults to <tt>ACTIVE</tt> when not set. <em>Available since 8.0</em>
 	Archived *string `form:"archived,omitempty" json:"archived,omitempty"`
 
@@ -9939,16 +10799,16 @@ type GetRepositories1Params struct {
 	Projectkey *string `form:"projectkey,omitempty" json:"projectkey,omitempty"`
 
 	// Visibility (optional) if specified, this will limit the resulting repository list based on the repositories visibility. Valid values are <em>public</em> or <em>private</em>.
-	Visibility *GetRepositories1ParamsVisibility `form:"visibility,omitempty" json:"visibility,omitempty"`
+	Visibility *SearchRepositoriesParamsVisibility `form:"visibility,omitempty" json:"visibility,omitempty"`
 
 	// Name (optional) if specified, this will limit the resulting repository list to ones whose name matches this parameter's value. The match performed is case-insensitive and any leading and/or trailing whitespace characters on the <code>name</code> parameter will be stripped.
 	Name *string `form:"name,omitempty" json:"name,omitempty"`
 
 	// Permission (optional) if specified, it must be a valid repository permission level name and will limit the resulting repository list to ones that the requesting user has the specified permission level to. If not specified, the default implicit 'read' permission level will be assumed. The currently supported explicit permission values are <tt>REPO_READ</tt>, <tt>REPO_WRITE</tt> and <tt>REPO_ADMIN</tt>.
-	Permission *GetRepositories1ParamsPermission `form:"permission,omitempty" json:"permission,omitempty"`
+	Permission *SearchRepositoriesParamsPermission `form:"permission,omitempty" json:"permission,omitempty"`
 
 	// State (optional) if specified, it must be a valid repository state name and will limit the resulting repository list to ones that are in the specified state. The currently supported explicit state values are <tt>AVAILABLE</tt>, <tt>INITIALISING</tt> and <tt>INITIALISATION_FAILED</tt>. Filtering by <tt>OFFLINE</tt> repositories is not supported.<br><em>Available since 5.13</em>
-	State *GetRepositories1ParamsState `form:"state,omitempty" json:"state,omitempty"`
+	State *SearchRepositoriesParamsState `form:"state,omitempty" json:"state,omitempty"`
 
 	// Start Start number for the page (inclusive). If not passed, first page is assumed.
 	Start *float32 `form:"start,omitempty" json:"start,omitempty"`
@@ -9957,14 +10817,14 @@ type GetRepositories1Params struct {
 	Limit *float32 `form:"limit,omitempty" json:"limit,omitempty"`
 }
 
-// GetRepositories1ParamsVisibility defines parameters for GetRepositories1.
-type GetRepositories1ParamsVisibility string
+// SearchRepositoriesParamsVisibility defines parameters for SearchRepositories.
+type SearchRepositoriesParamsVisibility string
 
-// GetRepositories1ParamsPermission defines parameters for GetRepositories1.
-type GetRepositories1ParamsPermission string
+// SearchRepositoriesParamsPermission defines parameters for SearchRepositories.
+type SearchRepositoriesParamsPermission string
 
-// GetRepositories1ParamsState defines parameters for GetRepositories1.
-type GetRepositories1ParamsState string
+// SearchRepositoriesParamsState defines parameters for SearchRepositories.
+type SearchRepositoriesParamsState string
 
 // FindExemptReposByScopeParams defines parameters for FindExemptReposByScope.
 type FindExemptReposByScopeParams struct {
@@ -9981,13 +10841,13 @@ type FindExemptReposByScopeParams struct {
 // FindExemptReposByScopeParamsOrder defines parameters for FindExemptReposByScope.
 type FindExemptReposByScopeParamsOrder string
 
-// Search4Params defines parameters for Search4.
-type Search4Params struct {
+// SearchGlobalSecretScanningRulesParams defines parameters for SearchGlobalSecretScanningRules.
+type SearchGlobalSecretScanningRulesParams struct {
 	// Filter Filter by rule name
 	Filter *string `form:"filter,omitempty" json:"filter,omitempty"`
 
 	// Order Order by
-	Order *Search4ParamsOrder `form:"order,omitempty" json:"order,omitempty"`
+	Order *SearchGlobalSecretScanningRulesParamsOrder `form:"order,omitempty" json:"order,omitempty"`
 
 	// Start Start number for the page (inclusive). If not passed, first page is assumed.
 	Start *float32 `form:"start,omitempty" json:"start,omitempty"`
@@ -9996,11 +10856,20 @@ type Search4Params struct {
 	Limit *float32 `form:"limit,omitempty" json:"limit,omitempty"`
 }
 
-// Search4ParamsOrder defines parameters for Search4.
-type Search4ParamsOrder string
+// SearchGlobalSecretScanningRulesParamsOrder defines parameters for SearchGlobalSecretScanningRules.
+type SearchGlobalSecretScanningRulesParamsOrder string
 
-// GetUsers2Params defines parameters for GetUsers2.
-type GetUsers2Params struct {
+// GetAllCertificatesParams defines parameters for GetAllCertificates.
+type GetAllCertificatesParams struct {
+	// Start Start number for the page (inclusive). If not passed, first page is assumed.
+	Start *float32 `form:"start,omitempty" json:"start,omitempty"`
+
+	// Limit Number of items to return. If not passed, a page size of 25 is used.
+	Limit *float32 `form:"limit,omitempty" json:"limit,omitempty"`
+}
+
+// GetUsersParams defines parameters for GetUsers.
+type GetUsersParams struct {
 	// Filter Return only users, whose username, name or email address <i>contain</i> the <code> filter</code> value
 	Filter *string `form:"filter,omitempty" json:"filter,omitempty"`
 
@@ -10012,10 +10881,16 @@ type GetUsers2Params struct {
 
 	// Group return only users who are members of the given group
 	Group *string `form:"group,omitempty" json:"group,omitempty"`
+
+	// Start Start number for the page (inclusive). If not passed, first page is assumed.
+	Start *float32 `form:"start,omitempty" json:"start,omitempty"`
+
+	// Limit Number of items to return. If not passed, a page size of 25 is used.
+	Limit *float32 `form:"limit,omitempty" json:"limit,omitempty"`
 }
 
-// UploadAvatar1Params defines parameters for UploadAvatar1.
-type UploadAvatar1Params struct {
+// UploadAvatarParams defines parameters for UploadAvatar.
+type UploadAvatarParams struct {
 	// XAtlassianToken This resource has Cross-Site Request Forgery (XSRF) protection. To allow the request to pass the XSRF check the caller needs to send an <code>X-Atlassian-Token</code> HTTP header with the value <code>no-check</code>.
 	XAtlassianToken *string `json:"X-Atlassian-Token,omitempty"`
 }
@@ -10038,16 +10913,16 @@ type GetLoginOptionsParams struct {
 	Limit *float32 `form:"limit,omitempty" json:"limit,omitempty"`
 }
 
-// GetRestrictions1Params defines parameters for GetRestrictions1.
-type GetRestrictions1Params struct {
+// GetRepositoryRestrictionsParams defines parameters for GetRepositoryRestrictions.
+type GetRepositoryRestrictionsParams struct {
 	// MatcherType Matcher type to filter on
-	MatcherType *GetRestrictions1ParamsMatcherType `form:"matcherType,omitempty" json:"matcherType,omitempty"`
+	MatcherType *GetRepositoryRestrictionsParamsMatcherType `form:"matcherType,omitempty" json:"matcherType,omitempty"`
 
 	// MatcherId Matcher id to filter on. Requires the matcherType parameter to be specified also.
 	MatcherId *string `form:"matcherId,omitempty" json:"matcherId,omitempty"`
 
 	// Type Types of restrictions to filter on.
-	Type *GetRestrictions1ParamsType `form:"type,omitempty" json:"type,omitempty"`
+	Type *GetRepositoryRestrictionsParamsType `form:"type,omitempty" json:"type,omitempty"`
 
 	// Start Start number for the page (inclusive). If not passed, first page is assumed.
 	Start *float32 `form:"start,omitempty" json:"start,omitempty"`
@@ -10056,25 +10931,25 @@ type GetRestrictions1Params struct {
 	Limit *float32 `form:"limit,omitempty" json:"limit,omitempty"`
 }
 
-// GetRestrictions1ParamsMatcherType defines parameters for GetRestrictions1.
-type GetRestrictions1ParamsMatcherType string
+// GetRepositoryRestrictionsParamsMatcherType defines parameters for GetRepositoryRestrictions.
+type GetRepositoryRestrictionsParamsMatcherType string
 
-// GetRestrictions1ParamsType defines parameters for GetRestrictions1.
-type GetRestrictions1ParamsType string
+// GetRepositoryRestrictionsParamsType defines parameters for GetRepositoryRestrictions.
+type GetRepositoryRestrictionsParamsType string
 
-// CreateRestrictions1ApplicationVndAtlBitbucketBulkPlusJSONBody defines parameters for CreateRestrictions1.
-type CreateRestrictions1ApplicationVndAtlBitbucketBulkPlusJSONBody = []RestRestrictionRequest
+// CreateRepositoryRestrictionsApplicationVndAtlBitbucketBulkPlusJSONBody defines parameters for CreateRepositoryRestrictions.
+type CreateRepositoryRestrictionsApplicationVndAtlBitbucketBulkPlusJSONBody = []RestRestrictionRequest
 
-// GetRestrictionsParams defines parameters for GetRestrictions.
-type GetRestrictionsParams struct {
+// GetProjectRestrictionsParams defines parameters for GetProjectRestrictions.
+type GetProjectRestrictionsParams struct {
 	// MatcherType Matcher type to filter on
-	MatcherType *GetRestrictionsParamsMatcherType `form:"matcherType,omitempty" json:"matcherType,omitempty"`
+	MatcherType *GetProjectRestrictionsParamsMatcherType `form:"matcherType,omitempty" json:"matcherType,omitempty"`
 
 	// MatcherId Matcher id to filter on. Requires the matcherType parameter to be specified also.
 	MatcherId *string `form:"matcherId,omitempty" json:"matcherId,omitempty"`
 
 	// Type Types of restrictions to filter on.
-	Type *GetRestrictionsParamsType `form:"type,omitempty" json:"type,omitempty"`
+	Type *GetProjectRestrictionsParamsType `form:"type,omitempty" json:"type,omitempty"`
 
 	// Start Start number for the page (inclusive). If not passed, first page is assumed.
 	Start *float32 `form:"start,omitempty" json:"start,omitempty"`
@@ -10083,14 +10958,14 @@ type GetRestrictionsParams struct {
 	Limit *float32 `form:"limit,omitempty" json:"limit,omitempty"`
 }
 
-// GetRestrictionsParamsMatcherType defines parameters for GetRestrictions.
-type GetRestrictionsParamsMatcherType string
+// GetProjectRestrictionsParamsMatcherType defines parameters for GetProjectRestrictions.
+type GetProjectRestrictionsParamsMatcherType string
 
-// GetRestrictionsParamsType defines parameters for GetRestrictions.
-type GetRestrictionsParamsType string
+// GetProjectRestrictionsParamsType defines parameters for GetProjectRestrictions.
+type GetProjectRestrictionsParamsType string
 
-// CreateRestrictionsApplicationVndAtlBitbucketBulkPlusJSONBody defines parameters for CreateRestrictions.
-type CreateRestrictionsApplicationVndAtlBitbucketBulkPlusJSONBody = []RestRestrictionRequest
+// CreateProjectRestrictionsApplicationVndAtlBitbucketBulkPlusJSONBody defines parameters for CreateProjectRestrictions.
+type CreateProjectRestrictionsApplicationVndAtlBitbucketBulkPlusJSONBody = []RestRestrictionRequest
 
 // FindByCommitParams defines parameters for FindByCommit.
 type FindByCommitParams struct {
@@ -10137,8 +11012,8 @@ type GetReviewersParams struct {
 	TargetRefId *string `form:"targetRefId,omitempty" json:"targetRefId,omitempty"`
 }
 
-// GetDefaultTasks1Params defines parameters for GetDefaultTasks1.
-type GetDefaultTasks1Params struct {
+// GetRepositoryDefaultTasksParams defines parameters for GetRepositoryDefaultTasks.
+type GetRepositoryDefaultTasksParams struct {
 	// Markup If present or `"true"`, includes a markup-rendered description
 	Markup *string `form:"markup,omitempty" json:"markup,omitempty"`
 
@@ -10149,8 +11024,8 @@ type GetDefaultTasks1Params struct {
 	Limit *float32 `form:"limit,omitempty" json:"limit,omitempty"`
 }
 
-// GetDefaultTasksParams defines parameters for GetDefaultTasks.
-type GetDefaultTasksParams struct {
+// GetProjectDefaultTasksParams defines parameters for GetProjectDefaultTasks.
+type GetProjectDefaultTasksParams struct {
 	// Markup If present or "true", includes a markup-rendered description
 	Markup *string `form:"markup,omitempty" json:"markup,omitempty"`
 
@@ -10197,8 +11072,8 @@ type GetBrokenIndexStatusReposParams struct {
 	Limit *float32 `form:"limit,omitempty" json:"limit,omitempty"`
 }
 
-// GetAnnotations1Params defines parameters for GetAnnotations1.
-type GetAnnotations1Params struct {
+// GetCodeInsightsAnnotationsForCommitParams defines parameters for GetCodeInsightsAnnotationsForCommit.
+type GetCodeInsightsAnnotationsForCommitParams struct {
 	// Severity Return only annotations that have one of the given severities. Can be specified more than once to filter by more than one severity. Valid severities are <code>LOW</code>, <code>MEDIUM</code> and <code>HIGH</code>.
 	Severity *string `form:"severity,omitempty" json:"severity,omitempty"`
 
@@ -10251,8 +11126,8 @@ type GetCommitsByIssueKeyParams struct {
 	Limit *float32 `form:"limit,omitempty" json:"limit,omitempty"`
 }
 
-// GetForRepository1Params defines parameters for GetForRepository1.
-type GetForRepository1Params struct {
+// GetRepositorySshAccessKeysParams defines parameters for GetRepositorySshAccessKeys.
+type GetRepositorySshAccessKeysParams struct {
 	// Filter If specified only SSH access keys with a label prefixed with the supplied string will be returned
 	Filter *string `form:"filter,omitempty" json:"filter,omitempty"`
 
@@ -10337,6 +11212,12 @@ type GetAllReposForProjectParamsIncludeDefaultBranch string
 type GetAllContentHashesParams struct {
 	// IncludeDefaultBranch includes defaultBranchId for each repository in the response, if <code>true</code>. Default value is <code>false</code>.
 	IncludeDefaultBranch *GetAllContentHashesParamsIncludeDefaultBranch `form:"includeDefaultBranch,omitempty" json:"includeDefaultBranch,omitempty"`
+
+	// Start Start number for the page (inclusive). If not passed, first page is assumed.
+	Start *float32 `form:"start,omitempty" json:"start,omitempty"`
+
+	// Limit Number of items to return. If not passed, a page size of 25 is used.
+	Limit *float32 `form:"limit,omitempty" json:"limit,omitempty"`
 }
 
 // GetAllContentHashesParamsIncludeDefaultBranch defines parameters for GetAllContentHashes.
@@ -10350,6 +11231,12 @@ type GetContentHashByIdParams struct {
 // GetRepositoryMirrorsParams defines parameters for GetRepositoryMirrors.
 type GetRepositoryMirrorsParams struct {
 	PreAuthorized *bool `form:"preAuthorized,omitempty" json:"preAuthorized,omitempty"`
+
+	// Start Start number for the page (inclusive). If not passed, first page is assumed.
+	Start *float32 `form:"start,omitempty" json:"start,omitempty"`
+
+	// Limit Number of items to return. If not passed, a page size of 25 is used.
+	Limit *float32 `form:"limit,omitempty" json:"limit,omitempty"`
 }
 
 // ListRequestsParams defines parameters for ListRequests.
@@ -10367,8 +11254,8 @@ type ListRequestsParams struct {
 // ListRequestsParamsState defines parameters for ListRequests.
 type ListRequestsParamsState string
 
-// GetRepoSyncStatusParams defines parameters for GetRepoSyncStatus.
-type GetRepoSyncStatusParams struct {
+// GetMirrorRepoSyncStatusesParams defines parameters for GetMirrorRepoSyncStatuses.
+type GetMirrorRepoSyncStatusesParams struct {
 	// Start Start number for the page (inclusive). If not passed, first page is assumed.
 	Start *float32 `form:"start,omitempty" json:"start,omitempty"`
 
@@ -10414,7 +11301,7 @@ type GetSshKeysParams struct {
 // AddSshKeyParams defines parameters for AddSshKey.
 type AddSshKeyParams struct {
 	// User the username of the user to add the SSH key for. If no username is specified, the SSH key will be added for the current authenticated user.
-	User *RestSshKey `form:"user,omitempty" json:"user,omitempty"`
+	User *string `form:"user,omitempty" json:"user,omitempty"`
 }
 
 // GetStatusParams defines parameters for GetStatus.
@@ -10459,23 +11346,23 @@ type ElevatePermissionsWithTotpParams struct {
 // ElevatePermissionsWithTotpParamsActionType defines parameters for ElevatePermissionsWithTotp.
 type ElevatePermissionsWithTotpParamsActionType string
 
-// CreateAccessTokenJSONRequestBody defines body for CreateAccessToken for application/json ContentType.
-type CreateAccessTokenJSONRequestBody = RestAccessTokenRequest
+// CreateProjectAccessTokenJSONRequestBody defines body for CreateProjectAccessToken for application/json ContentType.
+type CreateProjectAccessTokenJSONRequestBody = RestAccessTokenRequest
 
-// CreateAccessToken1JSONRequestBody defines body for CreateAccessToken1 for application/json ContentType.
-type CreateAccessToken1JSONRequestBody = RestAccessTokenRequest
+// CreateRepositoryAccessTokenJSONRequestBody defines body for CreateRepositoryAccessToken for application/json ContentType.
+type CreateRepositoryAccessTokenJSONRequestBody = RestAccessTokenRequest
 
-// UpdateAccessToken1JSONRequestBody defines body for UpdateAccessToken1 for application/json ContentType.
-type UpdateAccessToken1JSONRequestBody = RestAccessTokenRequest
+// UpdateRepositoryAccessTokenJSONRequestBody defines body for UpdateRepositoryAccessToken for application/json ContentType.
+type UpdateRepositoryAccessTokenJSONRequestBody = RestAccessTokenRequest
 
-// UpdateAccessTokenJSONRequestBody defines body for UpdateAccessToken for application/json ContentType.
-type UpdateAccessTokenJSONRequestBody = RestAccessTokenRequest
+// UpdateProjectAccessTokenJSONRequestBody defines body for UpdateProjectAccessToken for application/json ContentType.
+type UpdateProjectAccessTokenJSONRequestBody = RestAccessTokenRequest
 
-// CreateAccessToken2JSONRequestBody defines body for CreateAccessToken2 for application/json ContentType.
-type CreateAccessToken2JSONRequestBody = RestAccessTokenRequest
+// CreateUserAccessTokenJSONRequestBody defines body for CreateUserAccessToken for application/json ContentType.
+type CreateUserAccessTokenJSONRequestBody = RestAccessTokenRequest
 
-// UpdateAccessToken2JSONRequestBody defines body for UpdateAccessToken2 for application/json ContentType.
-type UpdateAccessToken2JSONRequestBody = RestAccessTokenRequest
+// UpdateUserAccessTokenJSONRequestBody defines body for UpdateUserAccessToken for application/json ContentType.
+type UpdateUserAccessTokenJSONRequestBody = RestAccessTokenRequest
 
 // UpdateGlobalSettingsJSONRequestBody defines body for UpdateGlobalSettings for application/json ContentType.
 type UpdateGlobalSettingsJSONRequestBody = RestSshKeySettings
@@ -10513,17 +11400,17 @@ type SetSenderAddressJSONRequestBody = SetSenderAddressJSONBody
 // SetMergeConfigJSONRequestBody defines body for SetMergeConfig for application/json ContentType.
 type SetMergeConfigJSONRequestBody = RestPullRequestSettings
 
-// SetSettings3JSONRequestBody defines body for SetSettings3 for application/json ContentType.
-type SetSettings3JSONRequestBody = RestRateLimitSettings
+// SetRateLimitSettingsJSONRequestBody defines body for SetRateLimitSettings for application/json ContentType.
+type SetRateLimitSettingsJSONRequestBody = RestRateLimitSettings
 
-// Set4JSONRequestBody defines body for Set4 for application/json ContentType.
-type Set4JSONRequestBody = RestBulkUserRateLimitSettingsUpdateRequest
+// SetBulkUserRateLimitSettingsJSONRequestBody defines body for SetBulkUserRateLimitSettings for application/json ContentType.
+type SetBulkUserRateLimitSettingsJSONRequestBody = RestBulkUserRateLimitSettingsUpdateRequest
 
-// Set5JSONRequestBody defines body for Set5 for application/json ContentType.
-type Set5JSONRequestBody = RestUserRateLimitSettingsUpdateRequest
+// SetUserRateLimitSettingsJSONRequestBody defines body for SetUserRateLimitSettings for application/json ContentType.
+type SetUserRateLimitSettingsJSONRequestBody = RestUserRateLimitSettingsUpdateRequest
 
-// UpdateUserDetailsJSONRequestBody defines body for UpdateUserDetails for application/json ContentType.
-type UpdateUserDetailsJSONRequestBody = UserUpdate
+// AdminUpdateUserDetailsJSONRequestBody defines body for AdminUpdateUserDetails for application/json ContentType.
+type AdminUpdateUserDetailsJSONRequestBody = UserUpdate
 
 // AddGroupToUserJSONRequestBody defines body for AddGroupToUser for application/json ContentType.
 type AddGroupToUserJSONRequestBody = GroupPickerContext
@@ -10531,8 +11418,8 @@ type AddGroupToUserJSONRequestBody = GroupPickerContext
 // AddUserToGroupsJSONRequestBody defines body for AddUserToGroups for application/json ContentType.
 type AddUserToGroupsJSONRequestBody = UserAndGroups
 
-// UpdateUserPasswordJSONRequestBody defines body for UpdateUserPassword for application/json ContentType.
-type UpdateUserPasswordJSONRequestBody = AdminPasswordUpdate
+// AdminUpdateUserPasswordJSONRequestBody defines body for AdminUpdateUserPassword for application/json ContentType.
+type AdminUpdateUserPasswordJSONRequestBody = AdminPasswordUpdate
 
 // RemoveGroupFromUserJSONRequestBody defines body for RemoveGroupFromUser for application/json ContentType.
 type RemoveGroupFromUserJSONRequestBody = GroupPickerContext
@@ -10543,8 +11430,11 @@ type RenameUserJSONRequestBody = UserRename
 // CreateHookScriptMultipartRequestBody defines body for CreateHookScript for multipart/form-data ContentType.
 type CreateHookScriptMultipartRequestBody = ExamplePostMultipartFormData
 
-// SetSettings2JSONRequestBody defines body for SetSettings2 for application/json ContentType.
-type SetSettings2JSONRequestBody SetSettings2JSONBody
+// UpdateHookScriptMultipartRequestBody defines body for UpdateHookScript for multipart/form-data ContentType.
+type UpdateHookScriptMultipartRequestBody = ExamplePutMultipartFormData
+
+// SetLoggingSettingsJSONRequestBody defines body for SetLoggingSettings for application/json ContentType.
+type SetLoggingSettingsJSONRequestBody SetLoggingSettingsJSONBody
 
 // StartExportJSONRequestBody defines body for StartExport for application/json ContentType.
 type StartExportJSONRequestBody = RestExportRequest
@@ -10567,11 +11457,11 @@ type CreateProjectJSONRequestBody = RestProject
 // UpdateProjectJSONRequestBody defines body for UpdateProject for application/json ContentType.
 type UpdateProjectJSONRequestBody = RestProject
 
-// UploadAvatarMultipartRequestBody defines body for UploadAvatar for multipart/form-data ContentType.
-type UploadAvatarMultipartRequestBody = ExampleAvatarMultipartFormData
+// UploadProjectAvatarMultipartRequestBody defines body for UploadProjectAvatar for multipart/form-data ContentType.
+type UploadProjectAvatarMultipartRequestBody = ExampleAvatarMultipartFormData
 
-// SetConfigurationJSONRequestBody defines body for SetConfiguration for application/json ContentType.
-type SetConfigurationJSONRequestBody = RestHookScriptTriggers
+// SetProjectHookScriptConfigurationJSONRequestBody defines body for SetProjectHookScriptConfiguration for application/json ContentType.
+type SetProjectHookScriptConfigurationJSONRequestBody = RestHookScriptTriggers
 
 // CreateRepositoryJSONRequestBody defines body for CreateRepository for application/json ContentType.
 type CreateRepositoryJSONRequestBody = RestRepository
@@ -10591,137 +11481,137 @@ type SaveAttachmentMetadataJSONRequestBody = SaveAttachmentMetadataJSONBody
 // CreateBranchForRepositoryJSONRequestBody defines body for CreateBranchForRepository for application/json ContentType.
 type CreateBranchForRepositoryJSONRequestBody = RestCreateBranchRequest
 
-// SetDefaultBranch1JSONRequestBody defines body for SetDefaultBranch1 for application/json ContentType.
-type SetDefaultBranch1JSONRequestBody = RestBranch
+// SetDefaultBranchRefJSONRequestBody defines body for SetDefaultBranchRef for application/json ContentType.
+type SetDefaultBranchRefJSONRequestBody = RestBranch
 
 // EditFileMultipartRequestBody defines body for EditFile for multipart/form-data ContentType.
 type EditFileMultipartRequestBody = ExampleMultipartFormData
 
-// CreateCommentJSONRequestBody defines body for CreateComment for application/json ContentType.
-type CreateCommentJSONRequestBody = RestComment
+// CreateCommitCommentJSONRequestBody defines body for CreateCommitComment for application/json ContentType.
+type CreateCommitCommentJSONRequestBody = RestComment
 
-// UpdateCommentJSONRequestBody defines body for UpdateComment for application/json ContentType.
-type UpdateCommentJSONRequestBody = RestComment
+// UpdateCommitCommentJSONRequestBody defines body for UpdateCommitComment for application/json ContentType.
+type UpdateCommitCommentJSONRequestBody = RestComment
 
-// SetDefaultBranch2JSONRequestBody defines body for SetDefaultBranch2 for application/json ContentType.
-type SetDefaultBranch2JSONRequestBody = RestBranch
+// SetConfiguredDefaultBranchJSONRequestBody defines body for SetConfiguredDefaultBranch for application/json ContentType.
+type SetConfiguredDefaultBranchJSONRequestBody = RestBranch
 
-// SetConfiguration1JSONRequestBody defines body for SetConfiguration1 for application/json ContentType.
-type SetConfiguration1JSONRequestBody = RestHookScriptTriggers
+// SetRepositoryHookScriptConfigurationJSONRequestBody defines body for SetRepositoryHookScriptConfiguration for application/json ContentType.
+type SetRepositoryHookScriptConfigurationJSONRequestBody = RestHookScriptTriggers
 
 // AddLabelJSONRequestBody defines body for AddLabel for application/json ContentType.
 type AddLabelJSONRequestBody = RestLabel
 
-// CreateJSONRequestBody defines body for Create for application/json ContentType.
-type CreateJSONRequestBody = RestPullRequest
+// CreatePullRequestJSONRequestBody defines body for CreatePullRequest for application/json ContentType.
+type CreatePullRequestJSONRequestBody = RestPullRequest
 
-// Delete2JSONRequestBody defines body for Delete2 for application/json ContentType.
-type Delete2JSONRequestBody = RestPullRequestDeleteRequest
+// DeletePullRequestJSONRequestBody defines body for DeletePullRequest for application/json ContentType.
+type DeletePullRequestJSONRequestBody = RestPullRequestDeleteRequest
 
-// UpdateJSONRequestBody defines body for Update for application/json ContentType.
-type UpdateJSONRequestBody = RestPullRequest
+// UpdatePullRequestJSONRequestBody defines body for UpdatePullRequest for application/json ContentType.
+type UpdatePullRequestJSONRequestBody = RestPullRequest
 
-// CreateComment1JSONRequestBody defines body for CreateComment1 for application/json ContentType.
-type CreateComment1JSONRequestBody = RestComment
+// CreateBlockerCommentJSONRequestBody defines body for CreateBlockerComment for application/json ContentType.
+type CreateBlockerCommentJSONRequestBody = RestComment
 
-// UpdateComment1JSONRequestBody defines body for UpdateComment1 for application/json ContentType.
-type UpdateComment1JSONRequestBody = RestComment
+// UpdateBlockerCommentJSONRequestBody defines body for UpdateBlockerComment for application/json ContentType.
+type UpdateBlockerCommentJSONRequestBody = RestComment
 
-// CreateComment2JSONRequestBody defines body for CreateComment2 for application/json ContentType.
-type CreateComment2JSONRequestBody = RestComment
+// CreatePullRequestCommentJSONRequestBody defines body for CreatePullRequestComment for application/json ContentType.
+type CreatePullRequestCommentJSONRequestBody = RestComment
 
-// UpdateComment2JSONRequestBody defines body for UpdateComment2 for application/json ContentType.
-type UpdateComment2JSONRequestBody = RestComment
+// UpdatePullRequestCommentJSONRequestBody defines body for UpdatePullRequestComment for application/json ContentType.
+type UpdatePullRequestCommentJSONRequestBody = RestComment
 
 // ApplySuggestionJSONRequestBody defines body for ApplySuggestion for application/json ContentType.
 type ApplySuggestionJSONRequestBody = RestApplySuggestionRequest
 
-// DeclineJSONRequestBody defines body for Decline for application/json ContentType.
-type DeclineJSONRequestBody = RestPullRequestDeclineRequest
+// DeclinePullRequestJSONRequestBody defines body for DeclinePullRequest for application/json ContentType.
+type DeclinePullRequestJSONRequestBody = RestPullRequestDeclineRequest
 
-// MergeJSONRequestBody defines body for Merge for application/json ContentType.
-type MergeJSONRequestBody = RestPullRequestMergeRequest
+// MergePullRequestJSONRequestBody defines body for MergePullRequest for application/json ContentType.
+type MergePullRequestJSONRequestBody = RestPullRequestMergeRequest
 
 // AssignParticipantRoleJSONRequestBody defines body for AssignParticipantRole for application/json ContentType.
 type AssignParticipantRoleJSONRequestBody = RestPullRequestAssignParticipantRoleRequest
 
-// UpdateStatusJSONRequestBody defines body for UpdateStatus for application/json ContentType.
-type UpdateStatusJSONRequestBody = RestPullRequestAssignStatusRequest
+// UpdateParticipantStatusJSONRequestBody defines body for UpdateParticipantStatus for application/json ContentType.
+type UpdateParticipantStatusJSONRequestBody = RestPullRequestAssignStatusRequest
 
-// ReopenJSONRequestBody defines body for Reopen for application/json ContentType.
-type ReopenJSONRequestBody = RestPullRequestReopenRequest
+// ReopenPullRequestJSONRequestBody defines body for ReopenPullRequest for application/json ContentType.
+type ReopenPullRequestJSONRequestBody = RestPullRequestReopenRequest
 
 // FinishReviewJSONRequestBody defines body for FinishReview for application/json ContentType.
 type FinishReviewJSONRequestBody = RestPullRequestFinishReviewRequest
 
-// SetAutoDeclineSettings1JSONRequestBody defines body for SetAutoDeclineSettings1 for application/json ContentType.
-type SetAutoDeclineSettings1JSONRequestBody = RestAutoDeclineSettingsRequest
+// SetRepositoryAutoDeclineSettingsJSONRequestBody defines body for SetRepositoryAutoDeclineSettings for application/json ContentType.
+type SetRepositoryAutoDeclineSettingsJSONRequestBody = RestAutoDeclineSettingsRequest
 
-// Set1JSONRequestBody defines body for Set1 for application/json ContentType.
-type Set1JSONRequestBody = RestAutoMergeSettingsRequest
+// SetRepositoryAutoMergeSettingsJSONRequestBody defines body for SetRepositoryAutoMergeSettings for application/json ContentType.
+type SetRepositoryAutoMergeSettingsJSONRequestBody = RestAutoMergeSettingsRequest
 
-// Set3JSONRequestBody defines body for Set3 for application/json ContentType.
-type Set3JSONRequestBody = RestChangePullRequestAuthorSettingsRequest
+// SetRepositoryChangeAuthorSettingsJSONRequestBody defines body for SetRepositoryChangeAuthorSettings for application/json ContentType.
+type SetRepositoryChangeAuthorSettingsJSONRequestBody = RestChangePullRequestAuthorSettingsRequest
 
-// SetSettings1JSONRequestBody defines body for SetSettings1 for application/json ContentType.
-type SetSettings1JSONRequestBody = ExampleSettings
+// SetRepositoryHookSettingsJSONRequestBody defines body for SetRepositoryHookSettings for application/json ContentType.
+type SetRepositoryHookSettingsJSONRequestBody = ExampleSettings
 
-// UpdatePullRequestSettings1JSONRequestBody defines body for UpdatePullRequestSettings1 for application/json ContentType.
-type UpdatePullRequestSettings1JSONRequestBody = RestRepositoryPullRequestSettings
+// UpdateRepositoryPullRequestSettingsJSONRequestBody defines body for UpdateRepositoryPullRequestSettings for application/json ContentType.
+type UpdateRepositoryPullRequestSettingsJSONRequestBody = RestRepositoryPullRequestSettings
 
-// Create2JSONRequestBody defines body for Create2 for application/json ContentType.
-type Create2JSONRequestBody = RestReviewerGroup
+// CreateRepositoryReviewerGroupJSONRequestBody defines body for CreateRepositoryReviewerGroup for application/json ContentType.
+type CreateRepositoryReviewerGroupJSONRequestBody = RestReviewerGroup
 
-// Update2JSONRequestBody defines body for Update2 for application/json ContentType.
-type Update2JSONRequestBody = RestReviewerGroup
+// UpdateRepositoryReviewerGroupJSONRequestBody defines body for UpdateRepositoryReviewerGroup for application/json ContentType.
+type UpdateRepositoryReviewerGroupJSONRequestBody = RestReviewerGroup
 
 // CreateTagForRepositoryJSONRequestBody defines body for CreateTagForRepository for application/json ContentType.
 type CreateTagForRepositoryJSONRequestBody = RestCreateTagRequest
 
-// Watch2JSONRequestBody defines body for Watch2 for application/json ContentType.
-type Watch2JSONRequestBody = RestRepository
+// WatchJSONRequestBody defines body for Watch for application/json ContentType.
+type WatchJSONRequestBody = RestRepository
 
-// CreateWebhook1JSONRequestBody defines body for CreateWebhook1 for application/json ContentType.
-type CreateWebhook1JSONRequestBody = RestWebhook
+// CreateRepositoryWebhookJSONRequestBody defines body for CreateRepositoryWebhook for application/json ContentType.
+type CreateRepositoryWebhookJSONRequestBody = RestWebhook
 
-// TestWebhook1JSONRequestBody defines body for TestWebhook1 for application/json ContentType.
-type TestWebhook1JSONRequestBody = RestWebhookCredentials
+// TestRepositoryWebhookJSONRequestBody defines body for TestRepositoryWebhook for application/json ContentType.
+type TestRepositoryWebhookJSONRequestBody = RestWebhookCredentials
 
-// UpdateWebhook1JSONRequestBody defines body for UpdateWebhook1 for application/json ContentType.
-type UpdateWebhook1JSONRequestBody = RestWebhook
+// UpdateRepositoryWebhookJSONRequestBody defines body for UpdateRepositoryWebhook for application/json ContentType.
+type UpdateRepositoryWebhookJSONRequestBody = RestWebhook
 
-// Create3JSONRequestBody defines body for Create3 for application/json ContentType.
-type Create3JSONRequestBody = RestProjectSettingsRestrictionRequest
+// CreateProjectSettingsRestrictionJSONRequestBody defines body for CreateProjectSettingsRestriction for application/json ContentType.
+type CreateProjectSettingsRestrictionJSONRequestBody = RestProjectSettingsRestrictionRequest
 
-// SetAutoDeclineSettingsJSONRequestBody defines body for SetAutoDeclineSettings for application/json ContentType.
-type SetAutoDeclineSettingsJSONRequestBody = RestAutoDeclineSettingsRequest
+// SetProjectAutoDeclineSettingsJSONRequestBody defines body for SetProjectAutoDeclineSettings for application/json ContentType.
+type SetProjectAutoDeclineSettingsJSONRequestBody = RestAutoDeclineSettingsRequest
 
-// SetJSONRequestBody defines body for Set for application/json ContentType.
-type SetJSONRequestBody = RestAutoMergeProjectSettingsRequest
+// SetProjectAutoMergeSettingsJSONRequestBody defines body for SetProjectAutoMergeSettings for application/json ContentType.
+type SetProjectAutoMergeSettingsJSONRequestBody = RestAutoMergeProjectSettingsRequest
 
-// Set2JSONRequestBody defines body for Set2 for application/json ContentType.
-type Set2JSONRequestBody = RestChangePullRequestAuthorProjectSettingsRequest
+// SetProjectChangeAuthorSettingsJSONRequestBody defines body for SetProjectChangeAuthorSettings for application/json ContentType.
+type SetProjectChangeAuthorSettingsJSONRequestBody = RestChangePullRequestAuthorProjectSettingsRequest
 
-// SetSettingsJSONRequestBody defines body for SetSettings for application/json ContentType.
-type SetSettingsJSONRequestBody = ExampleSettings
+// SetProjectHookSettingsJSONRequestBody defines body for SetProjectHookSettings for application/json ContentType.
+type SetProjectHookSettingsJSONRequestBody = ExampleSettings
 
-// UpdatePullRequestSettingsJSONRequestBody defines body for UpdatePullRequestSettings for application/json ContentType.
-type UpdatePullRequestSettingsJSONRequestBody = RestPullRequestSettings
+// UpdateProjectPullRequestSettingsJSONRequestBody defines body for UpdateProjectPullRequestSettings for application/json ContentType.
+type UpdateProjectPullRequestSettingsJSONRequestBody = RestPullRequestSettings
 
-// Create1JSONRequestBody defines body for Create1 for application/json ContentType.
-type Create1JSONRequestBody = RestReviewerGroup
+// CreateProjectReviewerGroupJSONRequestBody defines body for CreateProjectReviewerGroup for application/json ContentType.
+type CreateProjectReviewerGroupJSONRequestBody = RestReviewerGroup
 
-// Update1JSONRequestBody defines body for Update1 for application/json ContentType.
-type Update1JSONRequestBody = RestReviewerGroup
+// UpdateProjectReviewerGroupJSONRequestBody defines body for UpdateProjectReviewerGroup for application/json ContentType.
+type UpdateProjectReviewerGroupJSONRequestBody = RestReviewerGroup
 
-// CreateWebhookJSONRequestBody defines body for CreateWebhook for application/json ContentType.
-type CreateWebhookJSONRequestBody = RestWebhook
+// CreateProjectWebhookJSONRequestBody defines body for CreateProjectWebhook for application/json ContentType.
+type CreateProjectWebhookJSONRequestBody = RestWebhook
 
-// TestWebhookJSONRequestBody defines body for TestWebhook for application/json ContentType.
-type TestWebhookJSONRequestBody = RestWebhookCredentials
+// TestProjectWebhookJSONRequestBody defines body for TestProjectWebhook for application/json ContentType.
+type TestProjectWebhookJSONRequestBody = RestWebhookCredentials
 
-// UpdateWebhookJSONRequestBody defines body for UpdateWebhook for application/json ContentType.
-type UpdateWebhookJSONRequestBody = RestWebhook
+// UpdateProjectWebhookJSONRequestBody defines body for UpdateProjectWebhook for application/json ContentType.
+type UpdateProjectWebhookJSONRequestBody = RestWebhook
 
 // CreateCertificateMultipartRequestBody defines body for CreateCertificate for multipart/form-data ContentType.
 type CreateCertificateMultipartRequestBody = ExampleCertificateMultipartFormData
@@ -10729,17 +11619,17 @@ type CreateCertificateMultipartRequestBody = ExampleCertificateMultipartFormData
 // UpdateSystemSigningConfigurationJSONRequestBody defines body for UpdateSystemSigningConfiguration for application/json ContentType.
 type UpdateSystemSigningConfigurationJSONRequestBody = RestSystemSigningConfiguration
 
-// UpdateUserDetails1JSONRequestBody defines body for UpdateUserDetails1 for application/json ContentType.
-type UpdateUserDetails1JSONRequestBody = UserUpdateWithCredentials
+// UpdateUserDetailsJSONRequestBody defines body for UpdateUserDetails for application/json ContentType.
+type UpdateUserDetailsJSONRequestBody = UserUpdateWithCredentials
 
-// UpdateUserPassword1JSONRequestBody defines body for UpdateUserPassword1 for application/json ContentType.
-type UpdateUserPassword1JSONRequestBody = UserPasswordUpdate
+// UpdateUserPasswordJSONRequestBody defines body for UpdateUserPassword for application/json ContentType.
+type UpdateUserPasswordJSONRequestBody = UserPasswordUpdate
 
-// UploadAvatar1MultipartRequestBody defines body for UploadAvatar1 for multipart/form-data ContentType.
-type UploadAvatar1MultipartRequestBody = ExampleAvatarMultipartFormData
+// UploadAvatarMultipartRequestBody defines body for UploadAvatar for multipart/form-data ContentType.
+type UploadAvatarMultipartRequestBody = ExampleAvatarMultipartFormData
 
-// UpdateSettingsJSONRequestBody defines body for UpdateSettings for application/json ContentType.
-type UpdateSettingsJSONRequestBody = ExampleSettingsMap
+// UpdateUserSettingsJSONRequestBody defines body for UpdateUserSettings for application/json ContentType.
+type UpdateUserSettingsJSONRequestBody = ExampleSettingsMap
 
 // AddIdpJSONRequestBody defines body for AddIdp for application/json ContentType.
 type AddIdpJSONRequestBody = IdpConfigEntity
@@ -10753,11 +11643,11 @@ type UpdateConfigJSONRequestBody = SsoConfigEntity
 // PutJSONRequestBody defines body for Put for application/json ContentType.
 type PutJSONRequestBody = BasicAuthConfigEntity
 
-// CreateRestrictions1ApplicationVndAtlBitbucketBulkPlusJSONRequestBody defines body for CreateRestrictions1 for application/vnd.atl.bitbucket.bulk+json ContentType.
-type CreateRestrictions1ApplicationVndAtlBitbucketBulkPlusJSONRequestBody = CreateRestrictions1ApplicationVndAtlBitbucketBulkPlusJSONBody
+// CreateRepositoryRestrictionsApplicationVndAtlBitbucketBulkPlusJSONRequestBody defines body for CreateRepositoryRestrictions for application/vnd.atl.bitbucket.bulk+json ContentType.
+type CreateRepositoryRestrictionsApplicationVndAtlBitbucketBulkPlusJSONRequestBody = CreateRepositoryRestrictionsApplicationVndAtlBitbucketBulkPlusJSONBody
 
-// CreateRestrictionsApplicationVndAtlBitbucketBulkPlusJSONRequestBody defines body for CreateRestrictions for application/vnd.atl.bitbucket.bulk+json ContentType.
-type CreateRestrictionsApplicationVndAtlBitbucketBulkPlusJSONRequestBody = CreateRestrictionsApplicationVndAtlBitbucketBulkPlusJSONBody
+// CreateProjectRestrictionsApplicationVndAtlBitbucketBulkPlusJSONRequestBody defines body for CreateProjectRestrictions for application/vnd.atl.bitbucket.bulk+json ContentType.
+type CreateProjectRestrictionsApplicationVndAtlBitbucketBulkPlusJSONRequestBody = CreateProjectRestrictionsApplicationVndAtlBitbucketBulkPlusJSONBody
 
 // DeleteBranchJSONRequestBody defines body for DeleteBranch for application/json ContentType.
 type DeleteBranchJSONRequestBody = RestBranchDeleteRequest
@@ -10771,32 +11661,32 @@ type GetMultipleBuildStatusStatsJSONRequestBody = GetMultipleBuildStatusStatsJSO
 // AddBuildStatusJSONRequestBody defines body for AddBuildStatus for application/json ContentType.
 type AddBuildStatusJSONRequestBody = RestBuildStatus
 
-// SettingsJSONRequestBody defines body for Settings for application/json ContentType.
-type SettingsJSONRequestBody = RestCspSettings
+// SetCspSettingsJSONRequestBody defines body for SetCspSettings for application/json ContentType.
+type SetCspSettingsJSONRequestBody = RestCspSettings
 
-// CreatePullRequestConditionJSONRequestBody defines body for CreatePullRequestCondition for application/json ContentType.
-type CreatePullRequestConditionJSONRequestBody = RestDefaultReviewersRequest
+// CreateProjectPullRequestConditionJSONRequestBody defines body for CreateProjectPullRequestCondition for application/json ContentType.
+type CreateProjectPullRequestConditionJSONRequestBody = RestDefaultReviewersRequest
 
-// UpdatePullRequestConditionJSONRequestBody defines body for UpdatePullRequestCondition for application/json ContentType.
-type UpdatePullRequestConditionJSONRequestBody = RestDefaultReviewersRequest
+// UpdateProjectPullRequestConditionJSONRequestBody defines body for UpdateProjectPullRequestCondition for application/json ContentType.
+type UpdateProjectPullRequestConditionJSONRequestBody = RestDefaultReviewersRequest
 
-// CreatePullRequestCondition1JSONRequestBody defines body for CreatePullRequestCondition1 for application/json ContentType.
-type CreatePullRequestCondition1JSONRequestBody = RestDefaultReviewersRequest
+// CreateRepositoryPullRequestConditionJSONRequestBody defines body for CreateRepositoryPullRequestCondition for application/json ContentType.
+type CreateRepositoryPullRequestConditionJSONRequestBody = RestDefaultReviewersRequest
 
-// UpdatePullRequestCondition1JSONRequestBody defines body for UpdatePullRequestCondition1 for application/json ContentType.
-type UpdatePullRequestCondition1JSONRequestBody = RestDefaultReviewersRequest
+// UpdateRepositoryPullRequestConditionJSONRequestBody defines body for UpdateRepositoryPullRequestCondition for application/json ContentType.
+type UpdateRepositoryPullRequestConditionJSONRequestBody = RestDefaultReviewersRequest
 
-// AddDefaultTask1JSONRequestBody defines body for AddDefaultTask1 for application/json ContentType.
-type AddDefaultTask1JSONRequestBody = RestDefaultTaskRequest
+// AddRepositoryDefaultTaskJSONRequestBody defines body for AddRepositoryDefaultTask for application/json ContentType.
+type AddRepositoryDefaultTaskJSONRequestBody = RestDefaultTaskRequest
 
-// UpdateDefaultTask1JSONRequestBody defines body for UpdateDefaultTask1 for application/json ContentType.
-type UpdateDefaultTask1JSONRequestBody = RestDefaultTaskRequest
+// UpdateRepositoryDefaultTaskJSONRequestBody defines body for UpdateRepositoryDefaultTask for application/json ContentType.
+type UpdateRepositoryDefaultTaskJSONRequestBody = RestDefaultTaskRequest
 
-// AddDefaultTaskJSONRequestBody defines body for AddDefaultTask for application/json ContentType.
-type AddDefaultTaskJSONRequestBody = RestDefaultTaskRequest
+// AddProjectDefaultTaskJSONRequestBody defines body for AddProjectDefaultTask for application/json ContentType.
+type AddProjectDefaultTaskJSONRequestBody = RestDefaultTaskRequest
 
-// UpdateDefaultTaskJSONRequestBody defines body for UpdateDefaultTask for application/json ContentType.
-type UpdateDefaultTaskJSONRequestBody = RestDefaultTaskRequest
+// UpdateProjectDefaultTaskJSONRequestBody defines body for UpdateProjectDefaultTask for application/json ContentType.
+type UpdateProjectDefaultTaskJSONRequestBody = RestDefaultTaskRequest
 
 // RebaseJSONRequestBody defines body for Rebase for application/json ContentType.
 type RebaseJSONRequestBody = RestPullRequestRebaseRequest
@@ -10846,14 +11736,14 @@ type SetPreferredMirrorIdJSONRequestBody = SetPreferredMirrorIdJSONBody
 // AuthenticateJSONRequestBody defines body for Authenticate for application/json ContentType.
 type AuthenticateJSONRequestBody = RestAuthenticationRequest
 
-// UpgradeJSONRequestBody defines body for Upgrade for application/json ContentType.
-type UpgradeJSONRequestBody = RestMirrorUpgradeRequest
+// UpgradeMirrorJSONRequestBody defines body for UpgradeMirror for application/json ContentType.
+type UpgradeMirrorJSONRequestBody = RestMirrorUpgradeRequest
 
 // PublishEventJSONRequestBody defines body for PublishEvent for application/json ContentType.
 type PublishEventJSONRequestBody = RestRepositoryMirrorEvent
 
-// RegisterJSONRequestBody defines body for Register for application/json ContentType.
-type RegisterJSONRequestBody = RestMirroringRequest
+// CreateMirroringRequestJSONRequestBody defines body for CreateMirroringRequest for application/json ContentType.
+type CreateMirroringRequestJSONRequestBody = RestMirroringRequest
 
 // SetMirrorSettingsJSONRequestBody defines body for SetMirrorSettings for application/json ContentType.
 type SetMirrorSettingsJSONRequestBody = RestUpstreamSettings

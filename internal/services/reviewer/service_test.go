@@ -37,19 +37,19 @@ func TestReviewerServiceUpdateValidation(t *testing.T) {
 	t.Parallel()
 
 	service := NewService(nil)
-	if _, err := service.UpdateProjectCondition(context.Background(), "", "1", openapigenerated.UpdatePullRequestConditionJSONRequestBody{}); err == nil {
+	if _, err := service.UpdateProjectCondition(context.Background(), "", "1", openapigenerated.UpdateProjectPullRequestConditionJSONRequestBody{}); err == nil {
 		t.Fatal("expected error")
 	}
-	if _, err := service.UpdateProjectCondition(context.Background(), "P", "", openapigenerated.UpdatePullRequestConditionJSONRequestBody{}); err == nil {
+	if _, err := service.UpdateProjectCondition(context.Background(), "P", "", openapigenerated.UpdateProjectPullRequestConditionJSONRequestBody{}); err == nil {
 		t.Fatal("expected error")
 	}
-	if _, err := service.UpdateRepositoryCondition(context.Background(), "", "S", "1", openapigenerated.UpdatePullRequestCondition1JSONRequestBody{}); err == nil {
+	if _, err := service.UpdateRepositoryCondition(context.Background(), "", "S", "1", openapigenerated.UpdateRepositoryPullRequestConditionJSONRequestBody{}); err == nil {
 		t.Fatal("expected error")
 	}
-	if _, err := service.UpdateRepositoryCondition(context.Background(), "P", "", "1", openapigenerated.UpdatePullRequestCondition1JSONRequestBody{}); err == nil {
+	if _, err := service.UpdateRepositoryCondition(context.Background(), "P", "", "1", openapigenerated.UpdateRepositoryPullRequestConditionJSONRequestBody{}); err == nil {
 		t.Fatal("expected error")
 	}
-	if _, err := service.UpdateRepositoryCondition(context.Background(), "P", "S", "", openapigenerated.UpdatePullRequestCondition1JSONRequestBody{}); err == nil {
+	if _, err := service.UpdateRepositoryCondition(context.Background(), "P", "S", "", openapigenerated.UpdateRepositoryPullRequestConditionJSONRequestBody{}); err == nil {
 		t.Fatal("expected error")
 	}
 	if _, err := service.CreateRepositoryCondition(context.Background(), "", "S", openapigenerated.RestDefaultReviewersRequest{}); err == nil {

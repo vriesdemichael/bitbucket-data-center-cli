@@ -14,10 +14,10 @@ type Participant struct {
 	Name string `json:"name,omitempty" jsonschema:"Username for a user, group name for a group."`
 }
 
-// There is no display name here on purpose. The endpoint types both lists as
-// reviewer groups, which carry a name and no display name, so bb has nothing to
-// put in the field -- and a schema that advertises one a caller will never
-// receive is worse than not offering it.
+// There is no display name here on purpose. A group carries none, and the
+// shape is shared by both lists, so the field would be empty on every group --
+// and a schema that advertises a field a caller often will not receive is worse
+// than not offering it.
 
 // Condition is one default-reviewer condition.
 //
@@ -69,7 +69,7 @@ func ConditionFrom(upstream openapigenerated.RestPullRequestCondition) Condition
 		}
 	}
 	if upstream.Reviewers != nil {
-		converted.Reviewers = ParticipantsFrom(*upstream.Reviewers)
+		converted.Reviewers = UsersAsParticipants(*upstream.Reviewers)
 	}
 	if upstream.ReviewerGroups != nil {
 		converted.ReviewerGroups = ParticipantsFrom(*upstream.ReviewerGroups)
@@ -95,6 +95,21 @@ func ParticipantsFrom(upstream []openapigenerated.RestReviewerGroup) []Participa
 		participant := Participant{Name: safederef.String(one.Name)}
 		if one.Id != nil {
 			participant.ID = *one.Id
+		}
+		converted = append(converted, participant)
+	}
+
+	return converted
+}
+
+// UsersAsParticipants converts the users a condition names into the shared
+// participant shape.
+func UsersAsParticipants(upstream []openapigenerated.RestApplicationUser) []Participant {
+	converted := make([]Participant, 0, len(upstream))
+	for _, one := range upstream {
+		participant := Participant{Name: safederef.String(one.Name)}
+		if one.Id != nil {
+			participant.ID = int64(*one.Id)
 		}
 		converted = append(converted, participant)
 	}

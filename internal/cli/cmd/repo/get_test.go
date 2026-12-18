@@ -40,15 +40,13 @@ func TestCloneURLsFromReadsTheCloneLinks(t *testing.T) {
 	}
 }
 
-// links is typed as an open map, so anything can be in it. A clone entry with
-// nowhere to clone from is not a clone URL, and publishing one with an empty
-// url would hand a caller something git cannot use.
+// A clone entry with nowhere to clone from is not a clone URL, and publishing
+// one with an empty url would hand a caller something git cannot use.
 func TestCloneURLsFromSkipsEntriesWithNothingToCloneFrom(t *testing.T) {
 	t.Parallel()
 
 	const body = `{"links":{"clone":[` +
 		`{"name":"http"},` +
-		`"not a link",` +
 		`{"href":"   ","name":"ssh"},` +
 		`{"href":"http://bitbucket.example/scm/prj/demo.git","name":"http"}]}}`
 

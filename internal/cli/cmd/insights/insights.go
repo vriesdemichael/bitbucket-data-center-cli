@@ -24,7 +24,7 @@ import (
 )
 
 type PermissionChecker interface {
-	CheckRepoPermission(ctx context.Context, projectKey, repoSlug string, permission openapigenerated.GetRepositories1ParamsPermission) error
+	CheckRepoPermission(ctx context.Context, projectKey, repoSlug string, permission openapigenerated.SearchRepositoriesParamsPermission) error
 }
 
 type Dependencies struct {
@@ -359,7 +359,7 @@ func New(deps Dependencies) *cobra.Command {
 			if len(args) == 2 {
 				annotations, err = service.ListAnnotations(cmd.Context(), repo, args[0], args[1])
 			} else {
-				annotations, err = service.ListCommitAnnotations(cmd.Context(), repo, args[0], openapigenerated.GetAnnotations1Params{})
+				annotations, err = service.ListCommitAnnotations(cmd.Context(), repo, args[0], openapigenerated.GetCodeInsightsAnnotationsForCommitParams{})
 			}
 			if err != nil {
 				return err

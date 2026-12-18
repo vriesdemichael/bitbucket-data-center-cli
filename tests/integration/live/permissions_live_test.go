@@ -407,7 +407,7 @@ func TestLivePermissionRepoWriteDeniedWithRepoReadOnly(t *testing.T) {
 	}
 
 	// Grant only REPO_READ — the lowest privilege that lets the user see the repo.
-	if err := harness.grantRepoPermission(ctx, seeded.Key, repo.Slug, user.Username, openapigenerated.SetPermissionForUserParamsPermissionREPOREAD); err != nil {
+	if err := harness.grantRepoPermission(ctx, seeded.Key, repo.Slug, user.Username, openapigenerated.SetRepositoryPermissionForUserParamsPermissionREPOREAD); err != nil {
 		t.Fatalf("grant repo read permission failed: %v", err)
 	}
 
@@ -453,7 +453,7 @@ func TestLivePermissionRepoWriteDryRunDeniedWithRepoReadOnly(t *testing.T) {
 		t.Fatalf("create licensed user failed: %v", err)
 	}
 
-	if err := harness.grantRepoPermission(ctx, seeded.Key, repo.Slug, user.Username, openapigenerated.SetPermissionForUserParamsPermissionREPOREAD); err != nil {
+	if err := harness.grantRepoPermission(ctx, seeded.Key, repo.Slug, user.Username, openapigenerated.SetRepositoryPermissionForUserParamsPermissionREPOREAD); err != nil {
 		t.Fatalf("grant repo read permission failed: %v", err)
 	}
 
@@ -501,7 +501,7 @@ func TestLivePermissionRepoAdminDeniedWithRepoWriteOnly(t *testing.T) {
 		t.Fatalf("create licensed user failed: %v", err)
 	}
 
-	if err := harness.grantRepoPermission(ctx, seeded.Key, repo.Slug, user.Username, openapigenerated.SetPermissionForUserParamsPermissionREPOWRITE); err != nil {
+	if err := harness.grantRepoPermission(ctx, seeded.Key, repo.Slug, user.Username, openapigenerated.SetRepositoryPermissionForUserParamsPermissionREPOWRITE); err != nil {
 		t.Fatalf("grant repo write permission failed: %v", err)
 	}
 
@@ -547,7 +547,7 @@ func TestLivePermissionPullRequestSettingsDryRunDeniedWithRepoWriteOnly(t *testi
 		t.Fatalf("create licensed user failed: %v", err)
 	}
 
-	if err := harness.grantRepoPermission(ctx, seeded.Key, repo.Slug, user.Username, openapigenerated.SetPermissionForUserParamsPermissionREPOWRITE); err != nil {
+	if err := harness.grantRepoPermission(ctx, seeded.Key, repo.Slug, user.Username, openapigenerated.SetRepositoryPermissionForUserParamsPermissionREPOWRITE); err != nil {
 		t.Fatalf("grant repo write permission failed: %v", err)
 	}
 
@@ -972,7 +972,7 @@ func TestLivePermissionPullRequestSettingsDeniedWithRepoWriteOnly(t *testing.T) 
 
 	// Grant only REPO_WRITE — insufficient to change pull-request settings
 	// (requires REPO_ADMIN).
-	if err := harness.grantRepoPermission(ctx, seeded.Key, repo.Slug, user.Username, openapigenerated.SetPermissionForUserParamsPermissionREPOWRITE); err != nil {
+	if err := harness.grantRepoPermission(ctx, seeded.Key, repo.Slug, user.Username, openapigenerated.SetRepositoryPermissionForUserParamsPermissionREPOWRITE); err != nil {
 		t.Fatalf("grant repo write permission failed: %v", err)
 	}
 
@@ -1146,7 +1146,7 @@ func TestLiveRepoPermissionsShowAsAdmin(t *testing.T) {
 	if err != nil {
 		t.Fatalf("create licensed user failed: %v", err)
 	}
-	if err := harness.grantRepoPermission(ctx, seeded.Key, repo.Slug, account.Username, openapigenerated.SetPermissionForUserParamsPermissionREPOWRITE); err != nil {
+	if err := harness.grantRepoPermission(ctx, seeded.Key, repo.Slug, account.Username, openapigenerated.SetRepositoryPermissionForUserParamsPermissionREPOWRITE); err != nil {
 		t.Fatalf("grant repo write permission failed: %v", err)
 	}
 	assertBoundaryStoredLevel(t, mustLiveCLI(t, "repo", "permissions", "list", "--repo", repoRef, "--all"), account.Username, "REPO_WRITE")

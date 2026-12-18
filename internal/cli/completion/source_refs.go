@@ -738,12 +738,12 @@ func describeCommit(message, author string) string {
 // authorOf prefers the author over the committer: a rebased or cherry-picked
 // commit is still recognised by whoever wrote it.
 func authorOf(commit openapigenerated.RestCommit) string {
-	if commit.Author != nil && strings.TrimSpace(commit.Author.Name) != "" {
-		return commit.Author.Name
+	if commit.Author != nil && strings.TrimSpace(safederef.String(commit.Author.Name)) != "" {
+		return safederef.String(commit.Author.Name)
 	}
 
 	if commit.Committer != nil {
-		return commit.Committer.Name
+		return safederef.String(commit.Committer.Name)
 	}
 
 	return ""

@@ -188,7 +188,7 @@ func (service *Service) ListProjectPermissionUsers(ctx context.Context, projectK
 		func(ctx context.Context, start, limit int) (openapi.Page[PermissionUser], error) {
 			startValue, limitValue := float32(start), float32(limit)
 
-			response, err := service.client.GetUsersWithAnyPermission1WithResponse(ctx, projectKey, &openapigenerated.GetUsersWithAnyPermission1Params{
+			response, err := service.client.GetUsersWithProjectPermissionWithResponse(ctx, projectKey, &openapigenerated.GetUsersWithProjectPermissionParams{
 				Start: &startValue,
 				Limit: &limitValue,
 			})
@@ -239,7 +239,7 @@ func (service *Service) GrantProjectUserPermission(ctx context.Context, projectK
 		return err
 	}
 
-	response, err := service.client.SetPermissionForUsers1WithResponse(ctx, projectKey, &openapigenerated.SetPermissionForUsers1Params{
+	response, err := service.client.SetProjectPermissionForUsersWithResponse(ctx, projectKey, &openapigenerated.SetProjectPermissionForUsersParams{
 		Name:       &trimmedUser,
 		Permission: &normalizedPermission,
 	})
@@ -259,7 +259,7 @@ func (service *Service) RevokeProjectUserPermission(ctx context.Context, project
 		return apperrors.New(apperrors.KindValidation, "username is required", nil)
 	}
 
-	response, err := service.client.RevokePermissionsForUser1WithResponse(ctx, projectKey, &openapigenerated.RevokePermissionsForUser1Params{
+	response, err := service.client.RevokeProjectPermissionsForUserWithResponse(ctx, projectKey, &openapigenerated.RevokeProjectPermissionsForUserParams{
 		Name: &trimmedUser,
 	})
 	if err != nil {
@@ -281,7 +281,7 @@ func (service *Service) ListProjectPermissionGroups(ctx context.Context, project
 		func(ctx context.Context, start, limit int) (openapi.Page[PermissionGroup], error) {
 			startValue, limitValue := float32(start), float32(limit)
 
-			response, err := service.client.GetGroupsWithAnyPermission1WithResponse(ctx, projectKey, &openapigenerated.GetGroupsWithAnyPermission1Params{
+			response, err := service.client.GetGroupsWithProjectPermissionWithResponse(ctx, projectKey, &openapigenerated.GetGroupsWithProjectPermissionParams{
 				Start: &startValue,
 				Limit: &limitValue,
 			})
@@ -331,7 +331,7 @@ func (service *Service) GrantProjectGroupPermission(ctx context.Context, project
 		return err
 	}
 
-	response, err := service.client.SetPermissionForGroups1WithResponse(ctx, projectKey, &openapigenerated.SetPermissionForGroups1Params{
+	response, err := service.client.SetProjectPermissionForGroupsWithResponse(ctx, projectKey, &openapigenerated.SetProjectPermissionForGroupsParams{
 		Name:       &trimmedGroup,
 		Permission: &normalizedPermission,
 	})
@@ -351,7 +351,7 @@ func (service *Service) RevokeProjectGroupPermission(ctx context.Context, projec
 		return apperrors.New(apperrors.KindValidation, "group name is required", nil)
 	}
 
-	response, err := service.client.RevokePermissionsForGroup1WithResponse(ctx, projectKey, &openapigenerated.RevokePermissionsForGroup1Params{
+	response, err := service.client.RevokeProjectPermissionsForGroupWithResponse(ctx, projectKey, &openapigenerated.RevokeProjectPermissionsForGroupParams{
 		Name: &trimmedGroup,
 	})
 	if err != nil {

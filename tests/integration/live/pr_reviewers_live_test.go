@@ -40,7 +40,7 @@ func TestLivePRReviewersAreNotTheParticipants(t *testing.T) {
 			t.Fatalf("create a second person failed: %v", err)
 		}
 		if err := harness.grantRepoPermission(ctx, seeded.Key, repo.Slug, user.Username,
-			openapigenerated.SetPermissionForUserParamsPermissionREPOREAD); err != nil {
+			openapigenerated.SetRepositoryPermissionForUserParamsPermissionREPOREAD); err != nil {
 			t.Fatalf("grant read access failed: %v", err)
 		}
 		people[i] = user

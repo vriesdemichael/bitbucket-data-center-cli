@@ -344,22 +344,8 @@ func commentAnchorPath(comment openapigenerated.RestComment) string {
 	if comment.Anchor == nil || comment.Anchor.Path == nil {
 		return ""
 	}
-	if comment.Anchor.Path.Parent != nil && comment.Anchor.Path.Name != nil {
-		parent := strings.TrimSpace(*comment.Anchor.Path.Parent)
-		name := strings.TrimSpace(*comment.Anchor.Path.Name)
-		if parent == "" {
-			return name
-		}
-		if name == "" {
-			return parent
-		}
-		return parent + "/" + name
-	}
-	if comment.Anchor.Path.Name != nil {
-		return strings.TrimSpace(*comment.Anchor.Path.Name)
-	}
 
-	return ""
+	return strings.TrimSpace(*comment.Anchor.Path)
 }
 
 func commentAuthorName(comment openapigenerated.RestComment) string {

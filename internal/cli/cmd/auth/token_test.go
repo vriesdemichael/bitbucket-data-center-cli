@@ -2,6 +2,7 @@ package auth
 
 import (
 	"context"
+	"encoding/json"
 	"fmt"
 	"net/http"
 	"strings"
@@ -18,27 +19,26 @@ type mockUsersClient struct {
 	status   int
 }
 
-func (m *mockUsersClient) GetUsers2WithResponse(ctx context.Context, params *openapigenerated.GetUsers2Params, reqEditors ...openapigenerated.RequestEditorFn) (*openapigenerated.GetUsers2Response, error) {
+func (m *mockUsersClient) GetUsersWithResponse(ctx context.Context, params *openapigenerated.GetUsersParams, reqEditors ...openapigenerated.RequestEditorFn) (*openapigenerated.GetUsersResponse, error) {
 	if m.err != nil {
 		return nil, m.err
 	}
 	if m.status != 0 && (m.status < 200 || m.status >= 300) {
-		return &openapigenerated.GetUsers2Response{
+		return &openapigenerated.GetUsersResponse{
 			HTTPResponse: &http.Response{StatusCode: m.status},
 		}, nil
 	}
-	name := "Alice"
-	active := true
-	resp := &openapigenerated.GetUsers2Response{
-		HTTPResponse: &http.Response{StatusCode: http.StatusOK},
-		ApplicationjsonCharsetUTF8200: &openapigenerated.RestApplicationUser{
-			Name:        &name,
-			Slug:        &m.userSlug,
-			DisplayName: &name,
-			Active:      &active,
-		},
+	body, err := json.Marshal(map[string]any{
+		"isLastPage": true,
+		"values":     []map[string]any{{"name": "Alice", "slug": m.userSlug, "displayName": "Alice", "active": true}},
+	})
+	if err != nil {
+		return nil, err
 	}
-	return resp, nil
+	return &openapigenerated.GetUsersResponse{
+		HTTPResponse: &http.Response{StatusCode: http.StatusOK},
+		Body:         body,
+	}, nil
 }
 
 func (m *mockUsersClient) GetUserWithResponse(ctx context.Context, userSlug string, reqEditors ...openapigenerated.RequestEditorFn) (*openapigenerated.GetUserResponse, error) {
@@ -110,7 +110,7 @@ func TestAuthTokenCommandsErrors(t *testing.T) {
 		t.Fatalf("expected users client error, got: %v", err)
 	}
 
-	// 4. API identity lookup error (GetUsers2WithResponse fails)
+	// 4. API identity lookup error (GetUsersWithResponse fails)
 	depsErrAPI := Dependencies{
 		LoadConfig: func() (config.AppConfig, error) {
 			return config.AppConfig{

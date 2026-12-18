@@ -24,12 +24,12 @@ import (
 )
 
 type usersClient interface {
-	GetUsers2WithResponse(ctx context.Context, params *openapigenerated.GetUsers2Params, reqEditors ...openapigenerated.RequestEditorFn) (*openapigenerated.GetUsers2Response, error)
+	GetUsersWithResponse(ctx context.Context, params *openapigenerated.GetUsersParams, reqEditors ...openapigenerated.RequestEditorFn) (*openapigenerated.GetUsersResponse, error)
 }
 
 type repositoriesClient interface {
 	GetRepositoriesRecentlyAccessedWithResponse(ctx context.Context, params *openapigenerated.GetRepositoriesRecentlyAccessedParams, reqEditors ...openapigenerated.RequestEditorFn) (*openapigenerated.GetRepositoriesRecentlyAccessedResponse, error)
-	GetRepositories1WithResponse(ctx context.Context, params *openapigenerated.GetRepositories1Params, reqEditors ...openapigenerated.RequestEditorFn) (*openapigenerated.GetRepositories1Response, error)
+	SearchRepositoriesWithResponse(ctx context.Context, params *openapigenerated.SearchRepositoriesParams, reqEditors ...openapigenerated.RequestEditorFn) (*openapigenerated.SearchRepositoriesResponse, error)
 }
 
 type Dependencies struct {
@@ -735,7 +735,7 @@ func resolveIdentity(ctx context.Context, cfg config.AppConfig, newUsersClient f
 		request.URL.RawQuery = query.Encode()
 		return nil
 	}
-	response, err := client.GetUsers2WithResponse(ctx, nil, oneUser)
+	response, err := client.GetUsersWithResponse(ctx, nil, oneUser)
 	if err != nil {
 		return result.User{}, apperrors.Transport("identity lookup failed", err)
 	}
@@ -754,7 +754,7 @@ func resolveIdentity(ctx context.Context, cfg config.AppConfig, newUsersClient f
 	// The filter matches any name, display name or email address containing
 	// the text, so the person can be pages in for a common name.
 	found, err := openapi.PageThrough(ctx, 0, 1, func(ctx context.Context, start, limit int) (openapi.Page[openapigenerated.RestApplicationUser], error) {
-		named, err := client.GetUsers2WithResponse(ctx, &openapigenerated.GetUsers2Params{Filter: &name}, openapi.PageQuery(start, limit))
+		named, err := client.GetUsersWithResponse(ctx, &openapigenerated.GetUsersParams{Filter: &name}, openapi.PageQuery(start, limit))
 		if err != nil {
 			return openapi.Page[openapigenerated.RestApplicationUser]{}, apperrors.Transport("identity lookup failed", err)
 		}
@@ -884,7 +884,7 @@ func authenticatedName(ctx context.Context, cfg config.AppConfig, newUsersClient
 		request.URL.RawQuery = query.Encode()
 		return nil
 	}
-	response, err := client.GetUsers2WithResponse(ctx, nil, oneUser)
+	response, err := client.GetUsersWithResponse(ctx, nil, oneUser)
 	if err != nil || response.HTTPResponse == nil || response.StatusCode() != http.StatusOK {
 		return ""
 	}
@@ -921,7 +921,7 @@ func discoverAliases(ctx context.Context, cfg config.AppConfig, newReposClient f
 		return aliases, nil
 	}
 
-	all, err := client.GetRepositories1WithResponse(ctx, &openapigenerated.GetRepositories1Params{Limit: &limit})
+	all, err := client.SearchRepositoriesWithResponse(ctx, &openapigenerated.SearchRepositoriesParams{Limit: &limit})
 	if err != nil {
 		return nil, apperrors.Transport("alias discovery failed", err)
 	}
@@ -960,29 +960,16 @@ func discoverAliasesFromRepositoryPage(statusCode int, body []byte, page *struct
 }
 
 func extractRepositoryCloneAliases(repository openapigenerated.RestRepository) []string {
-	if repository.Links == nil {
+	if repository.Links == nil || repository.Links.Clone == nil {
 		return nil
 	}
 
-	rawCloneLinks, ok := (*repository.Links)["clone"]
-	if !ok {
-		return nil
-	}
-
-	items, ok := rawCloneLinks.([]any)
-	if !ok {
-		return nil
-	}
-
+	items := *repository.Links.Clone
 	aliases := make([]string, 0, len(items))
 	seen := map[string]struct{}{}
 	for _, item := range items {
-		entry, ok := item.(map[string]any)
-		if !ok {
-			continue
-		}
-		href, _ := entry["href"].(string)
-		name, _ := entry["name"].(string)
+		href := safederef.String(item.Href)
+		name := safederef.String(item.Name)
 		if strings.TrimSpace(href) == "" {
 			continue
 		}

@@ -30,7 +30,7 @@ type recordingChecker struct {
 	permissions *[]openapi.RepositoryPermission
 }
 
-func (c recordingChecker) CheckRepoPermission(ctx context.Context, projectKey, repoSlug string, permission openapigenerated.GetRepositories1ParamsPermission) error {
+func (c recordingChecker) CheckRepoPermission(ctx context.Context, projectKey, repoSlug string, permission openapigenerated.SearchRepositoriesParamsPermission) error {
 	*c.permissions = append(*c.permissions, permission)
 	return errPermissionRefused
 }

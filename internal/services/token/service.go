@@ -79,8 +79,8 @@ func (s *Service) List(ctx context.Context, scope ScopeType, target string, maxR
 
 			switch scope {
 			case ScopeUser:
-				resp, err := s.client.GetAllAccessTokens2WithResponse(ctx, user,
-					&openapigenerated.GetAllAccessTokens2Params{Start: &startValue, Limit: &limitValue})
+				resp, err := s.client.GetAllUserAccessTokensWithResponse(ctx, user,
+					&openapigenerated.GetAllUserAccessTokensParams{Start: &startValue, Limit: &limitValue})
 				if err != nil {
 					return tokenPage{}, apperrors.Transport("failed to list user tokens", err)
 				}
@@ -90,8 +90,8 @@ func (s *Service) List(ctx context.Context, scope ScopeType, target string, maxR
 				}
 
 			case ScopeProject:
-				resp, err := s.client.GetAllAccessTokensWithResponse(ctx, project,
-					&openapigenerated.GetAllAccessTokensParams{Start: &startValue, Limit: &limitValue})
+				resp, err := s.client.GetAllProjectAccessTokensWithResponse(ctx, project,
+					&openapigenerated.GetAllProjectAccessTokensParams{Start: &startValue, Limit: &limitValue})
 				if err != nil {
 					return tokenPage{}, apperrors.Transport("failed to list project tokens", err)
 				}
@@ -101,8 +101,8 @@ func (s *Service) List(ctx context.Context, scope ScopeType, target string, maxR
 				}
 
 			default:
-				resp, err := s.client.GetAllAccessTokens1WithResponse(ctx, project, repository,
-					&openapigenerated.GetAllAccessTokens1Params{Start: &startValue, Limit: &limitValue})
+				resp, err := s.client.GetAllRepositoryAccessTokensWithResponse(ctx, project, repository,
+					&openapigenerated.GetAllRepositoryAccessTokensParams{Start: &startValue, Limit: &limitValue})
 				if err != nil {
 					return tokenPage{}, apperrors.Transport("failed to list repository tokens", err)
 				}
@@ -132,7 +132,7 @@ func (s *Service) Get(ctx context.Context, scope ScopeType, target string, id st
 		if trimmedUser == "" {
 			return openapigenerated.RestAccessToken{}, apperrors.New(apperrors.KindValidation, "user slug is required for user scope", nil)
 		}
-		resp, err := s.client.GetById2WithResponse(ctx, trimmedUser, trimmedId)
+		resp, err := s.client.GetUserAccessTokenWithResponse(ctx, trimmedUser, trimmedId)
 		if err != nil {
 			return openapigenerated.RestAccessToken{}, apperrors.Transport("failed to get user token", err)
 		}
@@ -148,7 +148,7 @@ func (s *Service) Get(ctx context.Context, scope ScopeType, target string, id st
 		if trimmedProj == "" {
 			return openapigenerated.RestAccessToken{}, apperrors.New(apperrors.KindValidation, "project key is required for project scope", nil)
 		}
-		resp, err := s.client.GetByIdWithResponse(ctx, trimmedProj, trimmedId)
+		resp, err := s.client.GetProjectAccessTokenWithResponse(ctx, trimmedProj, trimmedId)
 		if err != nil {
 			return openapigenerated.RestAccessToken{}, apperrors.Transport("failed to get project token", err)
 		}
@@ -164,7 +164,7 @@ func (s *Service) Get(ctx context.Context, scope ScopeType, target string, id st
 		if err != nil {
 			return openapigenerated.RestAccessToken{}, err
 		}
-		resp, err := s.client.GetById1WithResponse(ctx, proj, repo, trimmedId)
+		resp, err := s.client.GetRepositoryAccessTokenWithResponse(ctx, proj, repo, trimmedId)
 		if err != nil {
 			return openapigenerated.RestAccessToken{}, apperrors.Transport("failed to get repository token", err)
 		}
@@ -215,7 +215,7 @@ func (s *Service) Create(ctx context.Context, scope ScopeType, target string, na
 		if trimmedUser == "" {
 			return openapigenerated.RestRawAccessToken{}, apperrors.New(apperrors.KindValidation, "user slug is required for user scope", nil)
 		}
-		resp, err := s.client.CreateAccessToken2WithResponse(ctx, trimmedUser, body)
+		resp, err := s.client.CreateUserAccessTokenWithResponse(ctx, trimmedUser, body)
 		if err != nil {
 			return openapigenerated.RestRawAccessToken{}, apperrors.Transport("failed to create user token", err)
 		}
@@ -231,7 +231,7 @@ func (s *Service) Create(ctx context.Context, scope ScopeType, target string, na
 		if trimmedProj == "" {
 			return openapigenerated.RestRawAccessToken{}, apperrors.New(apperrors.KindValidation, "project key is required for project scope", nil)
 		}
-		resp, err := s.client.CreateAccessTokenWithResponse(ctx, trimmedProj, body)
+		resp, err := s.client.CreateProjectAccessTokenWithResponse(ctx, trimmedProj, body)
 		if err != nil {
 			return openapigenerated.RestRawAccessToken{}, apperrors.Transport("failed to create project token", err)
 		}
@@ -247,7 +247,7 @@ func (s *Service) Create(ctx context.Context, scope ScopeType, target string, na
 		if err != nil {
 			return openapigenerated.RestRawAccessToken{}, err
 		}
-		resp, err := s.client.CreateAccessToken1WithResponse(ctx, proj, repo, body)
+		resp, err := s.client.CreateRepositoryAccessTokenWithResponse(ctx, proj, repo, body)
 		if err != nil {
 			return openapigenerated.RestRawAccessToken{}, apperrors.Transport("failed to create repository token", err)
 		}
@@ -285,7 +285,7 @@ func (s *Service) Update(ctx context.Context, scope ScopeType, target string, id
 		if trimmedUser == "" {
 			return openapigenerated.RestAccessToken{}, apperrors.New(apperrors.KindValidation, "user slug is required for user scope", nil)
 		}
-		resp, err := s.client.UpdateAccessToken2WithResponse(ctx, trimmedUser, trimmedId, body)
+		resp, err := s.client.UpdateUserAccessTokenWithResponse(ctx, trimmedUser, trimmedId, body)
 		if err != nil {
 			return openapigenerated.RestAccessToken{}, apperrors.Transport("failed to update user token", err)
 		}
@@ -301,7 +301,7 @@ func (s *Service) Update(ctx context.Context, scope ScopeType, target string, id
 		if trimmedProj == "" {
 			return openapigenerated.RestAccessToken{}, apperrors.New(apperrors.KindValidation, "project key is required for project scope", nil)
 		}
-		resp, err := s.client.UpdateAccessTokenWithResponse(ctx, trimmedProj, trimmedId, body)
+		resp, err := s.client.UpdateProjectAccessTokenWithResponse(ctx, trimmedProj, trimmedId, body)
 		if err != nil {
 			return openapigenerated.RestAccessToken{}, apperrors.Transport("failed to update project token", err)
 		}
@@ -317,7 +317,7 @@ func (s *Service) Update(ctx context.Context, scope ScopeType, target string, id
 		if err != nil {
 			return openapigenerated.RestAccessToken{}, err
 		}
-		resp, err := s.client.UpdateAccessToken1WithResponse(ctx, proj, repo, trimmedId, body)
+		resp, err := s.client.UpdateRepositoryAccessTokenWithResponse(ctx, proj, repo, trimmedId, body)
 		if err != nil {
 			return openapigenerated.RestAccessToken{}, apperrors.Transport("failed to update repository token", err)
 		}
@@ -347,7 +347,7 @@ func (s *Service) Revoke(ctx context.Context, scope ScopeType, target string, id
 		if trimmedUser == "" {
 			return apperrors.New(apperrors.KindValidation, "user slug is required for user scope", nil)
 		}
-		resp, err := s.client.DeleteById2WithResponse(ctx, trimmedUser, trimmedId)
+		resp, err := s.client.DeleteUserAccessTokenWithResponse(ctx, trimmedUser, trimmedId)
 		if err != nil {
 			return apperrors.Transport("failed to revoke user token", err)
 		}
@@ -358,7 +358,7 @@ func (s *Service) Revoke(ctx context.Context, scope ScopeType, target string, id
 		if trimmedProj == "" {
 			return apperrors.New(apperrors.KindValidation, "project key is required for project scope", nil)
 		}
-		resp, err := s.client.DeleteByIdWithResponse(ctx, trimmedProj, trimmedId)
+		resp, err := s.client.DeleteProjectAccessTokenWithResponse(ctx, trimmedProj, trimmedId)
 		if err != nil {
 			return apperrors.Transport("failed to revoke project token", err)
 		}
@@ -369,7 +369,7 @@ func (s *Service) Revoke(ctx context.Context, scope ScopeType, target string, id
 		if err != nil {
 			return err
 		}
-		resp, err := s.client.DeleteById1WithResponse(ctx, proj, repo, trimmedId)
+		resp, err := s.client.DeleteRepositoryAccessTokenWithResponse(ctx, proj, repo, trimmedId)
 		if err != nil {
 			return apperrors.Transport("failed to revoke repository token", err)
 		}

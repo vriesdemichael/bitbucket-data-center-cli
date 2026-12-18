@@ -18,7 +18,7 @@ func (service *Service) ListProjectWebhooks(ctx context.Context, projectKey stri
 		return nil, apperrors.New(apperrors.KindValidation, "project key is required", nil)
 	}
 
-	response, err := service.client.FindWebhooksWithResponse(ctx, trimmedProject, nil)
+	response, err := service.client.FindProjectWebhooksWithResponse(ctx, trimmedProject, nil)
 	if err != nil {
 		return nil, apperrors.Transport("failed to list project webhooks", err)
 	}
@@ -84,7 +84,7 @@ func (service *Service) FindProjectWebhook(ctx context.Context, projectKey strin
 
 // projectWebhookPage reads one page of a project's webhooks.
 func (service *Service) projectWebhookPage(ctx context.Context, projectKey string, start, limit int) (openapi.Page[json.RawMessage], error) {
-	response, err := service.client.FindWebhooksWithResponse(ctx, projectKey, nil, openapi.PageQuery(start, limit))
+	response, err := service.client.FindProjectWebhooksWithResponse(ctx, projectKey, nil, openapi.PageQuery(start, limit))
 	if err != nil {
 		return openapi.Page[json.RawMessage]{}, apperrors.Transport("failed to list project webhooks", err)
 	}
@@ -96,7 +96,7 @@ func (service *Service) projectWebhookPage(ctx context.Context, projectKey strin
 }
 
 func (service *Service) createProjectWebhook(ctx context.Context, trimmedProject string, body openapigenerated.RestWebhook) (any, error) {
-	response, err := service.client.CreateWebhookWithResponse(ctx, trimmedProject, body)
+	response, err := service.client.CreateProjectWebhookWithResponse(ctx, trimmedProject, body)
 	if err != nil {
 		return nil, apperrors.Transport("failed to create project webhook", err)
 	}
@@ -127,7 +127,7 @@ func (service *Service) GetProjectWebhook(ctx context.Context, projectKey string
 		return nil, apperrors.New(apperrors.KindValidation, "webhook id is required", nil)
 	}
 
-	response, err := service.client.GetWebhookWithResponse(ctx, trimmedProject, trimmedID, nil)
+	response, err := service.client.GetProjectWebhookWithResponse(ctx, trimmedProject, trimmedID, nil)
 	if err != nil {
 		return nil, apperrors.Transport("failed to get project webhook", err)
 	}
@@ -149,7 +149,7 @@ func (service *Service) GetProjectWebhook(ctx context.Context, projectKey string
 // field has to be sent back. Reading first is what lets --name on its own mean
 // "change the name" instead of "clear the url and the events".
 func (service *Service) projectWebhookForUpdate(ctx context.Context, projectKey string, id string) (openapigenerated.RestWebhook, error) {
-	response, err := service.client.GetWebhookWithResponse(ctx, projectKey, id, nil)
+	response, err := service.client.GetProjectWebhookWithResponse(ctx, projectKey, id, nil)
 	if err != nil {
 		return openapigenerated.RestWebhook{}, apperrors.Transport("failed to read the project webhook before updating it", err)
 	}
@@ -187,7 +187,7 @@ func (service *Service) UpdateProjectWebhook(ctx context.Context, projectKey str
 	}
 	webhookfields.ApplyUpdate(&body, input)
 
-	response, err := service.client.UpdateWebhookWithResponse(ctx, trimmedProject, trimmedID, body)
+	response, err := service.client.UpdateProjectWebhookWithResponse(ctx, trimmedProject, trimmedID, body)
 	if err != nil {
 		return WrittenWebhook{}, apperrors.Transport("failed to update project webhook", err)
 	}
@@ -220,7 +220,7 @@ func (service *Service) DeleteProjectWebhook(ctx context.Context, projectKey str
 		return apperrors.New(apperrors.KindValidation, "webhook id is required", nil)
 	}
 
-	response, err := service.client.DeleteWebhookWithResponse(ctx, trimmedProject, trimmedID)
+	response, err := service.client.DeleteProjectWebhookWithResponse(ctx, trimmedProject, trimmedID)
 	if err != nil {
 		return apperrors.Transport("failed to delete project webhook", err)
 	}
@@ -258,13 +258,13 @@ func (service *Service) TestProjectWebhook(ctx context.Context, projectKey strin
 		}
 	}
 
-	params := &openapigenerated.TestWebhookParams{
+	params := &openapigenerated.TestProjectWebhookParams{
 		WebhookId: &webhookID32,
 		Url:       &targetURL,
 	}
-	body := openapigenerated.TestWebhookJSONRequestBody{}
+	body := openapigenerated.TestProjectWebhookJSONRequestBody{}
 
-	response, err := service.client.TestWebhookWithResponse(ctx, trimmedProject, params, body)
+	response, err := service.client.TestProjectWebhookWithResponse(ctx, trimmedProject, params, body)
 	if err != nil {
 		return nil, apperrors.Transport("failed to test project webhook", err)
 	}
@@ -291,7 +291,7 @@ func (service *Service) GetProjectWebhookStatistics(ctx context.Context, project
 		return nil, apperrors.New(apperrors.KindValidation, "webhook id is required", nil)
 	}
 
-	response, err := service.client.GetStatisticsWithResponse(ctx, trimmedProject, trimmedID, nil)
+	response, err := service.client.GetProjectWebhookStatisticsWithResponse(ctx, trimmedProject, trimmedID, nil)
 	if err != nil {
 		return nil, apperrors.Transport("failed to get project webhook statistics", err)
 	}
@@ -318,7 +318,7 @@ func (service *Service) GetProjectWebhookStatisticsSummary(ctx context.Context, 
 		return nil, apperrors.New(apperrors.KindValidation, "webhook id is required", nil)
 	}
 
-	response, err := service.client.GetStatisticsSummaryWithResponse(ctx, trimmedProject, trimmedID)
+	response, err := service.client.GetProjectWebhookStatisticsSummaryWithResponse(ctx, trimmedProject, trimmedID)
 	if err != nil {
 		return nil, apperrors.Transport("failed to get project webhook statistics summary", err)
 	}

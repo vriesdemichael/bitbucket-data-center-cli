@@ -413,30 +413,13 @@ func safeLineType(comment openapigenerated.RestComment) openapigenerated.RestCom
 	return *comment.Anchor.LineType
 }
 
-// anchorPath rebuilds the file path from the parent/name pair Bitbucket returns.
+// anchorPath is the repository-relative path an inline comment is anchored to.
 func anchorPath(comment openapigenerated.RestComment) string {
 	if comment.Anchor == nil || comment.Anchor.Path == nil {
 		return ""
 	}
 
-	path := comment.Anchor.Path
-	name := ""
-	parent := ""
-	if path.Name != nil {
-		name = strings.TrimSpace(*path.Name)
-	}
-	if path.Parent != nil {
-		parent = strings.TrimSpace(*path.Parent)
-	}
-
-	switch {
-	case parent == "":
-		return name
-	case name == "":
-		return parent
-	default:
-		return parent + "/" + name
-	}
+	return strings.TrimSpace(*comment.Anchor.Path)
 }
 
 // collectReplies flattens the recursive reply tree into a chronological list.

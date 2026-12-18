@@ -197,7 +197,7 @@ func listRepositoriesForProjectWithGeneratedClient(ctx context.Context, cfg conf
 	results := make([]repository.Repository, 0, limit)
 
 	for {
-		response, err := generatedClient.GetRepositoriesWithResponse(ctx, projectKey, &openapigenerated.GetRepositoriesParams{
+		response, err := generatedClient.GetRepositoriesForProjectWithResponse(ctx, projectKey, &openapigenerated.GetRepositoriesForProjectParams{
 			Limit: &pageLimit,
 			Start: &start,
 		})
@@ -214,7 +214,7 @@ func listRepositoriesForProjectWithGeneratedClient(ctx context.Context, cfg conf
 		for _, value := range *response.ApplicationjsonCharsetUTF8200.Values {
 			repo := repository.Repository{}
 			if value.Project != nil {
-				repo.ProjectKey = value.Project.Key
+				repo.ProjectKey = safederef.String(value.Project.Key)
 			}
 			if value.Slug != nil {
 				repo.Slug = *value.Slug

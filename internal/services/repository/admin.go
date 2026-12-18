@@ -91,18 +91,8 @@ func (service *AdminService) Fork(ctx context.Context, repo RepositoryRef, input
 	}
 
 	if trimmedProject := strings.TrimSpace(input.Project); trimmedProject != "" {
-		body.Project = &struct {
-			Avatar      *string                                     `json:"avatar,omitempty"`
-			AvatarUrl   *string                                     `json:"avatarUrl,omitempty"`
-			Description *string                                     `json:"description,omitempty"`
-			Id          *int32                                      `json:"id,omitempty"`
-			Key         string                                      `json:"key"`
-			Links       *map[string]interface{}                     `json:"links,omitempty"`
-			Name        *string                                     `json:"name,omitempty"`
-			Public      *bool                                       `json:"public,omitempty"`
-			Scope       *string                                     `json:"scope,omitempty"`
-			Type        *openapigenerated.RestRepositoryProjectType `json:"type,omitempty"`
-		}{Key: trimmedProject}
+		body.Project = openapi.Allocate(body.Project)
+		body.Project.Key = &trimmedProject
 	}
 
 	response, err := service.client.ForkRepositoryWithResponse(ctx, repo.ProjectKey, repo.Slug, body)

@@ -384,7 +384,7 @@ func TestProjectDefaultTaskService(t *testing.T) {
 		service := newProjectTestService(t, func(w http.ResponseWriter, r *http.Request) {
 			w.Header().Set("Content-Type", "application/json")
 			if r.Method == http.MethodPost && r.URL.Path == "/rest/default-tasks/latest/projects/PRJ/tasks" {
-				var body openapigenerated.AddDefaultTaskJSONRequestBody
+				var body openapigenerated.AddProjectDefaultTaskJSONRequestBody
 				_ = json.NewDecoder(r.Body).Decode(&body)
 				if body.Description != "task1" {
 					w.WriteHeader(http.StatusBadRequest)

@@ -48,8 +48,8 @@ func (service *Service) ListDefaultTasks(ctx context.Context, projectKey string)
 	return openapi.PageThrough(ctx, 0, AllResults,
 		func(ctx context.Context, start, limit int) (openapi.Page[DefaultTask], error) {
 			startValue, limitValue := float32(start), float32(limit)
-			response, err := service.client.GetDefaultTasksWithResponse(ctx, trimmedProject,
-				&openapigenerated.GetDefaultTasksParams{Start: &startValue, Limit: &limitValue})
+			response, err := service.client.GetProjectDefaultTasksWithResponse(ctx, trimmedProject,
+				&openapigenerated.GetProjectDefaultTasksParams{Start: &startValue, Limit: &limitValue})
 			if err != nil {
 				return openapi.Page[DefaultTask]{}, apperrors.Transport("failed to list project default tasks", err)
 			}
@@ -83,7 +83,7 @@ func (service *Service) AddDefaultTask(ctx context.Context, projectKey string, d
 		return nil, apperrors.New(apperrors.KindValidation, "description is required", nil)
 	}
 
-	body := openapigenerated.AddDefaultTaskJSONRequestBody{
+	body := openapigenerated.AddProjectDefaultTaskJSONRequestBody{
 		Description: trimmedDesc,
 	}
 
@@ -92,7 +92,7 @@ func (service *Service) AddDefaultTask(ctx context.Context, projectKey string, d
 	body.SourceMatcher = openapi.NewDefaultTaskSourceMatcher(sourceRef)
 	body.TargetMatcher = openapi.NewDefaultTaskTargetMatcher(targetRef)
 
-	response, err := service.client.AddDefaultTaskWithResponse(ctx, trimmedProject, body)
+	response, err := service.client.AddProjectDefaultTaskWithResponse(ctx, trimmedProject, body)
 	if err != nil {
 		return nil, apperrors.Transport("failed to add project default task", err)
 	}
@@ -148,14 +148,14 @@ func (service *Service) UpdateDefaultTask(ctx context.Context, projectKey string
 		}
 	}
 
-	body := openapigenerated.UpdateDefaultTaskJSONRequestBody{
+	body := openapigenerated.UpdateProjectDefaultTaskJSONRequestBody{
 		Description: trimmedDesc,
 	}
 
 	body.SourceMatcher = openapi.NewDefaultTaskSourceMatcher(sourceRef)
 	body.TargetMatcher = openapi.NewDefaultTaskTargetMatcher(targetRef)
 
-	response, err := service.client.UpdateDefaultTaskWithResponse(ctx, trimmedProject, trimmedTaskID, body)
+	response, err := service.client.UpdateProjectDefaultTaskWithResponse(ctx, trimmedProject, trimmedTaskID, body)
 	if err != nil {
 		return nil, apperrors.Transport("failed to update project default task", err)
 	}
@@ -184,7 +184,7 @@ func (service *Service) DeleteDefaultTask(ctx context.Context, projectKey string
 		return apperrors.New(apperrors.KindValidation, "task id is required", nil)
 	}
 
-	response, err := service.client.DeleteDefaultTaskWithResponse(ctx, trimmedProject, trimmedTaskID)
+	response, err := service.client.DeleteProjectDefaultTaskWithResponse(ctx, trimmedProject, trimmedTaskID)
 	if err != nil {
 		return apperrors.Transport("failed to delete project default task", err)
 	}

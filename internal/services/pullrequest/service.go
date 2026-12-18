@@ -1731,7 +1731,7 @@ func (service *Service) Watch(ctx context.Context, repository RepositoryRef, pul
 		return apperrors.New(apperrors.KindInternal, "openapi client is not configured on pullrequest service", nil)
 	}
 
-	response, err := service.apiClient.Watch1WithResponse(ctx, repository.ProjectKey, repository.Slug, resolvedID)
+	response, err := service.apiClient.WatchPullRequestWithResponse(ctx, repository.ProjectKey, repository.Slug, resolvedID)
 	if err != nil {
 		return apperrors.Transport("failed to watch pull request", err)
 	}
@@ -1750,7 +1750,7 @@ func (service *Service) Unwatch(ctx context.Context, repository RepositoryRef, p
 		return apperrors.New(apperrors.KindInternal, "openapi client is not configured on pullrequest service", nil)
 	}
 
-	response, err := service.apiClient.Unwatch1WithResponse(ctx, repository.ProjectKey, repository.Slug, resolvedID)
+	response, err := service.apiClient.UnwatchPullRequestWithResponse(ctx, repository.ProjectKey, repository.Slug, resolvedID)
 	if err != nil {
 		return apperrors.Transport("failed to unwatch pull request", err)
 	}
@@ -1881,7 +1881,7 @@ func (service *Service) ListPullRequestsContainingCommit(ctx context.Context, re
 		return nil, apperrors.New(apperrors.KindInternal, "openapi client is not configured on pullrequest service", nil)
 	}
 
-	response, err := service.apiClient.GetPullRequestsWithResponse(ctx, repository.ProjectKey, repository.Slug, trimmedCommit, nil)
+	response, err := service.apiClient.GetPullRequestsForCommitWithResponse(ctx, repository.ProjectKey, repository.Slug, trimmedCommit, nil)
 	if err != nil {
 		return nil, apperrors.Transport("failed to list pull requests containing commit", err)
 	}
@@ -1920,7 +1920,7 @@ func (service *Service) SearchParticipants(ctx context.Context, repository Repos
 		return nil, apperrors.New(apperrors.KindInternal, "openapi client is not configured on pullrequest service", nil)
 	}
 
-	response, err := service.apiClient.SearchWithResponse(ctx, repository.ProjectKey, repository.Slug, &openapigenerated.SearchParams{
+	response, err := service.apiClient.SearchPullRequestParticipantsWithResponse(ctx, repository.ProjectKey, repository.Slug, &openapigenerated.SearchPullRequestParticipantsParams{
 		Filter: &trimmedFilter,
 	})
 	if err != nil {
