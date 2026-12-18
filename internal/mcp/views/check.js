@@ -253,7 +253,10 @@ function effects() {
     out.push("The host passed check_views' answer on without the data a view draws from." + droppedRead(declared));
   }
   if (report.instances.same === false) {
-    out.push("The host passes a view's calls to another running bb than the one the agent talks to. What reaches bb from a view is in that bb, so diagnose's counts of a view's reads and calls stay at nothing; this report is what says what a view can do.");
+    // The answer's bb may also have stopped: a host can draw an answer it kept
+    // from an earlier conversation, and a later bb answers the view's calls. Only
+    // a fresh answer tells the two apart.
+    out.push("A view's call reached another bb than the one that answered check_views. Either the host passes a view's calls to another running bb than the one the agent talks to, or it drew an answer it kept from a bb that has since stopped. Ask for check_views again: if this stays, the host passes a view's calls on, diagnose's counts of a view's reads and calls stay at nothing, and this report is what says what a view can do.");
   }
   const caller = report.tools_call && report.tools_call.caller;
   if (caller && caller.displays_views === false) {

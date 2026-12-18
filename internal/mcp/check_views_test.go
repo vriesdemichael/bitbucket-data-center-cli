@@ -427,7 +427,9 @@ func TestViewCheckNamesItsCallerAndItsServer(t *testing.T) {
 		t.Errorf("caller = %+v", answered.Caller)
 	}
 
-	// Another server is another bb, however alike.
+	// A client that declares no views is reported as declaring none. The
+	// instance is the same here: it names the running bb, and every server in
+	// this test runs in one.
 	_, other := callDiagnose[ViewCheckOutput](t, connectAs(t, diagnoseServer(t), nil), "view_check", nil)
 	if other.Caller.DisplaysViews {
 		t.Errorf("a client that declared no views is reported as displaying them: %+v", other.Caller)
