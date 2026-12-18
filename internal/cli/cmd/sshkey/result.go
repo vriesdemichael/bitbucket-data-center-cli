@@ -19,7 +19,7 @@ type Key struct {
 	BitLength         int32  `json:"bitLength,omitempty" jsonschema:"Key length in bits."`
 	CreatedDate       int64  `json:"createdDate,omitempty" jsonschema:"When the key was added, in milliseconds since the epoch."`
 	ExpiryDays        int32  `json:"expiryDays,omitempty" jsonschema:"Days until the key expires, when the instance enforces expiry."`
-	LastAuthenticated string `json:"lastAuthenticated,omitempty" jsonschema:"When the key was last used to authenticate, when the instance records it."`
+	LastAuthenticated int64  `json:"lastAuthenticated,omitempty" jsonschema:"When the key last authenticated, in milliseconds since the epoch. Absent for a key not used yet."`
 	Warning           string `json:"warning,omitempty" jsonschema:"A warning from Bitbucket about the key, for example that its algorithm is deprecated."`
 	Text              string `json:"text,omitempty" jsonschema:"The public key itself."`
 }
@@ -39,12 +39,11 @@ func init() {
 // keyFrom converts one upstream key.
 func keyFrom(upstream openapigenerated.RestSshKey) Key {
 	converted := Key{
-		Label:             safederef.String(upstream.Label),
-		Fingerprint:       safederef.String(upstream.Fingerprint),
-		AlgorithmType:     safederef.String(upstream.AlgorithmType),
-		LastAuthenticated: safederef.String(upstream.LastAuthenticated),
-		Warning:           safederef.String(upstream.Warning),
-		Text:              safederef.String(upstream.Text),
+		Label:         safederef.String(upstream.Label),
+		Fingerprint:   safederef.String(upstream.Fingerprint),
+		AlgorithmType: safederef.String(upstream.AlgorithmType),
+		Warning:       safederef.String(upstream.Warning),
+		Text:          safederef.String(upstream.Text),
 	}
 	if upstream.Id != nil {
 		converted.ID = *upstream.Id
@@ -57,6 +56,9 @@ func keyFrom(upstream openapigenerated.RestSshKey) Key {
 	}
 	if upstream.ExpiryDays != nil {
 		converted.ExpiryDays = *upstream.ExpiryDays
+	}
+	if upstream.LastAuthenticated != nil {
+		converted.LastAuthenticated = *upstream.LastAuthenticated
 	}
 
 	return converted

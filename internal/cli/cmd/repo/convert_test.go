@@ -433,11 +433,11 @@ func TestSSHKeyFromKeepsOnlyTheKeyItself(t *testing.T) {
 
 	converted := sshKeyFrom(upstreamFromJSON[openapigenerated.RestSshAccessKey](t, `{
 		"permission": "REPO_WRITE",
-		"key": {"id": 9, "label": "deploy", "fingerprint": "SHA256:abc", "text": "ssh-rsa AAAA"},
+		"key": {"id": 9, "label": "deploy", "fingerprint": "SHA256:abc", "lastAuthenticated": 1797634125846, "text": "ssh-rsa AAAA"},
 		"repository": {"slug": "payments", "project": {"key": "PRJ"}}
 	}`))
 
-	want := SSHKey{ID: 9, Label: "deploy", Fingerprint: "SHA256:abc", Text: "ssh-rsa AAAA", Permission: "REPO_WRITE"}
+	want := SSHKey{ID: 9, Label: "deploy", Fingerprint: "SHA256:abc", LastAuthenticated: 1797634125846, Text: "ssh-rsa AAAA", Permission: "REPO_WRITE"}
 	if converted != want {
 		t.Fatalf("key = %+v, want %+v", converted, want)
 	}

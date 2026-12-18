@@ -579,6 +579,9 @@ func sshKeyFrom(upstream openapigenerated.RestSshAccessKey) SSHKey {
 		converted.Label = safederef.String(upstream.Key.Label)
 		converted.Fingerprint = safederef.String(upstream.Key.Fingerprint)
 		converted.Text = safederef.String(upstream.Key.Text)
+		if upstream.Key.LastAuthenticated != nil {
+			converted.LastAuthenticated = *upstream.Key.LastAuthenticated
+		}
 	}
 	if upstream.Permission != nil {
 		converted.Permission = string(*upstream.Permission)

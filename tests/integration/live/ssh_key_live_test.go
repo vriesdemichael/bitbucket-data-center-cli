@@ -4,16 +4,11 @@ package live_test
 
 import (
 	"context"
-	"crypto/ed25519"
-	"crypto/rand"
-	"encoding/base64"
-	"fmt"
 	"strings"
 	"testing"
 	"time"
 
 	"github.com/vriesdemichael/bitbucket-data-center-cli/internal/testsupport"
-	"golang.org/x/crypto/ssh"
 )
 
 // generateSSHPublicKey returns a fresh authorized_keys line.
@@ -24,20 +19,9 @@ import (
 func generateSSHPublicKey(t *testing.T, comment string) string {
 	t.Helper()
 
-	publicKey, _, err := ed25519.GenerateKey(rand.Reader)
-	if err != nil {
-		t.Fatalf("generate ed25519 key failed: %v", err)
-	}
-	sshPublicKey, err := ssh.NewPublicKey(publicKey)
-	if err != nil {
-		t.Fatalf("convert to ssh public key failed: %v", err)
-	}
+	line, _ := generateSSHKey(t, comment)
 
-	return fmt.Sprintf("%s %s %s",
-		sshPublicKey.Type(),
-		base64.StdEncoding.EncodeToString(sshPublicKey.Marshal()),
-		comment,
-	)
+	return line
 }
 
 // TestLivePersonalSSHKeyLifecycle covers bb ssh-key add/list/remove.

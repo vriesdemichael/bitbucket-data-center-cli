@@ -6912,12 +6912,14 @@ type RestSshAccessKey struct {
 		BitLength     *int32  `json:"bitLength,omitempty"`
 
 		// CreatedDate Epoch milliseconds. Upstream spec declares string/date-time; the server returns a number.
-		CreatedDate       *int64  `json:"createdDate,omitempty"`
-		ExpiryDays        *int32  `json:"expiryDays,omitempty"`
-		Fingerprint       *string `json:"fingerprint,omitempty"`
-		Id                *int32  `json:"id,omitempty"`
-		Label             *string `json:"label,omitempty"`
-		LastAuthenticated *string `json:"lastAuthenticated,omitempty"`
+		CreatedDate *int64  `json:"createdDate,omitempty"`
+		ExpiryDays  *int32  `json:"expiryDays,omitempty"`
+		Fingerprint *string `json:"fingerprint,omitempty"`
+		Id          *int32  `json:"id,omitempty"`
+		Label       *string `json:"label,omitempty"`
+
+		// LastAuthenticated Epoch milliseconds. Upstream spec declares a string; the server returns a number.
+		LastAuthenticated *int64  `json:"lastAuthenticated,omitempty"`
 		Text              *string `json:"text,omitempty"`
 
 		// Warning Contains a warning about the key, for example that it's deprecated
@@ -7032,12 +7034,14 @@ type RestSshKey struct {
 	BitLength     *int32  `json:"bitLength,omitempty"`
 
 	// CreatedDate Epoch milliseconds. Upstream spec declares string/date-time; the server returns a number.
-	CreatedDate       *int64  `json:"createdDate,omitempty"`
-	ExpiryDays        *int32  `json:"expiryDays,omitempty"`
-	Fingerprint       *string `json:"fingerprint,omitempty"`
-	Id                *int32  `json:"id,omitempty"`
-	Label             *string `json:"label,omitempty"`
-	LastAuthenticated *string `json:"lastAuthenticated,omitempty"`
+	CreatedDate *int64  `json:"createdDate,omitempty"`
+	ExpiryDays  *int32  `json:"expiryDays,omitempty"`
+	Fingerprint *string `json:"fingerprint,omitempty"`
+	Id          *int32  `json:"id,omitempty"`
+	Label       *string `json:"label,omitempty"`
+
+	// LastAuthenticated Epoch milliseconds. Upstream spec declares a string; the server returns a number.
+	LastAuthenticated *int64  `json:"lastAuthenticated,omitempty"`
 	Text              *string `json:"text,omitempty"`
 
 	// Warning Contains a warning about the key, for example that it's deprecated

@@ -5,7 +5,20 @@ import (
 	"testing"
 
 	"github.com/vriesdemichael/bitbucket-data-center-cli/internal/config"
+	openapigenerated "github.com/vriesdemichael/bitbucket-data-center-cli/internal/openapi/generated"
 )
+
+func TestKeyFromCarriesTheLastAuthentication(t *testing.T) {
+	t.Parallel()
+
+	lastAuthenticated := int64(1797634090094)
+	if got := keyFrom(openapigenerated.RestSshKey{LastAuthenticated: &lastAuthenticated}).LastAuthenticated; got != lastAuthenticated {
+		t.Fatalf("lastAuthenticated = %d, want %d", got, lastAuthenticated)
+	}
+	if got := keyFrom(openapigenerated.RestSshKey{}).LastAuthenticated; got != 0 {
+		t.Fatalf("a key not used yet reports lastAuthenticated %d", got)
+	}
+}
 
 func TestSSHKeyDefaults(t *testing.T) {
 	var deps Dependencies

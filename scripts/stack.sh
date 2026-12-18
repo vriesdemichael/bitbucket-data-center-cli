@@ -165,11 +165,12 @@ host_path() {
 }
 
 write_state() {
-  local container name port tls_port_now
+  local container name port tls_port_now ssh_port_now
   container="$(running_container)"
   name="$(docker inspect --format '{{.Name}}' "$container" | sed 's#^/##')"
   port="$(compose port bitbucket 7990 | head -n 1 | sed 's/.*://')"
   tls_port_now="$(compose port bitbucket 8443 | head -n 1 | sed 's/.*://')"
+  ssh_port_now="$(compose port bitbucket 7999 | head -n 1 | sed 's/.*://')"
   mkdir -p "$(dirname "$state_file")"
   MSYS_NO_PATHCONV=1 docker exec "$container" cat /bitbucket-tls.crt > "$tls_cert_file"
   {
@@ -179,6 +180,9 @@ write_state() {
     # The same instance over https, and the certificate a client verifies it by.
     echo "BITBUCKET_TLS_URL=https://localhost:${tls_port_now}"
     echo "BITBUCKET_TLS_CA_FILE=$(host_path "$tls_cert_file")"
+    # Its SSH server, on the port this machine reaches it by. The SSH links
+    # Bitbucket advertises name 7999, the port inside the container.
+    echo "BITBUCKET_SSH_URL=ssh://localhost:${ssh_port_now}"
   } > "$state_file"
 }
 

@@ -102,6 +102,20 @@ http from replacing them: once a browser has signed in to a local instance over
 https, an http sign-in in that browser fails until its cookies for `localhost`
 are cleared.
 
+### The SSH address
+
+`task stack:up` also writes where this machine reaches the instance's SSH
+server:
+
+```bash
+BITBUCKET_SSH_URL=ssh://localhost:7999
+```
+
+The main checkout uses port 7999, a worktree a port Docker assigns. Bitbucket's
+own SSH clone links name 7999 in both cases, because that is the port inside
+the container. The live suite logs in at this address to see what using a key
+records.
+
 ## Version
 
 The product version is pinned in exactly one place: the base image tag in
