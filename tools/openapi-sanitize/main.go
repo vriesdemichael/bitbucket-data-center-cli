@@ -113,6 +113,11 @@ func sanitize(inputPath, outputPath string) error {
 		}
 	}
 
+	mergedAnyOfs, err := mergeAnyOfObjects(spec)
+	if err != nil {
+		return fmt.Errorf("merge anyOf: %w", err)
+	}
+	brokenSelfReferences := breakSelfReferences(spec)
 	fixedSchemaFields := fixEpochMillisFields(spec)
 	fixedPathParams := fixContentEncodedPathParams(spec)
 	renamedProperties := fixSchemaPropertyNames(spec)
@@ -134,8 +139,8 @@ func sanitize(inputPath, outputPath string) error {
 	}
 
 	fmt.Printf(
-		"sanitized OpenAPI spec; fixed operations=%d renamed operationIds=%d fixed schema fields=%d fixed path params=%d renamed properties=%d fixed array properties=%d fixed array responses=%d fixed scalar items=%d removed ignored properties=%d removed unsent properties=%d required properties=%d omitted nullables=%d\n",
-		fixedOperations, renamedOperationIDs, fixedSchemaFields, fixedPathParams, renamedProperties, fixedArrayProperties, fixedArrayResponses, fixedScalarItems, removedIgnoredProperties, removedUnsentProperties, requiredProperties, omittedNullables,
+		"sanitized OpenAPI spec; fixed operations=%d renamed operationIds=%d merged anyOfs=%d broken self references=%d fixed schema fields=%d fixed path params=%d renamed properties=%d fixed array properties=%d fixed array responses=%d fixed scalar items=%d removed ignored properties=%d removed unsent properties=%d required properties=%d omitted nullables=%d\n",
+		fixedOperations, renamedOperationIDs, mergedAnyOfs, brokenSelfReferences, fixedSchemaFields, fixedPathParams, renamedProperties, fixedArrayProperties, fixedArrayResponses, fixedScalarItems, removedIgnoredProperties, removedUnsentProperties, requiredProperties, omittedNullables,
 	)
 	return nil
 }
@@ -845,6 +850,11 @@ var requiredRequestProperties = []requiredRequestProperty{
 	// (OPENAPI-034).
 	{schema: "RestAutoDeclineSettingsRequest", property: "enabled"},
 	{schema: "RestAutoDeclineSettingsRequest", property: "inactivityWeeks"},
+	// The commit message of an applied suggestion. A request without one is
+	// refused with "'message' cannot be null or empty", the answer to
+	// sending nothing at all (OPENAPI-015). Where the specification still
+	// calls the field commitMessage, the rename above requires it instead.
+	{schema: "RestApplySuggestionRequest", property: "message"},
 }
 
 // requireRequestProperties adds the listed properties to their schema's
@@ -928,4 +938,216 @@ func componentSchema(spec map[string]any, name string) map[string]any {
 func schemaProperties(spec map[string]any, name string) map[string]any {
 	properties, _ := componentSchema(spec, name)["properties"].(map[string]any)
 	return properties
+}
+
+// mergeAnyOfObjects replaces every anyOf whose alternatives are all objects
+// with one object that declares the properties of every alternative.
+//
+// Bitbucket 11.0 declares a repository's project as either a project or a
+// personal project, a commit's author as either a person or an application
+// user, and a few more the same way, where earlier releases declared one
+// object. oapi-codegen turns an anyOf into an opaque union that is read through
+// an accessor per alternative, so a field that decoded directly before would
+// have to be asked for by guessing which alternative arrived. Each alternative
+// here is a base object and its extensions, so the merged object decodes
+// whichever one the server sends, with every field it carries.
+//
+// A property two alternatives declare differently cannot be merged without
+// choosing one, so the sanitizer fails on it rather than choose. A property is
+// required only where every alternative requires it.
+func mergeAnyOfObjects(spec map[string]any) (int, error) {
+	merged := 0
+	var walk func(node any, at string) error
+	walk = func(node any, at string) error {
+		switch typed := node.(type) {
+		case map[string]any:
+			if alternatives, ok := typed["anyOf"].([]any); ok {
+				object, err := mergeAlternatives(spec, alternatives)
+				if err != nil {
+					return fmt.Errorf("%s: %w", at, err)
+				}
+				delete(typed, "anyOf")
+				for key, value := range object {
+					typed[key] = value
+				}
+				merged++
+			}
+			keys := make([]string, 0, len(typed))
+			for key := range typed {
+				keys = append(keys, key)
+			}
+			sort.Strings(keys)
+			for _, key := range keys {
+				if err := walk(typed[key], at+"/"+key); err != nil {
+					return err
+				}
+			}
+		case []any:
+			for index, child := range typed {
+				if err := walk(child, fmt.Sprintf("%s/%d", at, index)); err != nil {
+					return err
+				}
+			}
+		}
+		return nil
+	}
+
+	if err := walk(spec, "#"); err != nil {
+		return 0, err
+	}
+
+	return merged, nil
+}
+
+// mergeAlternatives builds the one object an anyOf of objects stands for.
+func mergeAlternatives(spec map[string]any, alternatives []any) (map[string]any, error) {
+	properties := map[string]any{}
+	declaredBy := map[string]string{}
+	var required []any
+
+	for index, alternative := range alternatives {
+		schema, name, err := resolveObjectSchema(spec, alternative)
+		if err != nil {
+			return nil, err
+		}
+		if name == "" {
+			name = fmt.Sprintf("alternative %d", index)
+		}
+
+		alternativeProperties, _ := schema["properties"].(map[string]any)
+		for property, declaration := range alternativeProperties {
+			if existing, seen := properties[property]; seen {
+				if !sameDeclaration(existing, declaration) {
+					return nil, fmt.Errorf("anyOf alternatives %s and %s declare %q differently; merge them by hand", declaredBy[property], name, property)
+				}
+				continue
+			}
+			copied, err := deepCopy(declaration)
+			if err != nil {
+				return nil, err
+			}
+			properties[property] = copied
+			declaredBy[property] = name
+		}
+
+		alternativeRequired, _ := schema["required"].([]any)
+		if index == 0 {
+			required = slices.Clone(alternativeRequired)
+			continue
+		}
+		required = slices.DeleteFunc(required, func(name any) bool {
+			return !slices.Contains(alternativeRequired, name)
+		})
+	}
+
+	object := map[string]any{"type": "object", "properties": properties}
+	if len(required) > 0 {
+		object["required"] = required
+	}
+
+	return object, nil
+}
+
+// resolveObjectSchema returns the object schema an anyOf alternative names,
+// following a reference to a component schema.
+func resolveObjectSchema(spec map[string]any, alternative any) (map[string]any, string, error) {
+	schema, ok := alternative.(map[string]any)
+	if !ok {
+		return nil, "", errors.New("an anyOf alternative is not a schema")
+	}
+
+	name := ""
+	if reference, isReference := schema["$ref"].(string); isReference {
+		name = strings.TrimPrefix(reference, "#/components/schemas/")
+		schema = componentSchema(spec, name)
+		if schema == nil {
+			return nil, "", fmt.Errorf("anyOf alternative %s is not a component schema", reference)
+		}
+	}
+
+	if _, hasProperties := schema["properties"].(map[string]any); !hasProperties {
+		return nil, "", fmt.Errorf("anyOf alternative %q is not an object with properties", name)
+	}
+
+	return schema, name, nil
+}
+
+// sameDeclaration reports whether two property declarations describe the same
+// value, ignoring the prose and the example that only document it.
+func sameDeclaration(left, right any) bool {
+	return declarationKey(left) == declarationKey(right)
+}
+
+func declarationKey(declaration any) string {
+	copied, err := deepCopy(declaration)
+	if err != nil {
+		return fmt.Sprintf("unencodable %p", &declaration)
+	}
+	if object, ok := copied.(map[string]any); ok {
+		delete(object, "description")
+		delete(object, "example")
+	}
+	encoded, err := json.Marshal(copied)
+	if err != nil {
+		return fmt.Sprintf("unencodable %p", &declaration)
+	}
+
+	return string(encoded)
+}
+
+// deepCopy returns a copy of a decoded JSON value that shares nothing with it,
+// so a merged object can be rewritten later without reaching the schema it was
+// copied from.
+func deepCopy(value any) (any, error) {
+	encoded, err := json.Marshal(value)
+	if err != nil {
+		return nil, err
+	}
+	var copied any
+	if err := json.Unmarshal(encoded, &copied); err != nil {
+		return nil, err
+	}
+
+	return copied, nil
+}
+
+// selfReference names an array property whose items are the schema that
+// declares it, and the schema its items are read as instead.
+type selfReference struct {
+	schema   string
+	property string
+	itemsAs  string
+}
+
+// selfReferences lists those properties.
+//
+// Bitbucket 11.0 declares a commit's parents as whole commits, which makes
+// RestCommit contain itself. Go holds that, but bb publishes the commit as part
+// of the output schema of its MCP tools, and a JSON schema built from a type
+// that contains itself cannot be written out: the server refused to start.
+// A parent is read for its id alone, and a listing sends no more than that, so
+// the parents are read as the minimal commit earlier releases declared.
+var selfReferences = []selfReference{
+	{schema: "RestCommit", property: "parents", itemsAs: "RestMinimalCommit"},
+}
+
+// breakSelfReferences points each listed property's items at the schema they
+// are read as. A property whose items are not the declaring schema is left
+// alone, so a specification that no longer recurses is not rewritten.
+func breakSelfReferences(spec map[string]any) int {
+	broken := 0
+	for _, entry := range selfReferences {
+		property, ok := schemaProperties(spec, entry.schema)[entry.property].(map[string]any)
+		if !ok {
+			continue
+		}
+		items, ok := property["items"].(map[string]any)
+		if !ok || items["$ref"] != "#/components/schemas/"+entry.schema {
+			continue
+		}
+		property["items"] = map[string]any{"$ref": "#/components/schemas/" + entry.itemsAs}
+		broken++
+	}
+
+	return broken
 }
