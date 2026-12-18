@@ -292,12 +292,14 @@ func TestFormatRestDiff(t *testing.T) {
 				Extension  *string   `json:"extension,omitempty"`
 				Name       *string   `json:"name,omitempty"`
 				Parent     *string   `json:"parent,omitempty"`
+				ToString   *string   `json:"toString,omitempty"`
 			}{Components: &srcComp},
 			Destination: &struct {
 				Components *[]string `json:"components,omitempty"`
 				Extension  *string   `json:"extension,omitempty"`
 				Name       *string   `json:"name,omitempty"`
 				Parent     *string   `json:"parent,omitempty"`
+				ToString   *string   `json:"toString,omitempty"`
 			}{Components: &dstComp},
 		}
 
@@ -334,12 +336,14 @@ func TestFormatRestDiff(t *testing.T) {
 				Extension  *string   `json:"extension,omitempty"`
 				Name       *string   `json:"name,omitempty"`
 				Parent     *string   `json:"parent,omitempty"`
+				ToString   *string   `json:"toString,omitempty"`
 			}{Components: &srcComp},
 			Destination: &struct {
 				Components *[]string `json:"components,omitempty"`
 				Extension  *string   `json:"extension,omitempty"`
 				Name       *string   `json:"name,omitempty"`
 				Parent     *string   `json:"parent,omitempty"`
+				ToString   *string   `json:"toString,omitempty"`
 			}{Components: &dstComp},
 			Hunks: &[]openapigenerated.RestDiffHunk{
 				{
@@ -433,6 +437,7 @@ func TestFormatRestDiff(t *testing.T) {
 				Extension  *string   `json:"extension,omitempty"`
 				Name       *string   `json:"name,omitempty"`
 				Parent     *string   `json:"parent,omitempty"`
+				ToString   *string   `json:"toString,omitempty"`
 			}{Components: &srcComp},
 			Hunks: &[]openapigenerated.RestDiffHunk{hunk},
 		}

@@ -98,8 +98,8 @@ func (service *Service) ListRepositoryPermissionUsers(ctx context.Context, repo 
 	return openapi.PageThrough(ctx, 0, maxResults,
 		func(ctx context.Context, start, limit int) (openapi.Page[PermissionUser], error) {
 			startValue, limitValue := float32(start), float32(limit)
-			response, err := service.client.GetUsersWithAnyPermission2WithResponse(ctx, repo.ProjectKey, repo.Slug,
-				&openapigenerated.GetUsersWithAnyPermission2Params{Start: &startValue, Limit: &limitValue})
+			response, err := service.client.GetUsersWithRepositoryPermissionWithResponse(ctx, repo.ProjectKey, repo.Slug,
+				&openapigenerated.GetUsersWithRepositoryPermissionParams{Start: &startValue, Limit: &limitValue})
 			if err != nil {
 				return openapi.Page[PermissionUser]{}, apperrors.Transport("failed to list repository permissions", err)
 			}
@@ -143,8 +143,8 @@ func (service *Service) ListRepositoryPermissionGroups(ctx context.Context, repo
 	return openapi.PageThrough(ctx, 0, maxResults,
 		func(ctx context.Context, start, limit int) (openapi.Page[PermissionGroup], error) {
 			startValue, limitValue := float32(start), float32(limit)
-			response, err := service.client.GetGroupsWithAnyPermission2WithResponse(ctx, repo.ProjectKey, repo.Slug,
-				&openapigenerated.GetGroupsWithAnyPermission2Params{Start: &startValue, Limit: &limitValue})
+			response, err := service.client.GetGroupsWithRepositoryPermissionWithResponse(ctx, repo.ProjectKey, repo.Slug,
+				&openapigenerated.GetGroupsWithRepositoryPermissionParams{Start: &startValue, Limit: &limitValue})
 			if err != nil {
 				return openapi.Page[PermissionGroup]{}, apperrors.Transport("failed to list repository group permissions", err)
 			}
@@ -191,9 +191,9 @@ func (service *Service) GrantRepositoryUserPermission(ctx context.Context, repo 
 		return err
 	}
 
-	response, err := service.client.SetPermissionForUserWithResponse(ctx, repo.ProjectKey, repo.Slug, &openapigenerated.SetPermissionForUserParams{
+	response, err := service.client.SetRepositoryPermissionForUserWithResponse(ctx, repo.ProjectKey, repo.Slug, &openapigenerated.SetRepositoryPermissionForUserParams{
 		Name:       []string{trimmedUser},
-		Permission: openapigenerated.SetPermissionForUserParamsPermission(normalizedPermission),
+		Permission: openapigenerated.SetRepositoryPermissionForUserParamsPermission(normalizedPermission),
 	})
 	if err != nil {
 		return apperrors.Transport("failed to grant repository permission", err)
@@ -211,7 +211,7 @@ func (service *Service) RevokeRepositoryUserPermission(ctx context.Context, repo
 		return apperrors.New(apperrors.KindValidation, "username is required", nil)
 	}
 
-	response, err := service.client.RevokePermissionsForUser2WithResponse(ctx, repo.ProjectKey, repo.Slug, &openapigenerated.RevokePermissionsForUser2Params{
+	response, err := service.client.RevokeRepositoryPermissionsForUserWithResponse(ctx, repo.ProjectKey, repo.Slug, &openapigenerated.RevokeRepositoryPermissionsForUserParams{
 		Name: trimmedUser,
 	})
 	if err != nil {
@@ -235,9 +235,9 @@ func (service *Service) GrantRepositoryGroupPermission(ctx context.Context, repo
 		return err
 	}
 
-	response, err := service.client.SetPermissionForGroupWithResponse(ctx, repo.ProjectKey, repo.Slug, &openapigenerated.SetPermissionForGroupParams{
+	response, err := service.client.SetRepositoryPermissionForGroupWithResponse(ctx, repo.ProjectKey, repo.Slug, &openapigenerated.SetRepositoryPermissionForGroupParams{
 		Name:       []string{trimmedGroup},
-		Permission: openapigenerated.SetPermissionForGroupParamsPermission(normalizedPermission),
+		Permission: openapigenerated.SetRepositoryPermissionForGroupParamsPermission(normalizedPermission),
 	})
 	if err != nil {
 		return apperrors.Transport("failed to grant repository group permission", err)
@@ -255,7 +255,7 @@ func (service *Service) RevokeRepositoryGroupPermission(ctx context.Context, rep
 		return apperrors.New(apperrors.KindValidation, "group name is required", nil)
 	}
 
-	response, err := service.client.RevokePermissionsForGroup2WithResponse(ctx, repo.ProjectKey, repo.Slug, &openapigenerated.RevokePermissionsForGroup2Params{
+	response, err := service.client.RevokeRepositoryPermissionsForGroupWithResponse(ctx, repo.ProjectKey, repo.Slug, &openapigenerated.RevokeRepositoryPermissionsForGroupParams{
 		Name: trimmedGroup,
 	})
 	if err != nil {
@@ -270,7 +270,7 @@ func (service *Service) ListRepositoryWebhooks(ctx context.Context, repo Reposit
 		return WebhookList{}, err
 	}
 
-	response, err := service.client.FindWebhooks1WithResponse(ctx, repo.ProjectKey, repo.Slug, nil)
+	response, err := service.client.FindRepositoryWebhooksWithResponse(ctx, repo.ProjectKey, repo.Slug, nil)
 	if err != nil {
 		return WebhookList{}, apperrors.Transport("failed to list repository webhooks", err)
 	}
@@ -335,7 +335,7 @@ func (service *Service) FindRepositoryWebhook(ctx context.Context, repo Reposito
 
 // repositoryWebhookPage reads one page of a repository's webhooks.
 func (service *Service) repositoryWebhookPage(ctx context.Context, repo RepositoryRef, start, limit int) (openapi.Page[json.RawMessage], error) {
-	response, err := service.client.FindWebhooks1WithResponse(ctx, repo.ProjectKey, repo.Slug, nil, openapi.PageQuery(start, limit))
+	response, err := service.client.FindRepositoryWebhooksWithResponse(ctx, repo.ProjectKey, repo.Slug, nil, openapi.PageQuery(start, limit))
 	if err != nil {
 		return openapi.Page[json.RawMessage]{}, apperrors.Transport("failed to list repository webhooks", err)
 	}
@@ -347,7 +347,7 @@ func (service *Service) repositoryWebhookPage(ctx context.Context, repo Reposito
 }
 
 func (service *Service) createRepositoryWebhook(ctx context.Context, repo RepositoryRef, body openapigenerated.RestWebhook) (any, error) {
-	response, err := service.client.CreateWebhook1WithResponse(ctx, repo.ProjectKey, repo.Slug, body)
+	response, err := service.client.CreateRepositoryWebhookWithResponse(ctx, repo.ProjectKey, repo.Slug, body)
 	if err != nil {
 		return nil, apperrors.Transport("failed to create repository webhook", err)
 	}
@@ -376,7 +376,7 @@ func (service *Service) DeleteRepositoryWebhook(ctx context.Context, repo Reposi
 		return apperrors.New(apperrors.KindValidation, "webhook id is required", nil)
 	}
 
-	response, err := service.client.DeleteWebhook1WithResponse(ctx, repo.ProjectKey, repo.Slug, trimmedWebhookID)
+	response, err := service.client.DeleteRepositoryWebhookWithResponse(ctx, repo.ProjectKey, repo.Slug, trimmedWebhookID)
 	if err != nil {
 		return apperrors.Transport("failed to delete repository webhook", err)
 	}
@@ -389,7 +389,7 @@ func (service *Service) GetRepositoryPullRequestSettings(ctx context.Context, re
 		return nil, err
 	}
 
-	response, err := service.client.GetPullRequestSettings1(ctx, repo.ProjectKey, repo.Slug)
+	response, err := service.client.GetRepositoryPullRequestSettings(ctx, repo.ProjectKey, repo.Slug)
 	if err != nil {
 		return nil, apperrors.Transport("failed to get pull request settings", err)
 	}
@@ -424,7 +424,7 @@ func (service *Service) UpdateRepositoryPullRequestSettings(ctx context.Context,
 		return nil, apperrors.New(apperrors.KindInternal, "failed to encode pull request settings update", err)
 	}
 
-	response, err := service.client.UpdatePullRequestSettings1WithBody(ctx, repo.ProjectKey, repo.Slug, "application/json", bytes.NewReader(rawPayload))
+	response, err := service.client.UpdateRepositoryPullRequestSettingsWithBody(ctx, repo.ProjectKey, repo.Slug, "application/json", bytes.NewReader(rawPayload))
 	if err != nil {
 		return nil, apperrors.Transport("failed to update pull request settings", err)
 	}
@@ -556,7 +556,7 @@ func (service *Service) GetRepositoryAutoMergeSettings(ctx context.Context, repo
 	if err := validateRepositoryRef(repo); err != nil {
 		return nil, err
 	}
-	response, err := service.client.Get4WithResponse(ctx, repo.ProjectKey, repo.Slug)
+	response, err := service.client.GetRepositoryAutoMergeSettingsWithResponse(ctx, repo.ProjectKey, repo.Slug)
 	if err != nil {
 		return nil, apperrors.Transport("failed to get auto-merge settings", err)
 	}
@@ -570,10 +570,10 @@ func (service *Service) UpdateRepositoryAutoMergeSettings(ctx context.Context, r
 	if err := validateRepositoryRef(repo); err != nil {
 		return nil, err
 	}
-	body := openapigenerated.Set1JSONRequestBody{
+	body := openapigenerated.SetRepositoryAutoMergeSettingsJSONRequestBody{
 		Enabled: &enabled,
 	}
-	response, err := service.client.Set1WithResponse(ctx, repo.ProjectKey, repo.Slug, body)
+	response, err := service.client.SetRepositoryAutoMergeSettingsWithResponse(ctx, repo.ProjectKey, repo.Slug, body)
 	if err != nil {
 		return nil, apperrors.Transport("failed to update auto-merge settings", err)
 	}
@@ -587,7 +587,7 @@ func (service *Service) DeleteRepositoryAutoMergeSettings(ctx context.Context, r
 	if err := validateRepositoryRef(repo); err != nil {
 		return err
 	}
-	response, err := service.client.Delete4WithResponse(ctx, repo.ProjectKey, repo.Slug)
+	response, err := service.client.DeleteRepositoryAutoMergeSettingsWithResponse(ctx, repo.ProjectKey, repo.Slug)
 	if err != nil {
 		return apperrors.Transport("failed to delete auto-merge settings", err)
 	}
@@ -598,7 +598,7 @@ func (service *Service) GetRepositoryAutoDeclineSettings(ctx context.Context, re
 	if err := validateRepositoryRef(repo); err != nil {
 		return nil, err
 	}
-	response, err := service.client.GetAutoDeclineSettings1WithResponse(ctx, repo.ProjectKey, repo.Slug)
+	response, err := service.client.GetRepositoryAutoDeclineSettingsWithResponse(ctx, repo.ProjectKey, repo.Slug)
 	if err != nil {
 		return nil, apperrors.Transport("failed to get auto-decline settings", err)
 	}
@@ -630,11 +630,11 @@ func (service *Service) UpdateRepositoryAutoDeclineSettings(ctx context.Context,
 			inactivityWeeks = *current.InactivityWeeks
 		}
 	}
-	body := openapigenerated.SetAutoDeclineSettings1JSONRequestBody{
+	body := openapigenerated.SetRepositoryAutoDeclineSettingsJSONRequestBody{
 		Enabled:         enabled,
 		InactivityWeeks: inactivityWeeks,
 	}
-	response, err := service.client.SetAutoDeclineSettings1WithResponse(ctx, repo.ProjectKey, repo.Slug, body)
+	response, err := service.client.SetRepositoryAutoDeclineSettingsWithResponse(ctx, repo.ProjectKey, repo.Slug, body)
 	if err != nil {
 		return nil, apperrors.Transport("failed to update auto-decline settings", err)
 	}
@@ -648,7 +648,7 @@ func (service *Service) DeleteRepositoryAutoDeclineSettings(ctx context.Context,
 	if err := validateRepositoryRef(repo); err != nil {
 		return err
 	}
-	response, err := service.client.DeleteAutoDeclineSettings1WithResponse(ctx, repo.ProjectKey, repo.Slug)
+	response, err := service.client.DeleteRepositoryAutoDeclineSettingsWithResponse(ctx, repo.ProjectKey, repo.Slug)
 	if err != nil {
 		return apperrors.Transport("failed to delete auto-decline settings", err)
 	}
@@ -659,7 +659,7 @@ func (service *Service) ListRepositoryLabels(ctx context.Context, repo Repositor
 	if err := validateRepositoryRef(repo); err != nil {
 		return nil, err
 	}
-	response, err := service.client.GetAllLabelsForRepositoryWithResponse(ctx, repo.ProjectKey, repo.Slug)
+	response, err := service.client.GetAllLabelsForRepositoryWithResponse(ctx, repo.ProjectKey, repo.Slug, nil)
 	if err != nil {
 		return nil, apperrors.Transport("failed to list labels", err)
 	}
@@ -720,8 +720,8 @@ func (service *Service) WatchRepository(ctx context.Context, repo RepositoryRef)
 	if err := validateRepositoryRef(repo); err != nil {
 		return err
 	}
-	body := openapigenerated.Watch2JSONRequestBody{}
-	response, err := service.client.Watch2WithResponse(ctx, repo.ProjectKey, repo.Slug, body)
+	body := openapigenerated.WatchJSONRequestBody{}
+	response, err := service.client.WatchWithResponse(ctx, repo.ProjectKey, repo.Slug, body)
 	if err != nil {
 		return apperrors.Transport("failed to watch repository", err)
 	}
@@ -732,7 +732,7 @@ func (service *Service) UnwatchRepository(ctx context.Context, repo RepositoryRe
 	if err := validateRepositoryRef(repo); err != nil {
 		return err
 	}
-	response, err := service.client.Unwatch2WithResponse(ctx, repo.ProjectKey, repo.Slug)
+	response, err := service.client.UnwatchWithResponse(ctx, repo.ProjectKey, repo.Slug)
 	if err != nil {
 		return apperrors.Transport("failed to unwatch repository", err)
 	}
@@ -751,8 +751,8 @@ func (service *Service) ListDefaultTasks(ctx context.Context, repo RepositoryRef
 	return openapi.PageThrough(ctx, 0, AllResults,
 		func(ctx context.Context, start, limit int) (openapi.Page[DefaultTask], error) {
 			startValue, limitValue := float32(start), float32(limit)
-			response, err := service.client.GetDefaultTasks1WithResponse(ctx, repo.ProjectKey, repo.Slug,
-				&openapigenerated.GetDefaultTasks1Params{Start: &startValue, Limit: &limitValue})
+			response, err := service.client.GetRepositoryDefaultTasksWithResponse(ctx, repo.ProjectKey, repo.Slug,
+				&openapigenerated.GetRepositoryDefaultTasksParams{Start: &startValue, Limit: &limitValue})
 			if err != nil {
 				return openapi.Page[DefaultTask]{}, apperrors.Transport("failed to list default tasks", err)
 			}
@@ -797,7 +797,7 @@ func (service *Service) AddDefaultTask(ctx context.Context, repo RepositoryRef, 
 	body.SourceMatcher = openapi.NewDefaultTaskSourceMatcher(sourceRef)
 	body.TargetMatcher = openapi.NewDefaultTaskTargetMatcher(targetRef)
 
-	response, err := service.client.AddDefaultTask1WithResponse(ctx, repo.ProjectKey, repo.Slug, body)
+	response, err := service.client.AddRepositoryDefaultTaskWithResponse(ctx, repo.ProjectKey, repo.Slug, body)
 	if err != nil {
 		return nil, apperrors.Transport("failed to add default task", err)
 	}
@@ -853,7 +853,7 @@ func (service *Service) UpdateDefaultTask(ctx context.Context, repo RepositoryRe
 	body.SourceMatcher = openapi.NewDefaultTaskSourceMatcher(sourceRef)
 	body.TargetMatcher = openapi.NewDefaultTaskTargetMatcher(targetRef)
 
-	response, err := service.client.UpdateDefaultTask1WithResponse(ctx, repo.ProjectKey, repo.Slug, trimmedID, body)
+	response, err := service.client.UpdateRepositoryDefaultTaskWithResponse(ctx, repo.ProjectKey, repo.Slug, trimmedID, body)
 	if err != nil {
 		return nil, apperrors.Transport("failed to update default task", err)
 	}
@@ -913,7 +913,7 @@ func (service *Service) DeleteDefaultTask(ctx context.Context, repo RepositoryRe
 	if trimmedID == "" {
 		return apperrors.New(apperrors.KindValidation, "task id is required", nil)
 	}
-	response, err := service.client.DeleteDefaultTask1WithResponse(ctx, repo.ProjectKey, repo.Slug, trimmedID)
+	response, err := service.client.DeleteRepositoryDefaultTaskWithResponse(ctx, repo.ProjectKey, repo.Slug, trimmedID)
 	if err != nil {
 		return apperrors.Transport("failed to delete default task", err)
 	}
@@ -928,7 +928,7 @@ func (service *Service) GetWebhook(ctx context.Context, repo RepositoryRef, id s
 	if trimmedID == "" {
 		return nil, apperrors.New(apperrors.KindValidation, "webhook id is required", nil)
 	}
-	response, err := service.client.GetWebhook1WithResponse(ctx, repo.ProjectKey, repo.Slug, trimmedID, nil)
+	response, err := service.client.GetRepositoryWebhookWithResponse(ctx, repo.ProjectKey, repo.Slug, trimmedID, nil)
 	if err != nil {
 		return nil, apperrors.Transport("failed to get webhook", err)
 	}
@@ -949,7 +949,7 @@ func (service *Service) GetWebhook(ctx context.Context, repo RepositoryRef, id s
 // "change the name" instead of "clear the url and the events" -- which is what
 // the flag help has always promised, and what the server rejected.
 func (service *Service) webhookForUpdate(ctx context.Context, repo RepositoryRef, id string) (openapigenerated.RestWebhook, error) {
-	response, err := service.client.GetWebhook1WithResponse(ctx, repo.ProjectKey, repo.Slug, id, nil)
+	response, err := service.client.GetRepositoryWebhookWithResponse(ctx, repo.ProjectKey, repo.Slug, id, nil)
 	if err != nil {
 		return openapigenerated.RestWebhook{}, apperrors.Transport("failed to read the webhook before updating it", err)
 	}
@@ -987,7 +987,7 @@ func (service *Service) UpdateWebhook(ctx context.Context, repo RepositoryRef, i
 	}
 	webhookfields.ApplyUpdate(&body, input)
 
-	response, err := service.client.UpdateWebhook1WithResponse(ctx, repo.ProjectKey, repo.Slug, trimmedID, body)
+	response, err := service.client.UpdateRepositoryWebhookWithResponse(ctx, repo.ProjectKey, repo.Slug, trimmedID, body)
 	if err != nil {
 		return WrittenWebhook{}, apperrors.Transport("failed to update webhook", err)
 	}
@@ -1042,13 +1042,13 @@ func (service *Service) TestWebhook(ctx context.Context, repo RepositoryRef, id 
 		}
 	}
 
-	params := &openapigenerated.TestWebhook1Params{
+	params := &openapigenerated.TestRepositoryWebhookParams{
 		WebhookId: &webhookID32,
 		Url:       &targetURL,
 	}
-	body := openapigenerated.TestWebhook1JSONRequestBody{}
+	body := openapigenerated.TestRepositoryWebhookJSONRequestBody{}
 
-	response, err := service.client.TestWebhook1WithResponse(ctx, repo.ProjectKey, repo.Slug, params, body)
+	response, err := service.client.TestRepositoryWebhookWithResponse(ctx, repo.ProjectKey, repo.Slug, params, body)
 	if err != nil {
 		return nil, apperrors.Transport("failed to test webhook", err)
 	}
@@ -1091,7 +1091,7 @@ func (service *Service) GetWebhookStatistics(ctx context.Context, repo Repositor
 	if trimmedID == "" {
 		return nil, apperrors.New(apperrors.KindValidation, "webhook id is required", nil)
 	}
-	response, err := service.client.GetStatistics1WithResponse(ctx, repo.ProjectKey, repo.Slug, trimmedID, nil)
+	response, err := service.client.GetRepositoryWebhookStatisticsWithResponse(ctx, repo.ProjectKey, repo.Slug, trimmedID, nil)
 	if err != nil {
 		return nil, apperrors.Transport("failed to get statistics", err)
 	}
@@ -1113,7 +1113,7 @@ func (service *Service) GetWebhookStatisticsSummary(ctx context.Context, repo Re
 	if trimmedID == "" {
 		return nil, apperrors.New(apperrors.KindValidation, "webhook id is required", nil)
 	}
-	response, err := service.client.GetStatisticsSummary1WithResponse(ctx, repo.ProjectKey, repo.Slug, trimmedID)
+	response, err := service.client.GetRepositoryWebhookStatisticsSummaryWithResponse(ctx, repo.ProjectKey, repo.Slug, trimmedID)
 	if err != nil {
 		return nil, apperrors.Transport("failed to get statistics summary", err)
 	}

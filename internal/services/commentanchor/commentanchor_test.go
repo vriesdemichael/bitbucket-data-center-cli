@@ -245,9 +245,10 @@ func TestNormalizeResponsePaths(t *testing.T) {
 
 	raw := json.RawMessage(`{
 		"id": 1,
-		"anchor": {"line": 4, "path": "pkg/foo/bar.go", "srcPath": "pkg/foo/old.go"},
+		"anchor": {"line": 4, "path": {"components": ["pkg", "foo", "bar.go"], "name": "bar.go", "parent": "pkg/foo"},
+		           "srcPath": {"name": "old.go", "parent": "pkg/foo"}},
 		"comments": [
-			{"id": 2, "anchor": {"path": "nested/reply.go"}}
+			{"id": 2, "anchor": {"path": {"components": ["nested", "reply.go"]}}}
 		]
 	}`)
 
@@ -262,66 +263,84 @@ func TestNormalizeResponsePaths(t *testing.T) {
 	}
 
 	anchor := decoded["anchor"].(map[string]any)
-	path := anchor["path"].(map[string]any)
-	if path["name"] != "bar.go" || path["parent"] != "pkg/foo" || path["extension"] != "go" {
-		t.Fatalf("unexpected path object: %#v", path)
+	if anchor["path"] != "pkg/foo/bar.go" {
+		t.Fatalf("path = %#v, want the components joined", anchor["path"])
 	}
-	if srcPath := anchor["srcPath"].(map[string]any); srcPath["name"] != "old.go" {
-		t.Fatalf("srcPath must be rewritten too: %#v", srcPath)
+	if anchor["srcPath"] != "pkg/foo/old.go" {
+		t.Fatalf("srcPath = %#v, want parent and name joined", anchor["srcPath"])
 	}
 
 	// Replies carry anchors of their own, and one bad one fails the whole decode.
 	reply := decoded["comments"].([]any)[0].(map[string]any)
-	replyPath := reply["anchor"].(map[string]any)["path"].(map[string]any)
-	if replyPath["name"] != "reply.go" || replyPath["parent"] != "nested" {
+	if path := reply["anchor"].(map[string]any)["path"]; path != "nested/reply.go" {
 		t.Fatalf("expected nested replies to be rewritten, got %#v", reply)
 	}
 
-	// Already-object paths are left exactly as they are.
-	objectForm := json.RawMessage(`{"anchor":{"path":{"name":"a.go","parent":""}}}`)
-	unchanged, err := NormalizeResponsePaths(objectForm)
+	// String paths, which is what Bitbucket sends, are left exactly as they are.
+	stringForm := json.RawMessage(`{"anchor":{"path":"a.go","srcPath":"b/a.go"}}`)
+	unchanged, err := NormalizeResponsePaths(stringForm)
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)
 	}
-	if string(unchanged) != string(objectForm) {
-		t.Fatalf("expected the object form to be untouched, got %s", unchanged)
+	if string(unchanged) != string(stringForm) {
+		t.Fatalf("expected the string form to be untouched, got %s", unchanged)
 	}
 }
 
-func TestPathObjectFromString(t *testing.T) {
+func TestPathStringFromObject(t *testing.T) {
 	t.Parallel()
 
-	object := PathObjectFromString("a/b/c.go")
-	if object["name"] != "c.go" || object["parent"] != "a/b" || object["extension"] != "go" {
-		t.Fatalf("unexpected object: %#v", object)
-	}
-	if components := object["components"].([]string); len(components) != 3 || components[0] != "a" {
-		t.Fatalf("unexpected components: %#v", object["components"])
-	}
+	for _, testCase := range []struct {
+		name   string
+		object map[string]any
+		want   string
+		whole  bool
+	}{
+		{"components win", map[string]any{"components": []any{"a", "b", "c.go"}, "name": "other.go", "parent": "x"}, "a/b/c.go", true},
+		{"parent and name", map[string]any{"name": "c.go", "parent": "a/b"}, "a/b/c.go", true},
+		{"a file at the root", map[string]any{"name": "README", "parent": ""}, "README", true},
+		{"a bare name is not a path", map[string]any{"name": "c.go"}, "", false},
+		{"nothing to go on", map[string]any{}, "", false},
+		{"components that are not strings", map[string]any{"components": []any{1, 2}}, "", false},
+	} {
+		t.Run(testCase.name, func(t *testing.T) {
+			t.Parallel()
 
-	root := PathObjectFromString("README")
-	if root["name"] != "README" || root["parent"] != "" {
-		t.Fatalf("unexpected root object: %#v", root)
+			got, whole := PathStringFromObject(testCase.object)
+			if got != testCase.want || whole != testCase.whole {
+				t.Fatalf("PathStringFromObject(%v) = %q, %v; want %q, %v", testCase.object, got, whole, testCase.want, testCase.whole)
+			}
+		})
 	}
-	if _, hasExtension := root["extension"]; hasExtension {
-		t.Fatalf("a file with no extension must not get one: %#v", root)
-	}
+}
 
-	if empty := PathObjectFromString("  /  "); len(empty) != 0 {
-		t.Fatalf("expected an empty object, got %#v", empty)
+// TestNormalizeAnchorPathsDropsAPartialObject keeps a bare file name from being
+// published as a repository-relative path.
+func TestNormalizeAnchorPathsDropsAPartialObject(t *testing.T) {
+	t.Parallel()
+
+	anchor := map[string]any{"line": 3.0, "path": map[string]any{"name": "root.go"}}
+	if !NormalizeAnchorPaths(anchor) {
+		t.Fatal("a partial object was reported as unchanged")
+	}
+	if _, present := anchor["path"]; present {
+		t.Fatalf("path = %#v, want it removed", anchor["path"])
+	}
+	if anchor["line"] != 3.0 {
+		t.Fatalf("the rest of the anchor was touched: %#v", anchor)
 	}
 }
 
 // TestNormalizeResponsePathsRepairsAPageOfComments covers the shape a listing
-// has, which is the one that made bb fail on every comment written in the web
-// interface.
+// has: every entry, and every reply nested in one, is reached.
 func TestNormalizeResponsePathsRepairsAPageOfComments(t *testing.T) {
 	t.Parallel()
 
 	page := []byte(`{"isLastPage":true,"values":[
-		{"id":1,"anchor":{"path":"internal/cli/root.go","srcPath":"internal/cli/old.go","line":4},
-		 "comments":[{"id":2,"anchor":{"path":"internal/cli/root.go"}}]},
-		{"id":3,"text":"no anchor at all"}
+		{"id":1,"anchor":{"path":{"components":["internal","cli","root.go"]},"srcPath":{"components":["internal","cli","old.go"]},"line":4},
+		 "comments":[{"id":2,"anchor":{"path":{"components":["internal","cli","root.go"]}}}]},
+		{"id":3,"text":"no anchor at all"},
+		{"id":4,"anchor":{"path":"docs/README.md","line":1}}
 	]}`)
 
 	normalized, err := NormalizeResponsePaths(page)
@@ -329,51 +348,34 @@ func TestNormalizeResponsePathsRepairsAPageOfComments(t *testing.T) {
 		t.Fatalf("normalize: %v", err)
 	}
 
-	var decoded map[string]any
-	if err := json.Unmarshal(normalized, &decoded); err != nil {
-		t.Fatalf("decode: %v", err)
-	}
-	values, _ := decoded["values"].([]any)
-	if len(values) != 2 {
-		t.Fatalf("values = %v", values)
-	}
-
-	first, _ := values[0].(map[string]any)
-	anchor, ok := first["anchor"].(map[string]any)
-	if !ok {
-		t.Fatalf("first comment lost its anchor: %+v", first)
-	}
-	path, ok := anchor["path"].(map[string]any)
-	if !ok {
-		t.Fatalf("anchor path is still a string: %+v", anchor)
-	}
-	if path["name"] != "root.go" || path["parent"] != "internal/cli" {
-		t.Errorf("path = %+v", path)
-	}
-	// srcPath too: a renamed file carries both, and only repairing one leaves
-	// the decode failing on the other.
-	if _, ok := anchor["srcPath"].(map[string]any); !ok {
-		t.Errorf("srcPath was left as a string: %+v", anchor)
-	}
-
-	// A reply nested inside a page entry is reached as well; it is the same
-	// object shape one level further down.
-	replies, _ := first["comments"].([]any)
-	reply, _ := replies[0].(map[string]any)
-	replyAnchor, _ := reply["anchor"].(map[string]any)
-	if _, ok := replyAnchor["path"].(map[string]any); !ok {
-		t.Errorf("a nested reply's anchor was left as a string: %+v", replyAnchor)
-	}
-
-	// The page still decodes into the generated model, which is the point.
+	// The page decodes into the generated model, which is the point.
 	var typed struct {
 		Values []openapigenerated.RestComment `json:"values"`
 	}
 	if err := json.Unmarshal(normalized, &typed); err != nil {
 		t.Fatalf("the repaired page still does not decode: %v", err)
 	}
-	if len(typed.Values) != 2 {
+	if len(typed.Values) != 3 {
 		t.Fatalf("typed values = %+v", typed.Values)
+	}
+
+	first := typed.Values[0]
+	if first.Anchor == nil || first.Anchor.Path == nil || *first.Anchor.Path != "internal/cli/root.go" {
+		t.Fatalf("first anchor = %+v", first.Anchor)
+	}
+	// srcPath too: a renamed file carries both, and only repairing one leaves
+	// the decode failing on the other.
+	if first.Anchor.SrcPath == nil || *first.Anchor.SrcPath != "internal/cli/old.go" {
+		t.Errorf("srcPath = %v", first.Anchor.SrcPath)
+	}
+	replies := first.Comments
+	if replies == nil || len(*replies) != 1 || (*replies)[0].Anchor == nil || (*replies)[0].Anchor.Path == nil ||
+		*(*replies)[0].Anchor.Path != "internal/cli/root.go" {
+		t.Errorf("a nested reply's anchor was not rewritten: %+v", replies)
+	}
+
+	if last := typed.Values[2]; last.Anchor == nil || last.Anchor.Path == nil || *last.Anchor.Path != "docs/README.md" {
+		t.Errorf("a string path did not survive the repair: %+v", last.Anchor)
 	}
 }
 
@@ -382,9 +384,8 @@ func TestNormalizeResponsePathsRepairsAPageOfComments(t *testing.T) {
 func TestNormalizeResponsePathsLeavesUntouchedPayloadsAlone(t *testing.T) {
 	t.Parallel()
 
-	// Already an object: Bitbucket sends this shape from some endpoints, and
-	// re-encoding it would reorder keys for no reason.
-	already := []byte(`{"id":1,"anchor":{"path":{"name":"root.go","parent":"internal/cli"}}}`)
+	// Already a string: re-encoding it would reorder keys for no reason.
+	already := []byte(`{"id":1,"anchor":{"path":"internal/cli/root.go"}}`)
 	normalized, err := NormalizeResponsePaths(already)
 	if err != nil {
 		t.Fatalf("normalize: %v", err)

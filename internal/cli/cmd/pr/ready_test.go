@@ -85,7 +85,7 @@ func TestReadyMessageSaysWhetherAnythingChanged(t *testing.T) {
 // refusingChecker answers every permission check with the same refusal.
 type refusingChecker struct{ err error }
 
-func (checker refusingChecker) CheckRepoPermission(context.Context, string, string, openapigenerated.GetRepositories1ParamsPermission) error {
+func (checker refusingChecker) CheckRepoPermission(context.Context, string, string, openapigenerated.SearchRepositoriesParamsPermission) error {
 	return checker.err
 }
 

@@ -168,7 +168,7 @@ func liveCodeOwner(t *testing.T, ctx context.Context, harness *liveHarness, proj
 		t.Fatalf("create code owner failed: %v", err)
 	}
 	if err := harness.grantRepoPermission(ctx, projectKey, repositorySlug, user.Username,
-		openapigenerated.SetPermissionForUserParamsPermissionREPOREAD); err != nil {
+		openapigenerated.SetRepositoryPermissionForUserParamsPermissionREPOREAD); err != nil {
 		t.Fatalf("grant the code owner read access failed: %v", err)
 	}
 

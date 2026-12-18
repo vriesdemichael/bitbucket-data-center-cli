@@ -132,8 +132,8 @@ func TestCommentFromTrimsTheAnchorAndKeepsTheExtras(t *testing.T) {
 			"diffType": "EFFECTIVE",
 			"fromHash": "aaa",
 			"toHash": "bbb",
-			"path": {"components": ["internal", "cli", "root.go"], "name": "root.go", "parent": "internal/cli"},
-			"srcPath": {"components": ["internal", "cli", "old.go"], "name": "old.go", "parent": "internal/cli"},
+			"path": "internal/cli/root.go",
+			"srcPath": "internal/cli/old.go",
 			"pullRequest": {"id": 42, "title": "the entire pull request, nested under the anchor"}
 		}
 	}`))
@@ -151,7 +151,7 @@ func TestCommentFromTrimsTheAnchorAndKeepsTheExtras(t *testing.T) {
 		t.Fatal("the anchor was dropped")
 	}
 	if converted.Anchor.Path != "internal/cli/root.go" || converted.Anchor.SrcPath != "internal/cli/old.go" {
-		t.Fatalf("paths = %q / %q, want them joined", converted.Anchor.Path, converted.Anchor.SrcPath)
+		t.Fatalf("paths = %q / %q, want them as sent", converted.Anchor.Path, converted.Anchor.SrcPath)
 	}
 	if converted.Anchor.Line != 12 || converted.Anchor.LineType != "ADDED" || converted.Anchor.FileType != "TO" || converted.Anchor.DiffType != "EFFECTIVE" {
 		t.Fatalf("anchor = %+v", converted.Anchor)

@@ -209,8 +209,8 @@ func (s *Service) ListRepoKeys(ctx context.Context, projectKey string, repoSlug 
 	return openapi.PageThrough(ctx, 0, maxResults,
 		func(ctx context.Context, start, maxResults int) (openapi.Page[openapigenerated.RestSshAccessKey], error) {
 			startValue, limitValue := float32(start), float32(maxResults)
-			resp, err := s.client.GetForRepository1WithResponse(ctx, trimmedProj, trimmedRepo,
-				&openapigenerated.GetForRepository1Params{Start: &startValue, Limit: &limitValue})
+			resp, err := s.client.GetRepositorySshAccessKeysWithResponse(ctx, trimmedProj, trimmedRepo,
+				&openapigenerated.GetRepositorySshAccessKeysParams{Start: &startValue, Limit: &limitValue})
 			if err != nil {
 				return openapi.Page[openapigenerated.RestSshAccessKey]{}, apperrors.Transport("failed to list repository SSH keys", err)
 			}

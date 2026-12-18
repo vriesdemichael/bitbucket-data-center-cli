@@ -69,7 +69,7 @@ func TestAnUnreachableServerIsTransientNotInternal(t *testing.T) {
 		call func() error
 	}{
 		{"repo permission", func() error {
-			return checker.CheckRepoPermission(ctx, "PRJ", "repo", openapigenerated.GetRepositories1ParamsPermissionREPOWRITE)
+			return checker.CheckRepoPermission(ctx, "PRJ", "repo", openapigenerated.SearchRepositoriesParamsPermissionREPOWRITE)
 		}},
 		{"project write", func() error { return checker.CheckProjectWrite(ctx, "PRJ") }},
 		{"project admin", func() error { return checker.CheckProjectAdmin(ctx, "PRJ") }},

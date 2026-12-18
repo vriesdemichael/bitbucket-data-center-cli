@@ -348,8 +348,9 @@ func TestThreadsFromComments(t *testing.T) {
 }
 
 // Bitbucket serialises an inline comment's anchor path as a plain string on the
-// activity timeline, while the generated model expects the object form used
-// elsewhere. A single inline comment used to make the whole page fail to decode.
+// activity timeline, and describes a path elsewhere as an object. Either shape
+// decodes: a single inline comment in the other one used to make the whole page
+// fail to decode.
 func TestExtractThreadsHandlesStringAnchorPaths(t *testing.T) {
 	t.Parallel()
 
@@ -384,46 +385,6 @@ func TestExtractThreadsHandlesStringAnchorPaths(t *testing.T) {
 	}
 	if objectAnchor.Anchor == nil || objectAnchor.Anchor.Path != "docs/README.md" {
 		t.Fatalf("expected the object anchor path to still work, got %#v", objectAnchor.Anchor)
-	}
-}
-
-func TestPathObjectFromString(t *testing.T) {
-	t.Parallel()
-
-	cases := []struct {
-		input      string
-		name       string
-		parent     string
-		extension  any
-		components int
-	}{
-		{input: "a/b/c.go", name: "c.go", parent: "a/b", extension: "go", components: 3},
-		{input: "README.md", name: "README.md", parent: "", extension: "md", components: 1},
-		{input: "/leading/slash.txt", name: "slash.txt", parent: "leading", extension: "txt", components: 2},
-		{input: "Makefile", name: "Makefile", parent: "", extension: nil, components: 1},
-		{input: ".gitignore", name: ".gitignore", parent: "", extension: nil, components: 1},
-	}
-
-	for _, testCase := range cases {
-		t.Run(testCase.input, func(t *testing.T) {
-			got := pathObjectFromString(testCase.input)
-			if got["name"] != testCase.name {
-				t.Fatalf("name = %#v, want %q", got["name"], testCase.name)
-			}
-			if got["parent"] != testCase.parent {
-				t.Fatalf("parent = %#v, want %q", got["parent"], testCase.parent)
-			}
-			if got["extension"] != testCase.extension {
-				t.Fatalf("extension = %#v, want %#v", got["extension"], testCase.extension)
-			}
-			if components, _ := got["components"].([]string); len(components) != testCase.components {
-				t.Fatalf("components = %#v, want %d entries", got["components"], testCase.components)
-			}
-		})
-	}
-
-	if got := pathObjectFromString("  /  "); len(got) != 0 {
-		t.Fatalf("expected an empty object for a blank path, got %#v", got)
 	}
 }
 

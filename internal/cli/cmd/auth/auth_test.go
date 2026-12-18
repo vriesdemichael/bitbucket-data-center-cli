@@ -18,21 +18,22 @@ import (
 	"github.com/vriesdemichael/bitbucket-data-center-cli/internal/cli/result"
 	"github.com/vriesdemichael/bitbucket-data-center-cli/internal/config"
 	apperrors "github.com/vriesdemichael/bitbucket-data-center-cli/internal/domain/errors"
+	"github.com/vriesdemichael/bitbucket-data-center-cli/internal/openapi"
 	openapigenerated "github.com/vriesdemichael/bitbucket-data-center-cli/internal/openapi/generated"
 )
 
 type fakeUsersClient struct {
-	response *openapigenerated.GetUsers2Response
+	response *openapigenerated.GetUsersResponse
 	err      error
 }
 
 type fakeReposClient struct {
 	recent *openapigenerated.GetRepositoriesRecentlyAccessedResponse
-	all    *openapigenerated.GetRepositories1Response
+	all    *openapigenerated.SearchRepositoriesResponse
 	err    error
 }
 
-func (client *fakeUsersClient) GetUsers2WithResponse(ctx context.Context, params *openapigenerated.GetUsers2Params, reqEditors ...openapigenerated.RequestEditorFn) (*openapigenerated.GetUsers2Response, error) {
+func (client *fakeUsersClient) GetUsersWithResponse(ctx context.Context, params *openapigenerated.GetUsersParams, reqEditors ...openapigenerated.RequestEditorFn) (*openapigenerated.GetUsersResponse, error) {
 	if client.err != nil {
 		return nil, client.err
 	}
@@ -46,7 +47,7 @@ func (client *fakeReposClient) GetRepositoriesRecentlyAccessedWithResponse(ctx c
 	return client.recent, nil
 }
 
-func (client *fakeReposClient) GetRepositories1WithResponse(ctx context.Context, params *openapigenerated.GetRepositories1Params, reqEditors ...openapigenerated.RequestEditorFn) (*openapigenerated.GetRepositories1Response, error) {
+func (client *fakeReposClient) SearchRepositoriesWithResponse(ctx context.Context, params *openapigenerated.SearchRepositoriesParams, reqEditors ...openapigenerated.RequestEditorFn) (*openapigenerated.SearchRepositoriesResponse, error) {
 	if client.err != nil {
 		return nil, client.err
 	}
@@ -639,7 +640,7 @@ func TestIdentityCommand(t *testing.T) {
 				return jsonoutput.Write(writer, payload)
 			},
 			NewUsersClient: func(cfg config.AppConfig) (usersClient, error) {
-				return &fakeUsersClient{response: &openapigenerated.GetUsers2Response{HTTPResponse: &http.Response{StatusCode: 401}, Body: []byte("unauthorized")}}, nil
+				return &fakeUsersClient{response: &openapigenerated.GetUsersResponse{HTTPResponse: &http.Response{StatusCode: 401}, Body: []byte("unauthorized")}}, nil
 			},
 		})
 
@@ -815,12 +816,10 @@ func TestAuthAliasCommandsAndDiscovery(t *testing.T) {
 	t.Setenv("BB_CONFIG_PATH", configPath)
 	t.Setenv("BB_DISABLE_STORED_CONFIG", "")
 
-	cloneLinks := map[string]interface{}{
-		"clone": []any{
-			map[string]any{"name": "ssh", "href": "ssh://git@git.company.org:7999/scm/PRJ/repo.git"},
-			map[string]any{"name": "http", "href": "https://bitbucket.company.org/scm/PRJ/repo.git"},
-		},
-	}
+	cloneLinks := cloneLinksOf(
+		"ssh", "ssh://git@git.company.org:7999/scm/PRJ/repo.git",
+		"http", "https://bitbucket.company.org/scm/PRJ/repo.git",
+	)
 	recentResponse := &openapigenerated.GetRepositoriesRecentlyAccessedResponse{
 		HTTPResponse: &http.Response{StatusCode: 200},
 		ApplicationjsonCharsetUTF8200: &struct {
@@ -1115,13 +1114,11 @@ func TestDiscoverAliasesEdgeCases(t *testing.T) {
 	t.Parallel()
 
 	t.Run("deduplicates duplicate clone aliases", func(t *testing.T) {
-		cloneLinks := map[string]interface{}{
-			"clone": []any{
-				map[string]any{"name": "ssh", "href": "ssh://git@git.company.org:7999/scm/PRJ/repo.git"},
-				map[string]any{"name": "ssh", "href": "git@git.company.org:scm/PRJ/repo.git"},
-				map[string]any{"name": "ssh", "href": "ssh://git@git.company.org:7999/scm/PRJ/repo.git"},
-			},
-		}
+		cloneLinks := cloneLinksOf(
+			"ssh", "ssh://git@git.company.org:7999/scm/PRJ/repo.git",
+			"ssh", "git@git.company.org:scm/PRJ/repo.git",
+			"ssh", "ssh://git@git.company.org:7999/scm/PRJ/repo.git",
+		)
 		aliases := extractRepositoryCloneAliases(openapigenerated.RestRepository{Links: &cloneLinks})
 		if len(aliases) != 2 {
 			t.Fatalf("expected two normalized aliases, got %+v", aliases)
@@ -1170,10 +1167,10 @@ func TestDiscoverAliasesEdgeCases(t *testing.T) {
 				Values        *[]openapigenerated.RestRepository `json:"values,omitempty"`
 			}{Values: &[]openapigenerated.RestRepository{}},
 		}
-		cloneLinks := map[string]interface{}{
-			"clone": []any{map[string]any{"name": "ssh", "href": "ssh://git@git.company.org:7999/scm/PRJ/repo.git"}},
-		}
-		all := &openapigenerated.GetRepositories1Response{
+		cloneLinks := cloneLinksOf(
+			"ssh", "ssh://git@git.company.org:7999/scm/PRJ/repo.git",
+		)
+		all := &openapigenerated.SearchRepositoriesResponse{
 			HTTPResponse: &http.Response{StatusCode: 200},
 			ApplicationjsonCharsetUTF8200: &struct {
 				IsLastPage    *bool                              `json:"isLastPage,omitempty"`
@@ -1241,14 +1238,11 @@ func TestAuthAliasHelperBranches(t *testing.T) {
 	t.Parallel()
 
 	t.Run("extract repository clone aliases skips invalid entries", func(t *testing.T) {
-		cloneLinks := map[string]interface{}{
-			"clone": []any{
-				"not-a-map",
-				map[string]any{"name": "http", "href": "https://bitbucket.company.org/scm/PRJ/repo.git"},
-				map[string]any{"name": "ssh", "href": ""},
-				map[string]any{"name": "ssh", "href": "://bad"},
-			},
-		}
+		cloneLinks := cloneLinksOf(
+			"http", "https://bitbucket.company.org/scm/PRJ/repo.git",
+			"ssh", "",
+			"ssh", "://bad",
+		)
 		aliases := extractRepositoryCloneAliases(openapigenerated.RestRepository{Links: &cloneLinks})
 		if len(aliases) != 0 {
 			t.Fatalf("expected invalid clone entries to be skipped, got %+v", aliases)
@@ -1408,9 +1402,9 @@ func TestAuthAliasHumanAndErrorBranches(t *testing.T) {
 	})
 
 	t.Run("human command branches with discovered aliases", func(t *testing.T) {
-		cloneLinks := map[string]interface{}{
-			"clone": []any{map[string]any{"name": "ssh", "href": "ssh://git@git.company.org:7999/scm/PRJ/repo.git"}},
-		}
+		cloneLinks := cloneLinksOf(
+			"ssh", "ssh://git@git.company.org:7999/scm/PRJ/repo.git",
+		)
 		recent := &openapigenerated.GetRepositoriesRecentlyAccessedResponse{
 			HTTPResponse: &http.Response{StatusCode: 200},
 			ApplicationjsonCharsetUTF8200: &struct {
@@ -1543,11 +1537,11 @@ func TestAuthAliasHumanAndErrorBranches(t *testing.T) {
 	})
 }
 
-func recentResponseToAll(response *openapigenerated.GetRepositoriesRecentlyAccessedResponse) *openapigenerated.GetRepositories1Response {
+func recentResponseToAll(response *openapigenerated.GetRepositoriesRecentlyAccessedResponse) *openapigenerated.SearchRepositoriesResponse {
 	if response == nil {
 		return nil
 	}
-	return &openapigenerated.GetRepositories1Response{
+	return &openapigenerated.SearchRepositoriesResponse{
 		HTTPResponse:                  response.HTTPResponse,
 		ApplicationjsonCharsetUTF8200: response.ApplicationjsonCharsetUTF8200,
 	}
@@ -1625,11 +1619,9 @@ func TestAliasDiscoverPreservesManualAliases(t *testing.T) {
 	t.Setenv("BB_CONFIG_PATH", configPath)
 	t.Setenv("BB_DISABLE_STORED_CONFIG", "")
 
-	cloneLinks := map[string]interface{}{
-		"clone": []any{
-			map[string]any{"name": "ssh", "href": "ssh://git@git.company.org:7999/scm/PRJ/repo.git"},
-		},
-	}
+	cloneLinks := cloneLinksOf(
+		"ssh", "ssh://git@git.company.org:7999/scm/PRJ/repo.git",
+	)
 	recentResponse := &openapigenerated.GetRepositoriesRecentlyAccessedResponse{
 		HTTPResponse: &http.Response{StatusCode: 200},
 		ApplicationjsonCharsetUTF8200: &struct {
@@ -1777,4 +1769,16 @@ func TestLoginWithoutAnAnswerStoresNoTokenOwner(t *testing.T) {
 	if profile.AuthMode != "token" || profile.Username != "" {
 		t.Fatalf("expected a token login with no owner, got %+v", profile)
 	}
+}
+
+// cloneLinksOf builds a repository's links from name and href pairs, as
+// Bitbucket lists the URLs a repository is cloned from.
+func cloneLinksOf(nameHrefPairs ...string) openapi.Links {
+	clone := make([]openapigenerated.RestNamedLink, 0, len(nameHrefPairs)/2)
+	for index := 0; index+1 < len(nameHrefPairs); index += 2 {
+		name, href := nameHrefPairs[index], nameHrefPairs[index+1]
+		clone = append(clone, openapigenerated.RestNamedLink{Name: &name, Href: &href})
+	}
+
+	return openapi.Links{Clone: &clone}
 }

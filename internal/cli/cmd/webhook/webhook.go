@@ -27,7 +27,7 @@ import (
 )
 
 type PermissionChecker interface {
-	CheckRepoPermission(ctx context.Context, projectKey, repoSlug string, permission openapigenerated.GetRepositories1ParamsPermission) error
+	CheckRepoPermission(ctx context.Context, projectKey, repoSlug string, permission openapigenerated.SearchRepositoriesParamsPermission) error
 }
 
 type Dependencies struct {

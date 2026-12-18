@@ -47,7 +47,7 @@ func TestLiveRepoPermissionShallowAliasesMatchDeepPaths(t *testing.T) {
 		t.Fatalf("create user failed: %v", err)
 	}
 	if err := harness.grantRepoPermission(ctx, seeded.Key, repo.Slug, user.Username,
-		openapigenerated.SetPermissionForUserParamsPermissionREPOWRITE); err != nil {
+		openapigenerated.SetRepositoryPermissionForUserParamsPermissionREPOWRITE); err != nil {
 		t.Fatalf("grant the user repository write failed: %v", err)
 	}
 	assertMutatedRepoPermissionLevel(t, repoRef, false, user.Username, "REPO_WRITE")
@@ -330,7 +330,7 @@ func TestLivePullRequestStatus(t *testing.T) {
 			t.Fatalf("create reviewer failed: %v", err)
 		}
 		if err := harness.grantRepoPermission(ctx, seeded.Key, repo.Slug, reviewer.Username,
-			openapigenerated.SetPermissionForUserParamsPermissionREPOWRITE); err != nil {
+			openapigenerated.SetRepositoryPermissionForUserParamsPermissionREPOWRITE); err != nil {
 			t.Fatalf("grant the reviewer write access failed: %v", err)
 		}
 

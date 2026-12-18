@@ -4,6 +4,7 @@ import (
 	"testing"
 
 	"github.com/vriesdemichael/bitbucket-data-center-cli/internal/config"
+	"github.com/vriesdemichael/bitbucket-data-center-cli/internal/openapi"
 	openapigenerated "github.com/vriesdemichael/bitbucket-data-center-cli/internal/openapi/generated"
 	commentservice "github.com/vriesdemichael/bitbucket-data-center-cli/internal/services/comment"
 )
@@ -18,7 +19,7 @@ func TestCommentOwnedByUser(t *testing.T) {
 		DisplayName  string                                 `json:"displayName"`
 		EmailAddress *string                                `json:"emailAddress,omitempty"`
 		Id           *int32                                 `json:"id,omitempty"`
-		Links        *map[string]interface{}                `json:"links,omitempty"`
+		Links        *openapi.Links                         `json:"links,omitempty"`
 		Name         string                                 `json:"name"`
 		Slug         string                                 `json:"slug"`
 		Type         openapigenerated.RestCommentAuthorType `json:"type"`
@@ -34,7 +35,7 @@ func TestCommentOwnedByUser(t *testing.T) {
 		DisplayName  string                                 `json:"displayName"`
 		EmailAddress *string                                `json:"emailAddress,omitempty"`
 		Id           *int32                                 `json:"id,omitempty"`
-		Links        *map[string]interface{}                `json:"links,omitempty"`
+		Links        *openapi.Links                         `json:"links,omitempty"`
 		Name         string                                 `json:"name"`
 		Slug         string                                 `json:"slug"`
 		Type         openapigenerated.RestCommentAuthorType `json:"type"`

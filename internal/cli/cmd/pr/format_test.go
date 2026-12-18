@@ -355,27 +355,18 @@ func TestFormatHelpers(t *testing.T) {
 	}
 
 	// commentAnchorPath
-	var commentWithAnchor, commentOnlyName openapigenerated.RestComment
-	_ = json.Unmarshal([]byte(`{"anchor":{"path":{"parent":"pkg/foo","name":"bar.go"}}}`), &commentWithAnchor)
-	_ = json.Unmarshal([]byte(`{"anchor":{"path":{"name":"bar.go"}}}`), &commentOnlyName)
+	var commentWithAnchor, commentAtRoot, commentWithoutPath openapigenerated.RestComment
+	_ = json.Unmarshal([]byte(`{"anchor":{"path":"pkg/foo/bar.go"}}`), &commentWithAnchor)
+	_ = json.Unmarshal([]byte(`{"anchor":{"path":" bar.go "}}`), &commentAtRoot)
+	_ = json.Unmarshal([]byte(`{"anchor":{"line":3}}`), &commentWithoutPath)
 	if commentAnchorPath(commentWithAnchor) != "pkg/foo/bar.go" {
 		t.Fatalf("expected pkg/foo/bar.go, got: %s", commentAnchorPath(commentWithAnchor))
 	}
-	if commentAnchorPath(commentOnlyName) != "bar.go" {
-		t.Fatalf("expected bar.go, got: %s", commentAnchorPath(commentOnlyName))
+	if commentAnchorPath(commentAtRoot) != "bar.go" {
+		t.Fatalf("expected bar.go, got: %s", commentAnchorPath(commentAtRoot))
 	}
-	var commentEmptyParent, commentEmptyName, commentNilPathFields openapigenerated.RestComment
-	_ = json.Unmarshal([]byte(`{"anchor":{"path":{"parent":"","name":"bar.go"}}}`), &commentEmptyParent)
-	_ = json.Unmarshal([]byte(`{"anchor":{"path":{"parent":"pkg/foo","name":""}}}`), &commentEmptyName)
-	_ = json.Unmarshal([]byte(`{"anchor":{"path":{}}}`), &commentNilPathFields)
-	if commentAnchorPath(commentEmptyParent) != "bar.go" {
-		t.Fatalf("expected bar.go, got: %s", commentAnchorPath(commentEmptyParent))
-	}
-	if commentAnchorPath(commentEmptyName) != "pkg/foo" {
-		t.Fatalf("expected pkg/foo, got: %s", commentAnchorPath(commentEmptyName))
-	}
-	if commentAnchorPath(commentNilPathFields) != "" {
-		t.Fatalf("expected empty, got: %s", commentAnchorPath(commentNilPathFields))
+	if commentAnchorPath(commentWithoutPath) != "" {
+		t.Fatalf("expected empty, got: %s", commentAnchorPath(commentWithoutPath))
 	}
 	if commentAnchorPath(openapigenerated.RestComment{}) != "" {
 		t.Fatal("expected empty path for nil anchor")

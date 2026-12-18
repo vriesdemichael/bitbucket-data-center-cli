@@ -18,7 +18,7 @@ type testPermissionChecker struct {
 	err error
 }
 
-func (t testPermissionChecker) CheckRepoPermission(ctx context.Context, projectKey, repoSlug string, permission openapigenerated.GetRepositories1ParamsPermission) error {
+func (t testPermissionChecker) CheckRepoPermission(ctx context.Context, projectKey, repoSlug string, permission openapigenerated.SearchRepositoriesParamsPermission) error {
 	return t.err
 }
 

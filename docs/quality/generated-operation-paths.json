@@ -10,14 +10,6 @@
       "method": "POST",
       "path": "/build-status/latest/commits/%s"
     },
-    "AddDefaultTask": {
-      "method": "POST",
-      "path": "/default-tasks/latest/projects/%s/tasks"
-    },
-    "AddDefaultTask1": {
-      "method": "POST",
-      "path": "/default-tasks/latest/projects/%s/repos/%s/tasks"
-    },
     "AddForProject": {
       "method": "POST",
       "path": "/keys/latest/projects/%s/ssh"
@@ -34,9 +26,17 @@
       "method": "POST",
       "path": "/api/latest/projects/%s/repos/%s/labels"
     },
+    "AddProjectDefaultTask": {
+      "method": "POST",
+      "path": "/default-tasks/latest/projects/%s/tasks"
+    },
     "AddRepositoryBuildStatus": {
       "method": "POST",
       "path": "/api/latest/projects/%s/repos/%s/commits/%s/builds"
+    },
+    "AddRepositoryDefaultTask": {
+      "method": "POST",
+      "path": "/default-tasks/latest/projects/%s/repos/%s/tasks"
     },
     "AddSshKey": {
       "method": "POST",
@@ -54,41 +54,17 @@
       "method": "GET",
       "path": "/git/latest/projects/%s/repos/%s/pull-requests/%s/rebase"
     },
-    "Create1": {
+    "CreateBlockerComment": {
       "method": "POST",
-      "path": "/api/latest/projects/%s/settings/reviewer-groups"
-    },
-    "Create2": {
-      "method": "POST",
-      "path": "/api/latest/projects/%s/repos/%s/settings/reviewer-groups"
-    },
-    "CreateAccessToken": {
-      "method": "PUT",
-      "path": "/access-tokens/latest/projects/%s"
-    },
-    "CreateAccessToken1": {
-      "method": "PUT",
-      "path": "/access-tokens/latest/projects/%s/repos/%s"
-    },
-    "CreateAccessToken2": {
-      "method": "PUT",
-      "path": "/access-tokens/latest/users/%s"
+      "path": "/api/latest/projects/%s/repos/%s/pull-requests/%s/blocker-comments"
     },
     "CreateBranch": {
       "method": "POST",
       "path": "/branch-utils/latest/projects/%s/repos/%s/branches"
     },
-    "CreateComment": {
+    "CreateCommitComment": {
       "method": "POST",
       "path": "/api/latest/projects/%s/repos/%s/commits/%s/comments"
-    },
-    "CreateComment1": {
-      "method": "POST",
-      "path": "/api/latest/projects/%s/repos/%s/pull-requests/%s/blocker-comments"
-    },
-    "CreateComment2": {
-      "method": "POST",
-      "path": "/api/latest/projects/%s/repos/%s/pull-requests/%s/comments"
     },
     "CreateOrUpdateDeployment": {
       "method": "POST",
@@ -98,17 +74,45 @@
       "method": "POST",
       "path": "/api/latest/projects"
     },
-    "CreatePullRequestCondition": {
+    "CreateProjectAccessToken": {
+      "method": "PUT",
+      "path": "/access-tokens/latest/projects/%s"
+    },
+    "CreateProjectPullRequestCondition": {
       "method": "POST",
       "path": "/default-reviewers/latest/projects/%s/condition"
     },
-    "CreatePullRequestCondition1": {
+    "CreateProjectReviewerGroup": {
       "method": "POST",
-      "path": "/default-reviewers/latest/projects/%s/repos/%s/condition"
+      "path": "/api/latest/projects/%s/settings/reviewer-groups"
+    },
+    "CreateProjectWebhook": {
+      "method": "POST",
+      "path": "/api/latest/projects/%s/webhooks"
+    },
+    "CreatePullRequestComment": {
+      "method": "POST",
+      "path": "/api/latest/projects/%s/repos/%s/pull-requests/%s/comments"
     },
     "CreateRepository": {
       "method": "POST",
       "path": "/api/latest/projects/%s/repos"
+    },
+    "CreateRepositoryAccessToken": {
+      "method": "PUT",
+      "path": "/access-tokens/latest/projects/%s/repos/%s"
+    },
+    "CreateRepositoryPullRequestCondition": {
+      "method": "POST",
+      "path": "/default-reviewers/latest/projects/%s/repos/%s/condition"
+    },
+    "CreateRepositoryReviewerGroup": {
+      "method": "POST",
+      "path": "/api/latest/projects/%s/repos/%s/settings/reviewer-groups"
+    },
+    "CreateRepositoryWebhook": {
+      "method": "POST",
+      "path": "/api/latest/projects/%s/repos/%s/webhooks"
     },
     "CreateRequiredBuildsMergeCheck": {
       "method": "POST",
@@ -122,29 +126,9 @@
       "method": "POST",
       "path": "/api/latest/admin/users"
     },
-    "CreateWebhook": {
-      "method": "POST",
-      "path": "/api/latest/projects/%s/webhooks"
-    },
-    "CreateWebhook1": {
-      "method": "POST",
-      "path": "/api/latest/projects/%s/repos/%s/webhooks"
-    },
-    "Delete": {
-      "method": "DELETE",
-      "path": "/api/latest/projects/%s/repos/%s/commits/%s/deployments"
-    },
-    "Delete4": {
-      "method": "DELETE",
-      "path": "/api/latest/projects/%s/repos/%s/settings/auto-merge"
-    },
-    "Delete7": {
-      "method": "DELETE",
-      "path": "/api/latest/projects/%s/settings/reviewer-groups/%s"
-    },
-    "Delete8": {
-      "method": "DELETE",
-      "path": "/api/latest/projects/%s/repos/%s/settings/reviewer-groups/%s"
+    "CreateUserAccessToken": {
+      "method": "PUT",
+      "path": "/access-tokens/latest/users/%s"
     },
     "DeleteACodeInsightsReport": {
       "method": "DELETE",
@@ -154,45 +138,21 @@
       "method": "DELETE",
       "path": "/insights/latest/projects/%s/repos/%s/commits/%s/reports/%s/annotations"
     },
-    "DeleteAutoDeclineSettings1": {
+    "DeleteBlockerComment": {
       "method": "DELETE",
-      "path": "/api/latest/projects/%s/repos/%s/settings/auto-decline"
+      "path": "/api/latest/projects/%s/repos/%s/pull-requests/%s/blocker-comments/%s"
     },
     "DeleteBranch": {
       "method": "DELETE",
       "path": "/branch-utils/latest/projects/%s/repos/%s/branches"
     },
-    "DeleteById": {
-      "method": "DELETE",
-      "path": "/access-tokens/latest/projects/%s/%s"
-    },
-    "DeleteById1": {
-      "method": "DELETE",
-      "path": "/access-tokens/latest/projects/%s/repos/%s/%s"
-    },
-    "DeleteById2": {
-      "method": "DELETE",
-      "path": "/access-tokens/latest/users/%s/%s"
-    },
-    "DeleteComment": {
+    "DeleteCommitComment": {
       "method": "DELETE",
       "path": "/api/latest/projects/%s/repos/%s/commits/%s/comments/%s"
     },
-    "DeleteComment1": {
+    "DeleteDeployment": {
       "method": "DELETE",
-      "path": "/api/latest/projects/%s/repos/%s/pull-requests/%s/blocker-comments/%s"
-    },
-    "DeleteComment2": {
-      "method": "DELETE",
-      "path": "/api/latest/projects/%s/repos/%s/pull-requests/%s/comments/%s"
-    },
-    "DeleteDefaultTask": {
-      "method": "DELETE",
-      "path": "/default-tasks/latest/projects/%s/tasks/%s"
-    },
-    "DeleteDefaultTask1": {
-      "method": "DELETE",
-      "path": "/default-tasks/latest/projects/%s/repos/%s/tasks/%s"
+      "path": "/api/latest/projects/%s/repos/%s/commits/%s/deployments"
     },
     "DeleteForUser": {
       "method": "DELETE",
@@ -206,33 +166,77 @@
       "method": "DELETE",
       "path": "/api/latest/projects/%s"
     },
-    "DeletePullRequestCondition": {
+    "DeleteProjectAccessToken": {
+      "method": "DELETE",
+      "path": "/access-tokens/latest/projects/%s/%s"
+    },
+    "DeleteProjectDefaultTask": {
+      "method": "DELETE",
+      "path": "/default-tasks/latest/projects/%s/tasks/%s"
+    },
+    "DeleteProjectPullRequestCondition": {
       "method": "DELETE",
       "path": "/default-reviewers/latest/projects/%s/condition/%s"
     },
-    "DeletePullRequestCondition1": {
+    "DeleteProjectRestriction": {
       "method": "DELETE",
-      "path": "/default-reviewers/latest/projects/%s/repos/%s/condition/%s"
+      "path": "/branch-permissions/latest/projects/%s/restrictions/%s"
+    },
+    "DeleteProjectReviewerGroup": {
+      "method": "DELETE",
+      "path": "/api/latest/projects/%s/settings/reviewer-groups/%s"
+    },
+    "DeleteProjectWebhook": {
+      "method": "DELETE",
+      "path": "/api/latest/projects/%s/webhooks/%s"
+    },
+    "DeletePullRequestComment": {
+      "method": "DELETE",
+      "path": "/api/latest/projects/%s/repos/%s/pull-requests/%s/comments/%s"
     },
     "DeleteRepository": {
       "method": "DELETE",
       "path": "/api/latest/projects/%s/repos/%s"
     },
+    "DeleteRepositoryAccessToken": {
+      "method": "DELETE",
+      "path": "/access-tokens/latest/projects/%s/repos/%s/%s"
+    },
+    "DeleteRepositoryAutoDeclineSettings": {
+      "method": "DELETE",
+      "path": "/api/latest/projects/%s/repos/%s/settings/auto-decline"
+    },
+    "DeleteRepositoryAutoMergeSettings": {
+      "method": "DELETE",
+      "path": "/api/latest/projects/%s/repos/%s/settings/auto-merge"
+    },
     "DeleteRepositoryBuildStatus": {
       "method": "DELETE",
       "path": "/api/latest/projects/%s/repos/%s/commits/%s/builds"
     },
+    "DeleteRepositoryDefaultTask": {
+      "method": "DELETE",
+      "path": "/default-tasks/latest/projects/%s/repos/%s/tasks/%s"
+    },
+    "DeleteRepositoryPullRequestCondition": {
+      "method": "DELETE",
+      "path": "/default-reviewers/latest/projects/%s/repos/%s/condition/%s"
+    },
+    "DeleteRepositoryRestriction": {
+      "method": "DELETE",
+      "path": "/branch-permissions/latest/projects/%s/repos/%s/restrictions/%s"
+    },
+    "DeleteRepositoryReviewerGroup": {
+      "method": "DELETE",
+      "path": "/api/latest/projects/%s/repos/%s/settings/reviewer-groups/%s"
+    },
+    "DeleteRepositoryWebhook": {
+      "method": "DELETE",
+      "path": "/api/latest/projects/%s/repos/%s/webhooks/%s"
+    },
     "DeleteRequiredBuildsMergeCheck": {
       "method": "DELETE",
       "path": "/required-builds/latest/projects/%s/repos/%s/condition/%s"
-    },
-    "DeleteRestriction": {
-      "method": "DELETE",
-      "path": "/branch-permissions/latest/projects/%s/restrictions/%s"
-    },
-    "DeleteRestriction1": {
-      "method": "DELETE",
-      "path": "/branch-permissions/latest/projects/%s/repos/%s/restrictions/%s"
     },
     "DeleteSshKey": {
       "method": "DELETE",
@@ -246,13 +250,9 @@
       "method": "DELETE",
       "path": "/api/latest/admin/users"
     },
-    "DeleteWebhook": {
+    "DeleteUserAccessToken": {
       "method": "DELETE",
-      "path": "/api/latest/projects/%s/webhooks/%s"
-    },
-    "DeleteWebhook1": {
-      "method": "DELETE",
-      "path": "/api/latest/projects/%s/repos/%s/webhooks/%s"
+      "path": "/access-tokens/latest/users/%s/%s"
     },
     "DiscardReview": {
       "method": "DELETE",
@@ -266,11 +266,11 @@
       "method": "GET",
       "path": "/branch-utils/latest/projects/%s/repos/%s/branches/info/%s"
     },
-    "FindWebhooks": {
+    "FindProjectWebhooks": {
       "method": "GET",
       "path": "/api/latest/projects/%s/webhooks"
     },
-    "FindWebhooks1": {
+    "FindRepositoryWebhooks": {
       "method": "GET",
       "path": "/api/latest/projects/%s/repos/%s/webhooks"
     },
@@ -282,14 +282,6 @@
       "method": "POST",
       "path": "/api/latest/projects/%s/repos/%s"
     },
-    "Get": {
-      "method": "GET",
-      "path": "/api/latest/projects/%s/repos/%s/commits/%s/deployments"
-    },
-    "Get4": {
-      "method": "GET",
-      "path": "/api/latest/projects/%s/repos/%s/settings/auto-merge"
-    },
     "GetACodeInsightsReport": {
       "method": "GET",
       "path": "/insights/latest/projects/%s/repos/%s/commits/%s/reports/%s"
@@ -298,37 +290,29 @@
       "method": "GET",
       "path": "/api/latest/projects/%s/repos/%s/pull-requests/%s/activities"
     },
-    "GetAllAccessTokens": {
-      "method": "GET",
-      "path": "/access-tokens/latest/projects/%s"
-    },
-    "GetAllAccessTokens1": {
-      "method": "GET",
-      "path": "/access-tokens/latest/projects/%s/repos/%s"
-    },
-    "GetAllAccessTokens2": {
-      "method": "GET",
-      "path": "/access-tokens/latest/users/%s"
-    },
     "GetAllLabelsForRepository": {
       "method": "GET",
       "path": "/api/latest/projects/%s/repos/%s/labels"
     },
-    "GetAnnotations": {
+    "GetAllProjectAccessTokens": {
       "method": "GET",
-      "path": "/insights/latest/projects/%s/repos/%s/commits/%s/reports/%s/annotations"
+      "path": "/access-tokens/latest/projects/%s"
     },
-    "GetAnnotations1": {
+    "GetAllRepositoryAccessTokens": {
       "method": "GET",
-      "path": "/insights/latest/projects/%s/repos/%s/commits/%s/annotations"
+      "path": "/access-tokens/latest/projects/%s/repos/%s"
+    },
+    "GetAllUserAccessTokens": {
+      "method": "GET",
+      "path": "/access-tokens/latest/users/%s"
     },
     "GetApplicationProperties": {
       "method": "GET",
       "path": "/api/latest/application-properties"
     },
-    "GetAutoDeclineSettings1": {
+    "GetBlockerComment": {
       "method": "GET",
-      "path": "/api/latest/projects/%s/repos/%s/settings/auto-decline"
+      "path": "/api/latest/projects/%s/repos/%s/pull-requests/%s/blocker-comments/%s"
     },
     "GetBranches": {
       "method": "GET",
@@ -342,87 +326,59 @@
       "method": "GET",
       "path": "/build-status/latest/commits/stats/%s"
     },
-    "GetById": {
+    "GetCodeInsightsAnnotationsForCommit": {
       "method": "GET",
-      "path": "/access-tokens/latest/projects/%s/%s"
+      "path": "/insights/latest/projects/%s/repos/%s/commits/%s/annotations"
     },
-    "GetById1": {
+    "GetCodeInsightsAnnotationsForReport": {
       "method": "GET",
-      "path": "/access-tokens/latest/projects/%s/repos/%s/%s"
-    },
-    "GetById2": {
-      "method": "GET",
-      "path": "/access-tokens/latest/users/%s/%s"
-    },
-    "GetChanges": {
-      "method": "GET",
-      "path": "/api/latest/projects/%s/repos/%s/commits/%s/changes"
-    },
-    "GetChanges1": {
-      "method": "GET",
-      "path": "/api/latest/projects/%s/repos/%s/changes"
-    },
-    "GetComment": {
-      "method": "GET",
-      "path": "/api/latest/projects/%s/repos/%s/commits/%s/comments/%s"
-    },
-    "GetComment1": {
-      "method": "GET",
-      "path": "/api/latest/projects/%s/repos/%s/pull-requests/%s/blocker-comments/%s"
-    },
-    "GetComment2": {
-      "method": "GET",
-      "path": "/api/latest/projects/%s/repos/%s/pull-requests/%s/comments/%s"
-    },
-    "GetComments": {
-      "method": "GET",
-      "path": "/api/latest/projects/%s/repos/%s/commits/%s/comments"
-    },
-    "GetComments1": {
-      "method": "GET",
-      "path": "/api/latest/projects/%s/repos/%s/pull-requests/%s/blocker-comments"
-    },
-    "GetComments2": {
-      "method": "GET",
-      "path": "/api/latest/projects/%s/repos/%s/pull-requests/%s/comments"
+      "path": "/insights/latest/projects/%s/repos/%s/commits/%s/reports/%s/annotations"
     },
     "GetCommit": {
       "method": "GET",
       "path": "/api/latest/projects/%s/repos/%s/commits/%s"
     },
+    "GetCommitChanges": {
+      "method": "GET",
+      "path": "/api/latest/projects/%s/repos/%s/commits/%s/changes"
+    },
+    "GetCommitComment": {
+      "method": "GET",
+      "path": "/api/latest/projects/%s/repos/%s/commits/%s/comments/%s"
+    },
+    "GetCommitComments": {
+      "method": "GET",
+      "path": "/api/latest/projects/%s/repos/%s/commits/%s/comments"
+    },
     "GetCommits": {
       "method": "GET",
       "path": "/api/latest/projects/%s/repos/%s/commits"
     },
-    "GetDefaultBranch2": {
-      "method": "GET",
-      "path": "/api/latest/projects/%s/repos/%s/default-branch"
-    },
-    "GetDefaultTasks": {
-      "method": "GET",
-      "path": "/default-tasks/latest/projects/%s/tasks"
-    },
-    "GetDefaultTasks1": {
-      "method": "GET",
-      "path": "/default-tasks/latest/projects/%s/repos/%s/tasks"
-    },
-    "GetDiffStatsSummary1": {
+    "GetCompareDiffStatsSummary": {
       "method": "GET",
       "path": "/api/latest/projects/%s/repos/%s/compare/diff-stats-summary%s"
     },
-    "GetDiffStatsSummary2": {
+    "GetConfiguredDefaultBranch": {
+      "method": "GET",
+      "path": "/api/latest/projects/%s/repos/%s/default-branch"
+    },
+    "GetContentChanges": {
+      "method": "GET",
+      "path": "/api/latest/projects/%s/repos/%s/changes"
+    },
+    "GetDeployment": {
+      "method": "GET",
+      "path": "/api/latest/projects/%s/repos/%s/commits/%s/deployments"
+    },
+    "GetDiffStatsSummary": {
       "method": "GET",
       "path": "/api/latest/projects/%s/repos/%s/pull-requests/%s/diff-stats-summary/%s"
     },
-    "GetForRepository1": {
-      "method": "GET",
-      "path": "/keys/latest/projects/%s/repos/%s/ssh"
-    },
-    "GetGroupsWithAnyPermission1": {
+    "GetGroupsWithProjectPermission": {
       "method": "GET",
       "path": "/api/latest/projects/%s/permissions/groups"
     },
-    "GetGroupsWithAnyPermission2": {
+    "GetGroupsWithRepositoryPermission": {
       "method": "GET",
       "path": "/api/latest/projects/%s/repos/%s/permissions/groups"
     },
@@ -442,23 +398,59 @@
       "method": "GET",
       "path": "/api/latest/projects/%s"
     },
+    "GetProjectAccessToken": {
+      "method": "GET",
+      "path": "/access-tokens/latest/projects/%s/%s"
+    },
+    "GetProjectDefaultTasks": {
+      "method": "GET",
+      "path": "/default-tasks/latest/projects/%s/tasks"
+    },
+    "GetProjectPullRequestConditions": {
+      "method": "GET",
+      "path": "/default-reviewers/latest/projects/%s/conditions"
+    },
+    "GetProjectRestriction": {
+      "method": "GET",
+      "path": "/branch-permissions/latest/projects/%s/restrictions/%s"
+    },
+    "GetProjectRestrictions": {
+      "method": "GET",
+      "path": "/branch-permissions/latest/projects/%s/restrictions"
+    },
+    "GetProjectReviewerGroup": {
+      "method": "GET",
+      "path": "/api/latest/projects/%s/settings/reviewer-groups/%s"
+    },
+    "GetProjectReviewerGroups": {
+      "method": "GET",
+      "path": "/api/latest/projects/%s/settings/reviewer-groups"
+    },
+    "GetProjectWebhook": {
+      "method": "GET",
+      "path": "/api/latest/projects/%s/webhooks/%s"
+    },
+    "GetProjectWebhookStatistics": {
+      "method": "GET",
+      "path": "/api/latest/projects/%s/webhooks/%s/statistics"
+    },
+    "GetProjectWebhookStatisticsSummary": {
+      "method": "GET",
+      "path": "/api/latest/projects/%s/webhooks/%s/statistics/summary"
+    },
     "GetProjects": {
       "method": "GET",
       "path": "/api/latest/projects"
     },
-    "GetPullRequestConditions": {
+    "GetPullRequestComment": {
       "method": "GET",
-      "path": "/default-reviewers/latest/projects/%s/conditions"
+      "path": "/api/latest/projects/%s/repos/%s/pull-requests/%s/comments/%s"
     },
-    "GetPullRequestConditions1": {
+    "GetPullRequestCommentsForPath": {
       "method": "GET",
-      "path": "/default-reviewers/latest/projects/%s/repos/%s/conditions"
+      "path": "/api/latest/projects/%s/repos/%s/pull-requests/%s/comments"
     },
-    "GetPullRequestSettings1": {
-      "method": "GET",
-      "path": "/api/latest/projects/%s/repos/%s/settings/pull-requests"
-    },
-    "GetPullRequests": {
+    "GetPullRequestsForCommit": {
       "method": "GET",
       "path": "/api/latest/projects/%s/repos/%s/commits/%s/pull-requests"
     },
@@ -466,13 +458,9 @@
       "method": "GET",
       "path": "/insights/latest/projects/%s/repos/%s/commits/%s/reports"
     },
-    "GetRepositories": {
+    "GetRepositoriesForProject": {
       "method": "GET",
       "path": "/api/latest/projects/%s/repos"
-    },
-    "GetRepositories1": {
-      "method": "GET",
-      "path": "/api/latest/repos"
     },
     "GetRepositoriesRecentlyAccessed": {
       "method": "GET",
@@ -482,45 +470,73 @@
       "method": "GET",
       "path": "/api/latest/projects/%s/repos/%s"
     },
+    "GetRepositoryAccessToken": {
+      "method": "GET",
+      "path": "/access-tokens/latest/projects/%s/repos/%s/%s"
+    },
+    "GetRepositoryAutoDeclineSettings": {
+      "method": "GET",
+      "path": "/api/latest/projects/%s/repos/%s/settings/auto-decline"
+    },
+    "GetRepositoryAutoMergeSettings": {
+      "method": "GET",
+      "path": "/api/latest/projects/%s/repos/%s/settings/auto-merge"
+    },
     "GetRepositoryBuildStatus": {
       "method": "GET",
       "path": "/api/latest/projects/%s/repos/%s/commits/%s/builds"
     },
-    "GetRestriction": {
+    "GetRepositoryDefaultTasks": {
       "method": "GET",
-      "path": "/branch-permissions/latest/projects/%s/restrictions/%s"
+      "path": "/default-tasks/latest/projects/%s/repos/%s/tasks"
     },
-    "GetRestriction1": {
+    "GetRepositoryPullRequestConditions": {
+      "method": "GET",
+      "path": "/default-reviewers/latest/projects/%s/repos/%s/conditions"
+    },
+    "GetRepositoryPullRequestSettings": {
+      "method": "GET",
+      "path": "/api/latest/projects/%s/repos/%s/settings/pull-requests"
+    },
+    "GetRepositoryRestriction": {
       "method": "GET",
       "path": "/branch-permissions/latest/projects/%s/repos/%s/restrictions/%s"
     },
-    "GetRestrictions": {
-      "method": "GET",
-      "path": "/branch-permissions/latest/projects/%s/restrictions"
-    },
-    "GetRestrictions1": {
+    "GetRepositoryRestrictions": {
       "method": "GET",
       "path": "/branch-permissions/latest/projects/%s/repos/%s/restrictions"
+    },
+    "GetRepositoryReviewerGroup": {
+      "method": "GET",
+      "path": "/api/latest/projects/%s/repos/%s/settings/reviewer-groups/%s"
+    },
+    "GetRepositoryReviewerGroups": {
+      "method": "GET",
+      "path": "/api/latest/projects/%s/repos/%s/settings/reviewer-groups"
+    },
+    "GetRepositorySshAccessKeys": {
+      "method": "GET",
+      "path": "/keys/latest/projects/%s/repos/%s/ssh"
+    },
+    "GetRepositoryWebhook": {
+      "method": "GET",
+      "path": "/api/latest/projects/%s/repos/%s/webhooks/%s"
+    },
+    "GetRepositoryWebhookStatistics": {
+      "method": "GET",
+      "path": "/api/latest/projects/%s/repos/%s/webhooks/%s/statistics"
+    },
+    "GetRepositoryWebhookStatisticsSummary": {
+      "method": "GET",
+      "path": "/api/latest/projects/%s/repos/%s/webhooks/%s/statistics/summary"
     },
     "GetReview": {
       "method": "GET",
       "path": "/api/latest/projects/%s/repos/%s/pull-requests/%s/review"
     },
-    "GetReviewerGroup": {
+    "GetReviewerGroupUsers": {
       "method": "GET",
-      "path": "/api/latest/projects/%s/settings/reviewer-groups/%s"
-    },
-    "GetReviewerGroup1": {
-      "method": "GET",
-      "path": "/api/latest/projects/%s/repos/%s/settings/reviewer-groups/%s"
-    },
-    "GetReviewerGroups": {
-      "method": "GET",
-      "path": "/api/latest/projects/%s/settings/reviewer-groups"
-    },
-    "GetReviewerGroups1": {
-      "method": "GET",
-      "path": "/api/latest/projects/%s/repos/%s/settings/reviewer-groups"
+      "path": "/api/latest/projects/%s/repos/%s/settings/reviewer-groups/%s/users"
     },
     "GetReviewers": {
       "method": "GET",
@@ -533,22 +549,6 @@
     "GetSshKeysForProject": {
       "method": "GET",
       "path": "/keys/latest/projects/%s/ssh"
-    },
-    "GetStatistics": {
-      "method": "GET",
-      "path": "/api/latest/projects/%s/webhooks/%s/statistics"
-    },
-    "GetStatistics1": {
-      "method": "GET",
-      "path": "/api/latest/projects/%s/repos/%s/webhooks/%s/statistics"
-    },
-    "GetStatisticsSummary": {
-      "method": "GET",
-      "path": "/api/latest/projects/%s/webhooks/%s/statistics/summary"
-    },
-    "GetStatisticsSummary1": {
-      "method": "GET",
-      "path": "/api/latest/projects/%s/repos/%s/webhooks/%s/statistics/summary"
     },
     "GetStatus": {
       "method": "GET",
@@ -566,35 +566,27 @@
       "method": "GET",
       "path": "/api/latest/users/%s"
     },
-    "GetUsers": {
+    "GetUserAccessToken": {
       "method": "GET",
-      "path": "/api/latest/projects/%s/repos/%s/settings/reviewer-groups/%s/users"
+      "path": "/access-tokens/latest/users/%s/%s"
     },
-    "GetUsers2": {
+    "GetUsers": {
       "method": "GET",
       "path": "/api/latest/users"
     },
-    "GetUsersWithAnyPermission1": {
+    "GetUsersWithProjectPermission": {
       "method": "GET",
       "path": "/api/latest/projects/%s/permissions/users"
     },
-    "GetUsersWithAnyPermission2": {
+    "GetUsersWithRepositoryPermission": {
       "method": "GET",
       "path": "/api/latest/projects/%s/repos/%s/permissions/users"
-    },
-    "GetWebhook": {
-      "method": "GET",
-      "path": "/api/latest/projects/%s/webhooks/%s"
-    },
-    "GetWebhook1": {
-      "method": "GET",
-      "path": "/api/latest/projects/%s/repos/%s/webhooks/%s"
     },
     "ListParticipants": {
       "method": "GET",
       "path": "/api/latest/projects/%s/repos/%s/pull-requests/%s/participants"
     },
-    "React1": {
+    "ReactToPullRequestComment": {
       "method": "PUT",
       "path": "/comment-likes/latest/projects/%s/repos/%s/pull-requests/%s/comments/%s/reactions/%s"
     },
@@ -614,29 +606,33 @@
       "method": "DELETE",
       "path": "/keys/latest/projects/%s/repos/%s/ssh/%s"
     },
-    "RevokePermissionsForGroup1": {
+    "RevokeProjectPermissionsForGroup": {
       "method": "DELETE",
       "path": "/api/latest/projects/%s/permissions/groups"
     },
-    "RevokePermissionsForGroup2": {
-      "method": "DELETE",
-      "path": "/api/latest/projects/%s/repos/%s/permissions/groups"
-    },
-    "RevokePermissionsForUser1": {
+    "RevokeProjectPermissionsForUser": {
       "method": "DELETE",
       "path": "/api/latest/projects/%s/permissions/users"
     },
-    "RevokePermissionsForUser2": {
+    "RevokeRepositoryPermissionsForGroup": {
+      "method": "DELETE",
+      "path": "/api/latest/projects/%s/repos/%s/permissions/groups"
+    },
+    "RevokeRepositoryPermissionsForUser": {
       "method": "DELETE",
       "path": "/api/latest/projects/%s/repos/%s/permissions/users"
     },
-    "Search": {
+    "SearchBlockerComments": {
+      "method": "GET",
+      "path": "/api/latest/projects/%s/repos/%s/pull-requests/%s/blocker-comments"
+    },
+    "SearchPullRequestParticipants": {
       "method": "GET",
       "path": "/api/latest/projects/%s/repos/%s/participants"
     },
-    "Set1": {
-      "method": "PUT",
-      "path": "/api/latest/projects/%s/repos/%s/settings/auto-merge"
+    "SearchRepositories": {
+      "method": "GET",
+      "path": "/api/latest/repos"
     },
     "SetACodeInsightsReport": {
       "method": "PUT",
@@ -646,11 +642,7 @@
       "method": "PUT",
       "path": "/insights/latest/projects/%s/repos/%s/commits/%s/reports/%s/annotations/%s"
     },
-    "SetAutoDeclineSettings1": {
-      "method": "PUT",
-      "path": "/api/latest/projects/%s/repos/%s/settings/auto-decline"
-    },
-    "SetDefaultBranch2": {
+    "SetConfiguredDefaultBranch": {
       "method": "PUT",
       "path": "/api/latest/projects/%s/repos/%s/default-branch"
     },
@@ -658,31 +650,39 @@
       "method": "POST",
       "path": "/sync/latest/projects/%s/repos/%s"
     },
-    "SetPermissionForGroup": {
-      "method": "PUT",
-      "path": "/api/latest/projects/%s/repos/%s/permissions/groups"
-    },
-    "SetPermissionForGroups1": {
+    "SetProjectPermissionForGroups": {
       "method": "PUT",
       "path": "/api/latest/projects/%s/permissions/groups"
     },
-    "SetPermissionForUser": {
-      "method": "PUT",
-      "path": "/api/latest/projects/%s/repos/%s/permissions/users"
-    },
-    "SetPermissionForUsers1": {
+    "SetProjectPermissionForUsers": {
       "method": "PUT",
       "path": "/api/latest/projects/%s/permissions/users"
     },
-    "StreamChanges": {
+    "SetRepositoryAutoDeclineSettings": {
+      "method": "PUT",
+      "path": "/api/latest/projects/%s/repos/%s/settings/auto-decline"
+    },
+    "SetRepositoryAutoMergeSettings": {
+      "method": "PUT",
+      "path": "/api/latest/projects/%s/repos/%s/settings/auto-merge"
+    },
+    "SetRepositoryPermissionForGroup": {
+      "method": "PUT",
+      "path": "/api/latest/projects/%s/repos/%s/permissions/groups"
+    },
+    "SetRepositoryPermissionForUser": {
+      "method": "PUT",
+      "path": "/api/latest/projects/%s/repos/%s/permissions/users"
+    },
+    "StreamCompareChanges": {
       "method": "GET",
       "path": "/api/latest/projects/%s/repos/%s/compare/changes"
     },
-    "StreamCommits": {
+    "StreamCompareCommits": {
       "method": "GET",
       "path": "/api/latest/projects/%s/repos/%s/compare/commits"
     },
-    "StreamDiff1": {
+    "StreamCompareDiff": {
       "method": "GET",
       "path": "/api/latest/projects/%s/repos/%s/compare/diff%s"
     },
@@ -690,17 +690,17 @@
       "method": "GET",
       "path": "/api/latest/projects/%s/repos/%s/patch"
     },
-    "StreamPatch1": {
+    "StreamPullRequestPatch": {
       "method": "GET",
       "path": "/api/latest/projects/%s/repos/%s/pull-requests/%s.patch"
     },
-    "StreamRawDiff1": {
-      "method": "GET",
-      "path": "/api/latest/projects/%s/repos/%s/diff/%s"
-    },
-    "StreamRawDiff2": {
+    "StreamRawDiff": {
       "method": "GET",
       "path": "/api/latest/projects/%s/repos/%s/pull-requests/%s.diff"
+    },
+    "StreamRawPathDiff": {
+      "method": "GET",
+      "path": "/api/latest/projects/%s/repos/%s/diff/%s"
     },
     "StreamReadme": {
       "method": "GET",
@@ -710,105 +710,105 @@
       "method": "POST",
       "path": "/sync/latest/projects/%s/repos/%s/synchronize"
     },
-    "TestWebhook": {
+    "TestProjectWebhook": {
       "method": "POST",
       "path": "/api/latest/projects/%s/webhooks/test"
     },
-    "TestWebhook1": {
+    "TestRepositoryWebhook": {
       "method": "POST",
       "path": "/api/latest/projects/%s/repos/%s/webhooks/test"
     },
-    "UnReact1": {
+    "UnreactToPullRequestComment": {
       "method": "DELETE",
       "path": "/comment-likes/latest/projects/%s/repos/%s/pull-requests/%s/comments/%s/reactions/%s"
     },
-    "Unwatch1": {
-      "method": "DELETE",
-      "path": "/api/latest/projects/%s/repos/%s/pull-requests/%s/watch"
-    },
-    "Unwatch2": {
+    "Unwatch": {
       "method": "DELETE",
       "path": "/api/latest/projects/%s/repos/%s/watch"
     },
-    "Update1": {
-      "method": "PUT",
-      "path": "/api/latest/projects/%s/settings/reviewer-groups/%s"
+    "UnwatchPullRequest": {
+      "method": "DELETE",
+      "path": "/api/latest/projects/%s/repos/%s/pull-requests/%s/watch"
     },
-    "Update2": {
-      "method": "PUT",
-      "path": "/api/latest/projects/%s/repos/%s/settings/reviewer-groups/%s"
-    },
-    "UpdateAccessToken": {
-      "method": "POST",
-      "path": "/access-tokens/latest/projects/%s/%s"
-    },
-    "UpdateAccessToken1": {
-      "method": "POST",
-      "path": "/access-tokens/latest/projects/%s/repos/%s/%s"
-    },
-    "UpdateAccessToken2": {
-      "method": "POST",
-      "path": "/access-tokens/latest/users/%s/%s"
-    },
-    "UpdateComment": {
-      "method": "PUT",
-      "path": "/api/latest/projects/%s/repos/%s/commits/%s/comments/%s"
-    },
-    "UpdateComment1": {
+    "UpdateBlockerComment": {
       "method": "PUT",
       "path": "/api/latest/projects/%s/repos/%s/pull-requests/%s/blocker-comments/%s"
     },
-    "UpdateComment2": {
+    "UpdateCommitComment": {
       "method": "PUT",
-      "path": "/api/latest/projects/%s/repos/%s/pull-requests/%s/comments/%s"
-    },
-    "UpdateDefaultTask": {
-      "method": "PUT",
-      "path": "/default-tasks/latest/projects/%s/tasks/%s"
-    },
-    "UpdateDefaultTask1": {
-      "method": "PUT",
-      "path": "/default-tasks/latest/projects/%s/repos/%s/tasks/%s"
+      "path": "/api/latest/projects/%s/repos/%s/commits/%s/comments/%s"
     },
     "UpdateProject": {
       "method": "PUT",
       "path": "/api/latest/projects/%s"
     },
-    "UpdatePullRequestCondition": {
+    "UpdateProjectAccessToken": {
+      "method": "POST",
+      "path": "/access-tokens/latest/projects/%s/%s"
+    },
+    "UpdateProjectDefaultTask": {
+      "method": "PUT",
+      "path": "/default-tasks/latest/projects/%s/tasks/%s"
+    },
+    "UpdateProjectPullRequestCondition": {
       "method": "PUT",
       "path": "/default-reviewers/latest/projects/%s/condition/%s"
     },
-    "UpdatePullRequestCondition1": {
+    "UpdateProjectReviewerGroup": {
       "method": "PUT",
-      "path": "/default-reviewers/latest/projects/%s/repos/%s/condition/%s"
+      "path": "/api/latest/projects/%s/settings/reviewer-groups/%s"
     },
-    "UpdatePullRequestSettings1": {
-      "method": "POST",
-      "path": "/api/latest/projects/%s/repos/%s/settings/pull-requests"
+    "UpdateProjectWebhook": {
+      "method": "PUT",
+      "path": "/api/latest/projects/%s/webhooks/%s"
+    },
+    "UpdatePullRequestComment": {
+      "method": "PUT",
+      "path": "/api/latest/projects/%s/repos/%s/pull-requests/%s/comments/%s"
     },
     "UpdateRepository": {
       "method": "PUT",
       "path": "/api/latest/projects/%s/repos/%s"
     },
+    "UpdateRepositoryAccessToken": {
+      "method": "POST",
+      "path": "/access-tokens/latest/projects/%s/repos/%s/%s"
+    },
+    "UpdateRepositoryDefaultTask": {
+      "method": "PUT",
+      "path": "/default-tasks/latest/projects/%s/repos/%s/tasks/%s"
+    },
+    "UpdateRepositoryPullRequestCondition": {
+      "method": "PUT",
+      "path": "/default-reviewers/latest/projects/%s/repos/%s/condition/%s"
+    },
+    "UpdateRepositoryPullRequestSettings": {
+      "method": "POST",
+      "path": "/api/latest/projects/%s/repos/%s/settings/pull-requests"
+    },
+    "UpdateRepositoryReviewerGroup": {
+      "method": "PUT",
+      "path": "/api/latest/projects/%s/repos/%s/settings/reviewer-groups/%s"
+    },
+    "UpdateRepositoryWebhook": {
+      "method": "PUT",
+      "path": "/api/latest/projects/%s/repos/%s/webhooks/%s"
+    },
     "UpdateRequiredBuildsMergeCheck": {
       "method": "PUT",
       "path": "/required-builds/latest/projects/%s/repos/%s/condition/%s"
     },
-    "UpdateWebhook": {
-      "method": "PUT",
-      "path": "/api/latest/projects/%s/webhooks/%s"
-    },
-    "UpdateWebhook1": {
-      "method": "PUT",
-      "path": "/api/latest/projects/%s/repos/%s/webhooks/%s"
-    },
-    "Watch1": {
+    "UpdateUserAccessToken": {
       "method": "POST",
-      "path": "/api/latest/projects/%s/repos/%s/pull-requests/%s/watch"
+      "path": "/access-tokens/latest/users/%s/%s"
     },
-    "Watch2": {
+    "Watch": {
       "method": "POST",
       "path": "/api/latest/projects/%s/repos/%s/watch"
+    },
+    "WatchPullRequest": {
+      "method": "POST",
+      "path": "/api/latest/projects/%s/repos/%s/pull-requests/%s/watch"
     }
   }
 }

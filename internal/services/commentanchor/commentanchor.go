@@ -103,10 +103,8 @@ func NormalizeLineType(lineType string, names Names) (string, error) {
 // create-comment body. It returns nil when the caller asked for a plain
 // pull-request-level comment.
 //
-// anchor.path is a plain string here, not the name/parent/components object the
-// published spec models. The object is what Bitbucket returns; the create
-// endpoint wants the string, which is why NormalizeResponsePaths exists to undo
-// the mismatch on the way back.
+// anchor.path is a plain string here, the repository-relative path, which is
+// how the create endpoint takes it and how every comment endpoint sends it back.
 func Payload(options Options, names Names) (map[string]any, error) {
 	if err := Validate(options, names); err != nil {
 		return nil, err
@@ -183,19 +181,18 @@ func ExplainRejection(err error, options Options) error {
 	)
 }
 
-// NormalizeResponsePaths rewrites string anchor paths in a comment payload into
-// the object form the generated model expects (ADR-077).
+// NormalizeResponsePaths rewrites the anchor paths in a comment payload into
+// the plain string the generated model holds (ADR-077).
 //
-// Bitbucket serialises an inline comment.s anchor path as a plain string
-// ("src/main.go") on the activity timeline, the create-comment response and
-// the path-scoped listings, while the published spec uses an object with
-// name/parent/extension/components. Without this a single inline comment makes
-// the whole response fail to decode — which is how a comment that was created
-// successfully gets reported as a failure, and how a listing containing one
-// comment written in the web interface returns nothing at all.
+// Bitbucket sends an inline comment's anchor path as a string ("src/main.go")
+// from every comment endpoint, and describes a path elsewhere as an object with
+// name, parent and components. A path that arrives as that object is turned into
+// the string here, because one anchor in the wrong shape makes the whole
+// response fail to decode: a comment created successfully would be reported as
+// a failure, and a listing holding it would return nothing at all.
 //
 // Takes either a single comment or a page of them, because both shapes carry
-// the same mismatch and the caller should not have to know which it holds.
+// the same anchors and the caller should not have to know which it holds.
 func NormalizeResponsePaths(raw json.RawMessage) (json.RawMessage, error) {
 	var decoded any
 	if err := json.Unmarshal(raw, &decoded); err != nil {
@@ -252,43 +249,56 @@ func normalizeCommentTree(comment map[string]any) bool {
 	return changed
 }
 
-// NormalizeAnchorPaths rewrites the string path fields of a single anchor in
-// place, reporting whether anything changed.
+// NormalizeAnchorPaths rewrites the object path fields of a single anchor into
+// strings in place, reporting whether anything changed. A string is left as it
+// is.
+//
+// An object that does not say the whole path is removed rather than guessed
+// at: a bare file name, read as a repository-relative path, names the wrong
+// file, where an absent path is merely unhelpful.
 func NormalizeAnchorPaths(anchor map[string]any) bool {
 	changed := false
 
 	for _, key := range []string{"path", "srcPath"} {
-		value, ok := anchor[key].(string)
+		object, ok := anchor[key].(map[string]any)
 		if !ok {
 			continue
 		}
-		anchor[key] = PathObjectFromString(value)
+		if path, whole := PathStringFromObject(object); whole {
+			anchor[key] = path
+		} else {
+			delete(anchor, key)
+		}
 		changed = true
 	}
 
 	return changed
 }
 
-// PathObjectFromString splits "a/b/c.go" into the name/parent/extension/
-// components shape Bitbucket uses elsewhere.
-func PathObjectFromString(path string) map[string]any {
-	trimmed := strings.Trim(strings.TrimSpace(path), "/")
-	if trimmed == "" {
-		return map[string]any{}
+// PathStringFromObject joins the name/parent/components shape Bitbucket uses
+// for a path back into "a/b/c.go". It reports false when the object does not
+// carry the whole path: neither its components nor its parent beside its name.
+func PathStringFromObject(object map[string]any) (string, bool) {
+	if components, ok := object["components"].([]any); ok && len(components) > 0 {
+		parts := make([]string, 0, len(components))
+		for _, component := range components {
+			part, isString := component.(string)
+			if !isString {
+				return "", false
+			}
+			parts = append(parts, part)
+		}
+		return strings.Join(parts, "/"), true
 	}
 
-	components := strings.Split(trimmed, "/")
-	name := components[len(components)-1]
-	parent := strings.Join(components[:len(components)-1], "/")
-
-	object := map[string]any{
-		"name":       name,
-		"parent":     parent,
-		"components": components,
+	name, hasName := object["name"].(string)
+	parent, hasParent := object["parent"].(string)
+	if !hasName || !hasParent || strings.TrimSpace(name) == "" {
+		return "", false
 	}
-	if index := strings.LastIndex(name, "."); index > 0 && index < len(name)-1 {
-		object["extension"] = name[index+1:]
+	if strings.TrimSpace(parent) == "" {
+		return name, true
 	}
 
-	return object
+	return strings.TrimSuffix(parent, "/") + "/" + name, true
 }

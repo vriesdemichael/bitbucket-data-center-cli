@@ -404,7 +404,7 @@ func (service *Service) GetDefault(ctx context.Context, repo RepositoryRef) (ope
 		return openapigenerated.RestMinimalRef{}, err
 	}
 
-	response, err := service.client.GetDefaultBranch2WithResponse(ctx, repo.ProjectKey, repo.Slug)
+	response, err := service.client.GetConfiguredDefaultBranchWithResponse(ctx, repo.ProjectKey, repo.Slug)
 	if err != nil {
 		return openapigenerated.RestMinimalRef{}, apperrors.Transport("failed to get repository default branch", err)
 	}
@@ -441,8 +441,8 @@ func (service *Service) SetDefault(ctx context.Context, repo RepositoryRef, bran
 		return err
 	}
 
-	body := openapigenerated.SetDefaultBranch2JSONRequestBody{Id: &ref}
-	response, err := service.client.SetDefaultBranch2WithResponse(ctx, repo.ProjectKey, repo.Slug, body)
+	body := openapigenerated.SetConfiguredDefaultBranchJSONRequestBody{Id: &ref}
+	response, err := service.client.SetConfiguredDefaultBranchWithResponse(ctx, repo.ProjectKey, repo.Slug, body)
 	if err != nil {
 		return apperrors.Transport("failed to set repository default branch", err)
 	}
@@ -528,11 +528,32 @@ func (service *Service) FindByCommit(ctx context.Context, repo RepositoryRef, co
 			}
 
 			return openapi.Page[openapigenerated.RestMinimalRef]{
-				Values:        *page.Values,
+				Values:        minimalRefs(*page.Values),
 				IsLastPage:    page.IsLastPage,
 				NextPageStart: openapi.Offset(page.NextPageStart),
 			}, nil
 		})
+}
+
+// minimalRefs keeps what a ref is called and what kind it is. The endpoint
+// answers with whole branches, and a caller asking which refs hold a commit
+// reads only their names.
+func minimalRefs(branches []openapigenerated.RestBranch) []openapigenerated.RestMinimalRef {
+	refs := make([]openapigenerated.RestMinimalRef, len(branches))
+	for index, branch := range branches {
+		refs[index] = openapigenerated.RestMinimalRef{DisplayId: branch.DisplayId, Id: branch.Id}
+		// The specification leaves a branch's type undescribed, so it decodes
+		// as whatever JSON value arrived; Bitbucket sends BRANCH or TAG.
+		if branch.Type == nil {
+			continue
+		}
+		if refType, isString := (*branch.Type).(string); isString {
+			typed := openapigenerated.RestMinimalRefType(refType)
+			refs[index].Type = &typed
+		}
+	}
+
+	return refs
 }
 
 func (service *Service) ListRestrictions(ctx context.Context, repo RepositoryRef, options RestrictionListOptions) ([]openapigenerated.RestRefRestriction, error) {
@@ -544,7 +565,7 @@ func (service *Service) ListRestrictions(ctx context.Context, repo RepositoryRef
 	}
 
 	// Normalised once rather than on every page.
-	params := &openapigenerated.GetRestrictions1Params{}
+	params := &openapigenerated.GetRepositoryRestrictionsParams{}
 	if strings.TrimSpace(options.Type) != "" {
 		restrictionType, err := normalizeRestrictionType(options.Type)
 		if err != nil {
@@ -591,7 +612,7 @@ func (service *Service) ListRestrictions(ctx context.Context, repo RepositoryRef
 			pageParams.Start = &startValue
 			pageParams.Limit = &limitValue
 
-			response, err := service.client.GetRestrictions1WithResponse(ctx, repo.ProjectKey, repo.Slug, &pageParams)
+			response, err := service.client.GetRepositoryRestrictionsWithResponse(ctx, repo.ProjectKey, repo.Slug, &pageParams)
 			if err != nil {
 				return openapi.Page[openapigenerated.RestRefRestriction]{}, apperrors.Transport("failed to list branch restrictions", err)
 			}
@@ -633,7 +654,7 @@ func (service *Service) GetRestriction(ctx context.Context, repo RepositoryRef, 
 		return openapigenerated.RestRefRestriction{}, err
 	}
 
-	response, err := service.client.GetRestriction1WithResponse(ctx, repo.ProjectKey, repo.Slug, trimmedID)
+	response, err := service.client.GetRepositoryRestrictionWithResponse(ctx, repo.ProjectKey, repo.Slug, trimmedID)
 	if err != nil {
 		return openapigenerated.RestRefRestriction{}, apperrors.Transport("failed to get branch restriction", err)
 	}
@@ -737,7 +758,7 @@ func (service *Service) RefuseRestrictionType(ctx context.Context, restrictionTy
 
 // createRestriction sends one restriction to the bulk create.
 func (service *Service) createRestriction(ctx context.Context, repo RepositoryRef, bodyEntry openapigenerated.RestRestrictionRequest) (openapigenerated.RestRefRestriction, error) {
-	requestBody := openapigenerated.CreateRestrictions1ApplicationVndAtlBitbucketBulkPlusJSONBody{bodyEntry}
+	requestBody := openapigenerated.CreateRepositoryRestrictionsApplicationVndAtlBitbucketBulkPlusJSONBody{bodyEntry}
 
 	// Use the direct client to avoid generated response parsing errors for this array endpoint
 	client, ok := service.client.ClientInterface.(*openapigenerated.Client)
@@ -745,7 +766,7 @@ func (service *Service) createRestriction(ctx context.Context, repo RepositoryRe
 		return openapigenerated.RestRefRestriction{}, apperrors.New(apperrors.KindInternal, "failed to initialize branch restriction request client", nil)
 	}
 
-	rawResponse, err := client.CreateRestrictions1WithApplicationVndAtlBitbucketBulkPlusJSONBody(ctx, repo.ProjectKey, repo.Slug, requestBody)
+	rawResponse, err := client.CreateRepositoryRestrictionsWithApplicationVndAtlBitbucketBulkPlusJSONBody(ctx, repo.ProjectKey, repo.Slug, requestBody)
 	if err != nil {
 		return openapigenerated.RestRefRestriction{}, apperrors.Transport("failed to upsert branch restriction", err)
 	}
@@ -787,7 +808,7 @@ func (service *Service) DeleteRestriction(ctx context.Context, repo RepositoryRe
 		return err
 	}
 
-	response, err := service.client.DeleteRestriction1WithResponse(ctx, repo.ProjectKey, repo.Slug, trimmedID)
+	response, err := service.client.DeleteRepositoryRestrictionWithResponse(ctx, repo.ProjectKey, repo.Slug, trimmedID)
 	if err != nil {
 		return apperrors.Transport("failed to delete branch restriction", err)
 	}
@@ -827,33 +848,33 @@ func normalizeBranchOrderBy(value string) (openapigenerated.GetBranchesParamsOrd
 	}
 }
 
-func normalizeRestrictionType(value string) (openapigenerated.GetRestrictions1ParamsType, error) {
+func normalizeRestrictionType(value string) (openapigenerated.GetRepositoryRestrictionsParamsType, error) {
 	switch strings.ToLower(strings.TrimSpace(value)) {
 	case "read-only":
-		return openapigenerated.GetRestrictions1ParamsType("read-only"), nil
+		return openapigenerated.GetRepositoryRestrictionsParamsType("read-only"), nil
 	case "no-deletes":
-		return openapigenerated.GetRestrictions1ParamsType("no-deletes"), nil
+		return openapigenerated.GetRepositoryRestrictionsParamsType("no-deletes"), nil
 	case "fast-forward-only":
-		return openapigenerated.GetRestrictions1ParamsType("fast-forward-only"), nil
+		return openapigenerated.GetRepositoryRestrictionsParamsType("fast-forward-only"), nil
 	case "pull-request-only":
-		return openapigenerated.GetRestrictions1ParamsType("pull-request-only"), nil
+		return openapigenerated.GetRepositoryRestrictionsParamsType("pull-request-only"), nil
 	case "no-creates":
-		return openapigenerated.GetRestrictions1ParamsType("no-creates"), nil
+		return openapigenerated.GetRepositoryRestrictionsParamsType("no-creates"), nil
 	default:
 		return "", apperrors.New(apperrors.KindValidation, "restriction type must be one of read-only, no-deletes, fast-forward-only, pull-request-only, no-creates", nil)
 	}
 }
 
-func normalizeRestrictionMatcherType(value string) (openapigenerated.GetRestrictions1ParamsMatcherType, error) {
+func normalizeRestrictionMatcherType(value string) (openapigenerated.GetRepositoryRestrictionsParamsMatcherType, error) {
 	switch strings.ToUpper(strings.TrimSpace(value)) {
 	case "BRANCH":
-		return openapigenerated.GetRestrictions1ParamsMatcherType("BRANCH"), nil
+		return openapigenerated.GetRepositoryRestrictionsParamsMatcherType("BRANCH"), nil
 	case "MODEL_BRANCH":
-		return openapigenerated.GetRestrictions1ParamsMatcherType("MODEL_BRANCH"), nil
+		return openapigenerated.GetRepositoryRestrictionsParamsMatcherType("MODEL_BRANCH"), nil
 	case "MODEL_CATEGORY":
-		return openapigenerated.GetRestrictions1ParamsMatcherType("MODEL_CATEGORY"), nil
+		return openapigenerated.GetRepositoryRestrictionsParamsMatcherType("MODEL_CATEGORY"), nil
 	case "PATTERN":
-		return openapigenerated.GetRestrictions1ParamsMatcherType("PATTERN"), nil
+		return openapigenerated.GetRepositoryRestrictionsParamsMatcherType("PATTERN"), nil
 	default:
 		return "", apperrors.New(apperrors.KindValidation, "matcher type must be one of BRANCH, MODEL_BRANCH, MODEL_CATEGORY, PATTERN", nil)
 	}

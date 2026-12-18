@@ -160,14 +160,14 @@ func (service *Service) Compare(ctx context.Context, repo RepositoryRef, options
 	return openapi.PageThrough(ctx, 0, options.MaxResults,
 		func(ctx context.Context, start, limit int) (openapi.Page[openapigenerated.RestCommit], error) {
 			startValue, limitValue := float32(start), float32(limit)
-			params := &openapigenerated.StreamCommitsParams{
+			params := &openapigenerated.StreamCompareCommitsParams{
 				From:  &from,
 				To:    &to,
 				Start: &startValue,
 				Limit: &limitValue,
 			}
 
-			response, err := service.client.StreamCommitsWithResponse(ctx, repo.ProjectKey, repo.Slug, params)
+			response, err := service.client.StreamCompareCommitsWithResponse(ctx, repo.ProjectKey, repo.Slug, params)
 			if err != nil {
 				return openapi.Page[openapigenerated.RestCommit]{}, apperrors.Transport("failed to compare commits", err)
 			}

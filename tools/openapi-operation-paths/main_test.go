@@ -56,7 +56,7 @@ func TestSkipDirectoryExcludesForeignCheckouts(t *testing.T) {
 // TestBareClientCallsAreRecordedWithoutFalsePositives covers the third call
 // shape and the reason it is anchored on the receiver.
 //
-// A raw client method with no suffix -- client.GetComments(...) -- has to be
+// A raw client method with no suffix -- client.GetCommitComments(...) -- has to be
 // recorded, or an operation drops out of the report and a spec bump can
 // retarget it silently. But the operation names are ordinary words, so
 // matching the name alone also records this project's own service methods,
@@ -68,8 +68,8 @@ func TestBareClientCallsAreRecordedWithoutFalsePositives(t *testing.T) {
 	source := `package example
 
 func (service *Service) List() {
-	service.client.GetComments(ctx, "P", "r", "abc", nil)
-	service.client.UpdateCommentWithResponse(ctx, "P", "r", "abc", "1", body)
+	service.client.GetCommitComments(ctx, "P", "r", "abc", nil)
+	service.client.UpdateCommitCommentWithResponse(ctx, "P", "r", "abc", "1", body)
 	service.repository.Update(ctx)
 	other.Create(ctx)
 }
@@ -79,10 +79,10 @@ func (service *Service) List() {
 	}
 
 	declared := map[string]operation{
-		"GetComments":   {Method: "GET", Path: "/comments"},
-		"UpdateComment": {Method: "PUT", Path: "/comments/%s"},
-		"Update":        {Method: "PUT", Path: "/repos/%s"},
-		"Create":        {Method: "POST", Path: "/repos"},
+		"GetCommitComments":   {Method: "GET", Path: "/comments"},
+		"UpdateCommitComment": {Method: "PUT", Path: "/comments/%s"},
+		"Update":              {Method: "PUT", Path: "/repos/%s"},
+		"Create":              {Method: "POST", Path: "/repos"},
 	}
 
 	called, err := collectCalledOperations(root, filepath.Join(root, "absent.go"), declared)
@@ -90,7 +90,7 @@ func (service *Service) List() {
 		t.Fatalf("collect: %v", err)
 	}
 
-	for _, name := range []string{"GetComments", "UpdateComment"} {
+	for _, name := range []string{"GetCommitComments", "UpdateCommitComment"} {
 		if !called[name] {
 			t.Errorf("%q is called through the client and was not recorded", name)
 		}

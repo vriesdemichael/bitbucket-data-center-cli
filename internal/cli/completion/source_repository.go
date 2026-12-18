@@ -88,7 +88,7 @@ func repositorySource(ctx context.Context, environment *Environment, request Req
 		}
 
 		listed = append(listed, Candidate{
-			Value:       repository.Project.Key + "/" + slug,
+			Value:       value(repository.Project.Key) + "/" + slug,
 			Description: describeRepository(repository),
 		})
 	}

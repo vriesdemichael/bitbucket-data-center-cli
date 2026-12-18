@@ -51,8 +51,8 @@ func TestCommentFromDropsThePullRequestItIsAnchoredTo(t *testing.T) {
 			"diffType": "COMMIT",
 			"fromHash": "aaa",
 			"toHash": "bbb",
-			"path": {"components": ["internal", "cli", "root.go"]},
-			"srcPath": {"components": ["internal", "cli", "old.go"]},
+			"path": "internal/cli/root.go",
+			"srcPath": "internal/cli/old.go",
 			"pullRequest": {"id": 42, "title": "nested under the anchor"}
 		}
 	}`))

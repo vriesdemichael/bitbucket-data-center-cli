@@ -22,7 +22,7 @@ type checker struct {
 	refuse error
 }
 
-func (c *checker) CheckRepoPermission(_ context.Context, projectKey, repoSlug string, permission openapigenerated.GetRepositories1ParamsPermission) error {
+func (c *checker) CheckRepoPermission(_ context.Context, projectKey, repoSlug string, permission openapigenerated.SearchRepositoriesParamsPermission) error {
 	c.calls++
 	c.ref = [2]string{projectKey, repoSlug}
 	c.level = permission
@@ -34,7 +34,7 @@ func (c *checker) CheckProjectAdmin(context.Context, string) error { return nil 
 // wider is what a command package's PermissionChecker looks like: more methods
 // than the helper needs.
 type wider interface {
-	CheckRepoPermission(ctx context.Context, projectKey, repoSlug string, permission openapigenerated.GetRepositories1ParamsPermission) error
+	CheckRepoPermission(ctx context.Context, projectKey, repoSlug string, permission openapigenerated.SearchRepositoriesParamsPermission) error
 	CheckProjectAdmin(ctx context.Context, projectKey string) error
 }
 
@@ -111,7 +111,7 @@ type concreteChecker struct {
 	called bool
 }
 
-func (checker *concreteChecker) CheckRepoPermission(_ context.Context, _, _ string, _ openapigenerated.GetRepositories1ParamsPermission) error {
+func (checker *concreteChecker) CheckRepoPermission(_ context.Context, _, _ string, _ openapigenerated.SearchRepositoriesParamsPermission) error {
 	checker.called = true
 
 	return nil
@@ -222,7 +222,7 @@ type stubChecker struct {
 	err error
 }
 
-func (checker *stubChecker) CheckRepoPermission(_ context.Context, _, _ string, _ openapigenerated.GetRepositories1ParamsPermission) error {
+func (checker *stubChecker) CheckRepoPermission(_ context.Context, _, _ string, _ openapigenerated.SearchRepositoriesParamsPermission) error {
 	return checker.err
 }
 func (checker *stubChecker) CheckProjectAdmin(_ context.Context, _ string) error { return checker.err }

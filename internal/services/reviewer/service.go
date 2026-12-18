@@ -27,7 +27,7 @@ func (service *Service) ListProjectConditions(ctx context.Context, projectKey st
 		return nil, apperrors.New(apperrors.KindValidation, "project key is required", nil)
 	}
 
-	response, err := service.client.GetPullRequestConditionsWithResponse(ctx, projectKey)
+	response, err := service.client.GetProjectPullRequestConditionsWithResponse(ctx, projectKey)
 	if err != nil {
 		return nil, apperrors.Transport("failed to list project reviewer conditions", err)
 	}
@@ -47,7 +47,7 @@ func (service *Service) ListRepositoryConditions(ctx context.Context, projectKey
 		return nil, apperrors.New(apperrors.KindValidation, "project key and repository slug are required", nil)
 	}
 
-	response, err := service.client.GetPullRequestConditions1WithResponse(ctx, projectKey, repositorySlug)
+	response, err := service.client.GetRepositoryPullRequestConditionsWithResponse(ctx, projectKey, repositorySlug)
 	if err != nil {
 		return nil, apperrors.Transport("failed to list repository reviewer conditions", err)
 	}
@@ -67,7 +67,7 @@ func (service *Service) DeleteProjectCondition(ctx context.Context, projectKey s
 		return apperrors.New(apperrors.KindValidation, "project key and condition ID are required", nil)
 	}
 
-	response, err := service.client.DeletePullRequestConditionWithResponse(ctx, projectKey, conditionID)
+	response, err := service.client.DeleteProjectPullRequestConditionWithResponse(ctx, projectKey, conditionID)
 	if err != nil {
 		return apperrors.Transport("failed to delete project reviewer condition", err)
 	}
@@ -84,7 +84,7 @@ func (service *Service) DeleteRepositoryCondition(ctx context.Context, projectKe
 		return apperrors.New(apperrors.KindValidation, "condition ID must be an integer", err)
 	}
 
-	response, err := service.client.DeletePullRequestCondition1WithResponse(ctx, projectKey, repositorySlug, int32(id))
+	response, err := service.client.DeleteRepositoryPullRequestConditionWithResponse(ctx, projectKey, repositorySlug, int32(id))
 	if err != nil {
 		return apperrors.Transport("failed to delete repository reviewer condition", err)
 	}
@@ -153,7 +153,7 @@ func (service *Service) CreateProjectCondition(ctx context.Context, projectKey s
 		return openapigenerated.RestPullRequestCondition{}, err
 	}
 
-	response, err := service.client.CreatePullRequestConditionWithResponse(ctx, projectKey, condition)
+	response, err := service.client.CreateProjectPullRequestConditionWithResponse(ctx, projectKey, condition)
 	if err != nil {
 		return openapigenerated.RestPullRequestCondition{}, apperrors.Transport("failed to create project reviewer condition", err)
 	}
@@ -185,7 +185,7 @@ func (service *Service) CreateRepositoryCondition(ctx context.Context, projectKe
 		return openapigenerated.RestPullRequestCondition{}, err
 	}
 
-	response, err := service.client.CreatePullRequestCondition1WithResponse(ctx, projectKey, repositorySlug, condition)
+	response, err := service.client.CreateRepositoryPullRequestConditionWithResponse(ctx, projectKey, repositorySlug, condition)
 	if err != nil {
 		return openapigenerated.RestPullRequestCondition{}, apperrors.Transport("failed to create repository reviewer condition", err)
 	}
@@ -208,7 +208,7 @@ func (service *Service) CreateRepositoryCondition(ctx context.Context, projectKe
 	return openapigenerated.RestPullRequestCondition{}, nil
 }
 
-func (service *Service) UpdateProjectCondition(ctx context.Context, projectKey string, conditionID string, condition openapigenerated.UpdatePullRequestConditionJSONRequestBody) (openapigenerated.RestPullRequestCondition, error) {
+func (service *Service) UpdateProjectCondition(ctx context.Context, projectKey string, conditionID string, condition openapigenerated.UpdateProjectPullRequestConditionJSONRequestBody) (openapigenerated.RestPullRequestCondition, error) {
 	if strings.TrimSpace(projectKey) == "" || strings.TrimSpace(conditionID) == "" {
 		return openapigenerated.RestPullRequestCondition{}, apperrors.New(apperrors.KindValidation, "project key and condition ID are required", nil)
 	}
@@ -217,7 +217,7 @@ func (service *Service) UpdateProjectCondition(ctx context.Context, projectKey s
 		return openapigenerated.RestPullRequestCondition{}, err
 	}
 
-	response, err := service.client.UpdatePullRequestConditionWithResponse(ctx, projectKey, conditionID, condition)
+	response, err := service.client.UpdateProjectPullRequestConditionWithResponse(ctx, projectKey, conditionID, condition)
 	if err != nil {
 		return openapigenerated.RestPullRequestCondition{}, apperrors.Transport("failed to update project reviewer condition", err)
 	}
@@ -232,7 +232,7 @@ func (service *Service) UpdateProjectCondition(ctx context.Context, projectKey s
 	return openapigenerated.RestPullRequestCondition{}, nil
 }
 
-func (service *Service) UpdateRepositoryCondition(ctx context.Context, projectKey, repositorySlug string, conditionID string, condition openapigenerated.UpdatePullRequestCondition1JSONRequestBody) (openapigenerated.RestPullRequestCondition, error) {
+func (service *Service) UpdateRepositoryCondition(ctx context.Context, projectKey, repositorySlug string, conditionID string, condition openapigenerated.UpdateRepositoryPullRequestConditionJSONRequestBody) (openapigenerated.RestPullRequestCondition, error) {
 	if strings.TrimSpace(projectKey) == "" || strings.TrimSpace(repositorySlug) == "" || strings.TrimSpace(conditionID) == "" {
 		return openapigenerated.RestPullRequestCondition{}, apperrors.New(apperrors.KindValidation, "project key, repository slug, and condition ID are required", nil)
 	}
@@ -241,7 +241,7 @@ func (service *Service) UpdateRepositoryCondition(ctx context.Context, projectKe
 		return openapigenerated.RestPullRequestCondition{}, err
 	}
 
-	response, err := service.client.UpdatePullRequestCondition1WithResponse(ctx, projectKey, repositorySlug, conditionID, condition)
+	response, err := service.client.UpdateRepositoryPullRequestConditionWithResponse(ctx, projectKey, repositorySlug, conditionID, condition)
 	if err != nil {
 		return openapigenerated.RestPullRequestCondition{}, apperrors.Transport("failed to update repository reviewer condition", err)
 	}
@@ -261,7 +261,7 @@ func (service *Service) ListRepositoryReviewerGroups(ctx context.Context, projec
 		return nil, apperrors.New(apperrors.KindValidation, "project key and repository slug are required", nil)
 	}
 
-	response, err := service.client.GetReviewerGroups1WithResponse(ctx, projectKey, repositorySlug, nil)
+	response, err := service.client.GetRepositoryReviewerGroupsWithResponse(ctx, projectKey, repositorySlug, nil)
 	if err != nil {
 		return nil, apperrors.Transport("failed to list repository reviewer groups", err)
 	}
@@ -296,7 +296,7 @@ func (service *Service) CreateRepositoryReviewerGroup(ctx context.Context, proje
 		body.Users = &resolved
 	}
 
-	response, err := service.client.Create2WithResponse(ctx, projectKey, repositorySlug, body)
+	response, err := service.client.CreateRepositoryReviewerGroupWithResponse(ctx, projectKey, repositorySlug, body)
 	if err != nil {
 		return openapigenerated.RestReviewerGroup{}, apperrors.Transport("failed to create repository reviewer group", err)
 	}
@@ -323,7 +323,7 @@ func (service *Service) GetRepositoryReviewerGroup(ctx context.Context, projectK
 		return openapigenerated.RestReviewerGroup{}, apperrors.New(apperrors.KindValidation, "project key, repository slug, and ID are required", nil)
 	}
 
-	response, err := service.client.GetReviewerGroup1WithResponse(ctx, projectKey, repositorySlug, id)
+	response, err := service.client.GetRepositoryReviewerGroupWithResponse(ctx, projectKey, repositorySlug, id)
 	if err != nil {
 		return openapigenerated.RestReviewerGroup{}, apperrors.Transport("failed to get repository reviewer group", err)
 	}
@@ -361,7 +361,7 @@ func (service *Service) UpdateRepositoryReviewerGroup(ctx context.Context, proje
 		body.Users = &resolved
 	}
 
-	response, err := service.client.Update2WithResponse(ctx, projectKey, repositorySlug, id, body)
+	response, err := service.client.UpdateRepositoryReviewerGroupWithResponse(ctx, projectKey, repositorySlug, id, body)
 	if err != nil {
 		return openapigenerated.RestReviewerGroup{}, apperrors.Transport("failed to update repository reviewer group", err)
 	}
@@ -381,9 +381,7 @@ func (service *Service) DeleteRepositoryReviewerGroup(ctx context.Context, proje
 		return apperrors.New(apperrors.KindValidation, "project key, repository slug, and ID are required", nil)
 	}
 
-	// Delete9, not Delete7: these names are collision suffixes assigned in spec
-	// order, so upstream additions renumber them. Pinned by TestGeneratedOperationPaths.
-	response, err := service.client.Delete8WithResponse(ctx, projectKey, repositorySlug, id)
+	response, err := service.client.DeleteRepositoryReviewerGroupWithResponse(ctx, projectKey, repositorySlug, id)
 	if err != nil {
 		return apperrors.Transport("failed to delete repository reviewer group", err)
 	}
@@ -395,7 +393,7 @@ func (service *Service) ListRepositoryReviewerGroupUsers(ctx context.Context, pr
 		return nil, apperrors.New(apperrors.KindValidation, "project key, repository slug, and ID are required", nil)
 	}
 
-	response, err := service.client.GetUsersWithResponse(ctx, projectKey, repositorySlug, id)
+	response, err := service.client.GetReviewerGroupUsersWithResponse(ctx, projectKey, repositorySlug, id)
 	if err != nil {
 		return nil, apperrors.Transport("failed to list repository reviewer group users", err)
 	}
@@ -415,7 +413,7 @@ func (service *Service) ListProjectReviewerGroups(ctx context.Context, projectKe
 		return nil, apperrors.New(apperrors.KindValidation, "project key is required", nil)
 	}
 
-	response, err := service.client.GetReviewerGroupsWithResponse(ctx, projectKey, nil)
+	response, err := service.client.GetProjectReviewerGroupsWithResponse(ctx, projectKey, nil)
 	if err != nil {
 		return nil, apperrors.Transport("failed to list project reviewer groups", err)
 	}
@@ -450,7 +448,7 @@ func (service *Service) CreateProjectReviewerGroup(ctx context.Context, projectK
 		body.Users = &resolved
 	}
 
-	response, err := service.client.Create1WithResponse(ctx, projectKey, body)
+	response, err := service.client.CreateProjectReviewerGroupWithResponse(ctx, projectKey, body)
 	if err != nil {
 		return openapigenerated.RestReviewerGroup{}, apperrors.Transport("failed to create project reviewer group", err)
 	}
@@ -477,7 +475,7 @@ func (service *Service) GetProjectReviewerGroup(ctx context.Context, projectKey 
 		return openapigenerated.RestReviewerGroup{}, apperrors.New(apperrors.KindValidation, "project key and ID are required", nil)
 	}
 
-	response, err := service.client.GetReviewerGroupWithResponse(ctx, projectKey, id)
+	response, err := service.client.GetProjectReviewerGroupWithResponse(ctx, projectKey, id)
 	if err != nil {
 		return openapigenerated.RestReviewerGroup{}, apperrors.Transport("failed to get project reviewer group", err)
 	}
@@ -515,7 +513,7 @@ func (service *Service) UpdateProjectReviewerGroup(ctx context.Context, projectK
 		body.Users = &resolved
 	}
 
-	response, err := service.client.Update1WithResponse(ctx, projectKey, id, body)
+	response, err := service.client.UpdateProjectReviewerGroupWithResponse(ctx, projectKey, id, body)
 	if err != nil {
 		return openapigenerated.RestReviewerGroup{}, apperrors.Transport("failed to update project reviewer group", err)
 	}
@@ -535,8 +533,7 @@ func (service *Service) DeleteProjectReviewerGroup(ctx context.Context, projectK
 		return apperrors.New(apperrors.KindValidation, "project key and ID are required", nil)
 	}
 
-	// Delete8, not Delete6: see the note on DeleteRepositoryReviewerGroup.
-	response, err := service.client.Delete7WithResponse(ctx, projectKey, id)
+	response, err := service.client.DeleteProjectReviewerGroupWithResponse(ctx, projectKey, id)
 	if err != nil {
 		return apperrors.Transport("failed to delete project reviewer group", err)
 	}
@@ -573,18 +570,14 @@ func (service *Service) GetDefaultReviewers(ctx context.Context, projectKey, rep
 	// typed wrong at the source and cannot be trusted. The body is decoded here
 	// instead: users first, falling back to the documented shape so a server
 	// that really does answer with conditions still works.
-	var users []struct {
-		Name *string `json:"name"`
-	}
+	var users []openapigenerated.RestApplicationUser
 	if err := json.Unmarshal(response.Body, &users); err == nil && len(users) > 0 && users[0].Name != nil {
-		// Only the name is read downstream, and the generated Reviewers field
-		// is itself typed as a group rather than a user -- the specification is
-		// wrong about this endpoint in more than one way -- so the body is
-		// mapped onto the shape callers already read.
-		named := make([]openapigenerated.RestReviewerGroup, 0, len(users))
+		// A condition's reviewers are users, so the users are handed on as the
+		// reviewers of one condition, the shape callers already read.
+		named := make([]openapigenerated.RestApplicationUser, 0, len(users))
 		for _, user := range users {
 			if user.Name != nil {
-				named = append(named, openapigenerated.RestReviewerGroup{Name: user.Name})
+				named = append(named, user)
 			}
 		}
 

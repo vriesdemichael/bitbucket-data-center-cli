@@ -49,7 +49,7 @@ func (service *Service) ListRestrictions(ctx context.Context, projectKey string,
 	// Normalised once. These ran inside the loop, so a listing that needed four
 	// requests re-validated the same two flags four times -- and could return a
 	// validation error from the middle of a walk it had already half finished.
-	params := &openapigenerated.GetRestrictionsParams{}
+	params := &openapigenerated.GetProjectRestrictionsParams{}
 	if options.Type != "" {
 		restrictionType, err := normalizeProjectRestrictionType(options.Type)
 		if err != nil {
@@ -96,7 +96,7 @@ func (service *Service) ListRestrictions(ctx context.Context, projectKey string,
 			pageParams.Start = &startValue
 			pageParams.Limit = &limitValue
 
-			response, err := service.client.GetRestrictionsWithResponse(ctx, trimmedProject, &pageParams)
+			response, err := service.client.GetProjectRestrictionsWithResponse(ctx, trimmedProject, &pageParams)
 			if err != nil {
 				return openapi.Page[openapigenerated.RestRefRestriction]{}, apperrors.Transport("failed to list project branch restrictions", err)
 			}
@@ -142,7 +142,7 @@ func (service *Service) GetRestriction(ctx context.Context, projectKey string, i
 		return openapigenerated.RestRefRestriction{}, err
 	}
 
-	response, err := service.client.GetRestrictionWithResponse(ctx, trimmedProject, trimmedID)
+	response, err := service.client.GetProjectRestrictionWithResponse(ctx, trimmedProject, trimmedID)
 	if err != nil {
 		return openapigenerated.RestRefRestriction{}, apperrors.Transport("failed to get project branch restriction", err)
 	}
@@ -293,14 +293,14 @@ func (service *Service) RefuseRestrictionType(ctx context.Context, restrictionTy
 
 // createRestriction sends one restriction to the bulk create.
 func (service *Service) createRestriction(ctx context.Context, trimmedProject string, bodyEntry openapigenerated.RestRestrictionRequest) (openapigenerated.RestRefRestriction, error) {
-	requestBody := openapigenerated.CreateRestrictionsApplicationVndAtlBitbucketBulkPlusJSONRequestBody{bodyEntry}
+	requestBody := openapigenerated.CreateProjectRestrictionsApplicationVndAtlBitbucketBulkPlusJSONRequestBody{bodyEntry}
 
 	client, ok := service.client.ClientInterface.(*openapigenerated.Client)
 	if !ok {
 		return openapigenerated.RestRefRestriction{}, apperrors.New(apperrors.KindInternal, "failed to initialize project branch restriction request client", nil)
 	}
 
-	rawResponse, err := client.CreateRestrictionsWithApplicationVndAtlBitbucketBulkPlusJSONBody(ctx, trimmedProject, requestBody)
+	rawResponse, err := client.CreateProjectRestrictionsWithApplicationVndAtlBitbucketBulkPlusJSONBody(ctx, trimmedProject, requestBody)
 	if err != nil {
 		return openapigenerated.RestRefRestriction{}, apperrors.Transport("failed to upsert project branch restriction", err)
 	}
@@ -341,7 +341,7 @@ func (service *Service) DeleteRestriction(ctx context.Context, projectKey string
 		return err
 	}
 
-	response, err := service.client.DeleteRestrictionWithResponse(ctx, trimmedProject, trimmedID)
+	response, err := service.client.DeleteProjectRestrictionWithResponse(ctx, trimmedProject, trimmedID)
 	if err != nil {
 		return apperrors.Transport("failed to delete project branch restriction", err)
 	}
@@ -366,33 +366,33 @@ func checkRestrictionID(id string) error {
 	return nil
 }
 
-func normalizeProjectRestrictionType(value string) (openapigenerated.GetRestrictionsParamsType, error) {
+func normalizeProjectRestrictionType(value string) (openapigenerated.GetProjectRestrictionsParamsType, error) {
 	switch strings.ToLower(strings.TrimSpace(value)) {
 	case "read-only":
-		return openapigenerated.GetRestrictionsParamsType("read-only"), nil
+		return openapigenerated.GetProjectRestrictionsParamsType("read-only"), nil
 	case "no-deletes":
-		return openapigenerated.GetRestrictionsParamsType("no-deletes"), nil
+		return openapigenerated.GetProjectRestrictionsParamsType("no-deletes"), nil
 	case "fast-forward-only":
-		return openapigenerated.GetRestrictionsParamsType("fast-forward-only"), nil
+		return openapigenerated.GetProjectRestrictionsParamsType("fast-forward-only"), nil
 	case "pull-request-only":
-		return openapigenerated.GetRestrictionsParamsType("pull-request-only"), nil
+		return openapigenerated.GetProjectRestrictionsParamsType("pull-request-only"), nil
 	case "no-creates":
-		return openapigenerated.GetRestrictionsParamsType("no-creates"), nil
+		return openapigenerated.GetProjectRestrictionsParamsType("no-creates"), nil
 	default:
 		return "", apperrors.New(apperrors.KindValidation, "restriction type must be one of read-only, no-deletes, fast-forward-only, pull-request-only, no-creates", nil)
 	}
 }
 
-func normalizeProjectRestrictionMatcherType(value string) (openapigenerated.GetRestrictionsParamsMatcherType, error) {
+func normalizeProjectRestrictionMatcherType(value string) (openapigenerated.GetProjectRestrictionsParamsMatcherType, error) {
 	switch strings.ToUpper(strings.TrimSpace(value)) {
 	case "BRANCH":
-		return openapigenerated.GetRestrictionsParamsMatcherType("BRANCH"), nil
+		return openapigenerated.GetProjectRestrictionsParamsMatcherType("BRANCH"), nil
 	case "MODEL_BRANCH":
-		return openapigenerated.GetRestrictionsParamsMatcherType("MODEL_BRANCH"), nil
+		return openapigenerated.GetProjectRestrictionsParamsMatcherType("MODEL_BRANCH"), nil
 	case "MODEL_CATEGORY":
-		return openapigenerated.GetRestrictionsParamsMatcherType("MODEL_CATEGORY"), nil
+		return openapigenerated.GetProjectRestrictionsParamsMatcherType("MODEL_CATEGORY"), nil
 	case "PATTERN":
-		return openapigenerated.GetRestrictionsParamsMatcherType("PATTERN"), nil
+		return openapigenerated.GetProjectRestrictionsParamsMatcherType("PATTERN"), nil
 	default:
 		return "", apperrors.New(apperrors.KindValidation, "matcher type must be one of BRANCH, MODEL_BRANCH, MODEL_CATEGORY, PATTERN", nil)
 	}

@@ -133,16 +133,16 @@ func (service *Service) List(ctx context.Context, target Target, path string, ma
 // anchor.path is an object, and Bitbucket sends a plain string here.
 func (service *Service) fetchCommentPage(ctx context.Context, target Target, path string, start float32, limit float32) (commentPage, error) {
 	if strings.TrimSpace(target.CommitID) != "" {
-		response, err := service.client.GetComments(ctx, target.Repository.ProjectKey, target.Repository.Slug, target.CommitID, &openapigenerated.GetCommentsParams{Path: &path, Start: &start, Limit: &limit})
+		response, err := service.client.GetCommitComments(ctx, target.Repository.ProjectKey, target.Repository.Slug, target.CommitID, &openapigenerated.GetCommitCommentsParams{Path: &path, Start: &start, Limit: &limit})
 		return decodeCommentPage(response, err, "failed to list commit comments")
 	}
 
 	if target.Blocker {
-		response, err := service.client.GetComments1(ctx, target.Repository.ProjectKey, target.Repository.Slug, target.PullRequestID, &openapigenerated.GetComments1Params{Start: &start, Limit: &limit})
+		response, err := service.client.SearchBlockerComments(ctx, target.Repository.ProjectKey, target.Repository.Slug, target.PullRequestID, &openapigenerated.SearchBlockerCommentsParams{Start: &start, Limit: &limit})
 		return decodeCommentPage(response, err, "failed to list pull request blocker comments")
 	}
 
-	response, err := service.client.GetComments2(ctx, target.Repository.ProjectKey, target.Repository.Slug, target.PullRequestID, &openapigenerated.GetComments2Params{Path: path, Start: &start, Limit: &limit})
+	response, err := service.client.GetPullRequestCommentsForPath(ctx, target.Repository.ProjectKey, target.Repository.Slug, target.PullRequestID, &openapigenerated.GetPullRequestCommentsForPathParams{Path: path, Start: &start, Limit: &limit})
 
 	return decodeCommentPage(response, err, "failed to list pull request comments")
 }
@@ -165,7 +165,7 @@ func (service *Service) CountTasks(ctx context.Context, repository RepositoryRef
 	}
 
 	count := "true"
-	response, err := service.client.GetComments1WithResponse(ctx, repository.ProjectKey, repository.Slug, pullRequestID, &openapigenerated.GetComments1Params{Count: &count})
+	response, err := service.client.SearchBlockerCommentsWithResponse(ctx, repository.ProjectKey, repository.Slug, pullRequestID, &openapigenerated.SearchBlockerCommentsParams{Count: &count})
 	if err != nil {
 		return TaskCounts{}, apperrors.Transport("failed to count pull request tasks", err)
 	}
@@ -230,21 +230,20 @@ func (service *Service) Create(ctx context.Context, target Target, text string) 
 
 	// The raw request methods are used rather than their WithResponse wrappers
 	// because those decode a 201 straight into the generated RestComment, and
-	// an inline comment comes back with a string anchor path the model cannot
-	// hold — so a comment that was created successfully would surface as a
-	// transient failure. decodeCreatedComment does the decode after repairing
-	// the shape.
+	// an inline comment whose anchor path came in a shape the model cannot hold
+	// would turn a comment created successfully into a transient failure.
+	// decodeWrittenComment does the decode after repairing the shape (ADR-077).
 	if strings.TrimSpace(target.CommitID) != "" {
-		response, err := service.client.CreateCommentWithBody(ctx, target.Repository.ProjectKey, target.Repository.Slug, target.CommitID, nil, jsonContentType, bytes.NewReader(encoded))
+		response, err := service.client.CreateCommitCommentWithBody(ctx, target.Repository.ProjectKey, target.Repository.Slug, target.CommitID, nil, jsonContentType, bytes.NewReader(encoded))
 		return decodeWrittenComment(response, err, "failed to create commit comment", echo)
 	}
 
 	if target.Blocker {
-		response, err := service.client.CreateComment1WithBody(ctx, target.Repository.ProjectKey, target.Repository.Slug, target.PullRequestID, jsonContentType, bytes.NewReader(encoded))
+		response, err := service.client.CreateBlockerCommentWithBody(ctx, target.Repository.ProjectKey, target.Repository.Slug, target.PullRequestID, jsonContentType, bytes.NewReader(encoded))
 		return decodeWrittenComment(response, err, "failed to create pull request blocker comment", echo)
 	}
 
-	response, err := service.client.CreateComment2WithBody(ctx, target.Repository.ProjectKey, target.Repository.Slug, target.PullRequestID, jsonContentType, bytes.NewReader(encoded))
+	response, err := service.client.CreatePullRequestCommentWithBody(ctx, target.Repository.ProjectKey, target.Repository.Slug, target.PullRequestID, nil, jsonContentType, bytes.NewReader(encoded))
 
 	created, createErr := decodeWrittenComment(response, err, "failed to create pull request comment", echo)
 
@@ -322,22 +321,22 @@ func (service *Service) Update(ctx context.Context, target Target, commentID str
 
 	body := openapigenerated.RestComment{Text: &trimmedText, Version: resolvedVersion}
 
-	// Raw requests here too, for the reason decodeCreatedComment gives: the
-	// generated wrappers decode into RestComment, and Bitbucket sends an
-	// anchored comment's path as a plain string. An update to a comment on a
-	// file therefore failed to decode -- reporting a write that had already
-	// happened as a transient failure, which invites a retry.
+	// Raw requests here too, for the reason Create gives: the generated
+	// wrappers decode into RestComment, and an update to a comment on a file
+	// whose anchor path came in a shape the model cannot hold would fail to
+	// decode -- reporting a write that had already happened as a transient
+	// failure, which invites a retry.
 	if strings.TrimSpace(target.CommitID) != "" {
-		response, err := service.client.UpdateComment(ctx, target.Repository.ProjectKey, target.Repository.Slug, target.CommitID, trimmedCommentID, body)
+		response, err := service.client.UpdateCommitComment(ctx, target.Repository.ProjectKey, target.Repository.Slug, target.CommitID, trimmedCommentID, nil, body)
 		return decodeWrittenComment(response, err, "failed to update commit comment", body)
 	}
 
 	if target.Blocker {
-		response, err := service.client.UpdateComment1(ctx, target.Repository.ProjectKey, target.Repository.Slug, target.PullRequestID, trimmedCommentID, body)
+		response, err := service.client.UpdateBlockerComment(ctx, target.Repository.ProjectKey, target.Repository.Slug, target.PullRequestID, trimmedCommentID, body)
 		return decodeWrittenComment(response, err, "failed to update pull request blocker comment", body)
 	}
 
-	response, err := service.client.UpdateComment2(ctx, target.Repository.ProjectKey, target.Repository.Slug, target.PullRequestID, trimmedCommentID, body)
+	response, err := service.client.UpdatePullRequestComment(ctx, target.Repository.ProjectKey, target.Repository.Slug, target.PullRequestID, trimmedCommentID, nil, body)
 
 	return decodeWrittenComment(response, err, "failed to update pull request comment", body)
 }
@@ -364,7 +363,7 @@ func (service *Service) Delete(ctx context.Context, target Target, commentID str
 	}
 
 	if strings.TrimSpace(target.CommitID) != "" {
-		response, err := service.client.DeleteCommentWithResponse(ctx, target.Repository.ProjectKey, target.Repository.Slug, target.CommitID, trimmedCommentID, &openapigenerated.DeleteCommentParams{Version: versionParam})
+		response, err := service.client.DeleteCommitCommentWithResponse(ctx, target.Repository.ProjectKey, target.Repository.Slug, target.CommitID, trimmedCommentID, &openapigenerated.DeleteCommitCommentParams{Version: versionParam})
 		if err != nil {
 			return nil, apperrors.Transport("failed to delete commit comment", err)
 		}
@@ -375,7 +374,7 @@ func (service *Service) Delete(ctx context.Context, target Target, commentID str
 	}
 
 	if target.Blocker {
-		response, err := service.client.DeleteComment1WithResponse(ctx, target.Repository.ProjectKey, target.Repository.Slug, target.PullRequestID, trimmedCommentID, &openapigenerated.DeleteComment1Params{Version: versionParam})
+		response, err := service.client.DeleteBlockerCommentWithResponse(ctx, target.Repository.ProjectKey, target.Repository.Slug, target.PullRequestID, trimmedCommentID, &openapigenerated.DeleteBlockerCommentParams{Version: versionParam})
 		if err != nil {
 			return nil, apperrors.Transport("failed to delete pull request blocker comment", err)
 		}
@@ -385,7 +384,7 @@ func (service *Service) Delete(ctx context.Context, target Target, commentID str
 		return resolvedVersion, nil
 	}
 
-	response, err := service.client.DeleteComment2WithResponse(ctx, target.Repository.ProjectKey, target.Repository.Slug, target.PullRequestID, trimmedCommentID, &openapigenerated.DeleteComment2Params{Version: versionParam})
+	response, err := service.client.DeletePullRequestCommentWithResponse(ctx, target.Repository.ProjectKey, target.Repository.Slug, target.PullRequestID, trimmedCommentID, &openapigenerated.DeletePullRequestCommentParams{Version: versionParam})
 	if err != nil {
 		return nil, apperrors.Transport("failed to delete pull request comment", err)
 	}
@@ -410,16 +409,16 @@ func (service *Service) Get(ctx context.Context, target Target, commentID string
 	// version when the caller did not supply one, so an anchored comment could
 	// not be edited or removed either -- the read they depend on failed first.
 	if strings.TrimSpace(target.CommitID) != "" {
-		response, err := service.client.GetComment(ctx, target.Repository.ProjectKey, target.Repository.Slug, target.CommitID, trimmedCommentID)
+		response, err := service.client.GetCommitComment(ctx, target.Repository.ProjectKey, target.Repository.Slug, target.CommitID, trimmedCommentID, nil)
 		return decodeReadComment(response, err, "failed to get commit comment")
 	}
 
 	if target.Blocker {
-		response, err := service.client.GetComment1(ctx, target.Repository.ProjectKey, target.Repository.Slug, target.PullRequestID, trimmedCommentID)
+		response, err := service.client.GetBlockerComment(ctx, target.Repository.ProjectKey, target.Repository.Slug, target.PullRequestID, trimmedCommentID)
 		return decodeReadComment(response, err, "failed to get pull request blocker comment")
 	}
 
-	response, err := service.client.GetComment2(ctx, target.Repository.ProjectKey, target.Repository.Slug, target.PullRequestID, trimmedCommentID)
+	response, err := service.client.GetPullRequestComment(ctx, target.Repository.ProjectKey, target.Repository.Slug, target.PullRequestID, trimmedCommentID, nil)
 
 	return decodeReadComment(response, err, "failed to get pull request comment")
 }
@@ -442,7 +441,7 @@ func (service *Service) React(ctx context.Context, repo RepositoryRef, prID stri
 		return openapigenerated.RestUserReaction{}, apperrors.New(apperrors.KindValidation, "emoticon is required", nil)
 	}
 
-	response, err := service.client.React1WithResponse(ctx, repo.ProjectKey, repo.Slug, trimmedPrID, trimmedCommentID, trimmedEmoticon)
+	response, err := service.client.ReactToPullRequestCommentWithResponse(ctx, repo.ProjectKey, repo.Slug, trimmedPrID, trimmedCommentID, trimmedEmoticon)
 	if err != nil {
 		return openapigenerated.RestUserReaction{}, apperrors.Transport("failed to add reaction", err)
 	}
@@ -473,7 +472,7 @@ func (service *Service) UnReact(ctx context.Context, repo RepositoryRef, prID st
 		return apperrors.New(apperrors.KindValidation, "emoticon is required", nil)
 	}
 
-	response, err := service.client.UnReact1WithResponse(ctx, repo.ProjectKey, repo.Slug, trimmedPrID, trimmedCommentID, trimmedEmoticon)
+	response, err := service.client.UnreactToPullRequestCommentWithResponse(ctx, repo.ProjectKey, repo.Slug, trimmedPrID, trimmedCommentID, trimmedEmoticon)
 	if err != nil {
 		return apperrors.Transport("failed to remove reaction", err)
 	}
@@ -577,7 +576,7 @@ func (service *Service) SetState(ctx context.Context, target Target, commentID s
 	// blocker is how a reviewer closes out feedback on a specific line, and the
 	// wrapper made it fail on every comment that had a line to point at --
 	// which is every comment worth blocking on.
-	response, err := service.client.UpdateComment2(ctx, target.Repository.ProjectKey, target.Repository.Slug, target.PullRequestID, trimmedCommentID, body)
+	response, err := service.client.UpdatePullRequestComment(ctx, target.Repository.ProjectKey, target.Repository.Slug, target.PullRequestID, trimmedCommentID, nil, body)
 
 	return decodeWrittenComment(response, err, "failed to update pull request comment state", body)
 }
@@ -590,17 +589,15 @@ type commentPage struct {
 	NextPageStart *float32                       `json:"nextPageStart,omitempty"`
 }
 
-// decodeCommentPage reads a listing response the way decodeCreatedComment reads
+// decodeCommentPage reads a listing response the way decodeWrittenComment reads
 // a create response.
 //
 // The generated WithResponse wrappers decode straight into RestComment, whose
-// anchor.path is the {components, extension, name, parent} object Bitbucket
-// returns from some endpoints and a plain string from others. A listing that
-// contains one anchored comment therefore failed to decode entirely -- and
-// every comment written through the Bitbucket web interface on a diff is
-// anchored, so `bb repo comment list` broke on exactly the comments a reviewer
-// wants to read. It went unnoticed because bb could not create an anchored
-// comment until now, so nothing it made ever came back with one.
+// anchor.path holds one shape of a path that Bitbucket describes in two. A
+// listing that contains one anchored comment in the other shape fails to decode
+// entirely -- and every comment written through the Bitbucket web interface on
+// a diff is anchored, so `bb repo comment list` once broke on exactly the
+// comments a reviewer wants to read.
 func decodeCommentPage(response *http.Response, requestErr error, failureMessage string) (commentPage, error) {
 	if requestErr != nil {
 		return commentPage{}, apperrors.Transport(failureMessage, requestErr)

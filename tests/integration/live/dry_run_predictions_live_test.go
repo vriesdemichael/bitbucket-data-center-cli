@@ -132,7 +132,7 @@ func TestLiveDryRunPredictionsReadRealState(t *testing.T) {
 		t.Fatalf("create user failed: %v", err)
 	}
 	if err := harness.grantRepoPermission(ctx, seeded.Key, repo.Slug, reviewer.Username,
-		openapigenerated.SetPermissionForUserParamsPermissionREPOWRITE); err != nil {
+		openapigenerated.SetRepositoryPermissionForUserParamsPermissionREPOWRITE); err != nil {
 		t.Fatalf("grant repository permission failed: %v", err)
 	}
 
@@ -317,7 +317,7 @@ func TestLiveGovernanceDryRunPredictionsReadRealState(t *testing.T) {
 			t.Fatalf("create user failed: %v", err)
 		}
 		if err := harness.grantRepoPermission(ctx, seeded.Key, repo.Slug, user.Username,
-			openapigenerated.SetPermissionForUserParamsPermissionREPOWRITE); err != nil {
+			openapigenerated.SetRepositoryPermissionForUserParamsPermissionREPOWRITE); err != nil {
 			t.Fatalf("grant repository permission failed: %v", err)
 		}
 		assertMutatedRepoPermissionLevel(t, repoRef, false, user.Username, "REPO_WRITE")
@@ -678,7 +678,7 @@ func TestLiveDryRunCommentVerdictsFollowWhoMayChangeThem(t *testing.T) {
 		t.Fatalf("create user failed: %v", err)
 	}
 	if err := harness.grantRepoPermission(ctx, seeded.Key, repo.Slug, writer.Username,
-		openapigenerated.SetPermissionForUserParamsPermissionREPOWRITE); err != nil {
+		openapigenerated.SetRepositoryPermissionForUserParamsPermissionREPOWRITE); err != nil {
 		t.Fatalf("grant repository permission failed: %v", err)
 	}
 	assertMutatedRepoPermissionLevel(t, seeded.Key+"/"+repo.Slug, false, writer.Username, "REPO_WRITE")

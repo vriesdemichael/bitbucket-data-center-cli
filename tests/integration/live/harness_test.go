@@ -884,11 +884,11 @@ func (h *liveHarness) deleteRestrictedUser(ctx context.Context, username string)
 // grantProjectPermission grants a project-level permission to a user.
 // permission must be one of: PROJECT_READ, PROJECT_WRITE, PROJECT_ADMIN.
 func (h *liveHarness) grantProjectPermission(ctx context.Context, projectKey, username, permission string) error {
-	params := openapigenerated.SetPermissionForUsers1Params{
+	params := openapigenerated.SetProjectPermissionForUsersParams{
 		Name:       &username,
 		Permission: &permission,
 	}
-	resp, err := h.client.SetPermissionForUsers1(ctx, projectKey, &params)
+	resp, err := h.client.SetProjectPermissionForUsers(ctx, projectKey, &params)
 	if err != nil {
 		return fmt.Errorf("set project permission call failed: %w", err)
 	}
@@ -901,12 +901,12 @@ func (h *liveHarness) grantProjectPermission(ctx context.Context, projectKey, us
 
 // grantRepoPermission grants a repo-level permission to a user.
 // permission must be one of: REPO_READ, REPO_WRITE, REPO_ADMIN.
-func (h *liveHarness) grantRepoPermission(ctx context.Context, projectKey, repoSlug, username string, permission openapigenerated.SetPermissionForUserParamsPermission) error {
-	params := openapigenerated.SetPermissionForUserParams{
+func (h *liveHarness) grantRepoPermission(ctx context.Context, projectKey, repoSlug, username string, permission openapigenerated.SetRepositoryPermissionForUserParamsPermission) error {
+	params := openapigenerated.SetRepositoryPermissionForUserParams{
 		Name:       []string{username},
 		Permission: permission,
 	}
-	resp, err := h.client.SetPermissionForUser(ctx, projectKey, repoSlug, &params)
+	resp, err := h.client.SetRepositoryPermissionForUser(ctx, projectKey, repoSlug, &params)
 	if err != nil {
 		return fmt.Errorf("set repo permission call failed: %w", err)
 	}

@@ -97,7 +97,7 @@ func deploymentFrom(upstream openapigenerated.RestDeployment) Deployment {
 			Slug: safederef.String(upstream.Repository.Slug),
 		}
 		if upstream.Repository.Project != nil {
-			converted.Repository.ProjectKey = upstream.Repository.Project.Key
+			converted.Repository.ProjectKey = safederef.String(upstream.Repository.Project.Key)
 		}
 	}
 

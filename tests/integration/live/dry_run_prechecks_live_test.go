@@ -64,7 +64,7 @@ func TestLiveDryRunPrechecksRefuseBeforePlanning(t *testing.T) {
 		t.Fatalf("grant project permission failed: %v", err)
 	}
 	if err := harness.grantRepoPermission(ctx, seeded.Key, repo.Slug, reader.Username,
-		openapigenerated.SetPermissionForUserParamsPermissionREPOREAD); err != nil {
+		openapigenerated.SetRepositoryPermissionForUserParamsPermissionREPOREAD); err != nil {
 		t.Fatalf("grant repository permission failed: %v", err)
 	}
 

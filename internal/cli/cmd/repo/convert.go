@@ -287,7 +287,7 @@ func syncStatusFrom(repo result.Repository, upstream *openapigenerated.RestRefSy
 	}
 	if upstream.AheadRefs != nil {
 		for _, ref := range *upstream.AheadRefs {
-			entry := SyncedRef{ID: ref.Id, DisplayID: ref.DisplayId}
+			entry := SyncedRef{ID: safederef.String(ref.Id), DisplayID: safederef.String(ref.DisplayId)}
 			if ref.State != nil {
 				entry.State = string(*ref.State)
 			}
@@ -299,7 +299,7 @@ func syncStatusFrom(repo result.Repository, upstream *openapigenerated.RestRefSy
 	}
 	if upstream.DivergedRefs != nil {
 		for _, ref := range *upstream.DivergedRefs {
-			entry := SyncedRef{ID: ref.Id, DisplayID: ref.DisplayId}
+			entry := SyncedRef{ID: safederef.String(ref.Id), DisplayID: safederef.String(ref.DisplayId)}
 			if ref.State != nil {
 				entry.State = string(*ref.State)
 			}
@@ -311,7 +311,7 @@ func syncStatusFrom(repo result.Repository, upstream *openapigenerated.RestRefSy
 	}
 	if upstream.OrphanedRefs != nil {
 		for _, ref := range *upstream.OrphanedRefs {
-			entry := SyncedRef{ID: ref.Id, DisplayID: ref.DisplayId}
+			entry := SyncedRef{ID: safederef.String(ref.Id), DisplayID: safederef.String(ref.DisplayId)}
 			if ref.State != nil {
 				entry.State = string(*ref.State)
 			}

@@ -111,8 +111,8 @@ func CommentFrom(upstream openapigenerated.RestComment) Comment {
 	// Only the id. The upstream parent is a whole comment, and its anchor nests
 	// the pull request again -- the id is what a caller follows to reach the
 	// thread root that resolve, reopen and react take.
-	if upstream.Parent != nil && upstream.Parent.Id != nil {
-		converted.ParentID = *upstream.Parent.Id
+	if upstream.Parent != nil {
+		converted.ParentID = upstream.Parent.Id
 	}
 	if upstream.Author != nil {
 		converted.Author = User{
@@ -131,8 +131,8 @@ func CommentFrom(upstream openapigenerated.RestComment) Comment {
 	}
 	if upstream.Anchor != nil {
 		anchor := CommentAnchor{
-			Path:     joinCommentPath(upstream.Anchor.Path),
-			SrcPath:  joinCommentPath(upstream.Anchor.SrcPath),
+			Path:     safederef.String(upstream.Anchor.Path),
+			SrcPath:  safederef.String(upstream.Anchor.SrcPath),
 			FromHash: safederef.String(upstream.Anchor.FromHash),
 			ToHash:   safederef.String(upstream.Anchor.ToHash),
 		}
@@ -152,28 +152,6 @@ func CommentFrom(upstream openapigenerated.RestComment) Comment {
 	}
 
 	return converted
-}
-
-// joinCommentPath renders the path an anchor carries.
-//
-// Bitbucket sends it as an object with the components split. The generated
-// client types that object inline rather than naming it, which is why the
-// parameter is an anonymous struct.
-func joinCommentPath(path *struct {
-	Components *[]string `json:"components,omitempty"`
-	Extension  *string   `json:"extension,omitempty"`
-	Name       *string   `json:"name,omitempty"`
-	Parent     *string   `json:"parent,omitempty"`
-}) string {
-	// Components only. The object also carries name and parent, but name alone
-	// is a bare file name -- publishing that under a key a caller reads as a
-	// repository-relative path would be wrong where an absent path is merely
-	// unhelpful.
-	if path == nil || path.Components == nil {
-		return ""
-	}
-
-	return strings.Join(*path.Components, "/")
 }
 
 // FlattenComments returns every comment in the listing, replies included.
