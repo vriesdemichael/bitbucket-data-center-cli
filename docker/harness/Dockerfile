@@ -16,7 +16,7 @@
 # the product image means they are correct by construction for whichever version
 # is pinned below.
 #
-# The image tag is therefore the single version pin for the whole harness.
+# The image tag is therefore the single pin of the product under test.
 # Dependabot manages it, and the product version is read back out of the image
 # at build time so nothing has to be kept in sync by hand. scripts/stack.sh
 # builds this same file on another release's image for a run against an older
@@ -80,7 +80,21 @@ WORKDIR /work
 # AMPS drives everything from a plugin project. We never build or install a
 # plugin — the project exists only to give atlas-run a pom to read. Scaffolding
 # it at build time keeps startup deterministic and offline-ish.
+#
+# The project is scaffolded with the AMPS version below, and atlas-run reads
+# the version from the project, so this is the AMPS that starts the product.
+# The SDK download bundles an older one, 9.1.1, which launches the product
+# through Spring Boot's org.springframework.boot.loader.WarLauncher. Bitbucket
+# 11 is built on Spring Boot 4, which moved that class, and the bundled AMPS
+# fails to start it: "Could not find or load main class". A newer AMPS chooses
+# the launcher by the product's version, so it starts every release in the
+# window.
+#
+# Nothing proposes a newer AMPS the way Dependabot proposes the base image.
+# Raise it when a release the stack cannot start needs one.
+ARG AMPS_VERSION=9.14.0
 RUN atlas-create-bitbucket-plugin \
+        --maven-plugin-version "${AMPS_VERSION}" \
         --artifact-id harness \
         --group-id com.atlassian.bitbucket.harness \
         --version 1.0 \
