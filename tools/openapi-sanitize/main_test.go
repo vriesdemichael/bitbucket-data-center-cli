@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 )
 
@@ -763,5 +764,146 @@ func TestFixSchemaPropertyNamesReadsTheDefaultBranchFlagAsItIsSent(t *testing.T)
 	}
 	if _, untouched := properties["displayId"]; !untouched {
 		t.Errorf("a property that was not renamed went missing: %v", properties)
+	}
+}
+
+// anyOfSpec declares a repository whose project is a project or a personal
+// project, as Bitbucket 11.0 does, the personal one adding an owner.
+func anyOfSpec() map[string]any {
+	return map[string]any{
+		"components": map[string]any{
+			"schemas": map[string]any{
+				"RestProject": map[string]any{
+					"type":     "object",
+					"required": []any{"key", "name"},
+					"properties": map[string]any{
+						"key":  map[string]any{"type": "string", "description": "The project key."},
+						"name": map[string]any{"type": "string"},
+					},
+				},
+				"RestPersonalProject": map[string]any{
+					"type":     "object",
+					"required": []any{"key"},
+					"properties": map[string]any{
+						"key":   map[string]any{"type": "string", "description": "Worded differently.", "example": "~ALICE"},
+						"name":  map[string]any{"type": "string"},
+						"owner": map[string]any{"$ref": "#/components/schemas/RestApplicationUser"},
+					},
+				},
+				"RestRepository": map[string]any{
+					"type": "object",
+					"properties": map[string]any{
+						"project": map[string]any{
+							"type":        "object",
+							"description": "The repository's project.",
+							"anyOf": []any{
+								map[string]any{"$ref": "#/components/schemas/RestProject"},
+								map[string]any{"$ref": "#/components/schemas/RestPersonalProject"},
+							},
+						},
+					},
+				},
+			},
+		},
+	}
+}
+
+func TestMergeAnyOfObjectsDeclaresEveryAlternativesProperties(t *testing.T) {
+	t.Parallel()
+
+	spec := anyOfSpec()
+	merged, err := mergeAnyOfObjects(spec)
+	if err != nil {
+		t.Fatalf("merge: %v", err)
+	}
+	if merged != 1 {
+		t.Fatalf("merged = %d, want 1", merged)
+	}
+
+	project := schemaProperties(spec, "RestRepository")["project"].(map[string]any)
+	if _, still := project["anyOf"]; still {
+		t.Fatalf("the anyOf is still there: %v", project)
+	}
+	if project["type"] != "object" || project["description"] != "The repository's project." {
+		t.Fatalf("the merged object lost its own declaration: %v", project)
+	}
+	properties := project["properties"].(map[string]any)
+	for _, name := range []string{"key", "name", "owner"} {
+		if _, declared := properties[name]; !declared {
+			t.Errorf("%s is not declared on the merged object: %v", name, properties)
+		}
+	}
+	// Required only where both alternatives require it: a personal project
+	// sent without a name must still decode.
+	if required, _ := project["required"].([]any); len(required) != 1 || required[0] != "key" {
+		t.Errorf("required = %v, want only key", project["required"])
+	}
+
+	// The merged properties are copies: rewriting them later, as the other
+	// rules do, must not reach the component schema they came from.
+	properties["name"].(map[string]any)["type"] = "integer"
+	if schemaProperties(spec, "RestProject")["name"].(map[string]any)["type"] != "string" {
+		t.Error("the merged object shares its properties with the component schema")
+	}
+}
+
+func TestMergeAnyOfObjectsRefusesAPropertyDeclaredTwoWays(t *testing.T) {
+	t.Parallel()
+
+	spec := anyOfSpec()
+	schemaProperties(spec, "RestPersonalProject")["name"] = map[string]any{"type": "integer"}
+
+	_, err := mergeAnyOfObjects(spec)
+	if err == nil {
+		t.Fatal("two declarations of name were merged by choosing one")
+	}
+	for _, want := range []string{"RestRepository/properties/project", `"name"`, "RestProject", "RestPersonalProject"} {
+		if !strings.Contains(err.Error(), want) {
+			t.Errorf("the error does not say %s: %v", want, err)
+		}
+	}
+}
+
+func TestMergeAnyOfObjectsRefusesAnAlternativeThatIsNotAnObject(t *testing.T) {
+	t.Parallel()
+
+	spec := anyOfSpec()
+	project := schemaProperties(spec, "RestRepository")["project"].(map[string]any)
+	project["anyOf"] = append(project["anyOf"].([]any), map[string]any{"type": "string"})
+
+	if _, err := mergeAnyOfObjects(spec); err == nil {
+		t.Fatal("an anyOf with a string alternative was merged as objects")
+	}
+}
+
+func TestBreakSelfReferencesReadsACommitsParentsAsMinimalCommits(t *testing.T) {
+	t.Parallel()
+
+	spec := map[string]any{
+		"components": map[string]any{
+			"schemas": map[string]any{
+				"RestCommit": map[string]any{
+					"properties": map[string]any{
+						"parents": map[string]any{
+							"type":  "array",
+							"items": map[string]any{"$ref": "#/components/schemas/RestCommit"},
+						},
+					},
+				},
+			},
+		},
+	}
+
+	if broken := breakSelfReferences(spec); broken != 1 {
+		t.Fatalf("broken = %d, want 1", broken)
+	}
+	items := schemaProperties(spec, "RestCommit")["parents"].(map[string]any)["items"].(map[string]any)
+	if items["$ref"] != "#/components/schemas/RestMinimalCommit" {
+		t.Fatalf("items = %v, want RestMinimalCommit", items)
+	}
+
+	// A specification whose parents are not commits again is left alone.
+	if broken := breakSelfReferences(spec); broken != 0 {
+		t.Fatalf("a second pass rewrote %d properties", broken)
 	}
 }
