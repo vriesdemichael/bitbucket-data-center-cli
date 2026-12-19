@@ -12,7 +12,7 @@ import (
 // disclosure -- but it is long, and it is the field a caller is least likely
 // to want, so it comes last rather than beside the label.
 type Key struct {
-	ID                int32  `json:"id,omitempty" jsonschema:"Identifier to pass to bb auth ssh-key remove."`
+	ID                int32  `json:"id,omitempty" jsonschema:"Identifier to pass to bb ssh-key remove."`
 	Label             string `json:"label,omitempty" jsonschema:"Label the key was added under."`
 	Fingerprint       string `json:"fingerprint,omitempty" jsonschema:"Fingerprint Bitbucket computed for the key."`
 	AlgorithmType     string `json:"algorithmType,omitempty" jsonschema:"Key algorithm, for example RSA or ED25519."`
