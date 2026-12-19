@@ -23,6 +23,9 @@ type Frame struct {
 	Title string `json:"title"`
 	// Theme is light or dark.
 	Theme string `json:"theme"`
+	// HostName is the name the host gives itself, which a view may show, as
+	// the client check does; empty is bb-view-host.
+	HostName string `json:"hostName,omitempty"`
 	// Mode is the display mode it opens in: inline or fullscreen.
 	Mode string `json:"mode"`
 	// Fullscreen says whether the host offers fullscreen at all. A host
