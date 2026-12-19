@@ -42,7 +42,7 @@ Also takes the [global flags](global-flags.md).
 <details class="note" data-search-exclude>
 <summary>Output with <code>--json</code>, where <code>?</code> marks a field that can be absent</summary>
 <pre><code>data
-  id?                 integer  Identifier to pass to bb auth ssh-key remove.
+  id?                 integer  Identifier to pass to bb ssh-key remove.
   label?              string   Label the key was added under.
   fingerprint?        string   Fingerprint Bitbucket computed for the key.
   algorithmType?      string   Key algorithm, for example RSA or ED25519.
@@ -84,7 +84,7 @@ Also takes the [global flags](global-flags.md).
 <details class="note" data-search-exclude>
 <summary>Output with <code>--json</code>, where <code>?</code> marks a field that can be absent</summary>
 <pre><code>data                  list of object
-  id?                 integer         Identifier to pass to bb auth ssh-key remove.
+  id?                 integer         Identifier to pass to bb ssh-key remove.
   label?              string          Label the key was added under.
   fingerprint?        string          Fingerprint Bitbucket computed for the key.
   algorithmType?      string          Key algorithm, for example RSA or ED25519.
