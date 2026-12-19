@@ -149,6 +149,12 @@ since an app acts on those only after a click, so press each tile that says
 here** or **Partly** opens to what you get instead, with a picture of a view where
 it works beside one as it looks in your app.
 
+This is the check in an app that passes a view no calls to the server, with
+**Updates and actions** opened:
+
+![The client check in an app that passes a view no calls to the server: Drawing says Works, Updates and actions says Not here, and Links, Full screen and Ask in chat say Press to try. Updates and actions is open: a pull request where it works, with Approve and Request changes and a refresh button, beside the same pull request in this app, where those buttons open Bitbucket and the view does not update](assets/views/check-light.webp#only-light)
+![The client check in an app that passes a view no calls to the server: Drawing says Works, Updates and actions says Not here, and Links, Full screen and Ask in chat say Press to try. Updates and actions is open: a pull request where it works, with Approve and Request changes and a refresh button, beside the same pull request in this app, where those buttons open Bitbucket and the view does not update](assets/views/check-dark.webp#only-dark)
+
 Under the tiles, **Technical details** holds every measurement and a report to
 paste into an issue. The report holds no credential, pull request or person, and
 not Bitbucket's address, and it names your app and bb's release. **Copy** takes
