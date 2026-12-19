@@ -2614,14 +2614,14 @@ bb<span class="w"> </span>ssh-key<span class="w"> </span>add<span class="w"> </s
 <details class="note" data-search-exclude>
 <summary>Output with <code>--json</code>, where <code>?</code> marks a field that can be absent</summary>
 <pre><code>data
-  id?                 integer  Identifier to pass to bb auth ssh-key remove.
+  id?                 integer  Identifier to pass to bb ssh-key remove.
   label?              string   Label the key was added under.
   fingerprint?        string   Fingerprint Bitbucket computed for the key.
   algorithmType?      string   Key algorithm, for example RSA or ED25519.
   bitLength?          integer  Key length in bits.
   createdDate?        integer  When the key was added, in milliseconds since the epoch.
   expiryDays?         integer  Days until the key expires, when the instance enforces expiry.
-  lastAuthenticated?  string   When the key was last used to authenticate, when the instance records it.
+  lastAuthenticated?  integer  When the key last authenticated, in milliseconds since the epoch.
   warning?            string   A warning from Bitbucket about the key, for example that its algorithm is deprecated.
   text?               string   The public key itself.
 </code></pre>
@@ -2647,14 +2647,14 @@ bb<span class="w"> </span>ssh-key<span class="w"> </span>list
 <details class="note" data-search-exclude>
 <summary>Output with <code>--json</code>, where <code>?</code> marks a field that can be absent</summary>
 <pre><code>data                  list of object
-  id?                 integer         Identifier to pass to bb auth ssh-key remove.
+  id?                 integer         Identifier to pass to bb ssh-key remove.
   label?              string          Label the key was added under.
   fingerprint?        string          Fingerprint Bitbucket computed for the key.
   algorithmType?      string          Key algorithm, for example RSA or ED25519.
   bitLength?          integer         Key length in bits.
   createdDate?        integer         When the key was added, in milliseconds since the epoch.
   expiryDays?         integer         Days until the key expires, when the instance enforces expiry.
-  lastAuthenticated?  string          When the key was last used to authenticate, when the instance records it.
+  lastAuthenticated?  integer         When the key last authenticated, in milliseconds since the epoch.
   warning?            string          A warning from Bitbucket about the key, for example that its algorithm is
                                       deprecated.
   text?               string          The public key itself.

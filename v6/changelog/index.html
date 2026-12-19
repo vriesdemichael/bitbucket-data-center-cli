@@ -2462,6 +2462,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#v630" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        v6.3.0
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#v620" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3827,6 +3838,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#v630" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        v6.3.0
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#v620" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5178,6 +5200,86 @@
 
 
 <h1 id="changelog">Changelog<a class="headerlink" href="#changelog" title="Permanent link">&para;</a></h1>
+<h2 id="v630"><a href="https://github.com/vriesdemichael/bitbucket-data-center-cli/releases/tag/v6.3.0">v6.3.0</a><a class="headerlink" href="#v630" title="Permanent link">&para;</a></h2>
+<p>Published: 2026-12-19</p>
+<p>bb v6.3.0 is tested against Bitbucket Data Center 11.0, gives the MCP server a <code>check_views</code> tool that shows what your client lets bb's views do, and fixes <code>bb ssh-key list</code> for keys that have been used.</p>
+<p>It is a minor release with no breaking changes. It is built with Go 1.27.5 and golang.org/x/net v0.64.0, which fix four vulnerabilities in the standard library's HTTP and JSON code that bb's requests go through (GO-2026-7038, GO-2026-7049, GO-2026-7051 and GO-2026-7052).</p>
+<p><strong>Bitbucket 11.0</strong></p>
+<ul>
+<li><strong>bb is tested against Bitbucket Data Center 11.0 (<a href="https://github.com/vriesdemichael/bitbucket-data-center-cli/pull/918">#918</a>):</strong></li>
+</ul>
+<p>The live suite now runs against 11.0.0 on every change, and it found nothing in 11.0 that bb has to handle differently from 10.5. bb still works with every release from 9.2. <a href="https://vriesdemichael.github.io/bitbucket-data-center-cli/latest/reference/bitbucket-versions/">Bitbucket versions</a> lists the releases that are tested, and when each one last passed.</p>
+<p><strong>New in the MCP server</strong></p>
+<ul>
+<li><strong><code>check_views</code> shows what your client lets bb's views do (<a href="https://github.com/vriesdemichael/bitbucket-data-center-cli/pull/898">#898</a>, <a href="https://github.com/vriesdemichael/bitbucket-data-center-cli/pull/899">#899</a>):</strong></li>
+</ul>
+<p>In v6.2.0, <code>diagnose</code> drew a page that measured your client every time it ran, even when you only asked about a credential. That page is now a tool of its own. Ask the agent what your app can do with bb's views, and it runs <code>check_views</code>:</p>
+<div class="highlight"><pre><span></span><code>What can this app do with bb&#39;s views?
+</code></pre></div>
+<p>The page opens with a tile for each thing you would notice: <strong>Drawing</strong>, <strong>Updates and actions</strong>, <strong>Links</strong>, <strong>Full screen</strong> and <strong>Ask in chat</strong>. Each tile says <strong>Works</strong>, <strong>Partly</strong>, <strong>Not here</strong> or <strong>Press to try</strong>, and a tile for something that does not work opens to what you get instead. The page also says when a view's calls reach a different bb than the one the agent talks to. Under <strong>Technical details</strong> is a report you can paste into an issue, because it holds no credential, pull request or person. <code>diagnose</code> now answers in words, and where your app passes a view's calls on to bb, it includes the report of the last check. <a href="https://vriesdemichael.github.io/bitbucket-data-center-cli/latest/troubleshooting/#a-view-or-a-tool-does-not-work">A view or a tool does not work</a> explains each tile and warning.</p>
+<ul>
+<li><strong>Commits from <code>list_commits</code> and <code>compare_refs</code> name the Bitbucket user who wrote them (<a href="https://github.com/vriesdemichael/bitbucket-data-center-cli/pull/918">#918</a>):</strong></li>
+</ul>
+<p>Bitbucket matches a commit's author and committer to a Bitbucket user by email address, and sends that user with the commit. The API description bb was built from left the user out, so these two tools dropped it. With the 11.0 description, a commit whose address belongs to a user carries that user's display name, slug, id and links, so an agent can tell who wrote a commit without looking the address up. A commit whose address matches no user still carries only <code>name</code> and <code>emailAddress</code>.</p>
+<div class="highlight"><pre><span></span><code><span class="nt">&quot;author&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;admin&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;emailAddress&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;admin@example.com&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;active&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;displayName&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Administrator&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;id&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;slug&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;admin&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;NORMAL&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;links&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;self&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="nt">&quot;href&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;https://bitbucket.example.com/users/admin&quot;</span><span class="p">}]}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><strong>Fixes worth knowing</strong></p>
+<ul>
+<li><strong><code>bb ssh-key list</code> and <code>bb repo ssh-key list</code> work once a key has been used (<a href="https://github.com/vriesdemichael/bitbucket-data-center-cli/issues/913">#913</a>):</strong></li>
+</ul>
+<p>Bitbucket records when a key last logged in, and sends that time as a number. Its published API description declares the value as text, and bb followed the description. So both commands failed with "cannot unmarshal number" as soon as one of the listed keys had been used, and shell completion for <code>bb ssh-key remove</code> and <code>bb repo ssh-key remove</code> offered no keys. Both commands now list every key and report <code>lastAuthenticated</code> in milliseconds since the epoch, the same way as <code>createdDate</code>. A key that has not been used yet has no <code>lastAuthenticated</code>.</p>
+<div class="highlight"><pre><span></span><code>bb<span class="w"> </span>ssh-key<span class="w"> </span>list<span class="w"> </span>--json
+</code></pre></div>
+<p>A key that has been used reads like this, from a run against Bitbucket 11.0.0:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">&quot;id&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;label&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;live-suite-used-wywffkhw&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;fingerprint&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;a/2HqfNVsaqQE/OOWuDhGIL2dGNCuTYaRsVepVjwwfA&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;algorithmType&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;ED25519&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;bitLength&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">256</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;createdDate&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1797662891460</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;lastAuthenticated&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1797662894240</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;text&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDfWczU4vO0rE8nTmex3zEGkG4ugnNx3UaOgnJzEa098 live-suite-comment-3ebzb3xa&quot;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Changes since v6.2.0.</p>
+<p>Compare: <a href="https://github.com/vriesdemichael/bitbucket-data-center-cli/compare/v6.2.0...v6.3.0">v6.2.0...v6.3.0</a></p>
+<p><strong>Features</strong>
+- mcp: the check names a kept answer as the other cause of two bbs (<a href="https://github.com/vriesdemichael/bitbucket-data-center-cli/commit/b4d641f">b4d641f</a>)
+- mcp: the client check says which bb answered a view, and who called (<a href="https://github.com/vriesdemichael/bitbucket-data-center-cli/commit/6427ce4">6427ce4</a>)
+- mcp: the check's tiles follow what bb's views ask of a host (<a href="https://github.com/vriesdemichael/bitbucket-data-center-cli/commit/f73d536">f73d536</a>)
+- mcp: check_views measures what a client lets a view do, apart from diagnose (<a href="https://github.com/vriesdemichael/bitbucket-data-center-cli/commit/715ed7e">715ed7e</a>)</p>
+<p><strong>Fixes</strong>
+- sshkey: name bb ssh-key remove as the command a key's id is for (<a href="https://github.com/vriesdemichael/bitbucket-data-center-cli/commit/b8c628b">b8c628b</a>)
+- sshkey: list SSH keys after they have been used (<a href="https://github.com/vriesdemichael/bitbucket-data-center-cli/commit/e7d8b6e">e7d8b6e</a>)
+- deps: build with Go 1.27.5 and golang.org/x/net v0.64.0 (<a href="https://github.com/vriesdemichael/bitbucket-data-center-cli/commit/75c7bb1">75c7bb1</a>)</p>
+<p><strong>Docs</strong>
+- release: write the v6.3.0 notes for the upgrader (<a href="https://github.com/vriesdemichael/bitbucket-data-center-cli/commit/b883c02">b883c02</a>)
+- ask for check_views when a view lacks something, and diagnose when a tool fails (<a href="https://github.com/vriesdemichael/bitbucket-data-center-cli/commit/b2eece9">b2eece9</a>)</p>
+<p><strong>Tests</strong>
+- live: record that every release in the window passed on b4d641f4 (<a href="https://github.com/vriesdemichael/bitbucket-data-center-cli/commit/b949a28">b949a28</a>)
+- mcp: cover a view check with no request, and name the server without an error path (<a href="https://github.com/vriesdemichael/bitbucket-data-center-cli/commit/f7537a8">f7537a8</a>)</p>
+<p><strong>Build</strong>
+- harness: start each release from its own home (<a href="https://github.com/vriesdemichael/bitbucket-data-center-cli/commit/e3d11df">e3d11df</a>)
+- openapi: adopt Bitbucket 11.0: vendor its reference and run the stack on 11.0.0 (<a href="https://github.com/vriesdemichael/bitbucket-data-center-cli/commit/048e0a0">048e0a0</a>)
+- openapi: merge anyOf unions, read commit parents as minimal commits (<a href="https://github.com/vriesdemichael/bitbucket-data-center-cli/commit/61dd5e1">61dd5e1</a>)
+- harness: start Bitbucket with AMPS 9.14.0, which can start 11 (<a href="https://github.com/vriesdemichael/bitbucket-data-center-cli/commit/a135155">a135155</a>)</p>
+<p><strong>Chores</strong>
+- deps: Bump the gomod-minor-patch group across 1 directory with 37 updates (<a href="https://github.com/vriesdemichael/bitbucket-data-center-cli/commit/191a3ad">191a3ad</a>)
+- deps: Bump the gomod-minor-patch group with 3 updates (<a href="https://github.com/vriesdemichael/bitbucket-data-center-cli/commit/1291a1f">1291a1f</a>)
+- deps: Bump the gomod-minor-patch group with 4 updates (<a href="https://github.com/vriesdemichael/bitbucket-data-center-cli/commit/ab77780">ab77780</a>)
+- deps: Bump the gomod-minor-patch group with 6 updates (<a href="https://github.com/vriesdemichael/bitbucket-data-center-cli/commit/3d173e3">3d173e3</a>)
+- deps: Bump the gomod-minor-patch group with 17 updates (<a href="https://github.com/vriesdemichael/bitbucket-data-center-cli/commit/bba5a72">bba5a72</a>)
+- deps: Bump astral-sh/setup-uv from 10.4.0 to 10.4.2 (<a href="https://github.com/vriesdemichael/bitbucket-data-center-cli/commit/b131f43">b131f43</a>)</p>
 <h2 id="v620"><a href="https://github.com/vriesdemichael/bitbucket-data-center-cli/releases/tag/v6.2.0">v6.2.0</a><a class="headerlink" href="#v620" title="Permanent link">&para;</a></h2>
 <p>Published: 2026-12-04</p>
 <p>bb v6.2.0 makes the MCP server's views hold up in clients that do less than MCP Apps allows, adds a <code>diagnose</code> tool that measures what your client does, and makes <code>bb pr comment resolve</code> close the thread you see in Bitbucket.</p>
