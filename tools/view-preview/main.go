@@ -21,6 +21,14 @@
 // wide, such as a phone's. The stand-in host passes tool calls, so the views
 // offer what they do in a client; a view the person clicks in does nothing here.
 // -no-tool-calls draws them as a client that passes none does.
+//
+// -check draws the client check that check_views shows, light and dark, in
+// place of the views, and needs no pull request. -no-tool-calls draws it in a
+// client that passes a view no calls to the server, neither tool calls nor
+// resource reads. -app names the stand-in host, as the check names the app it
+// runs in, and -open opens a tile before the capture, to show its pictures:
+//
+//	go run ./tools/view-preview -check -no-tool-calls -app "Example App" -open updates -width 632 -screenshots out -bare
 package main
 
 import (
@@ -59,15 +67,32 @@ func main() {
 	width := flag.Int("width", 0, "how wide to draw each frame, in pixels; zero is the page's grid")
 	sameOrigin := flag.Bool("same-origin", false, "let the page reach into its frames, to drive the views from a script")
 	noToolCalls := flag.Bool("no-tool-calls", false, "draw the views as a client that passes them no tool calls does")
+	check := flag.Bool("check", false, "draw the client check that check_views shows instead of the views; it needs no pull request")
+	app := flag.String("app", "", "with -check, the name the stand-in host gives itself, which the check shows; empty is bb-view-host")
+	open := flag.String("open", "", "with -check, a tile to open before the capture: drawing, updates, links, fullscreen or chat")
 	flag.Parse()
 
 	if *theme != "" && *theme != "light" && *theme != "dark" {
 		fmt.Fprintln(os.Stderr, "view-preview: -theme is light or dark")
 		os.Exit(2)
 	}
-	count, err := run(*project, *repo, *id, *state, *theme, *from, *kinds, *height, *width, *sameOrigin, *noToolCalls, *out)
+	if !*check && (*app != "" || *open != "") {
+		fmt.Fprintln(os.Stderr, "view-preview: -app and -open go with -check")
+		os.Exit(2)
+	}
+	var count int
+	var err error
+	if *check {
+		count, err = runCheck(*theme, *app, *width, *noToolCalls, *out)
+	} else {
+		count, err = run(*project, *repo, *id, *state, *theme, *from, *kinds, *height, *width, *sameOrigin, *noToolCalls, *out)
+	}
 	if err == nil && *screenshots != "" {
-		err = capture(*out, *screenshots, count, *bare)
+		var steps []chromedp.Action[chromedp.Void]
+		if *check {
+			steps = checkSteps(count, *open)
+		}
+		err = capture(*out, *screenshots, count, *bare, steps)
 	}
 	if err != nil {
 		fmt.Fprintln(os.Stderr, "view-preview:", err)
@@ -82,7 +107,10 @@ func main() {
 // cut from what is on screen. Scrolling to a frame, or capturing past the
 // viewport, makes Chrome lay the page out again mid-capture, and a view in a
 // sandboxed frame redraws late: the capture caught views half laid out.
-func capture(page, dir string, count int, bare bool) error {
+//
+// steps run once the page is drawn and before any frame is measured, such as
+// waiting for the check to finish and pressing a tile.
+func capture(page, dir string, count int, bare bool, steps []chromedp.Action[chromedp.Void]) error {
 	if err := os.MkdirAll(dir, 0o755); err != nil {
 		return err
 	}
@@ -103,6 +131,9 @@ func capture(page, dir string, count int, bare bool) error {
 		// The views draw once the stand-in host has answered them.
 		chromedp.Sleep(2*time.Second),
 	); err != nil {
+		return err
+	}
+	if err := chromedp.Do(ctx, steps...); err != nil {
 		return err
 	}
 	pageHeight, err := chromedp.Run(ctx, chromedp.Evaluate[int](`document.documentElement.scrollHeight`))
@@ -155,33 +186,11 @@ func run(project, repo, id, state, theme, from, kinds string, height, width int,
 		return 0, fmt.Errorf("-project, -repo and -id are required")
 	}
 	ctx := context.Background()
-
-	cfg, err := config.LoadWithOverrides(config.Overrides{})
+	session, disconnect, err := connect(ctx)
 	if err != nil {
 		return 0, err
 	}
-	clients, err := bbmcp.ClientsFromConfig(cfg)
-	if err != nil {
-		return 0, err
-	}
-
-	serverTransport, clientTransport := mcp.NewInMemoryTransports()
-	server := bbmcp.NewServer(bbmcp.ServerOptions{Name: "bb", Version: "preview", Clients: clients})
-	serverSession, err := server.Connect(ctx, serverTransport, nil)
-	if err != nil {
-		return 0, err
-	}
-	defer func() { _ = serverSession.Close() }()
-
-	// A client that renders views, as Claude Desktop and VS Code declare it.
-	capabilities := &mcp.ClientCapabilities{}
-	capabilities.AddExtension("io.modelcontextprotocol/ui", map[string]any{"mimeTypes": []string{"text/html;profile=mcp-app"}})
-	client := mcp.NewClient(&mcp.Implementation{Name: "view-preview", Version: "1"}, &mcp.ClientOptions{Capabilities: capabilities})
-	session, err := client.Connect(ctx, clientTransport, nil)
-	if err != nil {
-		return 0, err
-	}
-	defer func() { _ = session.Close() }()
+	defer disconnect()
 
 	page, err := session.ReadResource(ctx, &mcp.ReadResourceParams{URI: "ui://bb/view"})
 	if err != nil {
@@ -278,4 +287,167 @@ func run(project, repo, id, state, theme, from, kinds string, height, width int,
 		return 0, err
 	}
 	return len(frames), os.WriteFile(out, []byte(html), 0o600)
+}
+
+// connect runs bb's MCP server in-process with bb's own configuration, and
+// connects to it as a client that renders views, as Claude Desktop and VS Code
+// declare it.
+func connect(ctx context.Context) (*mcp.ClientSession, func(), error) {
+	cfg, err := config.LoadWithOverrides(config.Overrides{})
+	if err != nil {
+		return nil, nil, err
+	}
+	clients, err := bbmcp.ClientsFromConfig(cfg)
+	if err != nil {
+		return nil, nil, err
+	}
+
+	serverTransport, clientTransport := mcp.NewInMemoryTransports()
+	server := bbmcp.NewServer(bbmcp.ServerOptions{Name: "bb", Version: "preview", Clients: clients})
+	serverSession, err := server.Connect(ctx, serverTransport, nil)
+	if err != nil {
+		return nil, nil, err
+	}
+
+	capabilities := &mcp.ClientCapabilities{}
+	capabilities.AddExtension("io.modelcontextprotocol/ui", map[string]any{"mimeTypes": []string{"text/html;profile=mcp-app"}})
+	client := mcp.NewClient(&mcp.Implementation{Name: "view-preview", Version: "1"}, &mcp.ClientOptions{Capabilities: capabilities})
+	session, err := client.Connect(ctx, clientTransport, nil)
+	if err != nil {
+		_ = serverSession.Close()
+		return nil, nil, err
+	}
+	return session, func() {
+		_ = session.Close()
+		_ = serverSession.Close()
+	}, nil
+}
+
+// checkResources are what the check reads to see whether a view can read a
+// resource: its own page, a file of each kind, and one from a template.
+var checkResources = []string{
+	"ui://bb/check/page.html",
+	"ui://bb/check/fixture.png",
+	"ui://bb/check/fixture.txt",
+	"ui://bb/check/fixture.pdf",
+	"ui://bb/check/template/any",
+}
+
+// runCheck writes a page that draws the client check, light and dark, as
+// check_views shows it. The check draws nothing from Bitbucket.
+func runCheck(theme, app string, width int, noToolCalls bool, out string) (int, error) {
+	ctx := context.Background()
+	session, disconnect, err := connect(ctx)
+	if err != nil {
+		return 0, err
+	}
+	defer disconnect()
+
+	page, err := session.ReadResource(ctx, &mcp.ReadResourceParams{URI: "ui://bb/check"})
+	if err != nil {
+		return 0, fmt.Errorf("read the check page: %w", err)
+	}
+	result, err := session.CallTool(ctx, &mcp.CallToolParams{Name: "check_views", Arguments: map[string]any{}})
+	if err != nil {
+		return 0, fmt.Errorf("check_views: %w", err)
+	}
+	encoded, err := json.Marshal(result)
+	if err != nil {
+		return 0, err
+	}
+
+	// A client that passes a view's calls answers them as the server does. The
+	// check calls view_check once plainly, then with ever larger data until
+	// some does not arrive. The stand-in host carries any size, so each larger
+	// call gets the server's answer with a little of the check's data, which
+	// the host repeats as its last answer.
+	var answers map[string][]json.RawMessage
+	var resources map[string]json.RawMessage
+	if !noToolCalls {
+		var calls []json.RawMessage
+		for _, arguments := range []map[string]any{{}, {"meta_kib": 1}} {
+			answer, err := session.CallTool(ctx, &mcp.CallToolParams{Name: "view_check", Arguments: arguments})
+			if err != nil {
+				return 0, fmt.Errorf("view_check: %w", err)
+			}
+			encoded, err := json.Marshal(answer)
+			if err != nil {
+				return 0, err
+			}
+			calls = append(calls, encoded)
+		}
+		answers = map[string][]json.RawMessage{"view_check": calls}
+		resources = map[string]json.RawMessage{}
+		for _, uri := range checkResources {
+			read, err := session.ReadResource(ctx, &mcp.ReadResourceParams{URI: uri})
+			if err != nil {
+				return 0, fmt.Errorf("read %s: %w", uri, err)
+			}
+			if resources[uri], err = json.Marshal(read); err != nil {
+				return 0, err
+			}
+		}
+	}
+
+	var frames []viewhost.Frame
+	for _, frameTheme := range []string{"light", "dark"} {
+		if theme != "" {
+			frameTheme = theme
+		}
+		frames = append(frames, viewhost.Frame{
+			Title:           "Client check, " + frameTheme,
+			Theme:           frameTheme,
+			HostName:        app,
+			Mode:            "inline",
+			Fullscreen:      true,
+			Width:           width,
+			Arguments:       map[string]any{},
+			Result:          encoded,
+			ToolResults:     answers,
+			ResourceResults: resources,
+		})
+	}
+	// The capture reaches into the frames to wait for the check and press a
+	// tile, which a page on the frames' own origin allows.
+	html, err := viewhost.Page(page.Contents[0].Text, frames, viewhost.Options{Heading: "bb client check", SameOrigin: true})
+	if err != nil {
+		return 0, err
+	}
+	return len(frames), os.WriteFile(out, []byte(html), 0o600)
+}
+
+// checkSteps wait until the check has run in every frame what needs no press,
+// and then open the tile named open in each, if any.
+func checkSteps(count int, open string) []chromedp.Action[chromedp.Void] {
+	everyFrame := func(test string) string {
+		return fmt.Sprintf(`window.bbHost && window.bbHost.frames.length === %d && window.bbHost.frames.every((f) => {
+			const d = f.iframe.contentDocument;
+			return Boolean(d && %s);
+		})`, count, test)
+	}
+	steps := []chromedp.Action[chromedp.Void]{
+		chromedp.Poll[chromedp.Void](everyFrame(`d.querySelector(".check[data-done]")`), chromedp.WithPollingTimeout(time.Minute)),
+	}
+	if open == "" {
+		return steps
+	}
+	tile := fmt.Sprintf(`[data-tile=%q]`, open)
+	for frame := range count {
+		steps = append(steps, func(ctx context.Context, target *chromedp.Target) (chromedp.Void, error) {
+			pressed, err := chromedp.Evaluate[bool](fmt.Sprintf(`(() => {
+				const tile = window.bbHost.frames[%d].iframe.contentDocument.querySelector(%q);
+				if (tile) tile.click();
+				return Boolean(tile);
+			})()`, frame, tile))(ctx, target)
+			if err == nil && !pressed {
+				err = fmt.Errorf("frame %d has no %s tile", frame+1, open)
+			}
+			return chromedp.Void{}, err
+		})
+	}
+	return append(steps,
+		chromedp.Poll[chromedp.Void](everyFrame(fmt.Sprintf(`d.querySelector(%q)`, fmt.Sprintf(`[data-panel=%q]`, open))), chromedp.WithPollingTimeout(30*time.Second)),
+		// The frames grow to the open tile once the view says how tall it is.
+		chromedp.Sleep(time.Second),
+	)
 }

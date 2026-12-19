@@ -147,7 +147,7 @@
           for (const name of frame.without || []) delete capabilities[name];
           reply(message.id, {
             protocolVersion: "2026-01-26",
-            hostInfo: { name: "bb-view-host", version: "1" },
+            hostInfo: { name: frame.hostName || "bb-view-host", version: "1" },
             hostCapabilities: capabilities,
             hostContext: context(),
           });
