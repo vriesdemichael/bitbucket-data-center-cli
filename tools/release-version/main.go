@@ -5,9 +5,14 @@
 // package -- the same reading the release notes apply -- so the notes cannot
 // leave out the breaking change this cut a major release for (ADR-065). Its
 // answers go to GITHUB_OUTPUT for the rest of the release workflow.
+//
+// -ref names the commit to answer for, HEAD by default. The release reads the
+// main it was pushed to; task release:promote:check asks the same question of
+// origin/next before the push, to learn which version the promotion would cut.
 package main
 
 import (
+	"flag"
 	"fmt"
 	"os"
 	"os/exec"
@@ -121,15 +126,25 @@ func writeOutputs(path string, result decision) (err error) {
 	return err
 }
 
+// commitRange is the range of commits a release at ref would carry: everything
+// since the previous release tag, or the whole history before the first one.
+func commitRange(previousTag, ref string) string {
+	if previousTag == "" {
+		return ref
+	}
+
+	return previousTag + ".." + ref
+}
+
 func main() {
+	ref := flag.String("ref", "HEAD", "Commit to decide the release for")
+	flag.Parse()
+
 	// An absent tag is the first release, not a failure, so the error is the
 	// answer rather than a stop.
-	previousTag, _ := git(releasetags.DescribeArgs()...)
+	previousTag, _ := git(append(releasetags.DescribeArgs(), *ref)...)
 
-	rangeSpec := "HEAD"
-	if previousTag != "" {
-		rangeSpec = previousTag + "..HEAD"
-	}
+	rangeSpec := commitRange(previousTag, *ref)
 
 	raw, err := git(cc.LogArgs(rangeSpec)...)
 	if err != nil {
