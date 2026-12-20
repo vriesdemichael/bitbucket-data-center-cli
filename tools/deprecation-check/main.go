@@ -1,10 +1,10 @@
 // Command deprecation-check reports deprecations that are due for removal in
 // the release the current commits would cut.
 //
-// It never fails the build. A breaking change can land on next weeks before the
-// major ships, and a gate that goes red at that moment would fail every
-// unrelated pull request for the rest of the integration window -- which is how
-// a team learns to ignore a red build. So this warns, twice: as a GitHub
+// It never fails the build. Keeping a deprecated form past its major is a
+// decision, not a mistake, and a gate that went red over it would fail every
+// unrelated pull request until someone acted -- which is how a team learns to
+// ignore a red build. So this warns, twice: as a GitHub
 // annotation on next, where it is seen often, and in release:promote:check,
 // which is the last place a person looks before pushing next onto main.
 //

@@ -688,9 +688,9 @@ tasks:
               echo "  Preamble: $preamble"
               ;;
           esac
-          # The last place a person looks before a major ships. Advisory:
-          # promote:check is a convenience, not a gate, and a deprecation left
-          # in place is a decision rather than a mistake to be blocked.
+          # The last place a person looks before a major ships. Unlike the
+          # preamble, this only advises: a deprecation left in place is a
+          # decision rather than a mistake to be blocked.
           outstanding=$(go run ./tools/deprecation-check)
           if [ -n "$outstanding" ]; then
             echo ""
