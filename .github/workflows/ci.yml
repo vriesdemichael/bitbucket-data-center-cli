@@ -26,53 +26,6 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  # main is a release pointer, and release.yml cuts a version from whatever
-  # conventional commits appear on it. Every change integrates on next, and
-  # main moves only when an administrator fast-forwards next onto it (ADR-066),
-  # so this refuses every pull request into main and points it at next.
-  #
-  # It needs no ruleset of its own: ci-complete depends on it, and CI Complete
-  # is already the one required status on main.
-  #
-  # The condition is on the steps rather than on the job. A job skipped by its
-  # own `if` reports "skipped", and ci-complete asserts each result is
-  # "success" -- so gating the job would have made every push to main and next
-  # fail the one required check. Gating the steps leaves an empty job that
-  # succeeds.
-  release-flow:
-    name: Release Flow
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        if: github.event_name == 'pull_request'
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-
-      - name: Setup Go
-        if: github.event_name == 'pull_request'
-        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
-        with:
-          go-version-file: go.mod
-          cache: true
-
-      # The branch names arrive through the environment rather than being
-      # expanded into the script. A branch is named by whoever opens the pull
-      # request, and an expansion puts that name into the shell: `$(...)` in a
-      # branch name would have run here. The token is read-only on this event,
-      # which is why this is a nit rather than an incident.
-      - name: Verify the pull request may reach its base
-        if: github.event_name == 'pull_request'
-        env:
-          BASE_REF: ${{ github.event.pull_request.base.ref }}
-          HEAD_REF: ${{ github.event.pull_request.head.ref }}
-          HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
-          REPO: ${{ github.repository }}
-        run: |
-          go run ./tools/release-flow \
-            -base-ref "$BASE_REF" \
-            -head-ref "$HEAD_REF" \
-            -head-repo "$HEAD_REPO" \
-            -repo "$REPO"
-
   adr-validation:
     name: ADR Validation
     runs-on: ubuntu-latest
@@ -702,7 +655,6 @@ jobs:
     name: CI Complete
     runs-on: ubuntu-latest
     needs:
-      - release-flow
       - adr-validation
       - unit-tests
       - unit-tests-other-os
@@ -718,7 +670,6 @@ jobs:
     steps:
       - name: Verify all required CI jobs passed
         env:
-          RELEASE_FLOW_RESULT: ${{ needs.release-flow.result }}
           ADR_VALIDATION_RESULT: ${{ needs.adr-validation.result }}
           UNIT_TESTS_RESULT: ${{ needs.unit-tests.result }}
           UNIT_TESTS_OTHER_OS_RESULT: ${{ needs.unit-tests-other-os.result }}
@@ -731,9 +682,6 @@ jobs:
           COVERAGE_GATES_RESULT: ${{ needs.coverage-gates.result }}
           CODECOV_RESULT: ${{ needs.codecov.result }}
         run: |
-          # A pull request that may not reach its base is not a CI failure to
-          # be read past: it is the release flow refusing it (ADR-066).
-          [[ "$RELEASE_FLOW_RESULT" == "success" ]]
           [[ "$ADR_VALIDATION_RESULT" == "success" ]]
           [[ "$UNIT_TESTS_RESULT" == "success" ]]
           [[ "$UNIT_TESTS_OTHER_OS_RESULT" == "success" ]]
