@@ -66,10 +66,12 @@ jobs:
             }
 
             // Updates are proposed against next, like every other change
-            // (ADR-066). One based anywhere else is usually a security update,
-            // which Dependabot opens against the default branch whatever its
-            // configuration says. Merged into main it would move main ahead of
-            // next, so a person retargets it instead.
+            // (ADR-066), and next is the default branch, so Dependabot's own
+            // pull requests, security updates included, land there. One based
+            // anywhere else was pointed there on purpose: an update opened
+            // against a feature/* branch, or against main by hand. Merging it
+            // by itself would put the update in the wrong place -- into main
+            // it would move main ahead of next -- so a person decides instead.
             if (pr.base?.ref !== 'next') {
               core.notice(
                 `PR #${pr.number} is based on ${pr.base?.ref || 'an unknown branch'}, not next; leaving it for review.`

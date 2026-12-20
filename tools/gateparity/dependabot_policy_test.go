@@ -153,15 +153,16 @@ func TestBitbucketImageIsProposedButNotAutoMerged(t *testing.T) {
 // next and not main, in both files that decide it.
 //
 // The proposal half: every entry in .github/dependabot.yml sets target-branch to
-// next. Without it Dependabot opens its pull requests against the default
-// branch, and an update merged into main moves main ahead of next. next can then
+// next. next is the default branch as well, but the configuration says so on its
+// own, so that a change to the default branch does not quietly move updates onto
+// main. An update merged into main moves main ahead of next, and next can then
 // be promoted only after every commit on it is rebased, where the same update
 // rebased onto next would have cost nothing.
 //
 // The adoption half: dependabot-automerge.yml declines a pull request based on
-// any other branch. Dependabot opens security updates against the default
-// branch whatever its configuration says, so the configuration alone cannot keep
-// them off main. Like the product-image hold above, this reads the workflow as
+// any other branch. One based elsewhere was pointed there on purpose, at a
+// feature/* branch or at main, and merging it by itself would put the update in
+// the wrong place. Like the product-image hold above, this reads the workflow as
 // text: it proves the hold is written, not that the script still reaches it.
 func TestDependabotProposesUpdatesAgainstNext(t *testing.T) {
 	t.Parallel()
@@ -188,7 +189,8 @@ func TestDependabotProposesUpdatesAgainstNext(t *testing.T) {
 			}
 			t.Errorf(
 				"%s: the %s update for %s has target-branch %q, not %q.\n"+
-					"Without it Dependabot opens pull requests against main. Merged there, an update\n"+
+					"Without it Dependabot opens pull requests against whatever the default branch is.\n"+
+					"If that is ever main again, an update merged there\n"+
 					"moves main ahead of next, and next cannot fast-forward onto main again until\n"+
 					"every commit on it is rebased (ADR-066).",
 				dependabotConfigPath, update.Ecosystem, update.Directory, update.TargetBranch, dependabotTargetBranch,
@@ -202,9 +204,9 @@ func TestDependabotProposesUpdatesAgainstNext(t *testing.T) {
 		if !holdsBaseOtherThan(lines, dependabotTargetBranch) {
 			t.Errorf(
 				"%s does not decline a pull request whose base is not %s.\n"+
-					"Dependabot opens security updates against main whatever %s says, and the\n"+
-					"workflow would merge them there, moving main ahead of next (ADR-066, ADR-069).",
-				dependabotAutomergePath, dependabotTargetBranch, dependabotConfigPath,
+					"A pull request based on a feature/* branch or on main would merge itself there;\n"+
+					"into main it moves main ahead of next (ADR-066, ADR-069).",
+				dependabotAutomergePath, dependabotTargetBranch,
 			)
 		}
 	})
