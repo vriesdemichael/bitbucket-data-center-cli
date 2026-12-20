@@ -1,19 +1,25 @@
 name: CI
 
-# next is the branch every change targets, whatever release is being built
-# towards (issue #487, ADR-066). It is listed here because a workflow that
-# triggers only on main leaves the train branch ungated: a pull request into
-# next would report no checks at all, and CI Complete -- the one required
-# status -- would never appear.
+# CI runs on three kinds of branch. next is where every change gathers, and
+# main is what next is fast-forwarded onto to cut a release. A feature/*
+# branch is where a bigger change is pooled before it reaches next.
+#
+# Each of them is listed because CI Complete is the one required status: a
+# pull request into a branch this workflow does not trigger on reports no
+# checks at all, so CI Complete never appears and the pull request cannot be
+# judged. Each branch is listed under both events, so that a change is checked
+# before it merges and the merged result is checked after.
 on:
   pull_request:
     branches:
       - main
       - next
+      - "feature/**"
   push:
     branches:
       - main
       - next
+      - "feature/**"
 
 permissions:
   contents: read
