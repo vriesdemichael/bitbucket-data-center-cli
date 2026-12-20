@@ -605,7 +605,9 @@ tasks:
     # this lists it and stops, and which branch to repair is a person's call.
     silent: true
     cmds:
-      - git fetch --quiet origin main next
+      # The tags decide which version the promotion would release, and a stale
+      # tag list names the wrong one, so they are fetched with the branches.
+      - git fetch --quiet --tags origin main next
       # The push sends the local next, and the fetch moves only origin/next: a
       # local next left behind passed every check below and was then refused as
       # behind main. So it has to be the next that is checked, before anything
@@ -659,6 +661,33 @@ tasks:
             echo "Pushing cuts a release from this commit." >&2
             exit 1
           fi
+          # Every release opens with a preamble written for people, and the
+          # release notes read it from docs/release-notes/<version>.md. A
+          # release cut without one goes out with only the generated list, so
+          # the push is refused until the preamble is on next. The version is
+          # the release's own answer, asked of origin/next because that is
+          # what the push sends; the file is looked for there too, not in this
+          # working tree. release-version reports to a GITHUB_OUTPUT file, so
+          # it gets a throwaway one; the verdict is read from what it prints.
+          verdict_file=.tmp/promote-release-version
+          rm -f "$verdict_file"
+          verdict=$(GITHUB_OUTPUT="$verdict_file" MANUAL_VERSION= go run ./tools/release-version -ref origin/next) || exit 1
+          rm -f "$verdict_file"
+          case "$verdict" in
+            "Releasing "*)
+              version=${verdict#Releasing }
+              version=${version%% *}
+              preamble="docs/release-notes/$version.md"
+              if ! git cat-file -e "origin/next:$preamble" 2>/dev/null; then
+                echo "" >&2
+                echo "This promotion releases $version, and next has no $preamble." >&2
+                echo "Every release needs a short preamble written for people: what changed for them and why it matters." >&2
+                echo "Add it to next by pull request, then run this check again." >&2
+                exit 1
+              fi
+              echo "  Preamble: $preamble"
+              ;;
+          esac
           # The last place a person looks before a major ships. Advisory:
           # promote:check is a convenience, not a gate, and a deprecation left
           # in place is a decision rather than a mistake to be blocked.

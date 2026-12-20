@@ -196,3 +196,23 @@ func TestWriteOutputsKeepsWhatWasThereAlready(t *testing.T) {
 		t.Errorf("missing the decision:\n%s", raw)
 	}
 }
+
+// The range starts at the previous release tag and ends at the commit asked
+// about, which is HEAD in the release and origin/next in the promotion check.
+func TestCommitRangeRunsFromThePreviousTagToTheRef(t *testing.T) {
+	t.Parallel()
+
+	if got := commitRange("v6.2.0", "origin/next"); got != "v6.2.0..origin/next" {
+		t.Errorf("commitRange(v6.2.0, origin/next) = %q, want v6.2.0..origin/next", got)
+	}
+}
+
+// Before the first release there is no tag to start from, so the whole history
+// up to the ref is the range.
+func TestCommitRangeIsTheWholeHistoryBeforeTheFirstTag(t *testing.T) {
+	t.Parallel()
+
+	if got := commitRange("", "HEAD"); got != "HEAD" {
+		t.Errorf("commitRange(\"\", HEAD) = %q, want HEAD", got)
+	}
+}
