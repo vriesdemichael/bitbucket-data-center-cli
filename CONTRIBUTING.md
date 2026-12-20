@@ -94,12 +94,15 @@ failing partway through seeding with `License limit exceeded`. See
 
 ## Making a change
 
-**Branch from `next`.** Every change targets `next`, which collects work into the
-next release; `main` moves only when a maintainer promotes `next` to it
-(ADR-066). A change reaches `next` through a pull request, except a branch of
-more than 100 commits: GitHub cannot rebase-merge one that long, so it lands as a
-fast-forward push. A pull request opened against `main` is moved to `next` for
-you, and CI runs again against `next`.
+**Branch from `next`.** `next` is the default branch, and every change that is
+ready to ship targets it. It collects work into the next release, which is at
+most a week away; `main` moves only when a maintainer promotes `next` to it
+(ADR-066). Work that will not be ready within that week, such as a large feature
+or a breaking change, is pooled on a `feature/<name>` branch first, and reaches
+`next` by pull request once it can ship. A change reaches `next` through a pull
+request, except a branch of more than 100 commits: GitHub cannot rebase-merge
+one that long, so it lands as a fast-forward push. Never open a pull request
+against `main`.
 
 **Use [Conventional Commits](https://www.conventionalcommits.org/).** The commit
 type decides the version of the release your change ships in, so it is worth
@@ -117,9 +120,10 @@ Non-releasing commits are not second-class — they simply ship with the next
 changes that actually break the CLI contract: a removed or renamed command or
 flag, a changed exit code, or a change to the JSON or YAML document a command prints.
 
-**Keep history linear.** Rebase onto `next`; never merge `next` into your
-branch. The repository requires linear history on `next` and `main` and merges
-pull requests by rebase only, so a merge commit cannot land.
+**Keep history linear.** Rebase onto `next`, or onto the `feature/*` branch your
+work is pooled on; never merge either into your branch. The repository requires
+linear history on `next` and `main` and merges pull requests by rebase only, so a
+merge commit cannot land.
 
 ```bash
 git fetch origin && git rebase origin/next
@@ -276,9 +280,11 @@ They are still expected, and a reviewer will ask:
 
 ## What CI checks
 
+CI runs on every pull request into `next`, `main` or a `feature/*` branch, and on
+every push to them.
+
 | Job | What it does |
 |---|---|
-| Release Flow | refuses every pull request into `main` and points it at `next`; `main` moves only when `next` is promoted onto it (ADR-066) |
 | ADR Validation | checks that every decision record in `docs/site/adr/` is well formed |
 | Unit Tests | formatting, line endings, `golangci-lint` against the pinned version, non-live tests, that the live-tagged tree compiles, that generated artifacts are current, and that every documented `bb ...` invocation parses |
 | Unit Tests (windows-latest), Unit Tests (macos-latest) | the non-live tests, natively on Windows and on macOS |
