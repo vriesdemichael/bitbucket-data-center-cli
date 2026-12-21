@@ -4,10 +4,12 @@
 // Bitbucket, a single line break is a break.
 //
 // The parser builds elements with el() and text nodes, and never hands a
-// string to the browser to parse, so HTML in a description stays text, as
-// everything else a view draws does. A link opens through the host, and only
-// when it leads to a web page. An image is named rather than drawn: a view has
-// no network.
+// string to the browser to parse. HTML stays text, as Bitbucket draws it in a
+// pull request: a block of HTML, such as <details>, is a paragraph of its own,
+// drawn as written, with no Markdown read inside it. Bitbucket gives a pull
+// request's headings no anchor, so a link to one, such as [Setup](#setup), is
+// text too. A link opens through the host, and only when it leads to a web
+// page. An image is named rather than drawn: a view has no network.
 
 // MD_MAX_DEPTH is how deeply quotes, lists and emphasis nest before what is
 // inside is drawn as text.
@@ -27,6 +29,25 @@ const MD_TABLE_DELIMITER = /^ {0,3}\|?[ \t]*:?-+:?[ \t]*(?:\|[ \t]*:?-+:?[ \t]*)
 const MD_REFERENCE = /^ {0,3}\[([^\]]+)\]:[ \t]*<?([^\s>]+)>?(?:[ \t]+(?:"([^"]*)"|'([^']*)'|\(([^)]*)\)))?[ \t]*$/;
 const MD_PUNCTUATION = /[!"#$%&'()*+,\-./:;<=>?@[\\\]^_`{|}~]/;
 const MD_WORD = /[\p{L}\p{N}]/u;
+
+// MD_HTML_BLOCKS are CommonMark's kinds of HTML block, in its order: the line
+// that starts one, and the line that ends it, which is a blank line where none
+// is named. The last kind cannot interrupt a paragraph.
+const MD_HTML_BLOCK_TAGS = "address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|" +
+  "fieldset|figcaption|figure|footer|form|frame|frameset|h[1-6]|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|" +
+  "ol|optgroup|option|p|param|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul";
+const MD_HTML_BLOCKS = [
+  { start: /^ {0,3}<(?:script|pre|style|textarea)(?:[\s>]|$)/i, end: /<\/(?:script|pre|style|textarea)>/i },
+  { start: /^ {0,3}<!--/, end: /-->/ },
+  { start: /^ {0,3}<\?/, end: /\?>/ },
+  { start: /^ {0,3}<![A-Za-z]/, end: />/ },
+  { start: /^ {0,3}<!\[CDATA\[/, end: /\]\]>/ },
+  { start: new RegExp("^ {0,3}</?(?:" + MD_HTML_BLOCK_TAGS + ")(?:[\\s>]|/>|$)", "i") },
+  {
+    start: /^ {0,3}(?:<[A-Za-z][A-Za-z0-9-]*(?:\s+[A-Za-z_:][A-Za-z0-9_.:-]*(?:\s*=\s*(?:[^\s"'=<>`]+|'[^']*'|"[^"]*"))?)*\s*\/?>|<\/[A-Za-z][A-Za-z0-9-]*\s*>)\s*$/,
+    inParagraph: false,
+  },
+];
 
 const MD_ENTITIES = {
   amp: "&", lt: "<", gt: ">", quot: "\"", apos: "'", nbsp: " ", copy: "©", reg: "®", trade: "™",
@@ -99,6 +120,8 @@ function markdownBlocks(lines, context, depth) {
     } else if (MD_RULE.test(line)) {
       block = el("hr", { class: "md-rule" });
       i++;
+    } else if ((match = htmlBlockKind(line, false))) {
+      [block, i] = htmlBlock(lines, i, match);
     } else if (MD_QUOTE.test(line)) {
       [block, i] = blockQuote(lines, i, context, depth);
     } else if (MD_ITEM.test(line)) {
@@ -149,10 +172,35 @@ function indentedCode(lines, start) {
   return [el("pre", { class: "md-code" }, el("code", {}, content.join("\n"))), i];
 }
 
+// htmlBlockKind is the kind of HTML block a line starts, or null. Within a
+// paragraph, only the kinds that can interrupt one count.
+function htmlBlockKind(line, inParagraph) {
+  return MD_HTML_BLOCKS.find((kind) => kind.start.test(line) && (!inParagraph || kind.inParagraph !== false)) || null;
+}
+
+// htmlBlock is a block of HTML, drawn as Bitbucket draws it in a pull request:
+// a paragraph of the lines as written, which run on as one line.
+function htmlBlock(lines, start, kind) {
+  const content = [];
+  let i = start;
+  if (kind.end) {
+    for (; i < lines.length; i++) {
+      content.push(lines[i]);
+      if (kind.end.test(lines[i])) {
+        i++;
+        break;
+      }
+    }
+  } else {
+    for (; i < lines.length && !isBlank(lines[i]); i++) content.push(lines[i]);
+  }
+  return [el("p", { class: "md-html" }, content.join("\n")), i];
+}
+
 // interrupts reports whether a line starts a block that ends a paragraph.
 function interrupts(lines, i) {
   const line = lines[i];
-  if (MD_FENCE.test(line) || MD_HEADING.test(line) || MD_RULE.test(line) || MD_QUOTE.test(line) || startsTable(lines, i)) return true;
+  if (MD_FENCE.test(line) || MD_HEADING.test(line) || MD_RULE.test(line) || MD_QUOTE.test(line) || htmlBlockKind(line, true) || startsTable(lines, i)) return true;
   const item = MD_ITEM.exec(line);
   // A list interrupts a paragraph when it has content, and an ordered one
   // only when it starts at one.
