@@ -182,6 +182,8 @@ each problem with its line, needing no host and no network.
 
 ## Compatibility and contracts
 
+- Upgrades: [Compatibility Between Releases](docs/site/advanced/compatibility.md) says what
+  only a major release changes, and how a deprecated form warns before a major removes it.
 - Supported versions: every Bitbucket Data Center release Atlassian supports. The newest is
   tested on every pull request, and the older ones are verified by hand against a real instance.
   A release keeps working after Atlassian's support for it ends.

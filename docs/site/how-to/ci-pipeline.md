@@ -78,6 +78,14 @@ verdict is in the document: `preview.error` is there exactly when the run would
 fail. [Dry-Run Planning](../advanced/dry-run-planning.md) says what each
 command checks.
 
+## Upgrades
+
+Pin the version of `bb` the job installs, and set `BB_FAIL_ON_DEPRECATION=1`.
+When you move the pin to a release that deprecates a form the job uses, the job
+fails at once with an error that names the new form, instead of a warning
+scrolling past in a log. [Compatibility Between Releases](../advanced/compatibility.md)
+says what a release may change.
+
 ## A whole step
 
 ```bash
@@ -85,6 +93,7 @@ command checks.
 set -euo pipefail
 # BITBUCKET_URL and BITBUCKET_TOKEN come from the CI system's secret store.
 export BB_DISABLE_STORED_CONFIG=1
+export BB_FAIL_ON_DEPRECATION=1
 
 repo=PAY/payments
 pr=42

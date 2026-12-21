@@ -13,6 +13,7 @@ This section covers safety, enterprise governance, and automation topics beyond 
 - [Git Authentication](git-authentication.md): letting plain `git` authenticate through `bb` without storing a token in a repository
 - [Networks, Proxies and TLS](networks-proxies-and-tls.md): outbound proxies, internal certificate authorities, and diagnosing a connection
 - [Machine Mode and Diagnostics](machine-mode-diagnostics.md): JSON contract and supportability patterns
+- [Compatibility Between Releases](compatibility.md): what only a major release changes, and how a deprecation warns before it
 - [Shell Completion](shell-completion.md): completing commands, flags and the values they take, and setting it up in each shell
 - [Server-Side Hooks](server-side-hooks.md): why `bb` does not manage plugin hooks or hook scripts, and what to use instead
 - [Webhook Secrets](webhook-secrets.md): the shared secret and endpoint credentials — where `bb` reads them, and what it refuses to print
