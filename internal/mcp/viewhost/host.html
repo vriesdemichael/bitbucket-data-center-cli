@@ -98,6 +98,14 @@
       section.style.justifySelf = "start";
     }
     if (frame.height) stage.style.height = frame.height + "px";
+    // A host that gives the view the most width it may have, and not a width, as
+    // Codex does: the frame starts at Width, follows the width the view reports,
+    // and the stage shows no more than the most.
+    if (frame.maxWidth) {
+      stage.style.width = frame.maxWidth + "px";
+      section.style.justifySelf = "start";
+      iframe.style.width = (frame.width || 1200) + "px";
+    }
 
     const send = (message) => iframe.contentWindow.postMessage(message, "*");
     const reply = (id, result) => send({ jsonrpc: "2.0", id, result });
@@ -126,6 +134,7 @@
       locale: "en-US",
       platform: "desktop",
       styles: { variables: THEMES[frame.theme] || THEMES.light },
+      containerDimensions: frame.maxWidth && record.mode !== "fullscreen" ? { maxWidth: frame.maxWidth } : undefined,
     });
 
     window.addEventListener("message", (event) => {
@@ -161,6 +170,9 @@
           if (record.mode === "inline" && message.params && message.params.height > 0) {
             const reported = Math.ceil(message.params.height);
             iframe.style.height = (frame.capsHeight ? Math.min(reported, frame.capsHeight) : reported) + "px";
+          }
+          if (record.mode === "inline" && frame.maxWidth && message.params && message.params.width > 0) {
+            iframe.style.width = Math.ceil(message.params.width) + "px";
           }
           break;
         case "ui/request-display-mode": {
