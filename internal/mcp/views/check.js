@@ -27,9 +27,12 @@ const HOST_FOLLOWS_MS = 800;
 const MAX_CHANGES = 20;
 const MAX_VIOLATIONS = 20;
 // The sizes a view's own calls try, in KiB, each until one does not arrive. The
-// largest a view carries in practice is under a mebibyte, and it may reach some
-// twenty with sixty avatars of the most Bitbucket allows.
-const META_LADDER_KIB = [64, 256, 1024, 4096, 16384];
+// largest a view carries in practice is under a mebibyte, though sixty avatars
+// of the most Bitbucket allows could take it to some twenty. The ladder stops at
+// four all the same, because a larger answer can cost more than the step: Codex
+// 26.1204 closed its connection to bb on 16 MiB, so the check's report and every
+// later call of bb's were lost.
+const META_LADDER_KIB = [64, 256, 1024, 4096];
 // An address that cannot resolve, so nothing leaves the machine even in a host
 // that enforces no policy.
 const UNLISTED = "https://bb-check.invalid";
