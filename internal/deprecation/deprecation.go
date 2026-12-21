@@ -55,10 +55,40 @@ type Entry struct {
 	// Advice names what to do instead. Not every deprecation has a successor,
 	// so this is prose rather than a replacement identifier.
 	Advice string
+
+	// RemovedIn is the major release that removed the form, as
+	// vMAJOR.MINOR.PATCH, and empty while it is only deprecated.
+	//
+	// An entry with RemovedIn set is a tombstone. The command keeps the flag,
+	// hidden, so that passing it fails with a validation error that names
+	// what to do instead, for good. Without it the flag would become an
+	// unknown flag, and a script or an agent that learned the old form would
+	// get no hint of the new one. A tombstone does not warn, is never
+	// outstanding, and fails whatever BB_FAIL_ON_DEPRECATION says.
+	RemovedIn string
 }
 
 // Entries is the registry.
 var Entries = []Entry{
+	// v6.0.0 made bb ai mcp serve read-only unless --allow-writes is passed,
+	// and left whether a call runs to the MCP client (ADR-103), which took
+	// away what --yolo and --safe-only chose between.
+	{
+		Name:         "bb ai mcp serve --yolo",
+		DeprecatedIn: "v5.0.0",
+		DeprecatedOn: "2026-10-02",
+		RemovedIn:    "v6.0.0",
+		Reason:       "every tool is exposed without it",
+		Advice:       "Pass --allow-writes for a server that may write; your MCP client decides which calls run.",
+	},
+	{
+		Name:         "bb ai mcp tools --safe-only",
+		DeprecatedIn: "v5.0.0",
+		DeprecatedOn: "2026-10-02",
+		RemovedIn:    "v6.0.0",
+		Reason:       "it listed every tool",
+		Advice:       "Remove it: the listing is of a read-only server unless --allow-writes is passed.",
+	},
 	// bb ai mcp serve offers only the tools that read unless --allow-writes is
 	// passed, so --read-only says what the server does anyway.
 	{
@@ -92,9 +122,14 @@ var Entries = []Entry{
 // and passes the answer to CheckFlags.
 const FailOnDeprecationVariable = "BB_FAIL_ON_DEPRECATION"
 
-// CheckFlags handles each of a command's deprecated flags that the invocation
-// passed. It writes the registered warning, one line each, or, with
-// failOnDeprecation, returns a validation error for the first one instead.
+// CheckFlags handles each of a command's deprecated and removed flags that the
+// invocation passed.
+//
+// A removed flag fails, always, with a validation error that names what
+// replaced it. A deprecated flag writes its registered warning, one line each,
+// or, with failOnDeprecation, fails the same way instead. A failure comes
+// before any warning, so a run that fails does not also tell the person to
+// change something else first.
 //
 // It returns an error so a command cannot call it and carry on regardless: the
 // command returns what this returns before it does anything else.
@@ -104,8 +139,10 @@ const FailOnDeprecationVariable = "BB_FAIL_ON_DEPRECATION"
 // to the command's stderr, so a --json document on stdout is unchanged
 // (ADR-084), and they are read from the registry, so they say what the reports
 // listing outstanding deprecations say. A flag with no entry is skipped: the
-// registry is what makes a flag deprecated, not the call that mentions it.
+// registry is what makes a flag deprecated or removed, not the call that
+// mentions it.
 func CheckFlags(stderr io.Writer, failOnDeprecation bool, passed func(flag string) bool, command string, flags ...string) error {
+	var deprecated []Entry
 	for _, flag := range flags {
 		if !passed(flag) {
 			continue
@@ -114,9 +151,16 @@ func CheckFlags(stderr io.Writer, failOnDeprecation bool, passed func(flag strin
 		if !ok {
 			continue
 		}
-		if failOnDeprecation {
-			return apperrors.New(apperrors.KindValidation, entry.Failure(), nil)
+		if entry.Removed() {
+			return apperrors.New(apperrors.KindValidation, entry.Removal(), nil)
 		}
+		deprecated = append(deprecated, entry)
+	}
+
+	if failOnDeprecation && len(deprecated) > 0 {
+		return apperrors.New(apperrors.KindValidation, deprecated[0].Failure(), nil)
+	}
+	for _, entry := range deprecated {
 		fmt.Fprintln(stderr, entry.Warning())
 	}
 
@@ -180,6 +224,18 @@ func (entry Entry) Failure() string {
 	return entry.message() + " It failed because " + FailOnDeprecationVariable + " is set."
 }
 
+// Removed reports whether the entry is a tombstone: the form is gone, and
+// passing it fails.
+func (entry Entry) Removed() bool {
+	return entry.RemovedIn != ""
+}
+
+// Removal is what a command says when a removed form is passed: when it went,
+// and what to do instead.
+func (entry Entry) Removal() string {
+	return fmt.Sprintf("%s was removed in %s. %s", entry.Name, entry.RemovedIn, entry.Advice)
+}
+
 // message is the warning without its "warning: " prefix.
 func (entry Entry) message() string {
 	text := fmt.Sprintf("%s is deprecated: %s. %s", entry.Name, entry.Reason, entry.Advice)
@@ -201,6 +257,8 @@ func (entry Entry) message() string {
 // where an entry's window starts; nil means its DeprecatedOn. Both are passed
 // in rather than read here, so the answer does not depend on the clock or the
 // repository of whoever asks.
+//
+// A tombstone is never outstanding: it is already removed.
 func Outstanding(majorPending bool, shipsOn time.Time, warnedSince func(Entry) (time.Time, error)) ([]Entry, error) {
 	return OutstandingIn(Entries, majorPending, shipsOn, warnedSince)
 }
@@ -214,6 +272,10 @@ func OutstandingIn(entries []Entry, majorPending bool, shipsOn time.Time, warned
 
 	var due []Entry
 	for _, entry := range entries {
+		if entry.Removed() {
+			// Already gone: nothing is left to remove.
+			continue
+		}
 		// Read every entry even when no major is pending: a date nobody can
 		// parse is a mistake to report now, not on the day a major ships.
 		since, err := warnedSince(entry)

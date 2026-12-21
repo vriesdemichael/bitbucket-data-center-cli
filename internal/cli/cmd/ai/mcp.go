@@ -125,7 +125,7 @@ PAT than your own.`,
 		RunE: func(cmd *cobra.Command, args []string) error {
 			// --read-only is accepted and still keeps the server read-only,
 			// which it is by default.
-			if err := checkDeprecatedFlags(cmd, "bb ai mcp serve", "read-only"); err != nil {
+			if err := checkDeprecatedFlags(cmd, "bb ai mcp serve", "read-only", "yolo"); err != nil {
 				return err
 			}
 
@@ -253,6 +253,10 @@ PAT than your own.`,
 	// keeps a server read-only whatever --allow-writes says.
 	cmd.Flags().BoolVar(&readOnly, "read-only", false, "Deprecated: the server is read-only unless --allow-writes is passed")
 	_ = cmd.Flags().MarkHidden("read-only")
+	// Removed in v6.0.0 and kept, hidden, so passing it fails naming what to do
+	// instead rather than as an unknown flag.
+	cmd.Flags().Bool("yolo", false, "Removed: pass --allow-writes for a server that may write")
+	_ = cmd.Flags().MarkHidden("yolo")
 	cmd.Flags().StringVar(&projectScope, "project", "", "Confine the server to this project key; calls aimed elsewhere are refused")
 	cmd.Flags().StringVar(&repoScope, "repo", "", "Confine the server to one repository, as PROJECT/slug (or a slug alongside --project)")
 	cmd.Flags().StringVar(&auditFile, "audit-file", "", "Append a JSON Lines audit record per tool call to this path, or to 'stderr'")
@@ -337,7 +341,7 @@ On a server that asks, a client that cannot show a confirmation gets error
 It lists what bb ai mcp serve exposes with the same flags: the tools that read,
 and with --allow-writes every tool.`,
 		RunE: func(cmd *cobra.Command, args []string) error {
-			if err := checkDeprecatedFlags(cmd, "bb ai mcp tools", "read-only"); err != nil {
+			if err := checkDeprecatedFlags(cmd, "bb ai mcp tools", "read-only", "safe-only"); err != nil {
 				return err
 			}
 
@@ -391,6 +395,10 @@ and with --allow-writes every tool.`,
 	// Deprecated (ADR-084): still accepted, and hidden.
 	cmd.Flags().BoolVar(&readOnly, "read-only", false, "Deprecated: the listing is of a read-only server unless --allow-writes is passed")
 	_ = cmd.Flags().MarkHidden("read-only")
+	// Removed in v6.0.0 and kept, hidden, so passing it fails naming what to do
+	// instead rather than as an unknown flag.
+	cmd.Flags().Bool("safe-only", false, "Removed: the listing is of a read-only server unless --allow-writes is passed")
+	_ = cmd.Flags().MarkHidden("safe-only")
 
 	return cmd
 }
@@ -421,7 +429,8 @@ func mcpReadOnly(allowWrites, readOnly bool) (bool, bool, error) {
 	return !writes, false, nil
 }
 
-// checkDeprecatedFlags prints the registered warning for each deprecated flag
+// checkDeprecatedFlags fails for a removed flag the invocation passed, naming
+// what to do instead, and prints the registered warning for each deprecated flag
 // the invocation passed, once, on stderr so a --json document is unchanged
 // (ADR-084). The warning comes from the registry, so it says what the reports
 // listing outstanding deprecations say. With BB_FAIL_ON_DEPRECATION set it
