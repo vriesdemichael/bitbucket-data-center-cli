@@ -19,6 +19,7 @@ import (
 	"time"
 
 	"github.com/joho/godotenv"
+	"github.com/vriesdemichael/bitbucket-data-center-cli/internal/deprecation"
 	"github.com/vriesdemichael/bitbucket-data-center-cli/internal/diagnostics"
 	apperrors "github.com/vriesdemichael/bitbucket-data-center-cli/internal/domain/errors"
 	"github.com/zalando/go-keyring"
@@ -344,7 +345,7 @@ var dotenvVariables = []string{
 	"BB_WEBHOOK_SECRET", "BB_WEBHOOK_PASSWORD",
 	"BB_LOG_LEVEL", "BB_LOG_FORMAT", "NO_COLOR",
 	"BB_NO_PROMPT", "BB_NO_PROMPT_VARS",
-	"BB_REQUIRE_KEYRING", "BB_DISABLE_UPDATE",
+	"BB_REQUIRE_KEYRING", "BB_DISABLE_UPDATE", "BB_FAIL_ON_DEPRECATION",
 }
 
 // refusedDotenvVariable reports whether a .env names one of bb's own settings
@@ -2036,6 +2037,49 @@ func IsUpdateDisabled() (bool, string, error) {
 		return true, "self-update is disabled by the BB_DISABLE_UPDATE environment variable; unset it to re-enable self-update, or update bb using your system package manager", nil
 	}
 	return false, "", nil
+}
+
+// FailOnDeprecation reports whether BB_FAIL_ON_DEPRECATION asks for a
+// deprecated form to fail rather than warn, for a pipeline that would rather
+// break on the day a form is deprecated than on the day it is removed.
+//
+// It is read where the warning is decided, which for most commands is before
+// the configuration and its .env are loaded, so it looks in the .env files
+// itself. A value in the environment wins over a .env, as it does for every
+// other setting. Like BB_DISABLE_UPDATE it takes 1 or true, and any other
+// value leaves bb as it was: the variable can only make bb stricter, so a
+// value it does not understand is not worth refusing a command over.
+func FailOnDeprecation() bool {
+	value := strings.TrimSpace(environmentOrDotenv(deprecation.FailOnDeprecationVariable))
+
+	return value == "1" || strings.EqualFold(value, "true")
+}
+
+// environmentOrDotenv is the value loadDotEnv would leave in the environment
+// for name, without changing the environment: the process's own value when it
+// is set, and otherwise the nearest .env's.
+func environmentOrDotenv(name string) string {
+	if value, set := os.LookupEnv(name); set {
+		return value
+	}
+	if !slices.Contains(dotenvVariables, name) {
+		return ""
+	}
+	for _, candidate := range dotenvCandidates() {
+		info, err := os.Stat(candidate)
+		if err != nil || info.IsDir() {
+			continue
+		}
+		values, err := godotenv.Read(candidate)
+		if err != nil {
+			continue
+		}
+		if value, ok := values[name]; ok {
+			return value
+		}
+	}
+
+	return ""
 }
 
 // disableUpdatePolicyOrigin names the policy source that set disable_update.

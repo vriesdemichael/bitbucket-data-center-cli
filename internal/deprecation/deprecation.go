@@ -11,6 +11,8 @@ import (
 	"fmt"
 	"io"
 	"time"
+
+	apperrors "github.com/vriesdemichael/bitbucket-data-center-cli/internal/domain/errors"
 )
 
 // dateLayout is how DeprecatedOn is written, and how the warning prints the
@@ -85,8 +87,17 @@ var Entries = []Entry{
 	},
 }
 
-// WarnFlags writes the registered warning for each of a command's deprecated
-// flags that the invocation passed, one line each.
+// FailOnDeprecationVariable is the environment variable that turns a warning
+// into a failure. The deprecation package does not read it; the command does,
+// and passes the answer to CheckFlags.
+const FailOnDeprecationVariable = "BB_FAIL_ON_DEPRECATION"
+
+// CheckFlags handles each of a command's deprecated flags that the invocation
+// passed. It writes the registered warning, one line each, or, with
+// failOnDeprecation, returns a validation error for the first one instead.
+//
+// It returns an error so a command cannot call it and carry on regardless: the
+// command returns what this returns before it does anything else.
 //
 // command is the command as a person types it, bb included, and passed reports
 // whether a flag was given: a Cobra command's Flags().Changed. The warnings go
@@ -94,15 +105,22 @@ var Entries = []Entry{
 // (ADR-084), and they are read from the registry, so they say what the reports
 // listing outstanding deprecations say. A flag with no entry is skipped: the
 // registry is what makes a flag deprecated, not the call that mentions it.
-func WarnFlags(stderr io.Writer, passed func(flag string) bool, command string, flags ...string) {
+func CheckFlags(stderr io.Writer, failOnDeprecation bool, passed func(flag string) bool, command string, flags ...string) error {
 	for _, flag := range flags {
 		if !passed(flag) {
 			continue
 		}
-		if entry, ok := Named(command + " --" + flag); ok {
-			fmt.Fprintln(stderr, entry.Warning())
+		entry, ok := Named(command + " --" + flag)
+		if !ok {
+			continue
 		}
+		if failOnDeprecation {
+			return apperrors.New(apperrors.KindValidation, entry.Failure(), nil)
+		}
+		fmt.Fprintln(stderr, entry.Warning())
 	}
+
+	return nil
 }
 
 // Named returns the registered entry called name.
@@ -153,6 +171,13 @@ func (entry Entry) WindowEnd() (time.Time, error) {
 // after the window is not known when the warning is written.
 func (entry Entry) Warning() string {
 	return "warning: " + entry.message()
+}
+
+// Failure is what a command says when BB_FAIL_ON_DEPRECATION turns the
+// warning into a failure: the same content, and why it failed rather than
+// warned, so the person knows what to change and what to unset.
+func (entry Entry) Failure() string {
+	return entry.message() + " It failed because " + FailOnDeprecationVariable + " is set."
 }
 
 // message is the warning without its "warning: " prefix.

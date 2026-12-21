@@ -92,6 +92,7 @@ var ambientSettings = []string{
 	"BB_LOG_FORMAT",
 	"NO_COLOR",
 	"BB_ERROR_HARVEST",
+	"BB_FAIL_ON_DEPRECATION",
 
 	// Shell completion. Cobra reads BB_ACTIVE_HELP, from the root command's
 	// name.
