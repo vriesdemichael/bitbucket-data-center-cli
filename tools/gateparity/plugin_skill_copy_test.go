@@ -17,6 +17,7 @@ const (
 // installs a plugin from its own folder, and that folder cannot reach
 // skills/bb. npx and the binary distribute the original, so without this test
 // the plugin could hand an agent a different skill than the other two do.
+// task docs:generate writes the copy; this catches a commit that skipped it.
 func TestPluginCarriesTheSameSkill(t *testing.T) {
 	t.Parallel()
 
@@ -30,6 +31,6 @@ func TestPluginCarriesTheSameSkill(t *testing.T) {
 		t.Fatalf("read %s: %v", pluginSkillCopyPath, err)
 	}
 	if !bytes.Equal(pluginCopy, original) {
-		t.Fatalf("%s differs from %s; copy %s over it", pluginSkillCopyPath, skillPath, skillPath)
+		t.Fatalf("%s differs from %s; run task docs:generate, which copies it", pluginSkillCopyPath, skillPath)
 	}
 }
