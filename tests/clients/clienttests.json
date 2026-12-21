@@ -1,0 +1,98 @@
+{
+  "$schema": "https://vriesdemichael.github.io/mcp-client-tests/clienttests.schema.json",
+  "server": "bb",
+  "page_report": "check_views",
+  "scenarios": [
+    {
+      "name": "check_views",
+      "title": "check_views: what the client lets a view do",
+      "steps": [
+        { "call": { "tool": "check_views" } },
+        { "await_view_call": { "tool": "view_check", "argument": "report" } }
+      ],
+      "expect_view_text": ["What this app lets bb's views do"],
+      "expect": [
+        { "label": "check_views says it was shown", "path": "shown", "equals": true, "without_views": false }
+      ]
+    },
+    {
+      "name": "diagnose",
+      "title": "diagnose: bb reaches Bitbucket from the server's container",
+      "steps": [
+        { "call": { "tool": "diagnose" } }
+      ],
+      "expect": [
+        { "label": "Bitbucket answered", "path": "connection.reachable", "equals": true },
+        { "label": "the credential works", "path": "connection.credential", "equals": "works" }
+      ]
+    },
+    {
+      "name": "pull_request",
+      "title": "show: a pull request's card",
+      "steps": [
+        { "call": { "tool": "show", "arguments": { "kind": "pull_request", "project": "VIEW", "repo": "ledger", "id": 1 } } }
+      ],
+      "expect_view_text": ["Round amounts to cents"],
+      "expect": [
+        { "label": "show says it was shown", "path": "shown", "equals": true, "without_views": false }
+      ]
+    },
+    {
+      "name": "pull_requests",
+      "title": "show: a repository's pull requests",
+      "steps": [
+        { "call": { "tool": "show", "arguments": { "kind": "pull_requests", "project": "VIEW", "repo": "ledger" } } }
+      ],
+      "expect_view_text": ["Round amounts to cents"],
+      "expect": [
+        { "label": "show says it was shown", "path": "shown", "equals": true, "without_views": false }
+      ]
+    },
+    {
+      "name": "diff",
+      "title": "show: a pull request's diff",
+      "steps": [
+        { "call": { "tool": "show", "arguments": { "kind": "diff", "project": "VIEW", "repo": "ledger", "id": 1 } } }
+      ],
+      "expect_view_text": ["money.py"],
+      "expect": [
+        { "label": "show says it was shown", "path": "shown", "equals": true, "without_views": false }
+      ]
+    },
+    {
+      "name": "pull_request_diff_press",
+      "title": "show, then Diff pressed on the card",
+      "steps": [
+        { "call": { "tool": "show", "arguments": { "kind": "pull_request", "project": "VIEW", "repo": "ledger", "id": 1 } } },
+        { "press": { "button": "Diff", "view_text": "Round amounts to cents" } },
+        { "await_view_call": { "tool": "refresh_view", "argument": "kind" } }
+      ],
+      "expect_view_text": ["money.py"],
+      "expect": [
+        { "label": "show says it was shown", "path": "shown", "equals": true, "without_views": false }
+      ]
+    },
+    {
+      "name": "check_views_presses",
+      "title": "check_views, with the presses a host answers alone",
+      "steps": [
+        { "call": { "tool": "check_views" } },
+        { "await_view_call": { "tool": "view_check", "argument": "report" } },
+        { "press": { "button": "Technical details", "view_text": "What this app lets bb's views do" } },
+        { "press": { "button": "Full screen Press to try", "view_text": "What this app lets bb's views do", "picture": "fullscreen" } },
+        { "await_view_call": { "tool": "view_check", "argument": "report" } },
+        { "press": { "button": "ui/request-display-mode, inline", "view_text": "What this app lets bb's views do" } },
+        { "await_view_call": { "tool": "view_check", "argument": "report" } },
+        { "press": { "button": "Clipboard write", "view_text": "What this app lets bb's views do" } },
+        { "await_view_call": { "tool": "view_check", "argument": "report" } },
+        { "press": { "button": "Ask in chat Press to try", "view_text": "What this app lets bb's views do", "picture": "message" } },
+        { "await_view_call": { "tool": "view_check", "argument": "report" } },
+        { "call": { "tool": "diagnose" } }
+      ],
+      "expect_view_text": ["Technical details"],
+      "expect": [
+        { "label": "check_views says it was shown", "path": "shown", "equals": true, "without_views": false }
+      ]
+    }
+  ]
+}

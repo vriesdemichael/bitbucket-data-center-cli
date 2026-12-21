@@ -1,0 +1,52 @@
+# Client tests
+
+This folder runs bb's MCP views in real AI clients. The harness that does it is [mcp-client-tests](https://github.com/vriesdemichael/mcp-client-tests), and this folder is its consumer folder: it tells the harness how to start bb and what to do in each client. The harness runs each client in a container, with a scripted model in place of a real one and no account, and compares what the client did with the expected results in `expected/`.
+
+The harness's pages for agents describe every file, field and check: [docs/agents](https://github.com/vriesdemichael/mcp-client-tests/tree/v0.2.0/docs/agents). Read them at the release that `.github/workflows/client-tests.yml` uses.
+
+## The files
+
+| File | What it holds |
+|---|---|
+| `clienttests.json` | The scenarios: what the scripted model calls in each conversation, and what each view must show. |
+| `mcp.json` | How the harness starts bb: `bb ai mcp serve`. |
+| `compose.yaml` | The server's container: a Debian with bb's Linux build, which reaches the checkout's Bitbucket through Docker's host gateway. |
+| `expected/` | What each client surface is expected to measure, one file each, accepted from a run. |
+| `bin/`, `server.env`, `out/` | Written by `scripts/client-tests.sh prepare` and by a run, and never committed. |
+
+The scenarios open `VIEW/ledger` pull request 1, "Round amounts to cents", which `scripts/client-tests.sh seed` makes on the checkout's Bitbucket. `check_views` is the scenario that matters most: its page measures what the client lets a view do, and the harness reads its report into the rows "What the host lets a view do".
+
+## Running a client
+
+The run needs Docker Engine 28 or later on an amd64 machine, internet access, and this checkout's Bitbucket:
+
+```sh
+task stack:up
+task test:clients CLIENT=vscode
+```
+
+Leave `CLIENT` out to run every client, one after another. The client is one of `vscode`, `codex`, `claude-desktop`, `claude-code` and `goose`. Each run is left in `out/<client>/`, with its screenshots, the text each view drew and its logs, and the last lines of the output give the verdict.
+
+A local run reaches Bitbucket on another port than CI does, so the checks whose value holds Bitbucket's address differ from the expected files. Compare such a run by reading the differences, and accept only from a CI run.
+
+## In CI
+
+`.github/workflows/client-tests.yml` runs every client, each in a job of its own, on a pull request that changes `internal/mcp/` or this folder, on every push to `next`, and by hand. Each job uploads an artifact, `clienttests-<client>`, whose `report.html` shows each view as the client drew it beside its checks. The workflow is not part of CI Complete, so a failed client does not block a merge.
+
+## Accepting a change
+
+A difference is a change of behaviour. Fix it, or accept it when it is meant, and say in the pull request which checks changed and why. Never accept a run to make a failure go away.
+
+To accept a CI run, download the client's artifact, put the client's folder at `out/<client>`, and write the expected files from it with the image the workflow uses:
+
+```sh
+image=$(bash scripts/client-tests.sh image)
+docker run --rm --user "$(id -u):$(id -g)" -v "$PWD/tests/clients:/consumer" -w /consumer \
+  --entrypoint clienttests "$image" verify -accept -expected expected out/vscode
+```
+
+Commit the expected files in the pull request that changes the behaviour they describe.
+
+## Upgrading the harness
+
+Dependabot proposes a new release of the harness by moving the workflow's pinned commit and the release named in the comment beside it. The workflow and `scripts/client-tests.sh` take the image from that release. A release that moves a client to a new version changes that client's expected files: read the release note, run every client, and accept each difference that the note explains.

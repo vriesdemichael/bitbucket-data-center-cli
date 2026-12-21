@@ -493,6 +493,11 @@ tasks:
     desc: Draw bb's MCP views in headless Chrome and check what they do (needs Chrome)
     cmd: go test -tags views -count=1 ./internal/mcp/
 
+  # tests/clients/README.md says what a run measures and how to accept a change.
+  test:clients:
+    desc: Run bb's MCP views in real AI clients with mcp-client-tests (needs Docker and task stack:up); CLIENT=vscode runs one
+    cmd: bash scripts/client-tests.sh run {{.CLIENT}}
+
   test:unit:race:
     desc: Run Go unit tests under the race detector (needs cgo and a C toolchain)
     # Worth its own target now that the suite is parallel.

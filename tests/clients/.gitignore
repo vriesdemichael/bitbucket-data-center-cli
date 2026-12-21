@@ -1,0 +1,4 @@
+# What scripts/client-tests.sh prepare writes, and what a run writes.
+/bin/
+/server.env
+/out/
