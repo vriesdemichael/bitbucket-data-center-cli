@@ -10,21 +10,41 @@ package deprecation
 import (
 	"fmt"
 	"io"
-	"strconv"
-	"strings"
+	"time"
 )
+
+// dateLayout is how DeprecatedOn is written, and how the warning prints the
+// end of the window.
+const dateLayout = "2006-01-02"
+
+// windowMonths is how long a deprecated form keeps working after the release
+// that first warned about it.
+//
+// The window is counted in time rather than in majors because releases come
+// often: two majors can ship in one day, and a promise of "one major" would
+// then give a script no time at all to change.
+const windowMonths = 3
 
 // Entry is one deprecated surface.
 //
-// RemoveIn is derived rather than declared. ADR-084 gives a deprecation exactly
-// one major, so the removal major follows from DeprecatedIn and there is no
-// second number to get wrong or to quietly extend.
+// When it may go is derived rather than declared: the window starts on
+// DeprecatedOn and lasts windowMonths, and the first major release after it
+// removes the form. There is no second date to get wrong or to quietly extend.
 type Entry struct {
 	// Name is what the reader recognises: a command path, a flag, a field.
 	Name string
 
 	// DeprecatedIn is the release the warning first shipped in, as vMAJOR.MINOR.PATCH.
 	DeprecatedIn string
+
+	// DeprecatedOn is the day the release that first warned shipped, as
+	// YYYY-MM-DD. The window a user gets to change starts here.
+	//
+	// A new entry gets the day it merges into next: next ships within a week,
+	// and the reports that decide whether an entry is due count from the
+	// DeprecatedIn tag instead whenever that tag is later and they can see it,
+	// so the user still gets the whole window.
+	DeprecatedOn string
 
 	// Reason says why, in one sentence, because a warning that only says
 	// "deprecated" leaves the reader to guess whether it still works.
@@ -42,12 +62,14 @@ var Entries = []Entry{
 	{
 		Name:         "bb ai mcp serve --read-only",
 		DeprecatedIn: "v6.0.0",
+		DeprecatedOn: "2026-10-22",
 		Reason:       "the server offers only the tools that read unless --allow-writes is passed",
 		Advice:       "Remove it.",
 	},
 	{
 		Name:         "bb ai mcp tools --read-only",
 		DeprecatedIn: "v6.0.0",
+		DeprecatedOn: "2026-10-22",
 		Reason:       "it lists the tools a read-only server exposes unless --allow-writes is passed",
 		Advice:       "Remove it.",
 	},
@@ -57,6 +79,7 @@ var Entries = []Entry{
 	{
 		Name:         "bb ai mcp serve tool get_pull_request argument id",
 		DeprecatedIn: "v6.0.0",
+		DeprecatedOn: "2026-10-22",
 		Reason:       "pr_id names the pull request, as it does on every pull request tool",
 		Advice:       "Send pr_id.",
 	},
@@ -97,66 +120,85 @@ func Named(name string) (Entry, bool) {
 	return Entry{}, false
 }
 
-// RemoveIn is the major this entry is due to be removed in: the one after the
-// release that started warning about it.
-func (entry Entry) RemoveIn() (int, error) {
-	major, err := majorOf(entry.DeprecatedIn)
+// WarnedSince is DeprecatedOn as a date.
+func (entry Entry) WarnedSince() (time.Time, error) {
+	day, err := time.Parse(dateLayout, entry.DeprecatedOn)
 	if err != nil {
-		return 0, fmt.Errorf("%s: %w", entry.Name, err)
+		return time.Time{}, fmt.Errorf("%s: DeprecatedOn %q is not YYYY-MM-DD", entry.Name, entry.DeprecatedOn)
 	}
 
-	return major + 1, nil
+	return day, nil
+}
+
+// WindowEnd is the day the window that started on warnedSince closes. A major
+// release that ships after that day may remove the form, which is the day
+// the warning names.
+func WindowEnd(warnedSince time.Time) time.Time {
+	return warnedSince.AddDate(0, windowMonths, 0)
+}
+
+// WindowEnd is the day this entry's window closes, counted from DeprecatedOn.
+func (entry Entry) WindowEnd() (time.Time, error) {
+	since, err := entry.WarnedSince()
+	if err != nil {
+		return time.Time{}, err
+	}
+
+	return WindowEnd(since), nil
 }
 
 // Warning is the line a user sees, and the line the reports repeat.
+//
+// It names a date rather than a release, because which major comes first
+// after the window is not known when the warning is written.
 func (entry Entry) Warning() string {
-	removeIn, err := entry.RemoveIn()
+	return "warning: " + entry.message()
+}
+
+// message is the warning without its "warning: " prefix.
+func (entry Entry) message() string {
+	text := fmt.Sprintf("%s is deprecated: %s. %s", entry.Name, entry.Reason, entry.Advice)
+
+	windowEnd, err := entry.WindowEnd()
 	if err != nil {
-		return fmt.Sprintf("warning: %s is deprecated. %s", entry.Name, entry.Advice)
+		// Still worth printing: it reaches a person's terminal, not a parser,
+		// and a guessed date would be a promise nobody made.
+		return text
 	}
 
-	return fmt.Sprintf(
-		"warning: %s is deprecated and will be removed in v%d.0.0 — %s. %s",
-		entry.Name, removeIn, entry.Reason, entry.Advice,
-	)
+	return fmt.Sprintf("%s It keeps working until the first major release after %s.", text, windowEnd.Format(dateLayout))
 }
 
-// Outstanding returns the entries due for removal in pendingMajor or earlier.
+// Outstanding returns the entries that the pending release may remove.
 //
-// An entry deprecated during the cycle that is now shipping is not outstanding:
-// deprecated in v5.2.0 means due in v6, so a pending v5 leaves it alone.
-func Outstanding(pendingMajor int) ([]Entry, error) {
-	return outstandingIn(Entries, pendingMajor)
+// An entry is due when a major release is pending and the day it would ship,
+// shipsOn, is after the end of the entry's window. warnedSince says
+// where an entry's window starts; nil means its DeprecatedOn. Both are passed
+// in rather than read here, so the answer does not depend on the clock or the
+// repository of whoever asks.
+func Outstanding(majorPending bool, shipsOn time.Time, warnedSince func(Entry) (time.Time, error)) ([]Entry, error) {
+	return OutstandingIn(Entries, majorPending, shipsOn, warnedSince)
 }
 
-// outstandingIn is the same question asked of an arbitrary list, so a test can
+// OutstandingIn is the same question asked of an arbitrary list, so a test can
 // pose it without swapping the registry out from under a parallel reader.
-func outstandingIn(entries []Entry, pendingMajor int) ([]Entry, error) {
+func OutstandingIn(entries []Entry, majorPending bool, shipsOn time.Time, warnedSince func(Entry) (time.Time, error)) ([]Entry, error) {
+	if warnedSince == nil {
+		warnedSince = Entry.WarnedSince
+	}
+
 	var due []Entry
 	for _, entry := range entries {
-		removeIn, err := entry.RemoveIn()
+		// Read every entry even when no major is pending: a date nobody can
+		// parse is a mistake to report now, not on the day a major ships.
+		since, err := warnedSince(entry)
 		if err != nil {
 			return nil, err
 		}
-		if removeIn <= pendingMajor {
+		if majorPending && shipsOn.After(WindowEnd(since)) {
 			due = append(due, entry)
 		}
 	}
 
 	return due, nil
-}
-
-func majorOf(version string) (int, error) {
-	trimmed := strings.TrimPrefix(strings.TrimSpace(version), "v")
-	head, _, found := strings.Cut(trimmed, ".")
-	if !found {
-		return 0, fmt.Errorf("DeprecatedIn %q is not vMAJOR.MINOR.PATCH", version)
-	}
-
-	major, err := strconv.Atoi(head)
-	if err != nil {
-		return 0, fmt.Errorf("DeprecatedIn %q is not vMAJOR.MINOR.PATCH", version)
-	}
-
-	return major, nil
 }

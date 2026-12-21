@@ -409,7 +409,7 @@ func TestMCPToolsListsWhatAReadOnlyServerExposesByDefault(t *testing.T) {
 }
 
 // TestMCPToolsDeprecatedFormsKeepWorkingAndWarn: --read-only keeps working
-// until the next major (ADR-084). The listing is of a read-only server without
+// until the first major release after its window (ADR-084). The listing is of a read-only server without
 // it, so it changes nothing.
 func TestMCPToolsDeprecatedFormsKeepWorkingAndWarn(t *testing.T) {
 	t.Parallel()

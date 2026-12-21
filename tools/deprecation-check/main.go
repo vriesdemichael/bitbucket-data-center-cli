@@ -20,6 +20,7 @@ import (
 	"regexp"
 	"strconv"
 	"strings"
+	"time"
 
 	"github.com/vriesdemichael/bitbucket-data-center-cli/internal/deprecation"
 	cc "github.com/vriesdemichael/bitbucket-data-center-cli/tools/conventionalcommits"
@@ -46,27 +47,24 @@ func main() {
 		return
 	}
 
-	pendingMajor, err := pendingMajorOf(previousTag, cc.ParseLog(raw))
+	commits := cc.ParseLog(raw)
+	pendingMajor, err := pendingMajorOf(previousTag, commits)
 	if err != nil {
 		fmt.Fprintln(os.Stderr, err)
 		os.Exit(1)
 	}
+	majorPending := cc.BumpLevel(commits) == cc.BumpMajor
 
-	outstanding, err := deprecation.Outstanding(pendingMajor)
+	outstanding, err := due(deprecation.Entries, majorPending, today(), tagDate)
 	if err != nil {
 		fmt.Fprintln(os.Stderr, err)
 		os.Exit(1)
-	}
-
-	if len(outstanding) == 0 {
-		return
 	}
 
 	for _, entry := range outstanding {
-		removeIn, _ := entry.RemoveIn()
 		message := fmt.Sprintf(
-			"%s was deprecated in %s and is due for removal in v%d.0.0, which is what these commits would cut. Remove it, or extend it by moving DeprecatedIn in internal/deprecation.",
-			entry.Name, entry.DeprecatedIn, removeIn,
+			"%s was deprecated in %s and has warned for at least three months, so v%d.0.0, the major release these commits would cut, removes it. Remove it, or keep it longer by moving its DeprecatedOn in internal/deprecation to a later day.",
+			entry.Name, entry.DeprecatedIn, pendingMajor,
 		)
 		if *annotate {
 			fmt.Printf("::warning title=Deprecation due for removal::%s\n", message)
@@ -74,6 +72,54 @@ func main() {
 		}
 		fmt.Printf("  %s\n", message)
 	}
+}
+
+// due returns the entries the release these commits would cut may remove: a
+// major is pending, and today is after the end of the entry's window.
+//
+// The window starts at the later of the entry's DeprecatedOn and the day its
+// DeprecatedIn release was tagged. An entry is dated the day it merged into
+// next, and the release that first warns about it ships some days later;
+// counting from the tag keeps the promise of three months after that release.
+// tagDate reports false for a tag this checkout does not have, as in a shallow
+// clone, and DeprecatedOn is the start then.
+func due(entries []deprecation.Entry, majorPending bool, today time.Time, tagDate func(tag string) (time.Time, bool)) ([]deprecation.Entry, error) {
+	windowStart := func(entry deprecation.Entry) (time.Time, error) {
+		since, err := entry.WarnedSince()
+		if err != nil {
+			return time.Time{}, err
+		}
+		if tagged, ok := tagDate(entry.DeprecatedIn); ok && tagged.After(since) {
+			return tagged, nil
+		}
+
+		return since, nil
+	}
+
+	return deprecation.OutstandingIn(entries, majorPending, today, windowStart)
+}
+
+// today is the current day, as a date at midnight UTC so it compares with the
+// dates DeprecatedOn and git's %cs give, which carry no time of day.
+func today() time.Time {
+	now := time.Now().UTC()
+
+	return time.Date(now.Year(), now.Month(), now.Day(), 0, 0, 0, 0, time.UTC)
+}
+
+// tagDate is the day the release tag's commit was made, when this checkout
+// has the tag.
+func tagDate(tag string) (time.Time, bool) {
+	output, err := git("log", "-1", "--format=%cs", "refs/tags/"+tag)
+	if err != nil || output == "" {
+		return time.Time{}, false
+	}
+	parsed, err := time.Parse("2006-01-02", output)
+	if err != nil {
+		return time.Time{}, false
+	}
+
+	return parsed, true
 }
 
 // pendingMajorOf is the major the accumulated commits would release.

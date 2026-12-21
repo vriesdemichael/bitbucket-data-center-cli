@@ -1,61 +1,92 @@
 package deprecation
 
 import (
+	"regexp"
 	"slices"
 	"strings"
 	"testing"
+	"time"
 )
 
-func TestRemoveInIsTheMajorAfterTheOneThatWarned(t *testing.T) {
+func day(t *testing.T, value string) time.Time {
+	t.Helper()
+
+	parsed, err := time.Parse(dateLayout, value)
+	if err != nil {
+		t.Fatalf("test date %q: %v", value, err)
+	}
+
+	return parsed
+}
+
+// The window is three calendar months, so it ends on the same day of the
+// month, and a month without that day rolls over the way time.AddDate does.
+func TestTheWindowIsThreeCalendarMonths(t *testing.T) {
 	t.Parallel()
+
+	testCases := []struct{ since, end string }{
+		{since: "2026-10-22", end: "2027-01-22"},
+		{since: "2026-12-31", end: "2027-03-31"},
+		{since: "2026-11-30", end: "2027-03-02"},
+	}
+	for _, testCase := range testCases {
+		entry := Entry{Name: "x", DeprecatedOn: testCase.since}
+		got, err := entry.WindowEnd()
+		if err != nil {
+			t.Fatalf("%s: %v", testCase.since, err)
+		}
+		if got.Format(dateLayout) != testCase.end {
+			t.Errorf("deprecated on %s: window ends %s, want %s", testCase.since, got.Format(dateLayout), testCase.end)
+		}
+	}
+}
+
+func TestOutstandingIsDueFromTheEndOfTheWindowWhenAMajorIsPending(t *testing.T) {
+	t.Parallel()
+
+	registry := []Entry{{Name: "x", DeprecatedOn: "2026-10-22"}}
 
 	testCases := []struct {
-		deprecatedIn string
-		want         int
+		name         string
+		majorPending bool
+		shipsOn      string
+		due          bool
 	}{
-		{deprecatedIn: "v4.1.0", want: 5},
-		{deprecatedIn: "v4.0.0", want: 5},
-		{deprecatedIn: "v12.3.4", want: 13},
+		{name: "a day before the window ends", majorPending: true, shipsOn: "2027-01-21", due: false},
+		{name: "the day the window ends", majorPending: true, shipsOn: "2027-01-22", due: false},
+		{name: "the day after the window ends", majorPending: true, shipsOn: "2027-01-23", due: true},
+		{name: "after the window", majorPending: true, shipsOn: "2027-06-01", due: true},
+		{name: "after the window, and no major pending", majorPending: false, shipsOn: "2027-06-01", due: false},
 	}
-
 	for _, testCase := range testCases {
-		entry := Entry{Name: "x", DeprecatedIn: testCase.deprecatedIn}
-		got, err := entry.RemoveIn()
+		due, err := OutstandingIn(registry, testCase.majorPending, day(t, testCase.shipsOn), nil)
 		if err != nil {
-			t.Fatalf("%s: %v", testCase.deprecatedIn, err)
+			t.Fatalf("%s: %v", testCase.name, err)
 		}
-		if got != testCase.want {
-			t.Fatalf("%s: removal major %d, want %d", testCase.deprecatedIn, got, testCase.want)
+		if got := len(due) == 1; got != testCase.due {
+			t.Errorf("%s: due %v, want %v", testCase.name, got, testCase.due)
 		}
 	}
 }
 
-// The case a declared removal number would get wrong: something deprecated
-// during the cycle that is now shipping is not due in that cycle.
-func TestOutstandingIgnoresDeprecationsFromTheCycleBeingShipped(t *testing.T) {
+// The caller decides where a window starts, which is how the reports count
+// from a release tag that shipped after the entry's date.
+func TestOutstandingCountsFromTheStartTheCallerGives(t *testing.T) {
 	t.Parallel()
 
-	registry := []Entry{
-		{Name: "old", DeprecatedIn: "v4.1.0"},
-		{Name: "added during v5", DeprecatedIn: "v5.2.0"},
-	}
+	registry := []Entry{{Name: "x", DeprecatedOn: "2026-10-22"}}
+	tagged := func(Entry) (time.Time, error) { return day(t, "2026-11-05"), nil }
 
-	due, err := outstandingIn(registry, 5)
+	due, err := OutstandingIn(registry, true, day(t, "2027-01-30"), tagged)
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)
 	}
-	if len(due) != 1 || due[0].Name != "old" {
-		t.Fatalf("expected only the v4 deprecation to be due for v5, got %+v", due)
-	}
-
-	none, err := outstandingIn(registry, 4)
-	if err != nil {
-		t.Fatalf("unexpected error: %v", err)
-	}
-	if len(none) != 0 {
-		t.Fatalf("nothing is due while v4 is still the pending major, got %+v", none)
+	if len(due) != 0 {
+		t.Fatalf("the window counted from 2026-11-05 runs to 2027-02-05, and the entry was due on 2027-01-30: %+v", due)
 	}
 }
+
+var releaseVersion = regexp.MustCompile(`^v\d+\.\d+\.\d+$`)
 
 func TestEveryRegisteredEntryIsWellFormed(t *testing.T) {
 	t.Parallel()
@@ -64,7 +95,10 @@ func TestEveryRegisteredEntryIsWellFormed(t *testing.T) {
 		if entry.Name == "" || entry.Reason == "" || entry.Advice == "" {
 			t.Fatalf("entry %+v is missing a field a reader needs", entry)
 		}
-		if _, err := entry.RemoveIn(); err != nil {
+		if !releaseVersion.MatchString(entry.DeprecatedIn) {
+			t.Fatalf("entry %q: DeprecatedIn %q is not vMAJOR.MINOR.PATCH", entry.Name, entry.DeprecatedIn)
+		}
+		if _, err := entry.WindowEnd(); err != nil {
 			t.Fatalf("entry %q: %v", entry.Name, err)
 		}
 	}
@@ -76,76 +110,62 @@ func TestOutstandingReadsTheRegistry(t *testing.T) {
 	t.Parallel()
 
 	for _, entry := range Entries {
-		removeIn, err := entry.RemoveIn()
+		windowEnd, err := entry.WindowEnd()
 		if err != nil {
 			t.Fatalf("entry %q: %v", entry.Name, err)
 		}
 
-		due, err := Outstanding(removeIn)
+		dayAfter := windowEnd.AddDate(0, 0, 1)
+		due, err := Outstanding(true, dayAfter, nil)
 		if err != nil {
 			t.Fatalf("entry %q: %v", entry.Name, err)
 		}
 		if !slices.ContainsFunc(due, func(due Entry) bool { return due.Name == entry.Name }) {
-			t.Fatalf("%q is due in v%d but Outstanding(%d) did not list it", entry.Name, removeIn, removeIn)
+			t.Fatalf("%q is due on %s but Outstanding did not list it", entry.Name, dayAfter.Format(dateLayout))
 		}
 	}
 }
 
-// A malformed DeprecatedIn must be loud. The alternative -- guessing a major --
-// would put a removal deadline on a date nobody chose.
-func TestAMalformedDeprecatedInIsRejectedRatherThanGuessed(t *testing.T) {
+// A malformed date must be loud. The alternative -- guessing one -- would put
+// a removal deadline on a date nobody chose. Outstanding reports it even when
+// no major is pending, so it surfaces long before it matters.
+func TestAMalformedDeprecatedOnIsRejectedRatherThanGuessed(t *testing.T) {
 	t.Parallel()
 
-	rejected := []string{"", "v4", "4", "vx.1.0", "v.1.0", "latest"}
-	for _, version := range rejected {
-		entry := Entry{Name: "x", DeprecatedIn: version}
-		if _, err := entry.RemoveIn(); err == nil {
-			t.Fatalf("DeprecatedIn %q was accepted", version)
+	for _, date := range []string{"", "2026-1-22", "22-10-2026", "2026-02-30", "someday"} {
+		entry := Entry{Name: "broken", DeprecatedOn: date}
+		if _, err := entry.WindowEnd(); err == nil {
+			t.Fatalf("DeprecatedOn %q was accepted", date)
+		}
+
+		_, err := OutstandingIn([]Entry{entry}, false, day(t, "2027-01-01"), nil)
+		if err == nil || !strings.Contains(err.Error(), "broken") {
+			t.Fatalf("DeprecatedOn %q: Outstanding returned %v, want an error naming the entry", date, err)
 		}
 	}
+}
 
-	// The v prefix is optional; the three components are not.
-	entry := Entry{Name: "x", DeprecatedIn: "4.1.0"}
-	got, err := entry.RemoveIn()
-	if err != nil {
-		t.Fatalf("unprefixed version rejected: %v", err)
+func TestTheWarningSaysWhatWhyWhatInsteadAndUntilWhen(t *testing.T) {
+	t.Parallel()
+
+	entry, ok := Named("bb ai mcp serve --read-only")
+	if !ok {
+		t.Fatal("bb ai mcp serve --read-only is not in the registry")
 	}
-	if got != 5 {
-		t.Fatalf("removal major %d, want 5", got)
+	want := "warning: bb ai mcp serve --read-only is deprecated: the server offers only the tools that read unless --allow-writes is passed. Remove it. It keeps working until the first major release after 2027-01-22."
+	if entry.Warning() != want {
+		t.Fatalf("warning is\n%q\nwant\n%q", entry.Warning(), want)
 	}
 }
 
-// Outstanding cannot report on a list it cannot read, so it surfaces the error
-// rather than reporting a shorter list than the truth.
-func TestOutstandingRefusesAListItCannotRead(t *testing.T) {
+// Warning still has to say something useful when the date is unusable -- it
+// is printed on a user's terminal, not parsed.
+func TestWarningFallsBackWhenTheDateIsUnusable(t *testing.T) {
 	t.Parallel()
 
-	_, err := outstandingIn([]Entry{{Name: "broken", DeprecatedIn: "someday"}}, 5)
-	if err == nil {
-		t.Fatal("expected an error for an unparseable entry")
-	}
-	if !strings.Contains(err.Error(), "broken") {
-		t.Fatalf("error does not name the offending entry: %v", err)
-	}
-}
-
-// Warning still has to say something useful when the version is unusable --
-// it is printed on a user's terminal, not parsed.
-func TestWarningFallsBackWhenTheVersionIsUnusable(t *testing.T) {
-	t.Parallel()
-
-	broken := Entry{Name: "bb x", DeprecatedIn: "someday", Advice: "use bb y"}
-	warning := broken.Warning()
-	if !strings.Contains(warning, "bb x") || !strings.Contains(warning, "use bb y") {
-		t.Fatalf("fallback warning lost the name or the advice: %q", warning)
-	}
-	if strings.Contains(warning, "v0.0.0") {
-		t.Fatalf("fallback warning invented a removal version: %q", warning)
-	}
-
-	sound := Entry{Name: "bb x", DeprecatedIn: "v4.1.0", Reason: "r", Advice: "use bb y"}
-	if !strings.Contains(sound.Warning(), "v5.0.0") {
-		t.Fatalf("warning omits the removal release: %q", sound.Warning())
+	broken := Entry{Name: "bb x", DeprecatedOn: "someday", Reason: "r", Advice: "Use bb y."}
+	if got, want := broken.Warning(), "warning: bb x is deprecated: r. Use bb y."; got != want {
+		t.Fatalf("fallback warning is %q, want %q", got, want)
 	}
 }
 
