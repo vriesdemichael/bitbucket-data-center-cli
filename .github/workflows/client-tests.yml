@@ -1,0 +1,108 @@
+name: Client tests
+
+# Runs bb's MCP views in real AI clients with mcp-client-tests
+# (vriesdemichael/mcp-client-tests), on the consumer folder tests/clients. Each
+# client runs in a job of its own, with a Bitbucket of its own, so that a failed
+# client can be run again alone and one client's run cannot slow another's.
+#
+# This workflow is not part of CI Complete, so it never blocks a merge. The
+# harness's own runs fail about one time in five on the first try, for reasons of
+# the harness's or a client's own. It joins CI Complete once its runs here have
+# shown that they pass without a retry.
+on:
+  pull_request:
+    branches:
+      - main
+      - next
+      - "feature/**"
+    paths:
+      - "internal/mcp/**"
+      - "tests/clients/**"
+      - "scripts/client-tests.sh"
+      - ".github/workflows/client-tests.yml"
+  push:
+    branches:
+      - next
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
+concurrency:
+  group: client-tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  clients:
+    name: Client tests (${{ matrix.client }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        client: [vscode, codex, claude-desktop, claude-code, goose]
+    env:
+      BITBUCKET_URL: http://localhost:7990
+      ADMIN_USER: admin
+      ADMIN_PASSWORD: admin
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup Go
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      - name: Setup Task
+        run: go install github.com/go-task/task/v3/cmd/task@v3.48.0
+
+      # The same instance the live suite runs against, on localhost:7990.
+      - name: Start Bitbucket stack and enable basic auth
+        env:
+          BUILDKIT_PROGRESS: plain
+        run: task stack:up
+
+      - name: Seed the pull request the scenarios open
+        run: bash scripts/client-tests.sh seed
+
+      - name: Build bb for the server's container
+        run: bash scripts/client-tests.sh prepare
+
+      # The action is pinned by its commit, so it does not see a release tag and
+      # needs the image named. The image is the one the release's compose.yaml
+      # names by its digest, for the release in the comment below.
+      - name: Find the harness image of the release
+        id: harness
+        run: echo "image=$(bash scripts/client-tests.sh image)" >> "$GITHUB_OUTPUT"
+
+      - name: Run the client
+        uses: vriesdemichael/mcp-client-tests@35135db31d079060a0582c78c0b70e002d29c2ff # v0.2.0
+        with:
+          folder: tests/clients
+          clients: ${{ matrix.client }}
+          image: ${{ steps.harness.outputs.image }}
+          artifact: clienttests-${{ matrix.client }}
+
+      - name: Save Bitbucket logs on failure
+        if: failure()
+        run: |
+          mkdir -p .tmp
+          docker compose -f docker/compose.yml logs --no-color bitbucket > .tmp/bitbucket.log
+
+      - name: Upload Bitbucket logs on failure
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: bitbucket-log-${{ matrix.client }}
+          path: .tmp/bitbucket.log
+          retention-days: 14
+          if-no-files-found: warn
+
+      - name: Stop Bitbucket stack
+        if: always()
+        run: docker compose -f docker/compose.yml down
