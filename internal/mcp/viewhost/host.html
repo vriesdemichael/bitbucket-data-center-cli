@@ -154,12 +154,16 @@
             frame.resourceResults ? { serverResources: {} } : {},
             frame.sandbox ? { sandbox: frame.sandbox } : {});
           for (const name of frame.without || []) delete capabilities[name];
-          reply(message.id, {
+          const answer = () => reply(message.id, {
             protocolVersion: "2026-01-26",
             hostInfo: { name: frame.hostName || "bb-view-host", version: "1" },
             hostCapabilities: capabilities,
             hostContext: context(),
           });
+          // A host that gives a most width answers a moment later, as a real one
+          // may, so a view that reported its size before knowing the most is seen
+          // doing so.
+          if (frame.maxWidth) setTimeout(answer, 300); else answer();
           break;
         }
         case "ui/notifications/initialized":

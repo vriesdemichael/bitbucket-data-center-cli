@@ -56,6 +56,16 @@ function createBridge(appInfo) {
   }
   listeners.set("ui/notifications/host-context-changed", [noteRoom]);
 
+  // A view lays itself out, and would report its size, before the host has
+  // answered ui/initialize, so before it knows the most width. The latest size
+  // waits for that answer instead, and goes then, within the most.
+  let initialized = false;
+  let heldSize = null;
+  function sendSize(width, height) {
+    const inline = document.documentElement.dataset.mode !== "fullscreen";
+    notify("ui/notifications/size-changed", { width: room && inline ? Math.min(width, room) : width, height });
+  }
+
   function emit(method, params) {
     for (const listener of listeners.get(method) || []) {
       try {
@@ -117,12 +127,20 @@ function createBridge(appInfo) {
       }, timeout);
       noteRoom(result && result.hostContext);
       notify("ui/notifications/initialized", {});
+      initialized = true;
+      if (heldSize) {
+        sendSize(heldSize.width, heldSize.height);
+        heldSize = null;
+      }
       return result || {};
     },
 
     reportSize(width, height) {
-      const inline = document.documentElement.dataset.mode !== "fullscreen";
-      notify("ui/notifications/size-changed", { width: room && inline ? Math.min(width, room) : width, height });
+      if (!initialized) {
+        heldSize = { width, height };
+        return;
+      }
+      sendSize(width, height);
     },
 
     openLink(url) {
