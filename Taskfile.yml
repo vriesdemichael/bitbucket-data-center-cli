@@ -273,6 +273,22 @@ tasks:
     # completion file one directory off is one no shell reads.
     cmd: bash scripts/completion-shells/test.sh
 
+  plugin:verify:
+    desc: Validate the Claude Code plugin with Claude Code itself, and install it into a throwaway configuration (needs Node)
+    # No sign-in is needed. Not --strict, which fails on the version the plugin
+    # leaves out on purpose: without one, an update follows the commits. The
+    # install is what holds the marketplace's source, the plugin's settings and
+    # the server's entry together, which validating alone does not check.
+    env:
+      CLAUDE_CONFIG_DIR: '{{.ROOT_DIR}}/.tmp/claude-plugin-check'
+    cmds:
+      - rm -rf .tmp/claude-plugin-check
+      - npx --yes "@anthropic-ai/claude-code@${CLAUDE_CODE_VERSION}" plugin validate .
+      - npx --yes "@anthropic-ai/claude-code@${CLAUDE_CODE_VERSION}" plugin install bb --marketplace ./
+      - npx --yes "@anthropic-ai/claude-code@${CLAUDE_CODE_VERSION}" plugin details bb@bb | tee .tmp/claude-plugin-check/details.txt
+      - grep -qF "Skills (1)" .tmp/claude-plugin-check/details.txt
+      - grep -qF "MCP servers (1)" .tmp/claude-plugin-check/details.txt
+
   quality:lint:
     desc: Run golangci-lint over the maintained Go tree
     # A binary if one at the pinned version is on PATH, and `go run` otherwise.

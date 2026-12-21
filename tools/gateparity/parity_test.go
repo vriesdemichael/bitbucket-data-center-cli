@@ -85,6 +85,11 @@ var exemptFromParity = map[string]string{
 	// subject, the generated completion scripts, changes rarely. A developer
 	// runs the same task by hand; CI runs it on every pull request.
 	"completion:shells": "needs Docker and four shells; the same task runs by hand locally and on every pull request",
+	// Claude Code checks the plugin, run through npx. A hook that ran it would
+	// make Node a requirement for pushing, and download Claude Code on the first
+	// run, for a check whose subject, two JSON files and a copy of the skill,
+	// changes rarely; the skill copy itself is held by a unit test.
+	"plugin:verify": "needs Node and downloads Claude Code; the same task runs by hand locally and on every pull request",
 	// The MCP views drawn in headless Chrome. A hook that ran them would make
 	// Chrome a requirement for pushing, and fail without it rather than skip,
 	// as a test that cannot reach what it tests must. The view page's own
