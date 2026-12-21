@@ -139,13 +139,17 @@ func droppedResult(t *testing.T, text string, out ShowOutput) json.RawMessage {
 // ask instead, rather than show's text for the model. A read from a kept page
 // says what any view of another version says, which is what works there. A
 // client that said it draws no views was sent nothing, and nothing is read for
-// it.
+// it: the view says so in its own words, whatever text the client hands it, since
+// show's text is for the model and Claude Desktop in gateway mode hands it the
+// structured answer as JSON.
 func TestAViewWhoseAnswerLostItsDataReadsIt(t *testing.T) {
 	card := refreshCardPayload("Round refunds to the cent", "OPEN", time.Now(), "one")
 	call := map[string]any{"kind": "pull_request", "project": "PAY", "repo": "ledger", "id": 42}
 	shown := droppedResult(t, "Showed the person pull request PAY/ledger#42 as an interactive card: open.\n\n"+notDrawn,
 		ShowOutput{Shown: true, Kind: showKindPullRequest, Target: "PAY/ledger#42"})
 	notShown := droppedResult(t, "This client displays no views, so nothing was shown.",
+		ShowOutput{Shown: false, Kind: showKindPullRequest, Target: "PAY/ledger#42"})
+	notShownAsJSON := droppedResult(t, `{"kind":"pull_request","limit_reached":false,"shown":false,"target":"PAY/ledger#42"}`,
 		ShowOutput{Shown: false, Kind: showKindPullRequest, Target: "PAY/ledger#42"})
 	otherVersion, err := json.Marshal(&mcp.CallToolResult{
 		Content: []mcp.Content{&mcp.TextContent{Text: "The person opened pull request PAY/ledger#42 in a view: open."}},
@@ -159,6 +163,7 @@ func TestAViewWhoseAnswerLostItsDataReadsIt(t *testing.T) {
 		passesNoCalls
 		readFails
 		drawsNoViews
+		drawsNoViewsGivenJSON
 		readsOtherVersion
 		readLosesItToo
 	)
@@ -170,6 +175,7 @@ func TestAViewWhoseAnswerLostItsDataReadsIt(t *testing.T) {
 			ToolResults: answers(toolAnswer(t, "Bitbucket did not answer.", true))},
 		drawsNoViews: {Title: "a client that said it draws no views", Arguments: call, Result: notShown,
 			ToolResults: answers(refreshAnswer(t, &card, "The person opened pull request PAY/ledger#42 in a view: open."))},
+		drawsNoViewsGivenJSON: {Title: "a client that said it draws no views and hands the view JSON", Arguments: call, Result: notShownAsJSON},
 		readsOtherVersion: {Title: "a page older than the bb it reads", Arguments: call, Result: shown,
 			ToolResults: answers(otherVersion)},
 		readLosesItToo: {Title: "a read that loses it too", Arguments: call, Result: shown,
@@ -215,8 +221,14 @@ func TestAViewWhoseAnswerLostItsDataReadsIt(t *testing.T) {
 		t.Errorf("a read that loses its _meta too shows:\n%s\nwant that it came without what it draws, which is no question of versions", text)
 	}
 
-	if text := frameText(t, ctx, drawsNoViews); !strings.Contains(text, "This client displays no views") {
-		t.Errorf("a client that said it draws no views shows:\n%s\nwant show's answer", text)
+	for _, frame := range []int{drawsNoViews, drawsNoViewsGivenJSON} {
+		text := frameText(t, ctx, frame)
+		if !strings.Contains(text, "told bb it displays no views") || !strings.Contains(text, "answers in the conversation") {
+			t.Errorf("a client that said it draws no views shows:\n%s\nwant the view's own sentence for the person", text)
+		}
+		if strings.Contains(text, "nothing was shown") || strings.Contains(text, `"shown"`) {
+			t.Errorf("a client that said it draws no views shows:\n%s\nwant neither show's text for the model nor its structured answer", text)
+		}
 	}
 	if asked := toolCalls(t, ctx, drawsNoViews, "refresh_view"); len(asked) != 0 {
 		t.Errorf("the view read what bb did not send a client that said it draws no views: %v", asked)
