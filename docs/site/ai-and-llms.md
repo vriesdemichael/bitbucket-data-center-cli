@@ -20,7 +20,7 @@ request" bring them along. The client completes their project, repository, pull
 request, path and ref as you type. bb reads them with its own credentials, so
 the client never contacts Bitbucket.
 
-In a client that renders MCP Apps, such as Claude Desktop, VS Code or Goose, the
+In a client that renders MCP Apps, such as Claude Code in the Claude desktop app, Codex or VS Code, the
 agent answers with the pull request itself, a list of pull requests or a diff,
 right in the chat: [views in your agent](#views-in-your-agent).
 

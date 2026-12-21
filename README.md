@@ -2,92 +2,47 @@
 
 [![codecov](https://codecov.io/gh/vriesdemichael/bitbucket-data-center-cli/branch/main/graph/badge.svg)](https://codecov.io/gh/vriesdemichael/bitbucket-data-center-cli)
 
-`bb` is a production-focused CLI for automating Bitbucket Data Center workflows.
-It combines scriptable machine output, safe dry-run planning, and behavior validated
-against a real Bitbucket server.
+`bb` is the `gh`-style command line for Bitbucket Data Center. It works with pull requests,
+reviews, builds, branches and repositories from your terminal, inside the git checkout you
+already have. It prints one JSON document for scripts, and it ships an MCP server for AI agents.
 
-**Data Center only — Bitbucket Cloud is not supported.** Bitbucket Cloud
-(bitbucket.org) is a different API, and no `bb` command will work against it.
+**Data Center only.** Bitbucket Cloud (bitbucket.org) has a different API, and no `bb` command
+works against it.
 
-It is designed as the `gh`-style CLI experience for Bitbucket Data Center, including
-repository cloning and browser navigation ergonomics tailored to Bitbucket-hosted projects.
+Here is one pull request from start to end. The branch `retry-failed-payments` was pushed from
+this checkout, and CI reported its builds. `bb pr create` works out the repository, both branches
+and the title from the checkout, and offers each one; pressing Enter accepts it.
 
-It ships an MCP server for AI agents too. Ask one about a pull request, and in a client
-that renders MCP Apps, such as Claude Desktop, VS Code or Goose, it answers with the pull
-request itself, right in the chat:
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/site/assets/views/card-dark.webp">
-  <img alt="A pull request card in the chat: its title, author and branches, who requested changes, a failed and a running build, a required build missing, two open tasks, and how many approvals and builds passed" src="docs/site/assets/views/card-light.webp" width="632">
-</picture>
-
-[Views in your agent](https://vriesdemichael.github.io/bitbucket-data-center-cli/latest/ai-and-llms/#views-in-your-agent) shows
-the overview, lists of pull requests, diffs and comment threads too.
-
-## Why teams adopt `bb`
-
-- **Operationally safe by default**: dry-run planning for server mutations, and a confirmation before any command that deletes, removes, clears or revokes.
-- **Automation friendly**: every `--json` payload arrives in the same envelope, for CI/CD and internal tooling; `--yaml` prints the same document as YAML.
-- **Spec-driven API interactions**: client/server interactions are derived from Bitbucket Data Center's official OpenAPI spec.
-- **Git-native ergonomics**: repository discovery from matching remotes to reduce repetitive `--repo` usage.
-- **Enterprise-ready auth model**: token/basic auth with persisted server contexts and secure credential handling.
-- **Live-tested command behavior**: command workflows are validated against a real Bitbucket Data Center server, not mocks alone.
-
-## What you can do with it
-
-- Manage repositories, permissions, hooks, branches, tags, commits, and refs.
-- Work with pull requests, comments, build statuses, and merge checks.
-- Run project/admin operations and cross-repository search.
-- Set permissions, webhooks, default tasks and branch restrictions once per project, where Bitbucket applies them to every repository.
-- Clone repositories and open repository pages quickly (`bb repo clone`, `bb browse`).
-
-## Quick start
-
-Install on Windows via WinGet:
-
-```powershell
-winget install vriesdemichael.bb
+```console
+$ bb pr create
+Using repository context from git remote "origin": PLATFORM/payments on https://bitbucket.example.com
+Source branch [retry-failed-payments]:
+Target branch [main]:
+Title [Retry a payment that timed out]:
+Created pull request #1
+https://bitbucket.example.com/projects/PLATFORM/repos/payments/pull-requests/1
+$ bb pr checks
+Using repository context from git remote "origin": PLATFORM/payments on https://bitbucket.example.com
+Using pull request #1 (the open pull request from the checked-out branch, retry-failed-payments)
+lint	SUCCESSFUL	https://ci.example.com/builds/129
+ci	SUCCESSFUL	https://ci.example.com/builds/128
+$ bb pr merge 1
+Using repository context from git remote "origin": PLATFORM/payments on https://bitbucket.example.com
+Merged pull request #1
 ```
 
-Install on Windows via Scoop:
+## Install
 
-```powershell
-scoop bucket add vriesdemichael https://github.com/vriesdemichael/scoop
-scoop install vriesdemichael/bb
-```
+- **Windows:** `winget install vriesdemichael.bb`, or with Scoop:
+  `scoop bucket add vriesdemichael https://github.com/vriesdemichael/scoop`, then
+  `scoop install vriesdemichael/bb`
+- **macOS and Linux:** `brew install vriesdemichael/tap/bb`
+- **Debian, Ubuntu, RHEL and Fedora:** the `.deb` and `.rpm` packages of the
+  [latest release](https://github.com/vriesdemichael/bitbucket-data-center-cli/releases/latest)
+- **Anything else:** an archive for each platform, with checksums and signatures. See
+  [Installation and Quickstart](docs/site/installation-and-quickstart.md).
 
-Install on macOS or Linux via Homebrew:
-
-```bash
-brew install vriesdemichael/tap/bb
-```
-
-Install on Debian/Ubuntu or RHEL/Fedora from the release `.deb`/`.rpm`:
-
-```bash
-# Debian/Ubuntu
-curl -LO "https://github.com/vriesdemichael/bitbucket-data-center-cli/releases/latest/download/bb_linux_amd64.deb"
-sudo dpkg -i bb_linux_amd64.deb
-# RHEL/Fedora
-curl -LO "https://github.com/vriesdemichael/bitbucket-data-center-cli/releases/latest/download/bb_linux_amd64.rpm"
-sudo rpm -i bb_linux_amd64.rpm
-```
-
-Install from Releases (Linux amd64 example):
-
-```bash
-curl -LO "https://github.com/vriesdemichael/bitbucket-data-center-cli/releases/latest/download/bb_linux_amd64.tar.gz"
-curl -LO "https://github.com/vriesdemichael/bitbucket-data-center-cli/releases/latest/download/sha256sums.txt"
-sha256sum -c sha256sums.txt --ignore-missing
-tar -xzf bb_linux_amd64.tar.gz
-install -m 0755 bb /usr/local/bin/bb
-```
-
-Every release also publishes the same files with the version in the name
-(`bb_1.2.3_linux_amd64.tar.gz`). Use those to pin a release; `sha256sums.txt`
-covers both spellings, so the checksum step above works either way.
-
-**Authenticate** — store a token for your Bitbucket instance:
+Then store a token for your Bitbucket:
 
 ```bash
 printf '%s' "$BITBUCKET_TOKEN" | bb auth login https://bitbucket.example.com --token-stdin
@@ -99,37 +54,51 @@ Target Bitbucket: https://bitbucket.example.com (auth=token, source=stored)
 Credential storage: keyring
 ```
 
-`--token-stdin` keeps the token out of the process list and your shell history.
-The token is stored in your OS keyring; where none is available the login fails
-unless you pass `--allow-insecure-storage`, which keeps it in the config file in
-plaintext.
+`--token-stdin` keeps the token out of the process list and your shell history. The token is
+stored in your operating system's keyring. Where no keyring is available, the login fails unless
+you pass `--allow-insecure-storage`, which keeps the token in the config file in plaintext.
 
-**Clone and browse** — no need to look up URLs:
+When something does not work, `bb doctor` reads every configuration file on its own and reports
+each problem with its line. It needs no host and no network.
 
-```bash
-bb repo clone PLATFORM/api
-bb browse --repo PLATFORM/api
-```
+**Ready for daily work?** [How Do I...](docs/site/how-to/index.md) has the everyday jobs, and the
+[Developer Cheatsheet](docs/site/cheatsheet.md) has the commands in tables.
 
-```text
-Cloning into 'api'...
-Cloned PLATFORM/api into api
-# browse opens https://bitbucket.example.com/projects/PLATFORM/repos/api in your browser
-```
+## What you can do with it
 
-**Search** — find repositories across all projects:
+- Manage repositories, permissions, hooks, branches, tags, commits, and refs.
+- Work with pull requests, comments, build statuses, and merge checks.
+- Run project/admin operations and cross-repository search.
+- Set permissions, webhooks, default tasks and branch restrictions once per project, where Bitbucket applies them to every repository.
+- Clone repositories and open repository pages quickly (`bb repo clone`, `bb browse`).
 
-```bash
-bb search repos --limit 20
-```
+## Why teams adopt `bb`
 
-```text
-PLATFORM/api      API Service
-PLATFORM/backend  Backend Service
-PLATFORM/web      Frontend Web App
-```
+- **Operationally safe by default**: dry-run planning for server mutations, and a confirmation before any command that deletes, removes, clears or revokes.
+- **Automation friendly**: every `--json` payload arrives in the same envelope, for CI/CD and internal tooling; `--yaml` prints the same document as YAML.
+- **Spec-driven API interactions**: client/server interactions are derived from Bitbucket Data Center's official OpenAPI spec.
+- **Git-native ergonomics**: repository discovery from matching remotes to reduce repetitive `--repo` usage.
+- **Enterprise-ready auth model**: token/basic auth with persisted server contexts and secure credential handling.
+- **Live-tested command behavior**: command workflows are validated against a real Bitbucket Data Center server, not mocks alone.
 
-**Machine mode** — stable JSON envelope for scripting and CI/CD:
+## In your AI agent
+
+`bb` ships an MCP server for AI agents. Ask an agent about a pull request, and in a client that
+draws MCP Apps views, such as Claude Code in the Claude desktop app, Codex or VS Code, it answers
+with the pull request itself, right in the chat:
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/site/assets/views/card-dark.webp">
+  <img alt="A pull request card in the chat: its title, author and branches, who requested changes, a failed and a running build, a required build missing, two open tasks, and how many approvals and builds passed" src="docs/site/assets/views/card-light.webp" width="632">
+</picture>
+
+[Views in your agent](https://vriesdemichael.github.io/bitbucket-data-center-cli/latest/ai-and-llms/#views-in-your-agent) shows
+the overview, lists of pull requests, diffs and comment threads too.
+[Set Up the MCP Server in Your Client](docs/site/how-to/mcp-clients.md) says how to connect it.
+
+## In scripts and CI
+
+Every command prints one JSON document with `--json`, in the same envelope:
 
 ```bash
 bb --json auth status
@@ -160,11 +129,7 @@ bb --json auth status
 carry a `detail` and a `remedy` when they fail, omitted here for brevity. `authSource` is
 `stored`, `env`, or `env/default` when neither a stored nor an environment credential supplied
 one; `bitbucketVersionTarget` is empty unless an operator set `BITBUCKET_VERSION_TARGET`.
-
-When something does not work, `bb doctor` reads every configuration file on its own and reports
-each problem with its line, needing no host and no network.
-
-**Ready for daily workflows?** See the **[Developer Cheatsheet & Cookbook](docs/site/cheatsheet.md)** for scannable reference tables and top 10 daily developer recipes (PR reviews, local checkout, auto-merge, and IDE setup).
+[Use bb in a CI Pipeline](docs/site/how-to/ci-pipeline.md) covers the rest.
 
 ## Docs
 
