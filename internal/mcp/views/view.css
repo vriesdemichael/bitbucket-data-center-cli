@@ -58,6 +58,11 @@ html, body {
    leaves it overflowing, and the page gives it the bar back (watchSize). */
 :root:not([data-mode="fullscreen"]):not(.capped) { scrollbar-width: none; }
 
+/* A host that gives an inline view the most width it may have, and not a width,
+   may start the frame wider and show only that most of it, as Codex does. The
+   bridge sets --bb-room to it, and the view is laid out within it. */
+:root:not([data-mode="fullscreen"]) { max-width: var(--bb-room, none); }
+
 #app { padding: 14px 16px; }
 :root[data-mode="fullscreen"] #app { padding: 0; height: 100vh; }
 

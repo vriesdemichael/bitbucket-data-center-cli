@@ -67,6 +67,11 @@ type Frame struct {
 	// Width is the view's width in pixels, such as a phone's; zero leaves it
 	// to the page's grid.
 	Width int `json:"width,omitempty"`
+	// MaxWidth is the most width the host gives an inline view, as
+	// containerDimensions.maxWidth with no width, as Codex does. The host then
+	// starts the frame at Width, sizes it to the width the view reports, and
+	// shows no more than MaxWidth of it.
+	MaxWidth int `json:"maxWidth,omitempty"`
 	// Height is a fullscreen view's height in pixels; zero is the default.
 	Height int `json:"height,omitempty"`
 	// Arguments are the tool's input, as the host passes them.

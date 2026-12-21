@@ -374,6 +374,44 @@ func TestInlineViewsReportTheirSize(t *testing.T) {
 	}
 }
 
+// A host that gives an inline view the most width it may have, and not a width,
+// may start the frame wider, size it to the width the view reports, and show no
+// more than the most, as Codex 26.1204 does. The view keeps within the most, so
+// nothing is drawn past the edge the host shows.
+func TestAnInlineViewKeepsToTheMostWidthItsHostGives(t *testing.T) {
+	const most = 560
+	fixtures := fixtureFrames(t)
+	card, diff := fixtures[0], fixtures[8]
+	card.Title, card.Width, card.MaxWidth = "card, in a host that gives a most width", 1200, most
+	diff.Title, diff.Width, diff.MaxWidth = "diff, in a host that gives a most width", 1200, most
+	ctx := browser(t, []viewhost.Frame{card, diff})
+
+	for frame, name := range []string{"card", "diff"} {
+		if _, err := chromedp.Run(ctx, chromedp.Poll[chromedp.Void](fmt.Sprintf(`window.bbHost.frames[%d].iframe.getBoundingClientRect().width <= %d`, frame, most),
+			chromedp.WithPollingTimeout(5*time.Second))); err != nil {
+			var width float64
+			inFrame(t, ctx, frame, `return f.iframe.getBoundingClientRect().width;`, &width)
+			t.Errorf("the %s's frame stayed %.0fpx wide, want it sized to at most %d: %v", name, width, most, err)
+		}
+		reports := hostMessages(t, ctx, frame, "ui/notifications/size-changed")
+		if len(reports) == 0 {
+			t.Errorf("the %s never reported its size", name)
+		}
+		for _, message := range reports {
+			params, _ := message["params"].(map[string]any)
+			if width, _ := params["width"].(float64); width > most {
+				t.Errorf("the %s reported a width of %.0f, more than the most of %d", name, width, most)
+			}
+		}
+		// What a scroll area of its own holds may run on; the view itself may not.
+		var right float64
+		inFrame(t, ctx, frame, `return Math.max(d.getElementById("app").getBoundingClientRect().right, d.body.scrollWidth);`, &right)
+		if right > most+1 {
+			t.Errorf("the %s is drawn out to %.0fpx, past the %dpx the host shows", name, right, most)
+		}
+	}
+}
+
 func TestViewsOpenLinksThroughTheHostAndNeverOthers(t *testing.T) {
 	ctx := browser(t, fixtureFrames(t))
 

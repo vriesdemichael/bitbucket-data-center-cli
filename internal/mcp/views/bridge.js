@@ -40,6 +40,22 @@ function createBridge(appInfo) {
     post({ jsonrpc: "2.0", id, result });
   }
 
+  // room is the most width a host lets an inline view have, where it gives a
+  // most rather than a width it holds the frame to. Codex 26.1204 gives only a
+  // most, starts the frame wider than that, and sizes the frame to the width the
+  // view reports, so a view that reported the width it was started at kept a
+  // frame that ran past the edge Codex shows. An inline view is laid out within
+  // the most (view.css), and reports no more.
+  let room = null;
+  function noteRoom(context) {
+    const dimensions = context && context.containerDimensions;
+    if (!dimensions || typeof dimensions !== "object") return;
+    room = typeof dimensions.width !== "number" && typeof dimensions.maxWidth === "number" && dimensions.maxWidth > 0
+      ? Math.floor(dimensions.maxWidth) : null;
+    document.documentElement.style.setProperty("--bb-room", room ? room + "px" : "none");
+  }
+  listeners.set("ui/notifications/host-context-changed", [noteRoom]);
+
   function emit(method, params) {
     for (const listener of listeners.get(method) || []) {
       try {
@@ -99,12 +115,14 @@ function createBridge(appInfo) {
         appCapabilities: { availableDisplayModes: ["inline", "fullscreen"] },
         protocolVersion: APPS_PROTOCOL_VERSION,
       }, timeout);
+      noteRoom(result && result.hostContext);
       notify("ui/notifications/initialized", {});
       return result || {};
     },
 
     reportSize(width, height) {
-      notify("ui/notifications/size-changed", { width, height });
+      const inline = document.documentElement.dataset.mode !== "fullscreen";
+      notify("ui/notifications/size-changed", { width: room && inline ? Math.min(width, room) : width, height });
     },
 
     openLink(url) {
