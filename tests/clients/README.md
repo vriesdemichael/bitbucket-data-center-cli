@@ -2,7 +2,7 @@
 
 This folder runs bb's MCP views in real AI clients. The harness that does it is [mcp-client-tests](https://github.com/vriesdemichael/mcp-client-tests), and this folder is its consumer folder: it tells the harness how to start bb and what to do in each client. The harness runs each client in a container, with a scripted model in place of a real one and no account, and compares what the client did with the expected results in `expected/`.
 
-The harness's pages for agents describe every file, field and check: [docs/agents](https://github.com/vriesdemichael/mcp-client-tests/tree/v0.2.0/docs/agents). Read them at the release that `.github/workflows/client-tests.yml` uses.
+The harness's pages for agents describe every file, field and check: [docs/agents](https://github.com/vriesdemichael/mcp-client-tests/tree/main/docs/agents). Read them at the release that `.github/workflows/client-tests.yml` names, at `https://github.com/vriesdemichael/mcp-client-tests/tree/<release>/docs/agents`, because `main` may describe what that release lacks.
 
 ## The files
 
