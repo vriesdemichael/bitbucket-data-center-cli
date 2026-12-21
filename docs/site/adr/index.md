@@ -74,7 +74,7 @@ How this project is built and worked on, one rule to a record. Each record says 
 - [ADR-081: An issue closes when its fix merges to next](081-an-issue-closes-when-its-fix-ships.md)
 - [ADR-082: A unit test process inherits nothing](082-a-unit-test-process-inherits-nothing.md)
 - [ADR-083: No flag carries a secret](083-no-flag-carries-a-secret.md)
-- [ADR-084: A removed flag warns for one major before it stops working](084-a-removed-flag-warns-for-one-major.md)
+- [ADR-084: A deprecated form keeps working for three months and until a major release](084-a-removed-flag-warns-for-one-major.md)
 - [ADR-085: A live test seeds and owns its fixtures, and names them at random](085-a-test-fixture-is-named-at-random.md)
 - [ADR-086: bb doctor reports the configuration without loading it](086-bb-doctor-reports-the-configuration-without-loading-it.md)
 - [ADR-087: Quoted messages are checked against the source that prints them](087-quoted-messages-are-checked-against-the-source-that-prints-them.md)

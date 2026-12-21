@@ -2,7 +2,7 @@
 //
 // A record is a Markdown page, and the page the site renders is the source:
 //
-//	# ADR-084: A removed flag warns for one major before it stops working
+//	# ADR-084: A deprecated form keeps working for three months and until a major release
 //
 //	The rule, in the present tense, then why it holds.
 //
