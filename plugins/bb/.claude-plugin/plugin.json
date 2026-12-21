@@ -1,0 +1,39 @@
+{
+  "name": "bb",
+  "description": "Work with Bitbucket Data Center through bb: the skill that drives the bb command line, and bb's MCP server, which shows pull requests in the chat where the client draws views. Needs bb installed and logged in: https://vriesdemichael.github.io/bitbucket-data-center-cli/latest/installation-and-quickstart/",
+  "author": {
+    "name": "vriesdemichael",
+    "url": "https://github.com/vriesdemichael"
+  },
+  "homepage": "https://vriesdemichael.github.io/bitbucket-data-center-cli/latest/ai-and-llms/",
+  "repository": "https://github.com/vriesdemichael/bitbucket-data-center-cli",
+  "license": "Apache-2.0",
+  "keywords": [
+    "bitbucket",
+    "bitbucket-data-center",
+    "pull-requests",
+    "mcp"
+  ],
+  "userConfig": {
+    "config_path": {
+      "type": "string",
+      "title": "bb configuration file for the MCP server",
+      "description": "The full path of a bb configuration file that holds a login for the MCP server alone. Log in to it with BB_CONFIG_PATH set to that path. Its token can be read-only while yours can write, and bb keeps it in your system's credential store. Leave this empty to use your own bb auth login.",
+      "required": false,
+      "default": ""
+    }
+  },
+  "mcpServers": {
+    "bb": {
+      "command": "bb",
+      "args": [
+        "ai",
+        "mcp",
+        "serve"
+      ],
+      "env": {
+        "BB_CONFIG_PATH": "${user_config.config_path}"
+      }
+    }
+  }
+}

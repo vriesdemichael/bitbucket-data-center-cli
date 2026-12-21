@@ -1,0 +1,12 @@
+{
+  "name": "bb",
+  "owner": { "name": "vriesdemichael", "url": "https://github.com/vriesdemichael" },
+  "description": "bb, the command line and MCP server for Bitbucket Data Center.",
+  "plugins": [
+    {
+      "name": "bb",
+      "source": "./plugins/bb",
+      "description": "Work with Bitbucket Data Center through bb: the skill that drives the bb command line, and bb's MCP server, which shows pull requests in the chat where the client draws views."
+    }
+  ]
+}
