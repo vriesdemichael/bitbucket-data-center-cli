@@ -404,11 +404,17 @@ func TestTheCheckSaysWhatEachLimitMeansForViews(t *testing.T) {
 	if opened["figures"] != float64(2) || opened["inert"] != true || opened["hidden"] != "true" || opened["buttons"] != float64(0) || opened["expanded"] != "true" {
 		t.Errorf("the open tile = %v", opened)
 	}
-	for _, want := range []string{"does not say it does this", "Instead: A view says when it was read and that it does not update", "Where it works",
-		"This client does not let a view act, so these open Bitbucket.", "does not update in this client"} {
+	for _, want := range []string{"This app does not say it does this", "Instead: A view says when it was read and that it does not update", "Where it works",
+		"In this app", "This client does not let a view act, so these open Bitbucket.", "does not update in this client"} {
 		if !strings.Contains(fmt.Sprint(opened["text"]), want) {
 			t.Errorf("the open tile does not say %q:\n%s", want, opened["text"])
 		}
+	}
+	// A host's name for itself is not always the one its person knows, as Codex's
+	// chatgpt is not, so the sentences say this app and leave the name to the
+	// line under the tiles.
+	if strings.Contains(fmt.Sprint(opened["text"]), "bb-view-host") {
+		t.Errorf("the open tile names the app as its host names itself:\n%s", opened["text"])
 	}
 	click(t, ctx, noCalls, `[data-tile="updates"]`)
 	waitInFrame(t, ctx, noCalls, `!d.querySelector('[data-panel="updates"]')`, "a second press did not close the tile")
