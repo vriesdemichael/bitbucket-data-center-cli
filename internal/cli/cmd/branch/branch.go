@@ -909,6 +909,10 @@ an inherited one.`,
 	enumflag.Register(restrictionCreateCmd.Flags(), &createRestrictionType, "type", "", result.RestrictionTypes, "Restriction type")
 	enumflag.Register(restrictionCreateCmd.Flags(), &createMatcherType, "matcher-type", "BRANCH", openapi.RestrictionMatcherTypes, "Matcher type")
 	restrictionCreateCmd.Flags().StringVar(&createMatcherID, "matcher-id", "", "Matcher id value")
+	// Removed in v6.0.0 and kept, hidden, so passing it fails naming what to do
+	// instead rather than as an unknown flag (deprecatedflags.CheckRemoved).
+	restrictionCreateCmd.Flags().String("matcher-display", "", "Removed: Bitbucket names the matcher from --matcher-type and --matcher-id")
+	_ = restrictionCreateCmd.Flags().MarkHidden("matcher-display")
 	restrictionCreateCmd.Flags().StringSliceVar(&createUsers, "user", nil, "User slug allowed by restriction (repeatable)")
 	restrictionCreateCmd.Flags().StringSliceVar(&createGroups, "group", nil, "Group name allowed by restriction (repeatable)")
 	restrictionCreateCmd.Flags().IntSliceVar(&createAccessKeyIDs, "access-key-id", nil, "SSH access key id allowed by restriction (repeatable)")
@@ -1013,6 +1017,10 @@ project.`,
 	// already required.
 	enumflag.Register(restrictionUpdateCmd.Flags(), &updateMatcherType, "matcher-type", "", openapi.RestrictionMatcherTypes, "Matcher type")
 	restrictionUpdateCmd.Flags().StringVar(&updateMatcherID, "matcher-id", "", "Matcher id value")
+	// Removed in v6.0.0 and kept, hidden, so passing it fails naming what to do
+	// instead rather than as an unknown flag (deprecatedflags.CheckRemoved).
+	restrictionUpdateCmd.Flags().String("matcher-display", "", "Removed: Bitbucket names the matcher from --matcher-type and --matcher-id")
+	_ = restrictionUpdateCmd.Flags().MarkHidden("matcher-display")
 	restrictionUpdateCmd.Flags().StringSliceVar(&updateUsers, "user", nil, "User slug allowed by restriction (repeatable)")
 	restrictionUpdateCmd.Flags().StringSliceVar(&updateGroups, "group", nil, "Group name allowed by restriction (repeatable)")
 	restrictionUpdateCmd.Flags().IntSliceVar(&updateAccessKeyIDs, "access-key-id", nil, "SSH access key id allowed by restriction (repeatable)")

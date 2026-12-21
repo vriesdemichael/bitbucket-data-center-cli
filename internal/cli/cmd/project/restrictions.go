@@ -218,6 +218,10 @@ func newProjectBranchRestrictionCommand(deps Dependencies) *cobra.Command {
 	}
 	enumflag.Register(createCmd.Flags(), &createType, "type", "", result.RestrictionTypes, "Restriction type")
 	createCmd.Flags().StringVar(&createMatcherID, "matcher-id", "", "Matcher id value")
+	// Removed in v6.0.0 and kept, hidden, so passing it fails naming what to do
+	// instead rather than as an unknown flag (deprecatedflags.CheckRemoved).
+	createCmd.Flags().String("matcher-display", "", "Removed: Bitbucket names the matcher from --matcher-type and --matcher-id")
+	_ = createCmd.Flags().MarkHidden("matcher-display")
 	enumflag.Register(createCmd.Flags(), &createMatcherType, "matcher-type", "BRANCH", openapi.RestrictionMatcherTypes, "Matcher type")
 	createCmd.Flags().StringSliceVar(&createUsers, "user", nil, "Allowed user slugs")
 	createCmd.Flags().StringSliceVar(&createGroups, "group", nil, "Allowed group names")
@@ -305,6 +309,10 @@ func newProjectBranchRestrictionCommand(deps Dependencies) *cobra.Command {
 	}
 	enumflag.Register(updateCmd.Flags(), &updateType, "type", "", result.RestrictionTypes, "Restriction type")
 	updateCmd.Flags().StringVar(&updateMatcherID, "matcher-id", "", "Matcher id value")
+	// Removed in v6.0.0 and kept, hidden, so passing it fails naming what to do
+	// instead rather than as an unknown flag (deprecatedflags.CheckRemoved).
+	updateCmd.Flags().String("matcher-display", "", "Removed: Bitbucket names the matcher from --matcher-type and --matcher-id")
+	_ = updateCmd.Flags().MarkHidden("matcher-display")
 	// Required for the same reason as its branch-scoped twin: an empty value
 	// reaches normalizeRestrictionRequestMatcherType, which reads it as BRANCH,
 	// so omitting the flag silently rewrote the matcher.

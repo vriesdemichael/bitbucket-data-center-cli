@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"github.com/vriesdemichael/bitbucket-data-center-cli/internal/safederef"
 	"io"
+	"slices"
 	"strconv"
 	"strings"
 
@@ -356,6 +357,16 @@ func New(deps Dependencies) *cobra.Command {
 		},
 	})
 
+	// Removed in v6.0.0 and kept, hidden, on the three commands that took it,
+	// so passing it fails naming what to do instead rather than as an unknown
+	// flag (deprecatedflags.CheckRemoved).
+	for _, command := range statusCmd.Commands() {
+		if slices.Contains([]string{"set", "get", "stats"}, command.Name()) {
+			command.Flags().Bool("include-unique", false, "Removed: the result is the same without it")
+			_ = command.Flags().MarkHidden("include-unique")
+		}
+	}
+
 	requiredCmd := &cobra.Command{
 		Use:   "required",
 		Short: "Create, list, update and delete the builds a merge requires",
@@ -586,6 +597,12 @@ func New(deps Dependencies) *cobra.Command {
 			return nil
 		},
 	}
+	// Removed in v6.0.0 and kept, hidden, so passing it fails naming what to do
+	// instead rather than as an unknown flag (deprecatedflags.CheckRemoved).
+	deleteRequiredCmd.Flags().Int("limit", 0, "Removed: the preview looks through every required build check")
+	deleteRequiredCmd.Flags().Bool("all", false, "Removed: the preview looks through every required build check")
+	_ = deleteRequiredCmd.Flags().MarkHidden("limit")
+	_ = deleteRequiredCmd.Flags().MarkHidden("all")
 	requiredCmd.AddCommand(deleteRequiredCmd)
 
 	var scopedSetKey string
