@@ -39,7 +39,7 @@ BB_RETRY_COUNT=5
 | Waiting and retrying | `BB_REQUEST_TIMEOUT`, `BB_RETRY_COUNT`, `BB_RETRY_BACKOFF` |
 | Webhook secrets | `BB_WEBHOOK_SECRET`, `BB_WEBHOOK_PASSWORD` |
 | Output and prompts | `BB_LOG_LEVEL`, `BB_LOG_FORMAT`, `NO_COLOR`, `BB_NO_PROMPT`, `BB_NO_PROMPT_VARS` |
-| Stricter only | `BB_REQUIRE_KEYRING`, `BB_DISABLE_UPDATE` |
+| Stricter only | `BB_REQUIRE_KEYRING`, `BB_DISABLE_UPDATE`, `BB_FAIL_ON_DEPRECATION` |
 
 Nothing else in a `.env` reaches `bb`: not the host or `BB_CONFIG_PATH`, not
 TLS or proxy settings, and not the variables git and other programs read. `bb`
@@ -200,6 +200,7 @@ from the real environment only.
 | `BB_LOG_FORMAT` | `text` | `text` or `jsonl`. Equivalent flag: `--log-format`. |
 | `NO_COLOR` | unset | Any value disables coloured output, following [no-color.org](https://no-color.org). Equivalent flag: `--no-color`. |
 | `BB_ERROR_HARVEST` | unset | Path to a file recording every response Bitbucket refuses, with the request that provoked it. Useful when a failure is hard to describe: set it, reproduce the problem once, and attach the file. Unset, nothing is opened. |
+| `BB_FAIL_ON_DEPRECATION` | unset | `1` or `true` makes a deprecated flag fail with a validation error (exit code 2) instead of warning on stderr, so a pipeline learns of a deprecation the day it ships rather than the day the form is removed. |
 
 For a report of what went wrong, `--log-level debug --log-format jsonl` gives a
 structured trace worth attaching to an issue. `BB_ERROR_HARVEST` is the narrower

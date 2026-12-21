@@ -6,6 +6,8 @@ import (
 	"strings"
 	"testing"
 	"time"
+
+	apperrors "github.com/vriesdemichael/bitbucket-data-center-cli/internal/domain/errors"
 )
 
 func day(t *testing.T, value string) time.Time {
@@ -169,9 +171,9 @@ func TestWarningFallsBackWhenTheDateIsUnusable(t *testing.T) {
 	}
 }
 
-// A flag is deprecated by its entry in the registry. WarnFlags warns for the
+// A flag is deprecated by its entry in the registry. CheckFlags warns for the
 // ones an invocation passed, and only for those.
-func TestWarnFlagsWarnsForEachDeprecatedFlagThatWasPassed(t *testing.T) {
+func TestCheckFlagsWarnsForEachDeprecatedFlagThatWasPassed(t *testing.T) {
 	t.Parallel()
 
 	passed := func(given ...string) func(string) bool {
@@ -193,7 +195,9 @@ func TestWarnFlagsWarnsForEachDeprecatedFlagThatWasPassed(t *testing.T) {
 
 	for _, testCase := range testCases {
 		stderr := &strings.Builder{}
-		WarnFlags(stderr, testCase.passed, "bb ai mcp serve", testCase.flags...)
+		if err := CheckFlags(stderr, false, testCase.passed, "bb ai mcp serve", testCase.flags...); err != nil {
+			t.Fatalf("%s: %v", testCase.name, err)
+		}
 
 		want := ""
 		for _, line := range testCase.want {
@@ -202,5 +206,38 @@ func TestWarnFlagsWarnsForEachDeprecatedFlagThatWasPassed(t *testing.T) {
 		if stderr.String() != want {
 			t.Errorf("%s: wrote %q, want %q", testCase.name, stderr.String(), want)
 		}
+	}
+}
+
+// With BB_FAIL_ON_DEPRECATION the flag fails as a validation error carrying the
+// warning's content, and nothing is written: the command stops there.
+func TestCheckFlagsFailsInsteadWhenAskedTo(t *testing.T) {
+	t.Parallel()
+
+	readOnly, _ := Named("bb ai mcp serve --read-only")
+	passed := func(flag string) bool { return flag == "read-only" }
+
+	stderr := &strings.Builder{}
+	err := CheckFlags(stderr, true, passed, "bb ai mcp serve", "read-only", "host")
+	if err == nil {
+		t.Fatal("a deprecated flag passed with failOnDeprecation did not fail")
+	}
+	if kind := apperrors.KindOf(err); kind != apperrors.KindValidation {
+		t.Fatalf("failed as %q, want validation", kind)
+	}
+	want := strings.TrimPrefix(readOnly.Warning(), "warning: ") + " It failed because BB_FAIL_ON_DEPRECATION is set."
+	if apperrors.MessageOf(err) != want {
+		t.Fatalf("message is\n%q\nwant\n%q", apperrors.MessageOf(err), want)
+	}
+	if stderr.Len() != 0 {
+		t.Fatalf("it also warned: %q", stderr.String())
+	}
+
+	// A flag that is not deprecated, or not passed, still fails nothing.
+	if err := CheckFlags(stderr, true, passed, "bb ai mcp serve", "host"); err != nil {
+		t.Fatalf("a flag with no entry failed: %v", err)
+	}
+	if err := CheckFlags(stderr, true, func(string) bool { return false }, "bb ai mcp serve", "read-only"); err != nil {
+		t.Fatalf("a deprecated flag that was not passed failed: %v", err)
 	}
 }

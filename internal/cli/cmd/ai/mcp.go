@@ -125,7 +125,9 @@ PAT than your own.`,
 		RunE: func(cmd *cobra.Command, args []string) error {
 			// --read-only is accepted and still keeps the server read-only,
 			// which it is by default.
-			warnDeprecatedFlags(cmd, "bb ai mcp serve", "read-only")
+			if err := checkDeprecatedFlags(cmd, "bb ai mcp serve", "read-only"); err != nil {
+				return err
+			}
 
 			// Multi-instance host enforcement.
 			if strings.TrimSpace(host) == "" {
@@ -335,7 +337,9 @@ On a server that asks, a client that cannot show a confirmation gets error
 It lists what bb ai mcp serve exposes with the same flags: the tools that read,
 and with --allow-writes every tool.`,
 		RunE: func(cmd *cobra.Command, args []string) error {
-			warnDeprecatedFlags(cmd, "bb ai mcp tools", "read-only")
+			if err := checkDeprecatedFlags(cmd, "bb ai mcp tools", "read-only"); err != nil {
+				return err
+			}
 
 			// What bb ai mcp serve exposes with the same flags, configuration
 			// and policy.
@@ -417,12 +421,14 @@ func mcpReadOnly(allowWrites, readOnly bool) (bool, bool, error) {
 	return !writes, false, nil
 }
 
-// warnDeprecatedFlags prints the registered warning for each deprecated flag
+// checkDeprecatedFlags prints the registered warning for each deprecated flag
 // the invocation passed, once, on stderr so a --json document is unchanged
 // (ADR-084). The warning comes from the registry, so it says what the reports
-// listing outstanding deprecations say.
-func warnDeprecatedFlags(cmd *cobra.Command, command string, flags ...string) {
-	deprecation.WarnFlags(cmd.ErrOrStderr(), cmd.Flags().Changed, command, flags...)
+// listing outstanding deprecations say. With BB_FAIL_ON_DEPRECATION set it
+// returns a validation error instead, which the command returns before doing
+// anything else.
+func checkDeprecatedFlags(cmd *cobra.Command, command string, flags ...string) error {
+	return deprecation.CheckFlags(cmd.ErrOrStderr(), config.FailOnDeprecation(), cmd.Flags().Changed, command, flags...)
 }
 
 // nopWriteCloser adapts the command's output stream to the io.WriteCloser the

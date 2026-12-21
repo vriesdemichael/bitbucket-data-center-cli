@@ -14,6 +14,7 @@ import (
 	"time"
 
 	"github.com/joho/godotenv"
+	"github.com/vriesdemichael/bitbucket-data-center-cli/internal/deprecation"
 	"github.com/vriesdemichael/bitbucket-data-center-cli/internal/diagnostics"
 	apperrors "github.com/vriesdemichael/bitbucket-data-center-cli/internal/domain/errors"
 	"github.com/zalando/go-keyring"
@@ -687,6 +688,7 @@ func (r resolution) settings() []DiagnosedSetting {
 		r.policySetting("allowed_hosts", "AllowedHosts", "", policyList(func(p PolicyConfig) []string { return p.AllowedHosts })),
 		r.policySetting("allow_insecure_skip_verify", "AllowInsecureSkipVerify", "true", policyFlag(func(p PolicyConfig) *bool { return p.AllowInsecureSkipVerify })),
 		r.disableUpdate(),
+		r.failOnDeprecation(),
 		r.allowHTTPUpdate(),
 		// The registry has no value for mcp_audit_file (ADR-058, point 6).
 		r.policySetting("mcp_audit_file", "", "", policyText(func(p PolicyConfig) string { return p.MCPAuditFile })),
@@ -1222,6 +1224,18 @@ func (r resolution) disableUpdate() DiagnosedSetting {
 	}
 
 	return r.withPolicyProblem(resolveSetting("disable_update", "false", mandateOver(policy, variable)...), "DisableUpdate")
+}
+
+// failOnDeprecation has no file key and no policy: it is a pipeline's choice,
+// made in its environment or its repository's .env.
+func (r resolution) failOnDeprecation() DiagnosedSetting {
+	variable := r.in.fromEnvironment(deprecation.FailOnDeprecationVariable)
+	for index := range variable {
+		failing := variable[index].value == "1" || strings.EqualFold(variable[index].value, "true")
+		variable[index].value = strconv.FormatBool(failing)
+	}
+
+	return resolveSetting("fail_on_deprecation", "false", variable...)
 }
 
 func (r resolution) updateTrust() []DiagnosedSetting {
