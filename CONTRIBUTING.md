@@ -120,6 +120,14 @@ Non-releasing commits are not second-class — they simply ship with the next
 changes that actually break the CLI contract: a removed or renamed command or
 flag, a changed exit code, or a change to the JSON or YAML document a command prints.
 
+**Deprecate before you break.** To rename or remove a flag, a command or a
+field, keep the old form working and hidden, and register a deprecation for it
+in `internal/deprecation`, so that it warns. That commit is a `feat`. The removal
+waits for the first major release at least three months later, and that is the
+`!` commit. Only a refactor of a whole area breaks in one major without a
+deprecation first. Either way, the removed form keeps failing with an error that
+names its replacement ([ADR-084](docs/site/adr/084-a-removed-flag-warns-for-one-major.md)).
+
 **Keep history linear.** Rebase onto `next`, or onto the `feature/*` branch your
 work is pooled on; never merge either into your branch. The repository requires
 linear history on `next` and `main` and merges pull requests by rebase only, so a
