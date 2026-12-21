@@ -62,10 +62,23 @@ jobs:
         run: go install github.com/go-task/task/v3/cmd/task@v3.48.0
 
       # The same instance the live suite runs against, on localhost:7990.
+      #
+      # Building its image downloads the Atlassian SDK's artifacts. That
+      # download has failed in some jobs, and hung for twenty minutes in
+      # others, while the step usually takes three or four. So each try gets
+      # twelve minutes, and a failed or hung try is followed by one more.
       - name: Start Bitbucket stack and enable basic auth
         env:
           BUILDKIT_PROGRESS: plain
-        run: task stack:up
+        run: |
+          for attempt in 1 2; do
+            if timeout --kill-after=30s 12m task stack:up; then
+              exit 0
+            fi
+            echo "::warning::task stack:up failed or took over 12 minutes (try $attempt of 2)"
+            docker compose -f docker/compose.yml down || true
+          done
+          exit 1
 
       - name: Seed the pull request the scenarios open
         run: bash scripts/client-tests.sh seed
