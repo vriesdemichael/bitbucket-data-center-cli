@@ -115,135 +115,23 @@ A scannable reference and recipe collection for developers using `bb` with Bitbu
 
 ---
 
-## The Daily Driver Cookbook
+## Everyday Jobs
 
-### Recipe 1: Morning Triage & Review Queue
+Each everyday job has a page of its own, with the commands in the order you run them:
 
-Start your workday by inspecting your pull request inbox without switching back and forth to your browser:
-
-```bash
-# View PRs on your branch, PRs you opened, and PRs waiting for your review
-bb pr status
-
-# List open repository PRs with reviewer and task status flags
-bb pr list --repo PROJ/my-repo --with-review-status
-```
-
-The output highlights `Open items` (unresolved comments, pending tasks) and reviewers who marked the PR as `needs work`.
+- [See Your Pull Request Review Queue](how-to/review-queue.md)
+- [Review a Pull Request Locally](how-to/review-pull-request.md)
+- [Create a Pull Request from the Command Line](how-to/create-pull-request.md)
+- [Address Pull Request Review Comments and Tasks](how-to/review-feedback.md)
+- [Merge a Pull Request When the Builds Pass](how-to/merge-pull-request.md)
+- [Read a File Without Cloning the Repository](how-to/read-code-without-cloning.md)
+- [Let Git Push and Pull Through bb](how-to/git-credentials.md)
 
 ---
 
-### Recipe 2: Reviewing a Colleague's PR Locally
+## Setup Recipes
 
-To test a colleague's changes locally, execute the test suite, and approve:
-
-```bash
-# 1. Fetch the pull request branch (including PRs from personal forks)
-bb pr checkout 42
-
-# 2. Inspect the diff in your terminal
-bb pr diff 42
-
-# 3. Check unresolved comments or open blocker tasks
-bb pr comment list 42 --repo PROJ/my-repo --unresolved
-
-# 4. If all tests pass, quickly approve directly from terminal:
-bb pr review approve 42 --repo PROJ/my-repo
-
-# 5. If detailed line-by-line feedback or discussion is needed, open the Web UI:
-bb browse 42
-```
-
----
-
-### Recipe 3: Creating and Submitting a Feature Pull Request
-
-When your branch is ready:
-
-```bash
-# Open as a draft PR while preparing documentation
-bb pr create --repo PROJ/my-repo --from-ref feature/my-work --to-ref main --title "Add payment retries" --draft
-
-# Check CI build statuses directly on the PR
-bb pr build status 42
-
-# When ready for team review, mark it ready
-bb pr ready 42 --repo PROJ/my-repo
-```
-
----
-
-### Recipe 4: Addressing Review Feedback & Tasks
-
-When reviewers leave comments or blocker tasks on your pull request:
-
-```bash
-# 1. Check review blockers, approvals, and open item counts
-bb pr get 42
-
-# 2. View all open tasks and unresolved threads in your terminal
-bb pr comment list 42 --repo PROJ/my-repo --unresolved
-
-# 3. Open the pull request in your browser to view inline context and respond:
-bb browse 42
-```
-
----
-
-### Recipe 5: Checking Merge Readiness & Merging Clean Changes
-
-Check merge status and merge via auto-merge or direct merge:
-
-```bash
-# 1. Inspect merge readiness and review blockers
-bb pr get 42
-
-# 2. Check required merge checks for the repository
-bb build required list --repo PROJ/my-repo
-
-# 3. Enable auto-merge with rebase fast-forward strategy (merges when green)
-bb pr auto-merge enable 42 --repo PROJ/my-repo --strategy rebase-ff-only
-
-# Or merge directly from terminal once all checks are satisfied
-bb pr merge 42 --repo PROJ/my-repo
-```
-
-Bitbucket Data Center automatically merges the pull request as soon as required reviewers approve and CI checks report green.
-
-Supported merge strategies: `no-ff`, `ff-only`, `rebase-no-ff`, `rebase-ff-only`, `squash`, `squash-ff-only`.
-
----
-
-### Recipe 6: Inspecting Code Over REST (No Clone Needed)
-
-You do not need to clone a multi-gigabyte repository just to view a file or compare branches:
-
-```bash
-# Print raw file contents to terminal or pipe to tools
-bb repo cat src/config.yaml --repo PROJ/my-repo --at main | grep timeout
-
-# View what a branch adds, as a unified diff, on the server (the branch comes first)
-bb repo compare feature/my-work main --repo PROJ/my-repo --diff
-
-# Open directly in your browser
-bb browse src/config.yaml --repo PROJ/my-repo
-```
-
----
-
-### Recipe 7: One-Time Git Credential Helper Setup
-
-`bb` authenticates to the Bitbucket REST API, but `git push`, `git fetch` and `git pull` contact Bitbucket themselves. To let them use your stored `bb` credential:
-
-```bash
-bb auth setup-git
-```
-
-This registers `bb auth git-credential` in your global git configuration, so git authenticates without prompting and without a token in any repository's configuration. [Git Authentication](advanced/git-authentication.md) explains how, and what to do when git still prompts.
-
----
-
-### Recipe 8: Shell Autocompletion Setup
+### Shell Autocompletion Setup
 
 Homebrew, Scoop and the `.deb` and `.rpm` packages set completion up when they install `bb`. Anywhere else:
 
@@ -255,7 +143,7 @@ Commands, flags and the values they take — pull requests, branches, repositori
 
 ---
 
-### Recipe 9: MCP Server in Your IDE
+### MCP Server in Your IDE
 
 `bb` includes an MCP server that lets an AI assistant, such as GitHub Copilot, Cursor or Claude Desktop, read and act on pull requests, builds and files. Add this server entry to your client's MCP configuration, confined to the project the assistant works in:
 
@@ -270,7 +158,7 @@ It uses the credential `bb auth login` stored. The server offers only the tools 
 
 ---
 
-### Recipe 10: Helpful Git Aliases
+### Helpful Git Aliases
 
 You can add short git aliases to make `bb` commands feel native to git:
 

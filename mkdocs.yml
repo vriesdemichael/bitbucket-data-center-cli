@@ -86,6 +86,13 @@ nav:
   - Developer Cheatsheet: cheatsheet.md
   - How Do I...:
       - how-to/index.md
+      - See Your Pull Request Review Queue: how-to/review-queue.md
+      - Review a Pull Request Locally: how-to/review-pull-request.md
+      - Create a Pull Request from the Command Line: how-to/create-pull-request.md
+      - Address Review Comments and Tasks: how-to/review-feedback.md
+      - Merge a Pull Request When the Builds Pass: how-to/merge-pull-request.md
+      - Read a File Without Cloning: how-to/read-code-without-cloning.md
+      - Let Git Push and Pull Through bb: how-to/git-credentials.md
       - Use bb in a CI Pipeline: how-to/ci-pipeline.md
       - Set Up the MCP Server in Your Client: how-to/mcp-clients.md
       - Change Many Repositories: how-to/many-repositories.md
