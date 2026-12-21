@@ -181,10 +181,10 @@ jobs:
       - name: Verify documented bb invocations are valid
         run: task docs:lint
 
-      # Reported, never enforced. A deprecation can sit on next for weeks before
-      # the major that removes it ships, and failing the build from the moment
-      # it is due would fail every unrelated pull request for the rest of the
-      # window.
+      # Reported, never enforced. A deprecated form is due once it has warned
+      # for three months and a breaking change is waiting on next. It can stay
+      # due for weeks before that major ships, and failing the build from the
+      # moment it is due would fail every unrelated pull request until then.
       - name: Report deprecations due for removal
         run: go run ./tools/deprecation-check -annotate
 

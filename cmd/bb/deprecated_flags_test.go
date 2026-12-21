@@ -51,7 +51,7 @@ func TestEveryDeprecatedFlagIsStillTakenAndSaysSo(t *testing.T) {
 
 		declared := target.Flag(flag)
 		if declared == nil {
-			t.Errorf("%s: the flag is gone, and it has to be taken until v%d.0.0", entry.Name, removalMajor(t, entry))
+			t.Errorf("%s: the flag is gone, and it has to be taken until the first major release after %s", entry.Name, windowEnd(t, entry))
 			continue
 		}
 		if !declared.Hidden {
@@ -135,13 +135,13 @@ func without(invocation []string, flag string) []string {
 	return append(kept, rest...)
 }
 
-func removalMajor(t *testing.T, entry deprecation.Entry) int {
+func windowEnd(t *testing.T, entry deprecation.Entry) string {
 	t.Helper()
 
-	major, err := entry.RemoveIn()
+	end, err := entry.WindowEnd()
 	if err != nil {
 		t.Fatalf("%s: %v", entry.Name, err)
 	}
 
-	return major
+	return end.Format("2006-01-02")
 }
