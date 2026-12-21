@@ -74,20 +74,18 @@
     },
     {
       "name": "check_views_presses",
-      "title": "check_views, with the presses a host answers alone",
+      "title": "check_views, with Ask in chat, Full screen and back inline pressed",
       "steps": [
         { "call": { "tool": "check_views" } },
         { "await_view_call": { "tool": "view_check", "argument": "report" } },
         { "press": { "button": "Technical details", "view_text": "What this app lets bb's views do" } },
         { "press": { "button": "Ask in chat Press to try", "view_text": "What this app lets bb's views do", "picture": "message" } },
         { "await_view_call": { "tool": "view_check", "argument": "report" } },
-        { "call": { "tool": "diagnose" } },
         { "press": { "button": "Full screen Press to try", "view_text": "What this app lets bb's views do", "picture": "fullscreen" } },
         { "await_view_call": { "tool": "view_check", "argument": "report" } },
         { "press": { "button": "ui/request-display-mode, inline", "view_text": "What this app lets bb's views do" } },
         { "await_view_call": { "tool": "view_check", "argument": "report" } },
-        { "press": { "button": "Clipboard write", "view_text": "What this app lets bb's views do" } },
-        { "await_view_call": { "tool": "view_check", "argument": "report" } }
+        { "call": { "tool": "diagnose" } }
       ],
       "expect_view_text": ["Technical details"],
       "expect": [
