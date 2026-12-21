@@ -345,6 +345,19 @@ jobs:
       - name: Build docs site
         run: task docs:validate
 
+      # The plugin is served from the repository as it stands, not built, so
+      # this checks all of it.
+      - name: Resolve the pinned tool versions
+        run: grep -E "^[A-Za-z_][A-Za-z0-9_]*=" .github/tool-versions.env >> "$GITHUB_ENV"
+
+      - name: Setup Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: Check the Claude Code plugin with Claude Code
+        run: task plugin:verify
+
   # The completion scripts, in the shells that run them. The Go tests assert on
   # the protocol bb prints; this asserts on what bash, zsh, fish and PowerShell
   # do with it, which no Go test can see -- and on where the .deb and .rpm put
