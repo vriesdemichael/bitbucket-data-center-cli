@@ -83,6 +83,10 @@ tasks:
     desc: Write the index of the decision records in docs/site/adr
     cmd: go run ./tools/adr-index
 
+  docs:export-plugin-skill:
+    desc: Copy the agent skill into the Claude Code plugin, which installs from its own folder and cannot reach skills/bb
+    cmd: cp skills/bb/SKILL.md plugins/bb/skills/bb/SKILL.md
+
   docs:export-mcp-tools:
     desc: Export the MCP tool reference from the server's tool registry
     cmd: go run ./tools/mcp-docs-export -out docs/site/reference/mcp-tools.md
@@ -116,6 +120,7 @@ tasks:
     cmds:
       - task: docs:export-command-reference
       - task: docs:export-adr-index
+      - task: docs:export-plugin-skill
       - task: docs:export-mcp-tools
       - task: docs:export-config-schema
       - task: docs:export-policy-templates
@@ -143,7 +148,7 @@ tasks:
           exit 1
         fi
     vars:
-      GENERATED_DOCS: docs/site/reference/commands docs/site/reference/mcp-tools.md docs/site/adr/index.md docs/reference/schemas docs/site/reference/schemas docs/reference/policy-templates
+      GENERATED_DOCS: docs/site/reference/commands docs/site/reference/mcp-tools.md docs/site/adr/index.md plugins/bb/skills/bb/SKILL.md docs/reference/schemas docs/site/reference/schemas docs/reference/policy-templates
 
   docs:sync-version:
     desc: Sync documented release versions across markdown files to match latest git tag (or VERSION)
