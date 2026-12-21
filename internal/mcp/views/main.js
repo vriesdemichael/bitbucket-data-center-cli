@@ -241,6 +241,12 @@ function sentNothing(result) {
   return answer.shown === false;
 }
 
+// NOT_SENT is what a view that was sent nothing says. It is the view's own
+// sentence, for the person: show's text is for the model, and a client may hand
+// the view something else in its place, as Claude Desktop in gateway mode hands
+// it the structured answer as JSON.
+const NOT_SENT = "This app told bb it displays no views, so bb sent nothing to draw here. The agent answers in the conversation instead.";
+
 const DROPPED_PAYLOAD = "This client passed bb's answer on without what the view draws, so it cannot be drawn here. Ask for it in the conversation instead.";
 
 // A client that passes show's answer on without its _meta, as VS Code's agent
@@ -282,7 +288,7 @@ bridge.on("ui/notifications/tool-result", (result) => {
   if (result && result.isError) {
     view.failure = textOf(result) || "The view could not be built.";
   } else if (!payload && sentNothing(result)) {
-    view.failure = textOf(result) || "There is nothing for this view to show.";
+    view.failure = NOT_SENT;
   } else if (!payload && canReadDropped(view)) {
     readDropped(view);
     return;
