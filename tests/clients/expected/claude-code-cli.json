@@ -1,0 +1,317 @@
+{
+  "client": "claude-code",
+  "version": "2.1.337",
+  "surface": "cli",
+  "mode": "ANTHROPIC_BASE_URL gateway, placeholder key, scripted Anthropic Messages",
+  "checks": [
+    {
+      "id": "connection.initialize",
+      "label": "Client starts the server",
+      "status": "works",
+      "value": "claude-code 2.1.337"
+    },
+    {
+      "id": "connection.protocol",
+      "label": "Protocol version",
+      "status": "works",
+      "value": "2026-07-28"
+    },
+    {
+      "id": "connection.declares_views",
+      "label": "Declares MCP Apps views",
+      "status": "not here"
+    },
+    {
+      "id": "check_views.offered",
+      "label": "Model is offered the tool",
+      "status": "works",
+      "value": "mcp__bb__check_views"
+    },
+    {
+      "id": "check_views.called",
+      "label": "Model's call reaches the server",
+      "status": "works",
+      "value": "1 call(s)"
+    },
+    {
+      "id": "check_views.result_form",
+      "label": "What the model gets back",
+      "status": "works",
+      "value": "structuredContent"
+    },
+    {
+      "id": "check_views.view_read",
+      "label": "Client reads the view's page",
+      "status": "not here",
+      "value": "ui://bb/check"
+    },
+    {
+      "id": "check_views.view_drew",
+      "label": "View draws",
+      "status": "not here"
+    },
+    {
+      "id": "check_views.view_calls",
+      "label": "View's own calls reach the server",
+      "status": "not here"
+    },
+    {
+      "id": "check_views.expect.shown",
+      "label": "check_views says it was shown",
+      "status": "works",
+      "value": "false"
+    },
+    {
+      "id": "check_views.page_report",
+      "label": "View's report reaches the server",
+      "status": "not here"
+    },
+    {
+      "id": "diagnose.offered",
+      "label": "Model is offered the tool",
+      "status": "works",
+      "value": "mcp__bb__diagnose"
+    },
+    {
+      "id": "diagnose.called",
+      "label": "Model's call reaches the server",
+      "status": "works",
+      "value": "1 call(s)"
+    },
+    {
+      "id": "diagnose.result_form",
+      "label": "What the model gets back",
+      "status": "works",
+      "value": "structuredContent"
+    },
+    {
+      "id": "diagnose.expect.connection.reachable",
+      "label": "Bitbucket answered",
+      "status": "works",
+      "value": "true"
+    },
+    {
+      "id": "diagnose.expect.connection.credential",
+      "label": "the credential works",
+      "status": "works",
+      "value": "works"
+    },
+    {
+      "id": "pull_request.offered",
+      "label": "Model is offered the tool",
+      "status": "works",
+      "value": "mcp__bb__show"
+    },
+    {
+      "id": "pull_request.called",
+      "label": "Model's call reaches the server",
+      "status": "works",
+      "value": "1 call(s)"
+    },
+    {
+      "id": "pull_request.result_form",
+      "label": "What the model gets back",
+      "status": "works",
+      "value": "structuredContent"
+    },
+    {
+      "id": "pull_request.view_read",
+      "label": "Client reads the view's page",
+      "status": "not here",
+      "value": "ui://bb/view"
+    },
+    {
+      "id": "pull_request.view_drew",
+      "label": "View draws",
+      "status": "not here"
+    },
+    {
+      "id": "pull_request.view_calls",
+      "label": "View's own calls reach the server",
+      "status": "not here"
+    },
+    {
+      "id": "pull_request.expect.shown",
+      "label": "show says it was shown",
+      "status": "works",
+      "value": "false"
+    },
+    {
+      "id": "pull_requests.offered",
+      "label": "Model is offered the tool",
+      "status": "works",
+      "value": "mcp__bb__show"
+    },
+    {
+      "id": "pull_requests.called",
+      "label": "Model's call reaches the server",
+      "status": "works",
+      "value": "1 call(s)"
+    },
+    {
+      "id": "pull_requests.result_form",
+      "label": "What the model gets back",
+      "status": "works",
+      "value": "structuredContent"
+    },
+    {
+      "id": "pull_requests.view_read",
+      "label": "Client reads the view's page",
+      "status": "not here",
+      "value": "ui://bb/view"
+    },
+    {
+      "id": "pull_requests.view_drew",
+      "label": "View draws",
+      "status": "not here"
+    },
+    {
+      "id": "pull_requests.view_calls",
+      "label": "View's own calls reach the server",
+      "status": "not here"
+    },
+    {
+      "id": "pull_requests.expect.shown",
+      "label": "show says it was shown",
+      "status": "works",
+      "value": "false"
+    },
+    {
+      "id": "diff.offered",
+      "label": "Model is offered the tool",
+      "status": "works",
+      "value": "mcp__bb__show"
+    },
+    {
+      "id": "diff.called",
+      "label": "Model's call reaches the server",
+      "status": "works",
+      "value": "1 call(s)"
+    },
+    {
+      "id": "diff.result_form",
+      "label": "What the model gets back",
+      "status": "works",
+      "value": "structuredContent"
+    },
+    {
+      "id": "diff.view_read",
+      "label": "Client reads the view's page",
+      "status": "not here",
+      "value": "ui://bb/view"
+    },
+    {
+      "id": "diff.view_drew",
+      "label": "View draws",
+      "status": "not here"
+    },
+    {
+      "id": "diff.view_calls",
+      "label": "View's own calls reach the server",
+      "status": "not here"
+    },
+    {
+      "id": "diff.expect.shown",
+      "label": "show says it was shown",
+      "status": "works",
+      "value": "false"
+    },
+    {
+      "id": "pull_request_diff_press.offered",
+      "label": "Model is offered the tool",
+      "status": "works",
+      "value": "mcp__bb__show"
+    },
+    {
+      "id": "pull_request_diff_press.called",
+      "label": "Model's call reaches the server",
+      "status": "works",
+      "value": "1 call(s)"
+    },
+    {
+      "id": "pull_request_diff_press.answered",
+      "label": "Conversation finishes",
+      "status": "not here",
+      "value": "failed"
+    },
+    {
+      "id": "pull_request_diff_press.result_form",
+      "label": "What the model gets back",
+      "status": "works",
+      "value": "structuredContent"
+    },
+    {
+      "id": "pull_request_diff_press.view_read",
+      "label": "Client reads the view's page",
+      "status": "not here",
+      "value": "ui://bb/view"
+    },
+    {
+      "id": "pull_request_diff_press.view_drew",
+      "label": "View draws",
+      "status": "not here"
+    },
+    {
+      "id": "pull_request_diff_press.view_calls",
+      "label": "View's own calls reach the server",
+      "status": "not here"
+    },
+    {
+      "id": "pull_request_diff_press.expect.shown",
+      "label": "show says it was shown",
+      "status": "works",
+      "value": "false"
+    },
+    {
+      "id": "check_views_presses.offered",
+      "label": "Model is offered the tool",
+      "status": "works",
+      "value": "mcp__bb__check_views"
+    },
+    {
+      "id": "check_views_presses.called",
+      "label": "Model's call reaches the server",
+      "status": "works",
+      "value": "1 call(s)"
+    },
+    {
+      "id": "check_views_presses.answered",
+      "label": "Conversation finishes",
+      "status": "not here",
+      "value": "failed"
+    },
+    {
+      "id": "check_views_presses.result_form",
+      "label": "What the model gets back",
+      "status": "works",
+      "value": "structuredContent"
+    },
+    {
+      "id": "check_views_presses.view_read",
+      "label": "Client reads the view's page",
+      "status": "not here",
+      "value": "ui://bb/check"
+    },
+    {
+      "id": "check_views_presses.view_drew",
+      "label": "View draws",
+      "status": "not here"
+    },
+    {
+      "id": "check_views_presses.view_calls",
+      "label": "View's own calls reach the server",
+      "status": "not here"
+    },
+    {
+      "id": "check_views_presses.expect.shown",
+      "label": "check_views says it was shown",
+      "status": "works",
+      "value": "false"
+    },
+    {
+      "id": "check_views_presses.page_report",
+      "label": "View's report reaches the server",
+      "status": "not here"
+    }
+  ]
+}
