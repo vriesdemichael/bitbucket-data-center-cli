@@ -4,13 +4,13 @@ Tasks, each with the commands that do it.
 
 ## Every day
 
-- **See what needs me:** [Morning triage](../cheatsheet.md#recipe-1-morning-triage-review-queue)
-- **Review a pull request locally:** [Reviewing a colleague's pull request](../cheatsheet.md#recipe-2-reviewing-a-colleagues-pr-locally)
-- **Open a pull request:** [Creating a feature pull request](../cheatsheet.md#recipe-3-creating-and-submitting-a-feature-pull-request)
-- **Answer review comments and tasks:** [Addressing review feedback](../cheatsheet.md#recipe-4-addressing-review-feedback-tasks)
-- **Merge when the checks pass:** [Checking merge readiness](../cheatsheet.md#recipe-5-checking-merge-readiness-merging-clean-changes)
-- **Read code without cloning:** [Inspecting code over REST](../cheatsheet.md#recipe-6-inspecting-code-over-rest-no-clone-needed)
-- **Let git push and pull through bb:** [Git credential helper](../cheatsheet.md#recipe-7-one-time-git-credential-helper-setup)
+- **See what needs me:** [See Your Pull Request Review Queue](review-queue.md)
+- **Review a pull request locally:** [Review a Pull Request Locally](review-pull-request.md)
+- **Open a pull request:** [Create a Pull Request from the Command Line](create-pull-request.md)
+- **Answer review comments and tasks:** [Address Pull Request Review Comments and Tasks](review-feedback.md)
+- **Merge when the checks pass:** [Merge a Pull Request When the Builds Pass](merge-pull-request.md)
+- **Read code without cloning:** [Read a File Without Cloning the Repository](read-code-without-cloning.md)
+- **Let git push and pull through bb:** [Let Git Push and Pull Through bb](git-credentials.md)
 
 ## Automation
 
