@@ -12,7 +12,7 @@ search:
   boost: 0.3
 ---
 
-# ADR-084: A removed flag warns for one major before it stops working
+# ADR-084: A deprecated form keeps working for three months and until a major release
 
 A flag keeps working until the next major.
 
@@ -30,7 +30,7 @@ func TestParseReadsEachPart(t *testing.T) {
 	if err != nil {
 		t.Fatalf("Parse: %v", err)
 	}
-	if record.Number != 84 || record.Title != "A removed flag warns for one major before it stops working" {
+	if record.Number != 84 || record.Title != "A deprecated form keeps working for three months and until a major release" {
 		t.Errorf("number and title are %d and %q", record.Number, record.Title)
 	}
 	if record.Body != "A flag keeps working until the next major.\n\nIt warns on stderr." {
