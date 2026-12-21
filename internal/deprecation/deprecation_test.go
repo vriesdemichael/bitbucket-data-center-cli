@@ -103,6 +103,9 @@ func TestEveryRegisteredEntryIsWellFormed(t *testing.T) {
 		if _, err := entry.WindowEnd(); err != nil {
 			t.Fatalf("entry %q: %v", entry.Name, err)
 		}
+		if entry.Removed() && (!releaseVersion.MatchString(entry.RemovedIn) || !strings.HasSuffix(entry.RemovedIn, ".0.0")) {
+			t.Fatalf("entry %q: RemovedIn %q is not a major release, vMAJOR.0.0", entry.Name, entry.RemovedIn)
+		}
 	}
 }
 
@@ -112,6 +115,9 @@ func TestOutstandingReadsTheRegistry(t *testing.T) {
 	t.Parallel()
 
 	for _, entry := range Entries {
+		if entry.Removed() {
+			continue
+		}
 		windowEnd, err := entry.WindowEnd()
 		if err != nil {
 			t.Fatalf("entry %q: %v", entry.Name, err)
@@ -239,5 +245,49 @@ func TestCheckFlagsFailsInsteadWhenAskedTo(t *testing.T) {
 	}
 	if err := CheckFlags(stderr, true, func(string) bool { return false }, "bb ai mcp serve", "read-only"); err != nil {
 		t.Fatalf("a deprecated flag that was not passed failed: %v", err)
+	}
+}
+
+// A removed flag fails whatever BB_FAIL_ON_DEPRECATION says, names what to do
+// instead, and fails before any deprecated flag passed with it warns.
+func TestCheckFlagsFailsForARemovedFlag(t *testing.T) {
+	t.Parallel()
+
+	yolo, _ := Named("bb ai mcp serve --yolo")
+	if !yolo.Removed() {
+		t.Fatalf("bb ai mcp serve --yolo is not a tombstone: %+v", yolo)
+	}
+	want := "bb ai mcp serve --yolo was removed in v6.0.0. Pass --allow-writes for a server that may write; your MCP client decides which calls run."
+	if yolo.Removal() != want {
+		t.Fatalf("removal is\n%q\nwant\n%q", yolo.Removal(), want)
+	}
+
+	passed := func(flag string) bool { return flag == "yolo" || flag == "read-only" }
+	for _, failOnDeprecation := range []bool{false, true} {
+		stderr := &strings.Builder{}
+		err := CheckFlags(stderr, failOnDeprecation, passed, "bb ai mcp serve", "read-only", "yolo")
+		if apperrors.KindOf(err) != apperrors.KindValidation || apperrors.MessageOf(err) != want {
+			t.Fatalf("failOnDeprecation %v: returned %v, want the validation error %q", failOnDeprecation, err, want)
+		}
+		if stderr.Len() != 0 {
+			t.Fatalf("failOnDeprecation %v: it warned as well: %q", failOnDeprecation, stderr.String())
+		}
+	}
+}
+
+// A tombstone is already removed, so no report lists it as due.
+func TestOutstandingSkipsTombstones(t *testing.T) {
+	t.Parallel()
+
+	registry := []Entry{
+		{Name: "gone", DeprecatedOn: "2026-01-01", RemovedIn: "v6.0.0"},
+		{Name: "going", DeprecatedOn: "2026-01-01"},
+	}
+	due, err := OutstandingIn(registry, true, day(t, "2027-01-01"), nil)
+	if err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
+	if len(due) != 1 || due[0].Name != "going" {
+		t.Fatalf("due %+v, want only the entry that is not removed", due)
 	}
 }

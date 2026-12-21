@@ -137,6 +137,9 @@ func TestTheRegistryIsDueForAMajorAfterItsWindow(t *testing.T) {
 
 	noTag := func(string) (time.Time, bool) { return time.Time{}, false }
 	for _, entry := range deprecation.Entries {
+		if entry.Removed() {
+			continue
+		}
 		windowEnd, err := entry.WindowEnd()
 		if err != nil {
 			t.Fatalf("%s: %v", entry.Name, err)

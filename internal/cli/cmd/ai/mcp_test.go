@@ -17,6 +17,7 @@ import (
 	"github.com/vriesdemichael/bitbucket-data-center-cli/internal/cli/result"
 	"github.com/vriesdemichael/bitbucket-data-center-cli/internal/config"
 	"github.com/vriesdemichael/bitbucket-data-center-cli/internal/deprecation"
+	apperrors "github.com/vriesdemichael/bitbucket-data-center-cli/internal/domain/errors"
 	bbmcp "github.com/vriesdemichael/bitbucket-data-center-cli/internal/mcp"
 	"github.com/vriesdemichael/bitbucket-data-center-cli/internal/transport/network"
 )
@@ -506,4 +507,56 @@ func newAICommandWithJSONFlag() *cobra.Command {
 	cmd.PersistentFlags().BoolVar(&asJSON, "json", false, "")
 
 	return cmd
+}
+
+// TestMCPServeRemovedYoloFailsBeforeAnythingElse: --yolo was removed in v6.0.0
+// and is still recognised, so a client configuration that passes it gets a
+// validation error naming --allow-writes rather than an unknown flag. Without
+// it the same invocation gets as far as loading the configuration, so the
+// failure is the flag's.
+func TestMCPServeRemovedYoloFailsBeforeAnythingElse(t *testing.T) {
+	t.Parallel()
+
+	entry, ok := deprecation.Named("bb ai mcp serve --yolo")
+	if !ok || !entry.Removed() {
+		t.Fatalf("bb ai mcp serve --yolo is not a tombstone in the registry: %+v", entry)
+	}
+
+	serve := func(extra ...string) (string, bool, error) {
+		stopped := errors.New("stop at the configuration")
+		loaded := false
+		deps := testMCPDeps()
+		deps.LoadConfig = func(config.Overrides) (config.AppConfig, error) {
+			loaded = true
+			return config.AppConfig{}, stopped
+		}
+
+		cmd := New(deps)
+		stderr := &bytes.Buffer{}
+		cmd.SetOut(&bytes.Buffer{})
+		cmd.SetErr(stderr)
+		cmd.SetArgs(append([]string{"mcp", "serve", "--host", "http://bb.example.com"}, extra...))
+
+		err := cmd.Execute()
+		if loaded && !errors.Is(err, stopped) {
+			t.Fatalf("serve %v loaded the configuration and then failed with %v", extra, err)
+		}
+
+		return stderr.String(), loaded, err
+	}
+
+	if _, loaded, _ := serve(); !loaded {
+		t.Fatal("serve without --yolo did not get as far as loading the configuration")
+	}
+
+	stderr, loaded, err := serve("--yolo")
+	if loaded {
+		t.Fatal("serve --yolo went on to load the configuration")
+	}
+	if apperrors.KindOf(err) != apperrors.KindValidation || apperrors.MessageOf(err) != entry.Removal() {
+		t.Fatalf("serve --yolo failed with %v, want the validation error %q", err, entry.Removal())
+	}
+	if strings.Contains(stderr, "warning: ") {
+		t.Errorf("serve --yolo warned as well: %q", stderr)
+	}
 }
