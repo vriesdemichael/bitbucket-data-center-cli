@@ -196,20 +196,19 @@ function tried(press, offered) {
   return done.took ? "works" : "not_here";
 }
 
-function appName() {
-  const info = report.initialize && report.initialize.host_info;
-  if (!info || !info.name) return "this app";
-  return scrub("", String(info.name));
-}
+// The check's sentences call the client this app. A host's name for itself is
+// not always the name its person knows it by: Codex names itself chatgpt, and
+// Goose MCP-UI Host. The line under the tiles and the report keep the name the
+// host gave.
 
 // headline is the one line above the tiles. It says nothing is missing only once
 // every tile was found working.
 function headline(states) {
   const values = Object.values(states);
-  if (state.running || values.includes("checking")) return "Checking what " + appName() + " lets bb's views do…";
-  if (values.includes("not_here") || values.includes("partly")) return "In " + appName() + ", bb's views do less than they can. Press a tile that says Not here or Partly to see what you get instead.";
+  if (state.running || values.includes("checking")) return "Checking what this app lets bb's views do…";
+  if (values.includes("not_here") || values.includes("partly")) return "In this app, bb's views do less than they can. Press a tile that says Not here or Partly to see what you get instead.";
   if (values.includes("press_to_try")) return "Nothing was found missing so far. Press each tile that says Press to try: only your press tries it.";
-  return "In " + appName() + ", bb's views can do everything checked here.";
+  return "In this app, bb's views can do everything checked here.";
 }
 
 // warnings are what stops every view, said above the tiles, since no tile is true
@@ -785,7 +784,7 @@ const PICTURES = {
 function pictures(name) {
   return el("div", { class: "pictures", "aria-hidden": "true", inert: true },
     el("figure", { class: "picture" }, el("figcaption", { class: "faint" }, "Where it works"), PICTURES[name].works()),
-    el("figure", { class: "picture" }, el("figcaption", { class: "faint" }, "In " + appName()), PICTURES[name].here()));
+    el("figure", { class: "picture" }, el("figcaption", { class: "faint" }, "In this app"), PICTURES[name].here()));
 }
 
 // The page.
@@ -803,22 +802,22 @@ function tileButton(name, tileState) {
 
 // whyNot says what was found, in this app, for a tile that is not here.
 function whyNot(name, done) {
-  if (done) return appName() + " did not take the press. It may have asked you first, or turn it down for now: you can try again.";
+  if (done) return "This app did not take the press. It may have asked you first, or turn it down for now: you can try again.";
   const declared = capabilities();
-  const neverAsked = appName() + " does not say it does this, so bb's views never ask it.";
+  const neverAsked = "This app does not say it does this, so bb's views never ask it.";
   switch (name) {
     case "drawing": {
       if (!report.tool_result.arrived) return "check_views' answer never reached this page.";
-      if (report.server && report.server.shown === false) return appName() + " told bb it displays no views.";
-      const dropped = appName() + " passes the answer on without what a view draws";
+      if (report.server && report.server.shown === false) return "This app told bb it displays no views.";
+      const dropped = "This app passes the answer on without what a view draws";
       if (!declared.serverTools) return dropped + ", and does not let a view read it again.";
       if (!callsWork()) return dropped + ", and refused the view's call to read it again.";
       return dropped + ", and lost it from the view's own call too.";
     }
     case "updates":
-      return declared.serverTools ? appName() + " says it does this, and refused the check's call." : neverAsked;
+      return declared.serverTools ? "This app says it does this, and refused the check's call." : neverAsked;
     case "fullscreen":
-      return appName() + " lists its display modes without full screen, so bb's views never ask for it.";
+      return "This app lists its display modes without full screen, so bb's views never ask for it.";
   }
   return neverAsked;
 }
@@ -834,12 +833,12 @@ function panel(name, tileState) {
   } else if (tileState === "works") {
     parts.push(el("p", {}, tile.works));
     if (name === "drawing" && !report.tool_result.meta) {
-      parts.push(el("p", { class: "faint" }, appName() + " passes the answer on without what a view draws, so a view reads it with a call of its own and draws a moment later."));
+      parts.push(el("p", { class: "faint" }, "This app passes the answer on without what a view draws, so a view reads it with a call of its own and draws a moment later."));
     }
   } else if (tileState === "press_to_try") {
-    parts.push(el("p", {}, tile.works), el("p", { class: "faint" }, appName() + " says it does this. Press the tile to try it."));
+    parts.push(el("p", {}, tile.works), el("p", { class: "faint" }, "This app says it does this. Press the tile to try it."));
   } else if (tileState === "partly") {
-    parts.push(el("p", {}, appName() + " passes the answer on without what a view draws, so a view reads it with a call of its own, which kept up to " +
+    parts.push(el("p", {}, "This app passes the answer on without what a view draws, so a view reads it with a call of its own, which kept up to " +
       report.meta_size.view_call_largest_kib + " KiB here. A larger view, such as a long diff, says it cannot be drawn, and the agent answers in words."));
     parts.push(pictures(name));
   } else {
