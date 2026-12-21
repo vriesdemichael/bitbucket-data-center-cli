@@ -188,8 +188,26 @@ tasks:
       - go run ./tools/output-schema-export -out docs/site/reference/schemas/output -site-version '{{.VERSION}}'
       # latest moves unconditionally: releases are cut from main in version
       # order, so the release being published belongs to the newest major.
-      - uv run --project '{{.DOCS_PROJECT_DIR}}' mike deploy --push --update-aliases --title '{{.VERSION}}' '{{.DOCS_MAJOR}}' '{{.VERSION}}' latest
-      - uv run --project '{{.DOCS_PROJECT_DIR}}' mike set-default --push latest
+      - uv run --project '{{.DOCS_PROJECT_DIR}}' mike deploy --update-aliases --title '{{.VERSION}}' '{{.DOCS_MAJOR}}' '{{.VERSION}}' latest
+      - uv run --project '{{.DOCS_PROJECT_DIR}}' mike set-default latest
+      # mike puts only a redirect at the site's root, and an llms.txt covers
+      # the addresses under its own, so an agent given the site's address would
+      # find none. This puts the llms.txt this release built at the root as
+      # well: the same blob latest serves, in a commit of its own on gh-pages.
+      # mike keeps what it did not write, and every release writes it again.
+      - |
+        llms="$(git rev-parse --verify 'gh-pages:{{.DOCS_MAJOR}}/llms.txt')"
+        index="$(git rev-parse --absolute-git-dir)/gh-pages-root.index"
+        GIT_INDEX_FILE="$index" git read-tree gh-pages
+        GIT_INDEX_FILE="$index" git update-index --add --cacheinfo "100644,${llms},llms.txt"
+        tree="$(GIT_INDEX_FILE="$index" git write-tree)"
+        rm -f "$index"
+        if [ "$tree" != "$(git rev-parse 'gh-pages^{tree}')" ]; then
+          git update-ref refs/heads/gh-pages "$(git commit-tree "$tree" -p gh-pages -m 'llms.txt at the root is that of {{.VERSION}}')"
+        fi
+      # One push publishes the release's pages, the default and the root
+      # llms.txt together, or none of them.
+      - git push origin gh-pages
 
   models:generate:
     desc: Generate Go models from the vendored Bitbucket OpenAPI spec
