@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "bb": {
+      "command": "/server/bb",
+      "args": ["ai", "mcp", "serve"]
+    }
+  }
+}

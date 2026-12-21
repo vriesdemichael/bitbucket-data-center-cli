@@ -1,0 +1,13 @@
+# bb's server for mcp-client-tests: its Linux build, which
+# scripts/client-tests.sh prepare puts in bin/, in a plain Debian. It reaches
+# the checkout's Bitbucket on the host, through Docker's host gateway, at the
+# address and with the credential that prepare writes to server.env.
+services:
+  server:
+    image: debian:bookworm-slim
+    volumes: [./bin/bb:/server/bb:ro]
+    env_file: server.env
+    environment:
+      BB_DISABLE_STORED_CONFIG: "1"
+      BB_NO_PROMPT: "1"
+    extra_hosts: ["host.docker.internal:host-gateway"]

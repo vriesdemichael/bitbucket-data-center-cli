@@ -13,3 +13,4 @@ Release packaging:
 
 Tests:
 - `completion-shells/`: drives bb's completion in real bash, zsh, fish and PowerShell in a container, set up by hand and by the Linux packages; `task completion:shells`
+- `client-tests.sh`: seeds the pull request that `tests/clients` opens, builds bb for the server's container, and runs bb's MCP views in real AI clients with mcp-client-tests; `task test:clients`, and `.github/workflows/client-tests.yml` in CI
