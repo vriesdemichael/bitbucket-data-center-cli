@@ -137,6 +137,7 @@ one; `bitbucketVersionTarget` is empty unless an operator set `BITBUCKET_VERSION
 - Developer Cheatsheet & Cookbook: [docs/site/cheatsheet.md](docs/site/cheatsheet.md)
 - LLM guide (`llms.txt`): <https://vriesdemichael.github.io/bitbucket-data-center-cli/latest/llms.txt>
 - AI and llms.txt overview: [docs/site/ai-and-llms.md](docs/site/ai-and-llms.md)
+- Setting up an agent: in Claude Code, [one plugin](docs/site/ai-and-llms.md#the-claude-code-plugin) installs the skill and the MCP server; in other agents, `bb ai skill install` installs the skill
 - Installation and Quickstart: [docs/site/installation-and-quickstart.md](docs/site/installation-and-quickstart.md)
 - Basic Usage: [docs/site/basic-usage.md](docs/site/basic-usage.md)
 - Troubleshooting: [docs/site/troubleshooting.md](docs/site/troubleshooting.md)

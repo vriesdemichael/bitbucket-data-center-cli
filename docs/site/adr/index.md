@@ -33,7 +33,7 @@ How this project is built and worked on, one rule to a record. Each record says 
 - [ADR-037: Versioned docs via MkDocs Material and mike](037-versioned-docs-via-mkdocs-material-and-mike.md)
 - [ADR-038: bb ai subcommand as AI-first tooling namespace](038-bb-ai-subcommand-as-ai-first-tooling-namespace.md)
 - [ADR-039: Built-in MCP server with explicit host scoping and token capability restriction](039-built-in-mcp-server-with-host-scoping-and-token-restriction.md)
-- [ADR-040: Agent skill distribution through npx and the copy embedded in bb](040-agent-skill-distribution-static-npx-and-dynamic-cli.md)
+- [ADR-040: Agent skill distribution through npx, the Claude Code plugin and the copy embedded in bb](040-agent-skill-distribution-static-npx-and-dynamic-cli.md)
 - [ADR-041: Host aliases and clone URL discovery for server contexts](041-host-aliases-and-clone-url-discovery-for-server-contexts.md)
 - [ADR-042: Track the newest containerisable Bitbucket version](042-track-newest-containerisable-bitbucket-version.md)
 - [ADR-043: Provision the live test instance with the Atlassian Plugin SDK](043-sdk-provisioned-licensed-test-instance.md)

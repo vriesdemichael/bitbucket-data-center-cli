@@ -44,6 +44,10 @@ of their own; the sections below say which.
 
 ## Claude Code
 
+The [Claude Code plugin](../ai-and-llms.md#the-claude-code-plugin) sets up the
+server and the skill in one install. To add the server alone, or with flags of
+your own such as `--project`, add its entry yourself:
+
 ```bash
 claude mcp add bb -e BB_CONFIG_PATH=/home/alice/.config/bb/agent.yaml -- bb ai mcp serve --project PAY
 ```

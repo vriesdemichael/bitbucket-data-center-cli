@@ -323,6 +323,43 @@ snapshot taken at release time and can describe a different version
 npx skills add vriesdemichael/bitbucket-data-center-cli
 ```
 
+## The Claude Code plugin
+
+In Claude Code, one plugin installs the skill and the MCP server together. Run
+these in a terminal, with `bb` installed and logged in:
+
+```bash
+claude plugin marketplace add https://github.com/vriesdemichael/bitbucket-data-center-cli.git#main --sparse .claude-plugin plugins
+claude plugin install bb@bb
+```
+
+The first command adds this repository as a plugin marketplace named `bb`.
+`#main` follows the branch that holds the newest release, so the skill the
+plugin carries describes the `bb` you can install. `--sparse` checks out only
+the two folders the plugin needs instead of the whole repository. The second
+command installs the plugin, and `claude plugin details bb@bb` lists what it
+brought: the skill `bb` and the MCP server `bb`.
+
+The server runs `bb ai mcp serve` with your own `bb auth login`, read-only
+unless your configuration file sets `mcp_allow_writes: true`. The plugin has
+one setting, `config_path`, for a login of the server's own: the full path of a
+bb configuration file that you logged in to with `BB_CONFIG_PATH`, as
+[A token for the agent](how-to/mcp-clients.md#a-token-for-the-agent) shows.
+Pass it when you install, with `--config config_path=<path>`, or later with
+`/plugin configure bb@bb` in Claude Code.
+
+The plugin has no version, so it changes when `main` does, at a release.
+Claude Code does not update a marketplace like this one on its own:
+`claude plugin marketplace update bb` fetches the newest release's plugin.
+
+**Which way to install the skill:**
+
+- **In Claude Code**, use the plugin. Do not also run `bb ai skill install`
+  there, because Claude Code would then read the same skill twice.
+- **In other agents**, use `bb ai skill install` when `bb` is installed: its
+  copy cannot be older than the binary.
+- **Before `bb` is installed**, use `npx skills add`.
+
 ## llms.txt
 
 [`llms.txt`](llms.txt) is a setup guide written for an agent to work through in
