@@ -2,12 +2,14 @@ package main
 
 import (
 	"bytes"
+	"context"
 	"encoding/json"
 	"errors"
 	"os"
 	"os/exec"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/vriesdemichael/bitbucket-data-center-cli/internal/deprecation"
 )
@@ -24,7 +26,11 @@ func runBB(t *testing.T, extra []string, args ...string) (int, string, string) {
 		t.Fatalf("find the test binary: %v", err)
 	}
 
-	command := exec.Command(executable, args...)
+	// A bound, so a command that waits for input it never gets fails the test
+	// rather than hanging it.
+	ctx, cancel := context.WithTimeout(context.Background(), 2*time.Minute)
+	defer cancel()
+	command := exec.CommandContext(ctx, executable, args...)
 	command.Dir = t.TempDir()
 	command.Env = append(append(os.Environ(), actAsBB+"=1"), extra...)
 	var stdout, stderr bytes.Buffer

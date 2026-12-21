@@ -8,9 +8,9 @@ import (
 
 	mcpsdk "github.com/modelcontextprotocol/go-sdk/mcp"
 	"github.com/spf13/cobra"
+	"github.com/vriesdemichael/bitbucket-data-center-cli/internal/cli/deprecatedflags"
 	"github.com/vriesdemichael/bitbucket-data-center-cli/internal/cli/enumflag"
 	"github.com/vriesdemichael/bitbucket-data-center-cli/internal/config"
-	"github.com/vriesdemichael/bitbucket-data-center-cli/internal/deprecation"
 	apperrors "github.com/vriesdemichael/bitbucket-data-center-cli/internal/domain/errors"
 	bbmcp "github.com/vriesdemichael/bitbucket-data-center-cli/internal/mcp"
 	"github.com/vriesdemichael/bitbucket-data-center-cli/internal/transport/network"
@@ -125,7 +125,7 @@ PAT than your own.`,
 		RunE: func(cmd *cobra.Command, args []string) error {
 			// --read-only is accepted and still keeps the server read-only,
 			// which it is by default.
-			if err := checkDeprecatedFlags(cmd, "bb ai mcp serve", "read-only", "yolo"); err != nil {
+			if err := deprecatedflags.Check(cmd, "bb ai mcp serve", "read-only", "yolo"); err != nil {
 				return err
 			}
 
@@ -341,7 +341,7 @@ On a server that asks, a client that cannot show a confirmation gets error
 It lists what bb ai mcp serve exposes with the same flags: the tools that read,
 and with --allow-writes every tool.`,
 		RunE: func(cmd *cobra.Command, args []string) error {
-			if err := checkDeprecatedFlags(cmd, "bb ai mcp tools", "read-only", "safe-only"); err != nil {
+			if err := deprecatedflags.Check(cmd, "bb ai mcp tools", "read-only", "safe-only"); err != nil {
 				return err
 			}
 
@@ -427,17 +427,6 @@ func mcpReadOnly(allowWrites, readOnly bool) (bool, bool, error) {
 	}
 
 	return !writes, false, nil
-}
-
-// checkDeprecatedFlags fails for a removed flag the invocation passed, naming
-// what to do instead, and prints the registered warning for each deprecated flag
-// the invocation passed, once, on stderr so a --json document is unchanged
-// (ADR-084). The warning comes from the registry, so it says what the reports
-// listing outstanding deprecations say. With BB_FAIL_ON_DEPRECATION set it
-// returns a validation error instead, which the command returns before doing
-// anything else.
-func checkDeprecatedFlags(cmd *cobra.Command, command string, flags ...string) error {
-	return deprecation.CheckFlags(cmd.ErrOrStderr(), config.FailOnDeprecation(), cmd.Flags().Changed, command, flags...)
 }
 
 // nopWriteCloser adapts the command's output stream to the io.WriteCloser the

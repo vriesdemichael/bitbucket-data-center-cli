@@ -89,6 +89,83 @@ var Entries = []Entry{
 		Reason:       "it listed every tool",
 		Advice:       "Remove it: the listing is of a read-only server unless --allow-writes is passed.",
 	},
+	// Bitbucket works out a matcher's display name from the matcher and
+	// ignores the one it is sent.
+	{
+		Name:         "bb branch restriction create --matcher-display",
+		DeprecatedIn: "v5.0.0",
+		DeprecatedOn: "2026-10-02",
+		RemovedIn:    "v6.0.0",
+		Reason:       "Bitbucket ignores the display name it is sent",
+		Advice:       "Remove it: Bitbucket names the matcher from --matcher-type and --matcher-id.",
+	},
+	{
+		Name:         "bb branch restriction update --matcher-display",
+		DeprecatedIn: "v5.0.0",
+		DeprecatedOn: "2026-10-02",
+		RemovedIn:    "v6.0.0",
+		Reason:       "Bitbucket ignores the display name it is sent",
+		Advice:       "Remove it: Bitbucket names the matcher from --matcher-type and --matcher-id.",
+	},
+	{
+		Name:         "bb project branch-restriction create --matcher-display",
+		DeprecatedIn: "v5.0.0",
+		DeprecatedOn: "2026-10-02",
+		RemovedIn:    "v6.0.0",
+		Reason:       "Bitbucket ignores the display name it is sent",
+		Advice:       "Remove it: Bitbucket names the matcher from --matcher-type and --matcher-id.",
+	},
+	{
+		Name:         "bb project branch-restriction update --matcher-display",
+		DeprecatedIn: "v5.0.0",
+		DeprecatedOn: "2026-10-02",
+		RemovedIn:    "v6.0.0",
+		Reason:       "Bitbucket ignores the display name it is sent",
+		Advice:       "Remove it: Bitbucket names the matcher from --matcher-type and --matcher-id.",
+	},
+	// --include-unique never changed what bb printed.
+	{
+		Name:         "bb build status stats --include-unique",
+		DeprecatedIn: "v5.0.0",
+		DeprecatedOn: "2026-10-02",
+		RemovedIn:    "v6.0.0",
+		Reason:       "it never changed the counts",
+		Advice:       "Remove it: the counts are the same without it.",
+	},
+	{
+		Name:         "bb build status get --include-unique",
+		DeprecatedIn: "v5.0.0",
+		DeprecatedOn: "2026-10-02",
+		RemovedIn:    "v6.0.0",
+		Reason:       "it never changed the builds listed",
+		Advice:       "Remove it: the builds listed are the same without it.",
+	},
+	{
+		Name:         "bb build status set --include-unique",
+		DeprecatedIn: "v5.0.0",
+		DeprecatedOn: "2026-10-02",
+		RemovedIn:    "v6.0.0",
+		Reason:       "it never changed what was reported",
+		Advice:       "Remove it: the build status reported is the same without it.",
+	},
+	// They bounded the checks the dry-run preview looked through, and it
+	// looks through all of them (#728).
+	{
+		Name:         "bb build required delete --limit",
+		DeprecatedIn: "v5.0.0",
+		DeprecatedOn: "2026-10-02",
+		RemovedIn:    "v6.0.0",
+		Reason:       "the preview looks through every check",
+		Advice:       "Remove it: the preview looks through every required build check.",
+	},
+	{
+		Name:         "bb build required delete --all",
+		DeprecatedIn: "v5.0.0",
+		DeprecatedOn: "2026-10-02",
+		RemovedIn:    "v6.0.0",
+		Reason:       "the preview looks through every check",
+		Advice:       "Remove it: the preview looks through every required build check.",
+	},
 	// bb ai mcp serve offers only the tools that read unless --allow-writes is
 	// passed, so --read-only says what the server does anyway.
 	{

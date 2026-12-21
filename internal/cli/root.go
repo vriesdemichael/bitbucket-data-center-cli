@@ -33,6 +33,7 @@ import (
 	tagcmd "github.com/vriesdemichael/bitbucket-data-center-cli/internal/cli/cmd/tag"
 	updatecmd "github.com/vriesdemichael/bitbucket-data-center-cli/internal/cli/cmd/update"
 	webhookcmd "github.com/vriesdemichael/bitbucket-data-center-cli/internal/cli/cmd/webhook"
+	"github.com/vriesdemichael/bitbucket-data-center-cli/internal/cli/deprecatedflags"
 	"github.com/vriesdemichael/bitbucket-data-center-cli/internal/cli/jsonoutput"
 	"github.com/vriesdemichael/bitbucket-data-center-cli/internal/cli/style"
 	"github.com/vriesdemichael/bitbucket-data-center-cli/internal/completionsetup"
@@ -120,6 +121,14 @@ your behalf using the link above.`,
 			}
 
 			root.SetOut(jsonoutput.Bind(root.OutOrStdout(), settings))
+
+			// A flag a major release removed fails naming what to do instead,
+			// before policy, confirmation or the command itself: it is invalid
+			// input, and invalid input fails first (ADR-073). After the output
+			// writer is bound, so under --json the failure is a document.
+			if err := deprecatedflags.CheckRemoved(cmd); err != nil {
+				return err
+			}
 
 			// --describe answers from schemas compiled into this binary, so it
 			// must not need configuration, a server, or a git checkout. Running

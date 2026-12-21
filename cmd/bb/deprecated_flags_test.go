@@ -3,6 +3,8 @@ package main
 import (
 	"bytes"
 	"encoding/json"
+	"os"
+	"slices"
 	"strings"
 	"testing"
 
@@ -150,20 +152,18 @@ func windowEnd(t *testing.T, entry deprecation.Entry) string {
 	return end.Format("2006-01-02")
 }
 
-// removedFlagRuns is, for each removed flag, the command that passes it, run
-// without it to show the command works and with it to show the flag alone is
-// what fails. Commands that serve until stopped are left to their package.
-var removedFlagRuns = map[string][]string{
-	"bb ai mcp tools --safe-only": {"ai", "mcp", "tools"},
-	"bb ai mcp serve --yolo":      nil,
-}
-
 // TestEveryRemovedFlagFailsNamingWhatToDoInstead holds each tombstone in the
 // registry to what ADR-084 promises once a form is removed: the command still
 // recognises the flag, keeps it out of the help, and fails with a validation
 // error, exit code 2, that names what to do instead, before doing anything
 // else. It never falls back to being an unknown flag, which would give a
 // script or an agent that learned the old form no hint of the new one.
+//
+// Every tombstone is run, with nothing listed here: the invocation is the
+// command's own first example, with the flag added. Most of those commands
+// need a Bitbucket server to succeed, so without the flag the test asks only
+// that the run does not fail over the flag, and that one which does succeed
+// prints something.
 func TestEveryRemovedFlagFailsNamingWhatToDoInstead(t *testing.T) {
 	t.Parallel()
 
@@ -193,32 +193,35 @@ func TestEveryRemovedFlagFailsNamingWhatToDoInstead(t *testing.T) {
 			t.Errorf("%s: the flag is still in the help", entry.Name)
 		}
 
-		invocation, listed := removedFlagRuns[entry.Name]
-		if !listed {
-			t.Errorf("%s: removedFlagRuns does not say how to run it", entry.Name)
+		invocation := firstExampleOf(target.Example, strings.Fields(path)[1:])
+		if invocation == nil {
+			t.Errorf("%s: the command has no example to run it from", entry.Name)
 			continue
 		}
-		args := strings.Fields(path)[1:]
-		if invocation != nil {
-			args = invocation
+		passed := "--" + flag
+		if declared.Value.Type() != "bool" {
+			// What a script of the old form passed: a value of the flag's type.
+			passed += "=" + map[string]string{"int": "50", "string": "release branches"}[declared.Value.Type()]
 		}
 
 		t.Run(entry.Name, func(t *testing.T) {
 			t.Parallel()
 
-			if invocation != nil {
-				code, stdout, stderr := runBB(t, nil, invocation...)
-				if code != 0 || stdout == "" {
-					t.Fatalf("without --%s it exited %d with stdout %q; stderr:\n%s", flag, code, stdout, stderr)
-				}
+			code, stdout, stderr := runBB(t, nil, invocation...)
+			if strings.Contains(stderr, entry.Removal()) || strings.Contains(stdout, entry.Removal()) {
+				t.Fatalf("%v fails over --%s without passing it:\n%s", invocation, flag, stderr)
+			}
+			if code == 0 && stdout == "" {
+				t.Errorf("%v succeeded and printed nothing", invocation)
 			}
 
 			// BB_FAIL_ON_DEPRECATION changes nothing for a removed flag: it
 			// fails the same way either way.
+			withFlag := append(append([]string{}, invocation...), passed)
 			for _, extra := range [][]string{nil, {"BB_FAIL_ON_DEPRECATION=1"}} {
-				code, stdout, stderr := runBB(t, extra, append(append([]string{}, args...), "--"+flag)...)
+				code, stdout, stderr := runBB(t, extra, withFlag...)
 				if code != 2 {
-					t.Fatalf("with --%s and %v it exited %d, want 2\nstdout:\n%s\nstderr:\n%s", flag, extra, code, stdout, stderr)
+					t.Fatalf("%v with %v exited %d, want 2\nstdout:\n%s\nstderr:\n%s", withFlag, extra, code, stdout, stderr)
 				}
 				if !strings.Contains(stderr, entry.Removal()) {
 					t.Errorf("stderr does not carry %q:\n%s", entry.Removal(), stderr)
@@ -230,7 +233,19 @@ func TestEveryRemovedFlagFailsNamingWhatToDoInstead(t *testing.T) {
 		})
 	}
 
-	if checked != len(removedFlagRuns) {
-		t.Fatalf("checked %d removed flags, and this file names %d", checked, len(removedFlagRuns))
+	if checked == 0 {
+		t.Fatal("the registry has no tombstones, so nothing here ran")
 	}
+}
+
+// firstExampleOf is the first invocation in a command's examples that runs
+// the command itself, path being its words after bb.
+func firstExampleOf(examples string, path []string) []string {
+	for _, invocation := range invocationsOf(examples, os.TempDir()) {
+		if len(invocation) >= len(path) && slices.Equal(invocation[:len(path)], path) {
+			return invocation
+		}
+	}
+
+	return nil
 }
