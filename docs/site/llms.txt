@@ -223,13 +223,7 @@ Prefer the published command reference over guessing flags or subcommands.
 - [Troubleshooting](https://vriesdemichael.github.io/bitbucket-data-center-cli/latest/troubleshooting/): The messages bb prints when setup is wrong, and what each means
 - [Advanced Topics](https://vriesdemichael.github.io/bitbucket-data-center-cli/latest/advanced/): Dry-run, diagnostics, and repository discovery
 - [AI and llms.txt overview](https://vriesdemichael.github.io/bitbucket-data-center-cli/latest/ai-and-llms/): How this file and the AI tooling fit together
-- [Review queue](https://vriesdemichael.github.io/bitbucket-data-center-cli/latest/how-to/review-queue/): The pull requests that wait on you, across every repository
-- [Review a pull request locally](https://vriesdemichael.github.io/bitbucket-data-center-cli/latest/how-to/review-pull-request/): Check out, read, approve or ask for changes
-- [Create a pull request](https://vriesdemichael.github.io/bitbucket-data-center-cli/latest/how-to/create-pull-request/): From a clone or with every value named, as a draft or ready
-- [Address review comments and tasks](https://vriesdemichael.github.io/bitbucket-data-center-cli/latest/how-to/review-feedback/): List, answer and resolve the open comments and tasks
-- [Merge a pull request](https://vriesdemichael.github.io/bitbucket-data-center-cli/latest/how-to/merge-pull-request/): What blocks a merge, auto-merge, and merging now
-- [Read a file without cloning](https://vriesdemichael.github.io/bitbucket-data-center-cli/latest/how-to/read-code-without-cloning/): Print a file or diff two branches over REST
-- [Git credential helper](https://vriesdemichael.github.io/bitbucket-data-center-cli/latest/how-to/git-credentials/): Let git push and pull with the credential bb stored
+- [How Do I...](https://vriesdemichael.github.io/bitbucket-data-center-cli/latest/how-to/): The everyday jobs, such as creating, reviewing and merging a pull request, each on a page with the commands in order
 - [MCP setup per client](https://vriesdemichael.github.io/bitbucket-data-center-cli/latest/how-to/mcp-clients/): The server entry for Claude Code, Claude Desktop, Cursor and VS Code
 - [bb's MCP server and Atlassian's](https://vriesdemichael.github.io/bitbucket-data-center-cli/latest/mcp-compared/): How the two differ, and when to use which
 - [Architecture Decision Records](https://vriesdemichael.github.io/bitbucket-data-center-cli/latest/adr/): Design rationale and system constraints
