@@ -1,0 +1,420 @@
+{
+  "client": "vscode",
+  "version": "1.150.0",
+  "surface": "agents",
+  "mode": "scripted model through a language-model provider extension",
+  "checks": [
+    {
+      "id": "connection.initialize",
+      "label": "Client starts the server",
+      "status": "works",
+      "value": "vscode-agent-host 1.150.0"
+    },
+    {
+      "id": "connection.protocol",
+      "label": "Protocol version",
+      "status": "works",
+      "value": "2026-07-28"
+    },
+    {
+      "id": "connection.declares_views",
+      "label": "Declares MCP Apps views",
+      "status": "works",
+      "value": "{\"mimeTypes\":[\"text/html;profile=mcp-app\"]}"
+    },
+    {
+      "id": "check_views.offered",
+      "label": "Model is offered the tool",
+      "status": "works",
+      "value": "bb-check_views (after tool_search_tool)"
+    },
+    {
+      "id": "check_views.called",
+      "label": "Model's call reaches the server",
+      "status": "works",
+      "value": "1 call(s)"
+    },
+    {
+      "id": "check_views.result_form",
+      "label": "What the model gets back",
+      "status": "works",
+      "value": "text + structuredContent"
+    },
+    {
+      "id": "check_views.view_read",
+      "label": "Client reads the view's page",
+      "status": "works",
+      "value": "ui://bb/check"
+    },
+    {
+      "id": "check_views.view_drew",
+      "label": "View draws",
+      "status": "works",
+      "value": "What this app lets bb's views do"
+    },
+    {
+      "id": "check_views.view_calls",
+      "label": "View's own calls reach the server",
+      "status": "works",
+      "value": "view_check"
+    },
+    {
+      "id": "check_views.expect.shown",
+      "label": "check_views says it was shown",
+      "status": "works",
+      "value": "true"
+    },
+    {
+      "id": "host.info",
+      "label": "Host, as the view meets it",
+      "status": "works",
+      "value": "Visual Studio Code 1.150.0"
+    },
+    {
+      "id": "host.declares.serverTools",
+      "label": "Declares: a view's tool calls",
+      "status": "works",
+      "value": "{\"listChanged\":true}"
+    },
+    {
+      "id": "host.declares.serverResources",
+      "label": "Declares: a view's resource reads",
+      "status": "works",
+      "value": "{\"listChanged\":true}"
+    },
+    {
+      "id": "host.declares.openLinks",
+      "label": "Declares: open a link",
+      "status": "works",
+      "value": "{}"
+    },
+    {
+      "id": "host.declares.message",
+      "label": "Declares: send a message",
+      "status": "works",
+      "value": "{\"image\":{},\"resourceLink\":{},\"text\":{}}"
+    },
+    {
+      "id": "host.declares.updateModelContext",
+      "label": "Declares: update the model's context",
+      "status": "works",
+      "value": "{\"audio\":{},\"image\":{},\"resource\":{},\"resourceLink\":{},\"structuredContent\":{}}"
+    },
+    {
+      "id": "host.declares.downloadFile",
+      "label": "Declares: download a file",
+      "status": "works",
+      "value": "{}"
+    },
+    {
+      "id": "host.declares.logging",
+      "label": "Declares: a view's log messages",
+      "status": "works",
+      "value": "{}"
+    },
+    {
+      "id": "host.fullscreen",
+      "label": "Offers full screen",
+      "status": "works",
+      "value": "[\"inline\",\"fullscreen\"]"
+    },
+    {
+      "id": "host.container",
+      "label": "Room for an inline view",
+      "status": "works",
+      "value": "{\"maxHeight\":675,\"width\":902}"
+    },
+    {
+      "id": "host.tools_call",
+      "label": "A view's tool call reaches the server",
+      "status": "works"
+    },
+    {
+      "id": "host.resources_read",
+      "label": "A view's resource reads are answered",
+      "status": "works",
+      "value": "5 of 5"
+    },
+    {
+      "id": "host.meta_kib",
+      "label": "Largest _meta a view's call carries",
+      "status": "works",
+      "value": "16384 KiB"
+    },
+    {
+      "id": "host.model_context",
+      "label": "A view's context update is taken",
+      "status": "works"
+    },
+    {
+      "id": "host.data_image",
+      "label": "A data: image draws",
+      "status": "works"
+    },
+    {
+      "id": "host.csp_blocks",
+      "label": "An unlisted address is blocked by policy",
+      "status": "works",
+      "value": "connect-src"
+    },
+    {
+      "id": "diagnose.offered",
+      "label": "Model is offered the tool",
+      "status": "works",
+      "value": "bb-diagnose (after tool_search_tool)"
+    },
+    {
+      "id": "diagnose.called",
+      "label": "Model's call reaches the server",
+      "status": "works",
+      "value": "1 call(s)"
+    },
+    {
+      "id": "diagnose.result_form",
+      "label": "What the model gets back",
+      "status": "works",
+      "value": "text + structuredContent"
+    },
+    {
+      "id": "diagnose.expect.connection.reachable",
+      "label": "Bitbucket answered",
+      "status": "works",
+      "value": "true"
+    },
+    {
+      "id": "diagnose.expect.connection.credential",
+      "label": "the credential works",
+      "status": "works",
+      "value": "works"
+    },
+    {
+      "id": "pull_request.offered",
+      "label": "Model is offered the tool",
+      "status": "works",
+      "value": "bb-show (after tool_search_tool)"
+    },
+    {
+      "id": "pull_request.called",
+      "label": "Model's call reaches the server",
+      "status": "works",
+      "value": "1 call(s)"
+    },
+    {
+      "id": "pull_request.result_form",
+      "label": "What the model gets back",
+      "status": "works",
+      "value": "text + structuredContent"
+    },
+    {
+      "id": "pull_request.view_read",
+      "label": "Client reads the view's page",
+      "status": "works",
+      "value": "ui://bb/view"
+    },
+    {
+      "id": "pull_request.view_drew",
+      "label": "View draws",
+      "status": "works",
+      "value": "VIEW/ledger"
+    },
+    {
+      "id": "pull_request.view_calls",
+      "label": "View's own calls reach the server",
+      "status": "untested"
+    },
+    {
+      "id": "pull_request.expect.shown",
+      "label": "show says it was shown",
+      "status": "works",
+      "value": "true"
+    },
+    {
+      "id": "pull_requests.offered",
+      "label": "Model is offered the tool",
+      "status": "works",
+      "value": "bb-show (after tool_search_tool)"
+    },
+    {
+      "id": "pull_requests.called",
+      "label": "Model's call reaches the server",
+      "status": "works",
+      "value": "1 call(s)"
+    },
+    {
+      "id": "pull_requests.result_form",
+      "label": "What the model gets back",
+      "status": "works",
+      "value": "text + structuredContent"
+    },
+    {
+      "id": "pull_requests.view_read",
+      "label": "Client reads the view's page",
+      "status": "works",
+      "value": "ui://bb/view"
+    },
+    {
+      "id": "pull_requests.view_drew",
+      "label": "View draws",
+      "status": "works",
+      "value": "Pull requests"
+    },
+    {
+      "id": "pull_requests.view_calls",
+      "label": "View's own calls reach the server",
+      "status": "untested"
+    },
+    {
+      "id": "pull_requests.expect.shown",
+      "label": "show says it was shown",
+      "status": "works",
+      "value": "true"
+    },
+    {
+      "id": "diff.offered",
+      "label": "Model is offered the tool",
+      "status": "works",
+      "value": "bb-show (after tool_search_tool)"
+    },
+    {
+      "id": "diff.called",
+      "label": "Model's call reaches the server",
+      "status": "works",
+      "value": "1 call(s)"
+    },
+    {
+      "id": "diff.result_form",
+      "label": "What the model gets back",
+      "status": "works",
+      "value": "text + structuredContent"
+    },
+    {
+      "id": "diff.view_read",
+      "label": "Client reads the view's page",
+      "status": "works",
+      "value": "ui://bb/view"
+    },
+    {
+      "id": "diff.view_drew",
+      "label": "View draws",
+      "status": "works",
+      "value": "VIEW/ledger"
+    },
+    {
+      "id": "diff.view_calls",
+      "label": "View's own calls reach the server",
+      "status": "untested"
+    },
+    {
+      "id": "diff.expect.shown",
+      "label": "show says it was shown",
+      "status": "works",
+      "value": "true"
+    },
+    {
+      "id": "pull_request_diff_press.offered",
+      "label": "Model is offered the tool",
+      "status": "works",
+      "value": "bb-show (after tool_search_tool)"
+    },
+    {
+      "id": "pull_request_diff_press.called",
+      "label": "Model's call reaches the server",
+      "status": "works",
+      "value": "1 call(s)"
+    },
+    {
+      "id": "pull_request_diff_press.result_form",
+      "label": "What the model gets back",
+      "status": "works",
+      "value": "text + structuredContent"
+    },
+    {
+      "id": "pull_request_diff_press.view_read",
+      "label": "Client reads the view's page",
+      "status": "works",
+      "value": "ui://bb/view"
+    },
+    {
+      "id": "pull_request_diff_press.view_drew",
+      "label": "View draws",
+      "status": "works",
+      "value": "Back to the pull request"
+    },
+    {
+      "id": "pull_request_diff_press.view_calls",
+      "label": "View's own calls reach the server",
+      "status": "works",
+      "value": "refresh_view"
+    },
+    {
+      "id": "pull_request_diff_press.expect.shown",
+      "label": "show says it was shown",
+      "status": "works",
+      "value": "true"
+    },
+    {
+      "id": "check_views_presses.offered",
+      "label": "Model is offered the tool",
+      "status": "works",
+      "value": "bb-check_views (after tool_search_tool)"
+    },
+    {
+      "id": "check_views_presses.called",
+      "label": "Model's call reaches the server",
+      "status": "works",
+      "value": "1 call(s)"
+    },
+    {
+      "id": "check_views_presses.result_form",
+      "label": "What the model gets back",
+      "status": "works",
+      "value": "text + structuredContent"
+    },
+    {
+      "id": "check_views_presses.view_read",
+      "label": "Client reads the view's page",
+      "status": "works",
+      "value": "ui://bb/check"
+    },
+    {
+      "id": "check_views_presses.view_drew",
+      "label": "View draws",
+      "status": "works",
+      "value": "What this app lets bb's views do"
+    },
+    {
+      "id": "check_views_presses.view_calls",
+      "label": "View's own calls reach the server",
+      "status": "works",
+      "value": "view_check"
+    },
+    {
+      "id": "check_views_presses.expect.shown",
+      "label": "check_views says it was shown",
+      "status": "works",
+      "value": "true"
+    },
+    {
+      "id": "host.press.fullscreen",
+      "label": "Full screen on request",
+      "status": "works",
+      "value": "fullscreen"
+    },
+    {
+      "id": "host.press.inline",
+      "label": "Back inline",
+      "status": "works",
+      "value": "inline"
+    },
+    {
+      "id": "host.press.clipboard",
+      "label": "A view writes the clipboard",
+      "status": "untested"
+    },
+    {
+      "id": "host.press.message",
+      "label": "A view's message reaches the chat",
+      "status": "not here"
+    }
+  ]
+}
