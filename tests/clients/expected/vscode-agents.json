@@ -139,7 +139,7 @@
       "id": "host.meta_kib",
       "label": "Largest _meta a view's call carries",
       "status": "works",
-      "value": "16384 KiB"
+      "value": "4096 KiB"
     },
     {
       "id": "host.model_context",

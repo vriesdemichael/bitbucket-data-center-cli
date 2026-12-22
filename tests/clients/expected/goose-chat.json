@@ -136,7 +136,7 @@
     {
       "id": "host.meta_kib",
       "label": "Largest _meta a view's call carries",
-      "status": "partly",
+      "status": "works",
       "value": "4096 KiB"
     },
     {

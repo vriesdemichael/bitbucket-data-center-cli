@@ -137,7 +137,7 @@
       "id": "host.meta_kib",
       "label": "Largest _meta a view's call carries",
       "status": "works",
-      "value": "16384 KiB"
+      "value": "4096 KiB"
     },
     {
       "id": "host.model_context",
@@ -213,7 +213,7 @@
       "id": "pull_request.view_drew",
       "label": "View draws",
       "status": "fails",
-      "value": "{\"kind\":\"pull_request\",\"limit_reached\":false,\"shown\":false,\"target\":\"VIEW/ledger"
+      "value": "This app told bb it displays no views, so bb sent nothing to draw here. The agen"
     },
     {
       "id": "pull_request.view_calls",
@@ -254,7 +254,7 @@
       "id": "pull_requests.view_drew",
       "label": "View draws",
       "status": "fails",
-      "value": "{\"kind\":\"pull_requests\",\"limit_reached\":false,\"shown\":false,\"target\":\"VIEW/ledge"
+      "value": "This app told bb it displays no views, so bb sent nothing to draw here. The agen"
     },
     {
       "id": "pull_requests.view_calls",
@@ -295,7 +295,7 @@
       "id": "diff.view_drew",
       "label": "View draws",
       "status": "fails",
-      "value": "{\"kind\":\"diff\",\"limit_reached\":false,\"shown\":false,\"target\":\"VIEW/ledger#1\"}"
+      "value": "This app told bb it displays no views, so bb sent nothing to draw here. The agen"
     },
     {
       "id": "diff.view_calls",
@@ -342,7 +342,7 @@
       "id": "pull_request_diff_press.view_drew",
       "label": "View draws",
       "status": "fails",
-      "value": "{\"kind\":\"pull_request\",\"limit_reached\":false,\"shown\":false,\"target\":\"VIEW/ledger"
+      "value": "This app told bb it displays no views, so bb sent nothing to draw here. The agen"
     },
     {
       "id": "pull_request_diff_press.view_calls",

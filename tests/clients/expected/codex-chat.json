@@ -35,12 +35,6 @@
       "value": "1 call(s)"
     },
     {
-      "id": "check_views.answered",
-      "label": "Conversation finishes",
-      "status": "fails",
-      "value": "timeout"
-    },
-    {
       "id": "check_views.result_form",
       "label": "What the model gets back",
       "status": "works",
@@ -71,9 +65,97 @@
       "value": "true"
     },
     {
-      "id": "check_views.page_report",
-      "label": "View's report reaches the server",
-      "status": "untested"
+      "id": "host.info",
+      "label": "Host, as the view meets it",
+      "status": "works",
+      "value": "chatgpt 26.1204.51411"
+    },
+    {
+      "id": "host.declares.serverTools",
+      "label": "Declares: a view's tool calls",
+      "status": "works",
+      "value": "{}"
+    },
+    {
+      "id": "host.declares.serverResources",
+      "label": "Declares: a view's resource reads",
+      "status": "works",
+      "value": "{}"
+    },
+    {
+      "id": "host.declares.openLinks",
+      "label": "Declares: open a link",
+      "status": "works",
+      "value": "{}"
+    },
+    {
+      "id": "host.declares.message",
+      "label": "Declares: send a message",
+      "status": "works",
+      "value": "{\"image\":{},\"resource\":{},\"resourceLink\":{},\"text\":{}}"
+    },
+    {
+      "id": "host.declares.updateModelContext",
+      "label": "Declares: update the model's context",
+      "status": "works",
+      "value": "{\"image\":{},\"resource\":{},\"resourceLink\":{},\"structuredContent\":{},\"text\":{}}"
+    },
+    {
+      "id": "host.declares.downloadFile",
+      "label": "Declares: download a file",
+      "status": "works",
+      "value": "{}"
+    },
+    {
+      "id": "host.declares.logging",
+      "label": "Declares: a view's log messages",
+      "status": "works",
+      "value": "{}"
+    },
+    {
+      "id": "host.fullscreen",
+      "label": "Offers full screen",
+      "status": "works",
+      "value": "[\"inline\",\"fullscreen\"]"
+    },
+    {
+      "id": "host.container",
+      "label": "Room for an inline view",
+      "status": "works",
+      "value": "{\"maxWidth\":734}"
+    },
+    {
+      "id": "host.tools_call",
+      "label": "A view's tool call reaches the server",
+      "status": "works"
+    },
+    {
+      "id": "host.resources_read",
+      "label": "A view's resource reads are answered",
+      "status": "works",
+      "value": "5 of 5"
+    },
+    {
+      "id": "host.meta_kib",
+      "label": "Largest _meta a view's call carries",
+      "status": "works",
+      "value": "4096 KiB"
+    },
+    {
+      "id": "host.model_context",
+      "label": "A view's context update is taken",
+      "status": "works"
+    },
+    {
+      "id": "host.data_image",
+      "label": "A data: image draws",
+      "status": "works"
+    },
+    {
+      "id": "host.csp_blocks",
+      "label": "An unlisted address is blocked by policy",
+      "status": "works",
+      "value": "connect-src"
     },
     {
       "id": "diagnose.offered",
@@ -286,7 +368,7 @@
       "id": "check_views_presses.answered",
       "label": "Conversation finishes",
       "status": "fails",
-      "value": "timeout"
+      "value": "failed"
     },
     {
       "id": "check_views_presses.result_form",
@@ -303,7 +385,8 @@
     {
       "id": "check_views_presses.view_drew",
       "label": "View draws",
-      "status": "fails"
+      "status": "works",
+      "value": "What this app lets bb's views do"
     },
     {
       "id": "check_views_presses.view_calls",
@@ -316,11 +399,6 @@
       "label": "check_views says it was shown",
       "status": "works",
       "value": "true"
-    },
-    {
-      "id": "check_views_presses.page_report",
-      "label": "View's report reaches the server",
-      "status": "fails"
     }
   ]
 }
