@@ -732,6 +732,16 @@ func TestTheCheckFitsANarrowPanel(t *testing.T) {
 	if out.Width != 225 || out.Scroll > out.Width || len(out.Past) > 0 {
 		t.Errorf("in a %d px panel the check is %d px wide; past its right edge: %v", out.Width, out.Scroll, out.Past)
 	}
+
+	// Each finding of Technical details keeps room to be read, beside its name
+	// or under it, rather than a letter to a line.
+	var squeezed []string
+	inFrame(t, ctx, 0, `return [...d.querySelectorAll(".check-row dd")]
+		.filter((e) => e.textContent.trim() && e.getBoundingClientRect().width < 150)
+		.map((e) => e.previousElementSibling.textContent + ": " + Math.round(e.getBoundingClientRect().width) + " px");`, &squeezed)
+	if len(squeezed) > 0 {
+		t.Errorf("in a 225 px panel these findings are squeezed: %v", squeezed)
+	}
 }
 
 // A host may pass a view's calls to another running bb than the one the agent
