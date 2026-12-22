@@ -61,24 +61,38 @@ jobs:
       - name: Setup Task
         run: go install github.com/go-task/task/v3/cmd/task@v3.48.0
 
+      # The Maven repository the harness image starts from, kept between runs;
+      # docker/harness/Dockerfile says why. The same key as the live suite's
+      # in ci.yml, so whichever job runs first after a change to either file
+      # keeps what it downloaded for every job after it.
+      - name: Restore the Maven repository Bitbucket starts from
+        id: maven-seed
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: docker/harness/maven-seed
+          key: bitbucket-maven-${{ hashFiles('docker/harness/Dockerfile', 'docker/harness/start-bitbucket.sh') }}
+
       # The same instance the live suite runs against, on localhost:7990.
-      #
-      # Building its image downloads the Atlassian SDK's artifacts. That
-      # download has failed in some jobs, and hung for twenty minutes in
-      # others, while the step usually takes three or four. So each try gets
-      # twelve minutes, and a failed or hung try is followed by one more.
       - name: Start Bitbucket stack and enable basic auth
+        timeout-minutes: 15
         env:
           BUILDKIT_PROGRESS: plain
+        run: task stack:up
+
+      # Once the instance has started, its Maven repository holds everything
+      # the image and the first start downloaded.
+      - name: Copy out the Maven repository Bitbucket started from
+        if: steps.maven-seed.outputs.cache-hit != 'true'
         run: |
-          for attempt in 1 2; do
-            if timeout --kill-after=30s 12m task stack:up; then
-              exit 0
-            fi
-            echo "::warning::task stack:up failed or took over 12 minutes (try $attempt of 2)"
-            docker compose -f docker/compose.yml down || true
-          done
-          exit 1
+          . .tmp/bitbucket.env
+          docker cp "${BB_STACK_CONTAINER}:/root/.m2/repository/." docker/harness/maven-seed/
+
+      - name: Keep the Maven repository for the next run
+        if: steps.maven-seed.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: docker/harness/maven-seed
+          key: ${{ steps.maven-seed.outputs.cache-primary-key }}
 
       - name: Seed the pull request the scenarios open
         run: bash scripts/client-tests.sh seed

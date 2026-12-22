@@ -1,0 +1,4 @@
+# A Maven repository the harness image starts from. CI restores it here from
+# the Actions cache; in a checkout it stays empty. See docker/README.md.
+*
+!.gitignore

@@ -413,6 +413,17 @@ jobs:
       - name: Setup Task
         run: go install github.com/go-task/task/v3/cmd/task@v3.48.0
 
+      # The Maven repository the harness image starts from, kept between runs;
+      # docker/harness/Dockerfile says why. The same key as the client tests'
+      # in client-tests.yml, so whichever job runs first after a change to
+      # either file keeps what it downloaded for every job after it.
+      - name: Restore the Maven repository Bitbucket starts from
+        id: maven-seed
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: docker/harness/maven-seed
+          key: bitbucket-maven-${{ hashFiles('docker/harness/Dockerfile', 'docker/harness/start-bitbucket.sh') }}
+
       # The task a developer runs, so CI exercises scripts/stack.sh rather than a
       # copy of its steps. The checkout is not a linked worktree, so the instance
       # is on localhost:7990, where BITBUCKET_URL above points.
@@ -423,6 +434,21 @@ jobs:
         env:
           BUILDKIT_PROGRESS: plain
         run: task stack:up
+
+      # Once the instance has started, its Maven repository holds everything
+      # the image and the first start downloaded.
+      - name: Copy out the Maven repository Bitbucket started from
+        if: steps.maven-seed.outputs.cache-hit != 'true'
+        run: |
+          . .tmp/bitbucket.env
+          docker cp "${BB_STACK_CONTAINER}:/root/.m2/repository/." docker/harness/maven-seed/
+
+      - name: Keep the Maven repository for the next run
+        if: steps.maven-seed.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: docker/harness/maven-seed
+          key: ${{ steps.maven-seed.outputs.cache-primary-key }}
 
       # LIVE_PARALLEL is passed on the command line rather than set in env:
       # above, because a Taskfile vars: entry is overridden by the CLI form and
