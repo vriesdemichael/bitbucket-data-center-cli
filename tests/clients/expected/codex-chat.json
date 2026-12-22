@@ -23,6 +23,31 @@
       "value": "{\"mimeTypes\":[\"text/html;profile=mcp-app\",\"text/html+skybridge\"]}"
     },
     {
+      "id": "connection.declares_elicitation_form",
+      "label": "Declares questions to the person, as a form",
+      "status": "works"
+    },
+    {
+      "id": "connection.declares_elicitation_url",
+      "label": "Declares questions to the person, at an address",
+      "status": "works"
+    },
+    {
+      "id": "connection.lists_resources",
+      "label": "Asks for the server's resources",
+      "status": "works"
+    },
+    {
+      "id": "connection.lists_resource_templates",
+      "label": "Asks for the server's resource templates",
+      "status": "works"
+    },
+    {
+      "id": "connection.lists_prompts",
+      "label": "Asks for the server's prompts",
+      "status": "not here"
+    },
+    {
       "id": "check_views.offered",
       "label": "Model is offered the tool",
       "status": "works",
@@ -51,6 +76,11 @@
       "label": "View draws",
       "status": "works",
       "value": "What this app lets bb's views do"
+    },
+    {
+      "id": "check_views.view_fits",
+      "label": "View fits the width in sight",
+      "status": "works"
     },
     {
       "id": "check_views.view_calls",
@@ -218,6 +248,11 @@
       "value": "VIEW/ledger"
     },
     {
+      "id": "pull_request.view_fits",
+      "label": "View fits the width in sight",
+      "status": "works"
+    },
+    {
       "id": "pull_request.view_calls",
       "label": "View's own calls reach the server",
       "status": "untested"
@@ -257,6 +292,11 @@
       "label": "View draws",
       "status": "works",
       "value": "Pull requests"
+    },
+    {
+      "id": "pull_requests.view_fits",
+      "label": "View fits the width in sight",
+      "status": "works"
     },
     {
       "id": "pull_requests.view_calls",
@@ -300,6 +340,11 @@
       "value": "VIEW/ledger"
     },
     {
+      "id": "diff.view_fits",
+      "label": "View fits the width in sight",
+      "status": "works"
+    },
+    {
       "id": "diff.view_calls",
       "label": "View's own calls reach the server",
       "status": "untested"
@@ -341,6 +386,11 @@
       "value": "Back to the pull request"
     },
     {
+      "id": "pull_request_diff_press.view_fits",
+      "label": "View fits the width in sight",
+      "status": "works"
+    },
+    {
       "id": "pull_request_diff_press.view_calls",
       "label": "View's own calls reach the server",
       "status": "works",
@@ -365,12 +415,6 @@
       "value": "1 call(s)"
     },
     {
-      "id": "check_views_presses.answered",
-      "label": "Conversation finishes",
-      "status": "fails",
-      "value": "failed"
-    },
-    {
       "id": "check_views_presses.result_form",
       "label": "What the model gets back",
       "status": "works",
@@ -389,16 +433,85 @@
       "value": "What this app lets bb's views do"
     },
     {
+      "id": "check_views_presses.view_fits",
+      "label": "View fits the width in sight",
+      "status": "works"
+    },
+    {
       "id": "check_views_presses.view_calls",
       "label": "View's own calls reach the server",
       "status": "works",
       "value": "view_check"
     },
     {
+      "id": "check_views_presses.link.1",
+      "label": "Link opens: Links Press to try",
+      "status": "fails",
+      "value": "does not ask, opens nothing"
+    },
+    {
+      "id": "check_views_presses.link.2",
+      "label": "Link opens: ui/open-link, https to example.com",
+      "status": "not here",
+      "value": "does not ask, opens https://example.com/?bb-check in the client itself"
+    },
+    {
       "id": "check_views_presses.expect.shown",
       "label": "check_views says it was shown",
       "status": "works",
       "value": "true"
+    },
+    {
+      "id": "host.press.fullscreen",
+      "label": "Full screen on request",
+      "status": "works",
+      "value": "fullscreen"
+    },
+    {
+      "id": "host.press.inline",
+      "label": "Back inline",
+      "status": "works",
+      "value": "inline"
+    },
+    {
+      "id": "host.press.clipboard",
+      "label": "A view writes the clipboard",
+      "status": "untested"
+    },
+    {
+      "id": "host.press.message",
+      "label": "A view's message reaches the chat",
+      "status": "works",
+      "value": "sent"
+    },
+    {
+      "id": "host.press.link_other_scheme",
+      "label": "A view's link opens, the other scheme",
+      "status": "works"
+    },
+    {
+      "id": "confirmation.offered",
+      "label": "Model is offered the tool",
+      "status": "works",
+      "value": "exec (code mode)"
+    },
+    {
+      "id": "confirmation.called",
+      "label": "Model's call reaches the server",
+      "status": "works",
+      "value": "2 call(s)"
+    },
+    {
+      "id": "confirmation.question.1",
+      "label": "Question answered: accept",
+      "status": "works",
+      "value": "asks the person, answers accept"
+    },
+    {
+      "id": "confirmation.result_form",
+      "label": "What the model gets back",
+      "status": "works",
+      "value": "whole result"
     }
   ]
 }
