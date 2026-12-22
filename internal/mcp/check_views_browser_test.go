@@ -704,6 +704,36 @@ func TestATilePressTriesWhatTheHostOnlyVouchesFor(t *testing.T) {
 	}
 }
 
+// VS Code's chat panel gives a view 225 pixels. Everything the check shows there
+// stays within them: a tile's pictures of what a person gets instead, and
+// Technical details, where mcp-client-tests found a part out of sight.
+func TestTheCheckFitsANarrowPanel(t *testing.T) {
+	ctx := openCheck(t, []viewhost.Frame{{
+		Title: "narrow", Mode: "inline", Width: 225, RefuseLinks: true,
+		Result:          checkResult(t, true, true, true, viewsBuildID()),
+		ToolResults:     checkAnswers(t),
+		ResourceResults: checkResources(t),
+	}})
+	inFrame(t, ctx, 0, `d.querySelector('[data-details="toggle"]').click(); return true;`, nil)
+	waitInFrame(t, ctx, 0, `!d.querySelector("#check-details").hidden`, "Technical details did not open")
+	// A refused link opens its tile on the pictures.
+	pressTile(t, ctx, 0, "links")
+
+	var out struct {
+		Width  int      `json:"width"`
+		Scroll int      `json:"scroll"`
+		Past   []string `json:"past"`
+	}
+	inFrame(t, ctx, 0, `const width = d.documentElement.clientWidth;
+		const past = [...d.querySelectorAll("body *")]
+			.filter((e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.right > width + 0.5; })
+			.map((e) => e.tagName.toLowerCase() + "." + e.className + " to " + Math.round(e.getBoundingClientRect().right));
+		return { width, scroll: d.documentElement.scrollWidth, past: past.slice(0, 10) };`, &out)
+	if out.Width != 225 || out.Scroll > out.Width || len(out.Past) > 0 {
+		t.Errorf("in a %d px panel the check is %d px wide; past its right edge: %v", out.Width, out.Scroll, out.Past)
+	}
+}
+
 // A host may pass a view's calls to another running bb than the one the agent
 // talks to, declaring otherwise than the agent's client. The check says so, since
 // diagnose, asked of the agent's bb, counts nothing of the view.

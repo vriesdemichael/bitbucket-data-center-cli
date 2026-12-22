@@ -36,7 +36,7 @@
 .tile-panel .form-actions { margin: 0; }
 
 /* The pictures: plainly examples, drawn with the views' own styles. */
-.pictures { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+.pictures { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 10px; }
 .picture { margin: 0; display: grid; gap: 4px; align-content: start; }
 .picture figcaption { font-size: var(--bb-text-xs); }
 .picture > :not(figcaption) { pointer-events: none; user-select: none; }
