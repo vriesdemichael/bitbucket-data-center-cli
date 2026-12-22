@@ -2,7 +2,7 @@
   "mcpServers": {
     "bb": {
       "command": "/server/bb",
-      "args": ["ai", "mcp", "serve"]
+      "args": ["ai", "mcp", "serve", "--allow-writes", "--elicitation-opt-in"]
     }
   }
 }
