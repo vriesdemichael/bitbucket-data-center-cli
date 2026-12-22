@@ -77,6 +77,27 @@ and the reverse, so a worktree that exists can look missing from the other
 side. An instance whose worktree really is gone stops itself within three
 hours, and is removed then.
 
+### The Maven repository in CI
+
+Building the image and starting the instance download about 850MB of Maven
+artifacts. From an empty repository, that is about 1,300 requests to Maven
+Central. Maven Central limits how many requests one address may make, and
+GitHub's runners share their addresses with other jobs. When Maven Central
+refuses a runner's address, Maven spends 30 seconds retrying each refused
+request, so the build stops making progress.
+
+So CI keeps the repository in the Actions cache. Before `task stack:up`, the
+live suite's job and each client-test job restore it into
+`harness/maven-seed`, and the image build copies that folder into its own Maven
+repository before it downloads anything. A job that finds no cache entry copies
+the running instance's repository out after it starts, and saves it for the
+jobs after it. The cache key is a hash of `harness/Dockerfile` and
+`harness/start-bitbucket.sh`, so a change to either file starts from an empty
+repository once.
+
+In a checkout, `harness/maven-seed` holds only its `.gitignore`, so the image
+downloads what it needs, as it does without a cache.
+
 ### An https address
 
 Some clients open only https links: Claude will not open the http links in

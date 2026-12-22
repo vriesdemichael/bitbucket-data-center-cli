@@ -77,6 +77,19 @@ ENV MAVEN_ARGS="--batch-mode --no-transfer-progress"
 
 WORKDIR /work
 
+# A Maven repository to start from. In a checkout maven-seed holds only its
+# .gitignore, and every artifact below and at the instance's first start comes
+# from the network. CI fills it from the Actions cache, so a job downloads
+# nothing it downloaded before.
+#
+# Without it, each CI job asks Maven Central for about 1,300 files: 528 to
+# scaffold below and 738 more when atlas-run first starts the product. Maven
+# Central limits how many requests one address may make, and GitHub's runners
+# share their addresses with other jobs. A runner it refuses answers each
+# request 429, Maven waits 5, 10 and 15 seconds before giving up on it, and
+# the build stops making progress.
+COPY maven-seed/ /root/.m2/repository/
+
 # AMPS drives everything from a plugin project. We never build or install a
 # plugin — the project exists only to give atlas-run a pom to read. Scaffolding
 # it at build time keeps startup deterministic and offline-ish.
