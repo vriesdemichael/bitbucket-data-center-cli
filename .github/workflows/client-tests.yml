@@ -94,7 +94,7 @@ jobs:
         run: echo "image=$(bash scripts/client-tests.sh image)" >> "$GITHUB_OUTPUT"
 
       - name: Run the client
-        uses: vriesdemichael/mcp-client-tests@35135db31d079060a0582c78c0b70e002d29c2ff # v0.2.0
+        uses: vriesdemichael/mcp-client-tests@b94f284faa4d6ac8af9bc73d70517785be6b4147 # v0.3.0
         with:
           folder: tests/clients
           clients: ${{ matrix.client }}

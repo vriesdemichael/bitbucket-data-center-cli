@@ -126,7 +126,7 @@
         { "await_view_call": { "tool": "view_check", "argument": "report" } },
         { "press": { "button": "Links Press to try", "view_text": "What this app lets bb's views do", "link": "cancel" } },
         { "await_view_call": { "tool": "view_check", "argument": "report" } },
-        { "press": { "button": "ui/open-link, https to example.com", "view_text": "What this app lets bb's views do", "link": "open" } },
+        { "press": { "button": "ui/open-link, https to example.com", "view_text": "What this app lets bb's views do", "link": "cancel" } },
         { "await_view_call": { "tool": "view_check", "argument": "report" } },
         { "call": {
           "tool": "diagnose",

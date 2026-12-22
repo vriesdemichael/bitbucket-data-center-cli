@@ -18,6 +18,8 @@ The scenarios open `VIEW/ledger` pull request 1, "Round amounts to cents", which
 
 Each message is written as a person would type it, and the model answers in a sentence, so the screenshot that a run takes of each conversation can go in the docs as it is. The words are how the scripted model finds the call, so two messages that do different things never share their words.
 
+Both presses that open a link answer `cancel`. With `open`, Claude Desktop's question stays over the window in harness v0.3.0, so every later step of its run fails.
+
 ## Running a client
 
 The run needs Docker Engine 28 or later on an amd64 machine, internet access, and this checkout's Bitbucket:
