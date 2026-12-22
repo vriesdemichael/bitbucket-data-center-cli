@@ -73,9 +73,11 @@
 .check .effects { margin: 0; padding-left: 18px; }
 .check .effects li + li { margin-top: 4px; }
 .check .checks { margin: 0; }
-.check .check-row { display: grid; grid-template-columns: minmax(120px, 200px) minmax(0, 1fr); gap: 2px 10px; padding: 3px 0; }
-.check .check-row dt { color: var(--bb-text-muted); }
-.check .check-row dd { margin: 0; min-width: 0; overflow-wrap: anywhere; font-size: var(--bb-text-xs); }
+/* A finding sits beside its name, and under it where the two do not fit side by
+   side, so a narrow panel never leaves the finding a letter to a line. */
+.check .check-row { display: flex; flex-wrap: wrap; gap: 2px 10px; padding: 3px 0; }
+.check .check-row dt { flex: 0 1 200px; min-width: 0; color: var(--bb-text-muted); }
+.check .check-row dd { flex: 1 1 140px; margin: 0; min-width: 0; overflow-wrap: anywhere; font-size: var(--bb-text-xs); }
 .check .press-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .check .press-row .mono { min-width: 0; overflow-wrap: anywhere; font-size: var(--bb-text-xs); }
 .check .report-text { display: block; width: 100%; margin-bottom: 6px; font-family: var(--bb-mono); font-size: var(--bb-text-xs); }
