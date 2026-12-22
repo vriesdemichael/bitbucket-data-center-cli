@@ -622,6 +622,13 @@ func TestATilePressTriesWhatTheHostOnlyVouchesFor(t *testing.T) {
 	if len(sent) != 1 || !strings.Contains(messageText(sent[0]), "This is a test from bb's client check") {
 		t.Errorf("the message = %v, want it labelled as a test", sent)
 	}
+	// The report gives the text sent, which is how a reader of the report, such
+	// as mcp-client-tests, finds the message in the conversation.
+	if len(sent) == 1 {
+		if got := fieldOf(checkReport(t, ctx, 0), "presses", "message", "text"); got != messageText(sent[0]) {
+			t.Errorf("the report gives the message's text as %v, want %q", got, messageText(sent[0]))
+		}
+	}
 	click(t, ctx, 0, `[data-said="message-draft"]`)
 	waitInFrame(t, ctx, 0, `JSON.parse(d.querySelector(".report-text").value).presses.message.person_says === "draft"`, "what the person said did not go into the report")
 

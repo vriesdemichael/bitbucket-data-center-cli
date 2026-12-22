@@ -604,7 +604,9 @@ const TRIES = {
     }
     return answer;
   }),
-  message: () => outcome(bridge.sendMessage(TEST_MESSAGE)).then((answer) => Object.assign(answer, { took: answer.answered && !answer.is_error })),
+  // The report gives the text it sent, so whoever reads the report can find the
+  // message in the conversation by it.
+  message: () => outcome(bridge.sendMessage(TEST_MESSAGE)).then((answer) => Object.assign(answer, { took: answer.answered && !answer.is_error, text: TEST_MESSAGE })),
 };
 
 // The presses only a developer needs, under Technical details.
