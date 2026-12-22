@@ -22,6 +22,31 @@
       "status": "not here"
     },
     {
+      "id": "connection.declares_elicitation_form",
+      "label": "Declares questions to the person, as a form",
+      "status": "not here"
+    },
+    {
+      "id": "connection.declares_elicitation_url",
+      "label": "Declares questions to the person, at an address",
+      "status": "works"
+    },
+    {
+      "id": "connection.lists_resources",
+      "label": "Asks for the server's resources",
+      "status": "not here"
+    },
+    {
+      "id": "connection.lists_resource_templates",
+      "label": "Asks for the server's resource templates",
+      "status": "not here"
+    },
+    {
+      "id": "connection.lists_prompts",
+      "label": "Asks for the server's prompts",
+      "status": "not here"
+    },
+    {
       "id": "check_views.offered",
       "label": "Model is offered the tool",
       "status": "works",
@@ -50,6 +75,11 @@
       "label": "View draws",
       "status": "works",
       "value": "What this app lets bb's views do"
+    },
+    {
+      "id": "check_views.view_fits",
+      "label": "View fits the width in sight",
+      "status": "works"
     },
     {
       "id": "check_views.view_calls",
@@ -216,6 +246,11 @@
       "value": "This app told bb it displays no views, so bb sent nothing to draw here. The agen"
     },
     {
+      "id": "pull_request.view_fits",
+      "label": "View fits the width in sight",
+      "status": "works"
+    },
+    {
       "id": "pull_request.view_calls",
       "label": "View's own calls reach the server",
       "status": "untested"
@@ -257,6 +292,11 @@
       "value": "This app told bb it displays no views, so bb sent nothing to draw here. The agen"
     },
     {
+      "id": "pull_requests.view_fits",
+      "label": "View fits the width in sight",
+      "status": "works"
+    },
+    {
       "id": "pull_requests.view_calls",
       "label": "View's own calls reach the server",
       "status": "untested"
@@ -296,6 +336,11 @@
       "label": "View draws",
       "status": "fails",
       "value": "This app told bb it displays no views, so bb sent nothing to draw here. The agen"
+    },
+    {
+      "id": "diff.view_fits",
+      "label": "View fits the width in sight",
+      "status": "works"
     },
     {
       "id": "diff.view_calls",
@@ -345,6 +390,11 @@
       "value": "This app told bb it displays no views, so bb sent nothing to draw here. The agen"
     },
     {
+      "id": "pull_request_diff_press.view_fits",
+      "label": "View fits the width in sight",
+      "status": "works"
+    },
+    {
       "id": "pull_request_diff_press.view_calls",
       "label": "View's own calls reach the server",
       "status": "untested"
@@ -392,10 +442,27 @@
       "value": "What this app lets bb's views do"
     },
     {
+      "id": "check_views_presses.view_fits",
+      "label": "View fits the width in sight",
+      "status": "works"
+    },
+    {
       "id": "check_views_presses.view_calls",
       "label": "View's own calls reach the server",
       "status": "works",
       "value": "view_check"
+    },
+    {
+      "id": "check_views_presses.link.1",
+      "label": "Link opens: Links Press to try",
+      "status": "fails",
+      "value": "does not ask, opens nothing"
+    },
+    {
+      "id": "check_views_presses.link.2",
+      "label": "Link opens: ui/open-link, https to example.com",
+      "status": "works",
+      "value": "asks first, opens nothing once cancelled"
     },
     {
       "id": "check_views_presses.expect.shown",
@@ -423,6 +490,34 @@
       "label": "A view's message reaches the chat",
       "status": "works",
       "value": "not sent"
+    },
+    {
+      "id": "host.press.link_other_scheme",
+      "label": "A view's link opens, the other scheme",
+      "status": "not here"
+    },
+    {
+      "id": "confirmation.offered",
+      "label": "Model is offered the tool",
+      "status": "works",
+      "value": "mcp__bb__disable_auto_merge"
+    },
+    {
+      "id": "confirmation.called",
+      "label": "Model's call reaches the server",
+      "status": "works",
+      "value": "1 call(s)"
+    },
+    {
+      "id": "confirmation.question.1",
+      "label": "Question answered: accept",
+      "status": "not here"
+    },
+    {
+      "id": "confirmation.result_form",
+      "label": "What the model gets back",
+      "status": "works",
+      "value": "other"
     }
   ]
 }

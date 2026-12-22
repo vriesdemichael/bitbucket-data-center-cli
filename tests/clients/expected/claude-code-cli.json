@@ -22,6 +22,31 @@
       "status": "not here"
     },
     {
+      "id": "connection.declares_elicitation_form",
+      "label": "Declares questions to the person, as a form",
+      "status": "works"
+    },
+    {
+      "id": "connection.declares_elicitation_url",
+      "label": "Declares questions to the person, at an address",
+      "status": "works"
+    },
+    {
+      "id": "connection.lists_resources",
+      "label": "Asks for the server's resources",
+      "status": "works"
+    },
+    {
+      "id": "connection.lists_resource_templates",
+      "label": "Asks for the server's resource templates",
+      "status": "not here"
+    },
+    {
+      "id": "connection.lists_prompts",
+      "label": "Asks for the server's prompts",
+      "status": "works"
+    },
+    {
       "id": "check_views.offered",
       "label": "Model is offered the tool",
       "status": "works",
@@ -48,6 +73,11 @@
     {
       "id": "check_views.view_drew",
       "label": "View draws",
+      "status": "not here"
+    },
+    {
+      "id": "check_views.view_fits",
+      "label": "View fits the width in sight",
       "status": "not here"
     },
     {
@@ -126,6 +156,11 @@
       "status": "not here"
     },
     {
+      "id": "pull_request.view_fits",
+      "label": "View fits the width in sight",
+      "status": "not here"
+    },
+    {
       "id": "pull_request.view_calls",
       "label": "View's own calls reach the server",
       "status": "not here"
@@ -166,6 +201,11 @@
       "status": "not here"
     },
     {
+      "id": "pull_requests.view_fits",
+      "label": "View fits the width in sight",
+      "status": "not here"
+    },
+    {
       "id": "pull_requests.view_calls",
       "label": "View's own calls reach the server",
       "status": "not here"
@@ -203,6 +243,11 @@
     {
       "id": "diff.view_drew",
       "label": "View draws",
+      "status": "not here"
+    },
+    {
+      "id": "diff.view_fits",
+      "label": "View fits the width in sight",
       "status": "not here"
     },
     {
@@ -252,6 +297,11 @@
       "status": "not here"
     },
     {
+      "id": "pull_request_diff_press.view_fits",
+      "label": "View fits the width in sight",
+      "status": "not here"
+    },
+    {
       "id": "pull_request_diff_press.view_calls",
       "label": "View's own calls reach the server",
       "status": "not here"
@@ -298,8 +348,23 @@
       "status": "not here"
     },
     {
+      "id": "check_views_presses.view_fits",
+      "label": "View fits the width in sight",
+      "status": "not here"
+    },
+    {
       "id": "check_views_presses.view_calls",
       "label": "View's own calls reach the server",
+      "status": "not here"
+    },
+    {
+      "id": "check_views_presses.link.1",
+      "label": "Link opens: Links Press to try",
+      "status": "not here"
+    },
+    {
+      "id": "check_views_presses.link.2",
+      "label": "Link opens: ui/open-link, https to example.com",
       "status": "not here"
     },
     {
@@ -312,6 +377,30 @@
       "id": "check_views_presses.page_report",
       "label": "View's report reaches the server",
       "status": "not here"
+    },
+    {
+      "id": "confirmation.offered",
+      "label": "Model is offered the tool",
+      "status": "works",
+      "value": "mcp__bb__disable_auto_merge"
+    },
+    {
+      "id": "confirmation.called",
+      "label": "Model's call reaches the server",
+      "status": "works",
+      "value": "2 call(s)"
+    },
+    {
+      "id": "confirmation.question.1",
+      "label": "Question answered: accept",
+      "status": "not here",
+      "value": "answers cancel without asking"
+    },
+    {
+      "id": "confirmation.result_form",
+      "label": "What the model gets back",
+      "status": "fails",
+      "value": "text"
     }
   ]
 }

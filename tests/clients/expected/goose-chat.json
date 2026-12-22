@@ -23,6 +23,31 @@
       "value": "{\"mimeTypes\":[\"text/html;profile=mcp-app\"]}"
     },
     {
+      "id": "connection.declares_elicitation_form",
+      "label": "Declares questions to the person, as a form",
+      "status": "works"
+    },
+    {
+      "id": "connection.declares_elicitation_url",
+      "label": "Declares questions to the person, at an address",
+      "status": "not here"
+    },
+    {
+      "id": "connection.lists_resources",
+      "label": "Asks for the server's resources",
+      "status": "not here"
+    },
+    {
+      "id": "connection.lists_resource_templates",
+      "label": "Asks for the server's resource templates",
+      "status": "not here"
+    },
+    {
+      "id": "connection.lists_prompts",
+      "label": "Asks for the server's prompts",
+      "status": "not here"
+    },
+    {
       "id": "check_views.offered",
       "label": "Model is offered the tool",
       "status": "works",
@@ -51,6 +76,11 @@
       "label": "View draws",
       "status": "works",
       "value": "What this app lets bb's views do"
+    },
+    {
+      "id": "check_views.view_fits",
+      "label": "View fits the width in sight",
+      "status": "works"
     },
     {
       "id": "check_views.view_calls",
@@ -216,6 +246,11 @@
       "value": "VIEW/ledger"
     },
     {
+      "id": "pull_request.view_fits",
+      "label": "View fits the width in sight",
+      "status": "works"
+    },
+    {
       "id": "pull_request.view_calls",
       "label": "View's own calls reach the server",
       "status": "untested"
@@ -255,6 +290,11 @@
       "label": "View draws",
       "status": "works",
       "value": "Pull requests"
+    },
+    {
+      "id": "pull_requests.view_fits",
+      "label": "View fits the width in sight",
+      "status": "works"
     },
     {
       "id": "pull_requests.view_calls",
@@ -298,6 +338,11 @@
       "value": "VIEW/ledger"
     },
     {
+      "id": "diff.view_fits",
+      "label": "View fits the width in sight",
+      "status": "works"
+    },
+    {
       "id": "diff.view_calls",
       "label": "View's own calls reach the server",
       "status": "untested"
@@ -337,6 +382,11 @@
       "label": "View draws",
       "status": "works",
       "value": "Back to the pull request"
+    },
+    {
+      "id": "pull_request_diff_press.view_fits",
+      "label": "View fits the width in sight",
+      "status": "works"
     },
     {
       "id": "pull_request_diff_press.view_calls",
@@ -381,10 +431,27 @@
       "value": "What this app lets bb's views do"
     },
     {
+      "id": "check_views_presses.view_fits",
+      "label": "View fits the width in sight",
+      "status": "works"
+    },
+    {
       "id": "check_views_presses.view_calls",
       "label": "View's own calls reach the server",
       "status": "works",
       "value": "view_check"
+    },
+    {
+      "id": "check_views_presses.link.1",
+      "label": "Link opens: Links Press to try",
+      "status": "not here",
+      "value": "does not ask, opens http://host.docker.internal:7990/"
+    },
+    {
+      "id": "check_views_presses.link.2",
+      "label": "Link opens: ui/open-link, https to example.com",
+      "status": "not here",
+      "value": "does not ask, opens https://example.com/?bb-check"
     },
     {
       "id": "check_views_presses.expect.shown",
@@ -413,7 +480,36 @@
       "id": "host.press.message",
       "label": "A view's message reaches the chat",
       "status": "works",
-      "value": "not sent"
+      "value": "sent"
+    },
+    {
+      "id": "host.press.link_other_scheme",
+      "label": "A view's link opens, the other scheme",
+      "status": "works"
+    },
+    {
+      "id": "confirmation.offered",
+      "label": "Model is offered the tool",
+      "status": "works",
+      "value": "bb__disable_auto_merge"
+    },
+    {
+      "id": "confirmation.called",
+      "label": "Model's call reaches the server",
+      "status": "works",
+      "value": "2 call(s)"
+    },
+    {
+      "id": "confirmation.question.1",
+      "label": "Question answered: accept",
+      "status": "works",
+      "value": "asks the person, answers accept"
+    },
+    {
+      "id": "confirmation.result_form",
+      "label": "What the model gets back",
+      "status": "works",
+      "value": "structuredContent"
     }
   ]
 }
