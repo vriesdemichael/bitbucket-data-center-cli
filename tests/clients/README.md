@@ -18,7 +18,7 @@ The scenarios open `VIEW/ledger` pull request 1, "Round amounts to cents", which
 
 Each message is written as a person would type it, and the model answers in a sentence, so the screenshot that a run takes of each conversation can go in the docs as it is. The words are how the scripted model finds the call, so two messages that do different things never share their words.
 
-Both presses that open a link answer `cancel`. With `open`, Claude Desktop's question stays over the window in harness v0.3.0, so every later step of its run fails.
+Both presses that open a link answer `cancel`. With `open`, Claude Desktop's question stays over the window in harness v0.3.0, so every later step of its run fails ([mcp-client-tests#114](https://github.com/vriesdemichael/mcp-client-tests/issues/114)). The links are pressed before Full screen, because Claude Desktop's Code tab offers no full screen and its scenario stops at that press.
 
 ## Running a client
 
