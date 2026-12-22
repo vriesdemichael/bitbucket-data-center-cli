@@ -9,12 +9,14 @@ The harness's pages for agents describe every file, field and check: [docs/agent
 | File | What it holds |
 |---|---|
 | `clienttests.json` | The scenarios: what the scripted model calls in each conversation, and what each view must show. |
-| `mcp.json` | How the harness starts bb: `bb ai mcp serve`. |
+| `mcp.json` | How the harness starts bb: `bb ai mcp serve --allow-writes --elicitation-opt-in`, so that a tool that decides a merge asks the person in the client. |
 | `compose.yaml` | The server's container: a Debian with bb's Linux build, which reaches the checkout's Bitbucket through Docker's host gateway. |
 | `expected/` | What each client surface is expected to measure, one file each, accepted from a run. |
 | `bin/`, `server.env`, `out/` | Written by `scripts/client-tests.sh prepare` and by a run, and never committed. |
 
-The scenarios open `VIEW/ledger` pull request 1, "Round amounts to cents", which `scripts/client-tests.sh seed` makes on the checkout's Bitbucket. `check_views` is the scenario that matters most: its page measures what the client lets a view do, and the harness reads its report into the rows "What the host lets a view do".
+The scenarios open `VIEW/ledger` pull request 1, "Round amounts to cents", which `scripts/client-tests.sh seed` makes on the checkout's Bitbucket. `check_views` is the scenario that matters most: its page measures what the client lets a view do, and the harness reads its report into the rows "What the host lets a view do". `confirmation` calls `disable_auto_merge`, which asks the person first; the pull request has no auto-merge, so accepting changes nothing in Bitbucket and the next client surface finds it as it was.
+
+Each message is written as a person would type it, and the model answers in a sentence, so the screenshot that a run takes of each conversation can go in the docs as it is. The words are how the scripted model finds the call, so two messages that do different things never share their words.
 
 ## Running a client
 

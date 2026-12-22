@@ -6,8 +6,13 @@
     {
       "name": "check_views",
       "title": "check_views: what the client lets a view do",
+      "conversation_title": "bb's client check",
       "steps": [
-        { "call": { "tool": "check_views" } },
+        { "call": {
+          "tool": "check_views",
+          "say": "Which of bb's views work in this app?",
+          "answer": "Here is what this app lets bb's views do."
+        } },
         { "await_view_call": { "tool": "view_check", "argument": "report" } }
       ],
       "expect_view_text": ["What this app lets bb's views do"],
@@ -18,8 +23,13 @@
     {
       "name": "diagnose",
       "title": "diagnose: bb reaches Bitbucket from the server's container",
+      "conversation_title": "bb's setup",
       "steps": [
-        { "call": { "tool": "diagnose" } }
+        { "call": {
+          "tool": "diagnose",
+          "say": "Is bb set up right?",
+          "answer": "Here is what bb found."
+        } }
       ],
       "expect": [
         { "label": "Bitbucket answered", "path": "connection.reachable", "equals": true },
@@ -29,8 +39,14 @@
     {
       "name": "pull_request",
       "title": "show: a pull request's card",
+      "conversation_title": "The rounding pull request",
       "steps": [
-        { "call": { "tool": "show", "arguments": { "kind": "pull_request", "project": "VIEW", "repo": "ledger", "id": 1 } } }
+        { "call": {
+          "tool": "show",
+          "arguments": { "kind": "pull_request", "project": "VIEW", "repo": "ledger", "id": 1 },
+          "say": "Show me pull request 1 in VIEW/ledger",
+          "answer": "Here it is."
+        } }
       ],
       "expect_view_text": ["Round amounts to cents"],
       "expect": [
@@ -40,8 +56,14 @@
     {
       "name": "pull_requests",
       "title": "show: a repository's pull requests",
+      "conversation_title": "Open pull requests in ledger",
       "steps": [
-        { "call": { "tool": "show", "arguments": { "kind": "pull_requests", "project": "VIEW", "repo": "ledger" } } }
+        { "call": {
+          "tool": "show",
+          "arguments": { "kind": "pull_requests", "project": "VIEW", "repo": "ledger" },
+          "say": "Which pull requests are open in VIEW/ledger?",
+          "answer": "Here are the open pull requests."
+        } }
       ],
       "expect_view_text": ["Round amounts to cents"],
       "expect": [
@@ -51,8 +73,14 @@
     {
       "name": "diff",
       "title": "show: a pull request's diff",
+      "conversation_title": "The rounding diff",
       "steps": [
-        { "call": { "tool": "show", "arguments": { "kind": "diff", "project": "VIEW", "repo": "ledger", "id": 1 } } }
+        { "call": {
+          "tool": "show",
+          "arguments": { "kind": "diff", "project": "VIEW", "repo": "ledger", "id": 1 },
+          "say": "Show me what pull request 1 in VIEW/ledger changes",
+          "answer": "Here is the diff."
+        } }
       ],
       "expect_view_text": ["money.py"],
       "expect": [
@@ -62,8 +90,14 @@
     {
       "name": "pull_request_diff_press",
       "title": "show, then Diff pressed on the card",
+      "conversation_title": "From the card to the diff",
       "steps": [
-        { "call": { "tool": "show", "arguments": { "kind": "pull_request", "project": "VIEW", "repo": "ledger", "id": 1 } } },
+        { "call": {
+          "tool": "show",
+          "arguments": { "kind": "pull_request", "project": "VIEW", "repo": "ledger", "id": 1 },
+          "say": "Open the rounding pull request in VIEW/ledger",
+          "answer": "Here it is. Diff shows what it changes."
+        } },
         { "press": { "button": "Diff", "view_text": "Round amounts to cents" } },
         { "await_view_call": { "tool": "refresh_view", "argument": "kind" } }
       ],
@@ -74,9 +108,14 @@
     },
     {
       "name": "check_views_presses",
-      "title": "check_views, with Ask in chat, Full screen and back inline pressed",
+      "title": "check_views, with Ask in chat, Full screen, back inline and two links pressed",
+      "conversation_title": "Trying what bb's views can do",
       "steps": [
-        { "call": { "tool": "check_views" } },
+        { "call": {
+          "tool": "check_views",
+          "say": "Run bb's client check so I can try its tiles",
+          "answer": "The check is open. Press a tile to try it."
+        } },
         { "await_view_call": { "tool": "view_check", "argument": "report" } },
         { "press": { "button": "Technical details", "view_text": "What this app lets bb's views do" } },
         { "press": { "button": "Ask in chat Press to try", "view_text": "What this app lets bb's views do", "picture": "message" } },
@@ -85,11 +124,33 @@
         { "await_view_call": { "tool": "view_check", "argument": "report" } },
         { "press": { "button": "ui/request-display-mode, inline", "view_text": "What this app lets bb's views do" } },
         { "await_view_call": { "tool": "view_check", "argument": "report" } },
-        { "call": { "tool": "diagnose" } }
+        { "press": { "button": "Links Press to try", "view_text": "What this app lets bb's views do", "link": "cancel" } },
+        { "await_view_call": { "tool": "view_check", "argument": "report" } },
+        { "press": { "button": "ui/open-link, https to example.com", "view_text": "What this app lets bb's views do", "link": "open" } },
+        { "await_view_call": { "tool": "view_check", "argument": "report" } },
+        { "call": {
+          "tool": "diagnose",
+          "say": "Does bb still reach Bitbucket?",
+          "answer": "Here is what bb found."
+        } }
       ],
       "expect_view_text": ["Technical details"],
       "expect": [
         { "label": "check_views says it was shown", "path": "shown", "equals": true, "without_views": false }
+      ]
+    },
+    {
+      "name": "confirmation",
+      "title": "disable_auto_merge: the person confirms the call in the client",
+      "conversation_title": "Auto-merge of the rounding pull request",
+      "steps": [
+        { "call": {
+          "tool": "disable_auto_merge",
+          "arguments": { "project": "VIEW", "repo": "ledger", "pr_id": 1 },
+          "say": "Turn off auto-merge for pull request 1 in VIEW/ledger",
+          "answer": "Auto-merge is off for that pull request.",
+          "question": { "answer": "accept", "values": { "confirm": true } }
+        } }
       ]
     }
   ]
