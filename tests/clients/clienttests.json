@@ -122,7 +122,7 @@
         { "await_view_call": { "tool": "view_check", "argument": "report" } },
         { "press": { "button": "Links Press to try", "view_text": "What this app lets bb's views do", "link": "cancel" } },
         { "await_view_call": { "tool": "view_check", "argument": "report" } },
-        { "press": { "button": "ui/open-link, https to example.com", "view_text": "What this app lets bb's views do", "link": "cancel" } },
+        { "press": { "button": "ui/open-link, https to example.com", "view_text": "What this app lets bb's views do", "link": "open" } },
         { "await_view_call": { "tool": "view_check", "argument": "report" } },
         { "press": { "button": "Full screen Press to try", "view_text": "What this app lets bb's views do", "picture": "fullscreen" } },
         { "await_view_call": { "tool": "view_check", "argument": "report" } },
@@ -150,6 +150,45 @@
           "say": "Turn off auto-merge for pull request 1 in VIEW/ledger",
           "answer": "Auto-merge is off for that pull request.",
           "question": { "answer": "accept", "values": { "confirm": true } }
+        } }
+      ],
+      "expect_error": { "declined": "disable_auto_merge did not run: the person" }
+    },
+    {
+      "name": "review_prompt",
+      "title": "review_pull_request: the prompt, run as the person runs it",
+      "conversation_title": "Reviewing the rounding pull request",
+      "steps": [
+        { "prompt": {
+          "name": "review_pull_request",
+          "arguments": { "project": "VIEW", "repo": "ledger", "id": "1" },
+          "text": "Review pull request #",
+          "answer": "The rounding looks right, but money.py has no test."
+        } }
+      ]
+    },
+    {
+      "name": "attach_pull_request",
+      "title": "The pull request, attached to a message",
+      "conversation_title": "About the rounding pull request",
+      "steps": [
+        { "attach": {
+          "resource": "bitbucket://projects/VIEW/repos/ledger/pull-requests/1",
+          "say": "What does this pull request do?",
+          "answer": "It rounds every amount to two decimals."
+        } }
+      ]
+    },
+    {
+      "name": "attach_diff",
+      "title": "The pull request's diff, attached through its template",
+      "conversation_title": "The files the rounding changes",
+      "steps": [
+        { "attach": {
+          "template": "bitbucket://projects/{project}/repos/{repo}/pull-requests/{id}/diff",
+          "arguments": { "project": "VIEW", "repo": "ledger", "id": "1" },
+          "say": "Which files does this diff touch?",
+          "answer": "It adds money.py."
         } }
       ]
     }

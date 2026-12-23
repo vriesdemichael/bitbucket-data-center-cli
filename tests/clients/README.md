@@ -14,11 +14,15 @@ The harness's pages for agents describe every file, field and check: [docs/agent
 | `expected/` | What each client surface is expected to measure, one file each, accepted from a run. |
 | `bin/`, `server.env`, `out/` | Written by `scripts/client-tests.sh prepare` and by a run, and never committed. |
 
-The scenarios open `VIEW/ledger` pull request 1, "Round amounts to cents", which `scripts/client-tests.sh seed` makes on the checkout's Bitbucket. `check_views` is the scenario that matters most: its page measures what the client lets a view do, and the harness reads its report into the rows "What the host lets a view do". `confirmation` calls `disable_auto_merge`, which asks the person first; the pull request has no auto-merge, so accepting changes nothing in Bitbucket and the next client surface finds it as it was.
+The scenarios open `VIEW/ledger` pull request 1, "Round amounts to cents", which `scripts/client-tests.sh seed` makes on the checkout's Bitbucket. `check_views` is the scenario that matters most: its page measures what the client lets a view do, and the harness reads its report into the rows "What the host lets a view do".
+
+`confirmation` calls `disable_auto_merge`, which asks the person first. The pull request has no auto-merge, so accepting changes nothing in Bitbucket, and the next client surface finds it as it was. `claude -p` closes every question without showing it, so there bb answers that the call did not run, and the scenario's `expect_error` makes that the right answer.
+
+`review_prompt` runs bb's `review_pull_request` prompt, and `attach_pull_request` and `attach_diff` attach bb's resources to a message: the pull request, which bb lists because the admin opened it, and its diff, through its template and bb's completions. Claude Code and Goose run a server's prompt, and only Claude Code's terminal attaches a resource, so these rows read `not here` in the other clients. The prompt's arguments hold no space, because both clients divide what the person types at each space.
 
 Each message is written as a person would type it, and the model answers in a sentence, so the screenshot that a run takes of each conversation can go in the docs as it is. The words are how the scripted model finds the call, so two messages that do different things never share their words.
 
-Both presses that open a link answer `cancel`. With `open`, Claude Desktop's question stays over the window in harness v0.3.0, so every later step of its run fails ([mcp-client-tests#114](https://github.com/vriesdemichael/mcp-client-tests/issues/114)). The links are pressed before Full screen, because Claude Desktop's Code tab offers no full screen and its scenario stops at that press.
+Of the two presses that open a link, the Links tile answers the client's question with `cancel` and the https press with `open`, so both answers are tried. The links are pressed before Full screen, because Claude Desktop's Code tab offers no full screen and its scenario stops at that press.
 
 ## Running a client
 
