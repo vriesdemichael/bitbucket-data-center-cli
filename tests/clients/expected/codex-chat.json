@@ -20,7 +20,8 @@
       "id": "connection.declares_views",
       "label": "Declares MCP Apps views",
       "status": "works",
-      "value": "{\"mimeTypes\":[\"text/html;profile=mcp-app\",\"text/html+skybridge\"]}"
+      "value": "{\"mimeTypes\":[\"text/html;profile=mcp-app\",\"text/html+skybridge\"]}",
+      "note": "8 of 12 server processes were told of them"
     },
     {
       "id": "connection.declares_elicitation_form",
@@ -48,6 +49,30 @@
       "status": "not here"
     },
     {
+      "id": "connection.runs_prompts",
+      "label": "Runs a prompt of the server's for a person",
+      "status": "not here",
+      "note": "the client has no way to run a server's prompt, and never asks for the prompts"
+    },
+    {
+      "id": "connection.attaches_resources",
+      "label": "Attaches a resource of the server's for a person",
+      "status": "not here",
+      "note": "the client has no way for a person to attach a server's resource"
+    },
+    {
+      "id": "connection.attaches_template_resources",
+      "label": "Attaches a resource of a template's for a person",
+      "status": "not here",
+      "note": "the client has no way for a person to attach a server's resource"
+    },
+    {
+      "id": "connection.completes_arguments",
+      "label": "Offers a person the server's values for an argument",
+      "status": "not here",
+      "note": "the client has no way for a person to attach a server's resource"
+    },
+    {
       "id": "check_views.offered",
       "label": "Model is offered the tool",
       "status": "works",
@@ -63,7 +88,8 @@
       "id": "check_views.result_form",
       "label": "What the model gets back",
       "status": "works",
-      "value": "whole result"
+      "value": "whole result",
+      "note": "content and structuredContent, as the code-mode script returned them"
     },
     {
       "id": "check_views.view_read",
@@ -75,18 +101,21 @@
       "id": "check_views.view_drew",
       "label": "View draws",
       "status": "works",
-      "value": "What this app lets bb's views do"
+      "value": "What this app lets bb's views do",
+      "note": "shows \"What this app lets bb's views do\""
     },
     {
       "id": "check_views.view_fits",
       "label": "View fits the width in sight",
-      "status": "works"
+      "status": "works",
+      "note": "734 of the frame's 734 px are in sight, and the content reaches 718 px"
     },
     {
       "id": "check_views.view_calls",
       "label": "View's own calls reach the server",
       "status": "works",
-      "value": "view_check"
+      "value": "view_check",
+      "note": "6 calls"
     },
     {
       "id": "check_views.expect.shown",
@@ -98,7 +127,8 @@
       "id": "host.info",
       "label": "Host, as the view meets it",
       "status": "works",
-      "value": "chatgpt 26.1204.51411"
+      "value": "chatgpt 26.1204.51411",
+      "note": "protocol 2026-01-26"
     },
     {
       "id": "host.declares.serverTools",
@@ -169,7 +199,8 @@
       "id": "host.meta_kib",
       "label": "Largest _meta a view's call carries",
       "status": "works",
-      "value": "4096 KiB"
+      "value": "4096 KiB",
+      "note": "the largest size tried"
     },
     {
       "id": "host.model_context",
@@ -203,7 +234,8 @@
       "id": "diagnose.result_form",
       "label": "What the model gets back",
       "status": "works",
-      "value": "whole result"
+      "value": "whole result",
+      "note": "content and structuredContent, as the code-mode script returned them"
     },
     {
       "id": "diagnose.expect.connection.reachable",
@@ -233,7 +265,8 @@
       "id": "pull_request.result_form",
       "label": "What the model gets back",
       "status": "works",
-      "value": "whole result"
+      "value": "whole result",
+      "note": "content and structuredContent, as the code-mode script returned them"
     },
     {
       "id": "pull_request.view_read",
@@ -245,17 +278,20 @@
       "id": "pull_request.view_drew",
       "label": "View draws",
       "status": "works",
-      "value": "VIEW/ledger"
+      "value": "VIEW/ledger",
+      "note": "shows \"Round amounts to cents\""
     },
     {
       "id": "pull_request.view_fits",
       "label": "View fits the width in sight",
-      "status": "works"
+      "status": "works",
+      "note": "734 of the frame's 734 px are in sight, and the content reaches 710 px"
     },
     {
       "id": "pull_request.view_calls",
       "label": "View's own calls reach the server",
-      "status": "untested"
+      "status": "untested",
+      "note": "the view made no call of its own"
     },
     {
       "id": "pull_request.expect.shown",
@@ -279,7 +315,8 @@
       "id": "pull_requests.result_form",
       "label": "What the model gets back",
       "status": "works",
-      "value": "whole result"
+      "value": "whole result",
+      "note": "content and structuredContent, as the code-mode script returned them"
     },
     {
       "id": "pull_requests.view_read",
@@ -291,17 +328,20 @@
       "id": "pull_requests.view_drew",
       "label": "View draws",
       "status": "works",
-      "value": "Pull requests"
+      "value": "Pull requests",
+      "note": "shows \"Round amounts to cents\""
     },
     {
       "id": "pull_requests.view_fits",
       "label": "View fits the width in sight",
-      "status": "works"
+      "status": "works",
+      "note": "734 of the frame's 734 px are in sight, and the content reaches 718 px"
     },
     {
       "id": "pull_requests.view_calls",
       "label": "View's own calls reach the server",
-      "status": "untested"
+      "status": "untested",
+      "note": "the view made no call of its own"
     },
     {
       "id": "pull_requests.expect.shown",
@@ -325,7 +365,8 @@
       "id": "diff.result_form",
       "label": "What the model gets back",
       "status": "works",
-      "value": "whole result"
+      "value": "whole result",
+      "note": "content and structuredContent, as the code-mode script returned them"
     },
     {
       "id": "diff.view_read",
@@ -337,17 +378,20 @@
       "id": "diff.view_drew",
       "label": "View draws",
       "status": "works",
-      "value": "VIEW/ledger"
+      "value": "VIEW/ledger",
+      "note": "shows \"money.py\""
     },
     {
       "id": "diff.view_fits",
       "label": "View fits the width in sight",
-      "status": "works"
+      "status": "works",
+      "note": "734 of the frame's 734 px are in sight, and the content reaches 718 px"
     },
     {
       "id": "diff.view_calls",
       "label": "View's own calls reach the server",
-      "status": "untested"
+      "status": "untested",
+      "note": "the view made no call of its own"
     },
     {
       "id": "diff.expect.shown",
@@ -371,7 +415,8 @@
       "id": "pull_request_diff_press.result_form",
       "label": "What the model gets back",
       "status": "works",
-      "value": "whole result"
+      "value": "whole result",
+      "note": "content and structuredContent, as the code-mode script returned them"
     },
     {
       "id": "pull_request_diff_press.view_read",
@@ -383,18 +428,21 @@
       "id": "pull_request_diff_press.view_drew",
       "label": "View draws",
       "status": "works",
-      "value": "Back to the pull request"
+      "value": "Back to the pull request",
+      "note": "shows \"money.py\""
     },
     {
       "id": "pull_request_diff_press.view_fits",
       "label": "View fits the width in sight",
-      "status": "works"
+      "status": "works",
+      "note": "734 of the frame's 734 px are in sight, and the content reaches 718 px"
     },
     {
       "id": "pull_request_diff_press.view_calls",
       "label": "View's own calls reach the server",
       "status": "works",
-      "value": "refresh_view"
+      "value": "refresh_view",
+      "note": "1 call"
     },
     {
       "id": "pull_request_diff_press.expect.shown",
@@ -418,7 +466,8 @@
       "id": "check_views_presses.result_form",
       "label": "What the model gets back",
       "status": "works",
-      "value": "whole result"
+      "value": "whole result",
+      "note": "content and structuredContent, as the code-mode script returned them"
     },
     {
       "id": "check_views_presses.view_read",
@@ -430,29 +479,33 @@
       "id": "check_views_presses.view_drew",
       "label": "View draws",
       "status": "works",
-      "value": "What this app lets bb's views do"
+      "value": "What this app lets bb's views do",
+      "note": "shows \"Technical details\""
     },
     {
       "id": "check_views_presses.view_fits",
       "label": "View fits the width in sight",
-      "status": "works"
+      "status": "works",
+      "note": "266 of the frame's 266 px are in sight, and the content reaches 250 px"
     },
     {
       "id": "check_views_presses.view_calls",
       "label": "View's own calls reach the server",
       "status": "works",
-      "value": "view_check"
+      "value": "view_check",
+      "note": "12 calls"
     },
     {
       "id": "check_views_presses.link.1",
       "label": "Link opens: Links Press to try",
-      "status": "fails",
-      "value": "does not ask, opens nothing"
+      "status": "not here",
+      "value": "does not ask, opens nothing",
+      "note": "there was no question to cancel"
     },
     {
       "id": "check_views_presses.link.2",
       "label": "Link opens: ui/open-link, https to example.com",
-      "status": "not here",
+      "status": "works",
       "value": "does not ask, opens https://example.com/?bb-check in the client itself"
     },
     {
@@ -476,7 +529,8 @@
     {
       "id": "host.press.clipboard",
       "label": "A view writes the clipboard",
-      "status": "untested"
+      "status": "untested",
+      "note": "not pressed"
     },
     {
       "id": "host.press.message",
@@ -511,7 +565,32 @@
       "id": "confirmation.result_form",
       "label": "What the model gets back",
       "status": "works",
-      "value": "whole result"
+      "value": "whole result",
+      "note": "content and structuredContent, as the code-mode script returned them"
+    },
+    {
+      "id": "review_prompt.prompt.1",
+      "label": "Prompt runs: review_pull_request",
+      "status": "not here",
+      "note": "the client has no way to run a server's prompt, and never asks for the prompts"
+    },
+    {
+      "id": "attach_pull_request.attach.1",
+      "label": "Resource attached: bitbucket://projects/VIEW/repos/ledger/pull-requests/1",
+      "status": "not here",
+      "note": "the client has no way for a person to attach a server's resource"
+    },
+    {
+      "id": "attach_diff.template.1",
+      "label": "Template's resource attached: bitbucket://projects/VIEW/repos/ledger/pull-requests/1/diff",
+      "status": "not here",
+      "note": "the client has no way for a person to attach a server's resource"
+    },
+    {
+      "id": "attach_diff.completion.1",
+      "label": "Arguments completed: bitbucket://projects/{project}/repos/{repo}/pull-requests/{id}/diff",
+      "status": "not here",
+      "note": "the client has no way for a person to attach a server's resource"
     }
   ]
 }

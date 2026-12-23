@@ -1,0 +1,490 @@
+{
+  "client": "claude-code",
+  "version": "2.1.337",
+  "surface": "terminal",
+  "mode": "ANTHROPIC_BASE_URL gateway, placeholder key, scripted Anthropic Messages",
+  "checks": [
+    {
+      "id": "connection.initialize",
+      "label": "Client starts the server",
+      "status": "works",
+      "value": "claude-code 2.1.337"
+    },
+    {
+      "id": "connection.protocol",
+      "label": "Protocol version",
+      "status": "works",
+      "value": "2026-07-28"
+    },
+    {
+      "id": "connection.declares_views",
+      "label": "Declares MCP Apps views",
+      "status": "not here"
+    },
+    {
+      "id": "connection.declares_elicitation_form",
+      "label": "Declares questions to the person, as a form",
+      "status": "works"
+    },
+    {
+      "id": "connection.declares_elicitation_url",
+      "label": "Declares questions to the person, at an address",
+      "status": "works"
+    },
+    {
+      "id": "connection.lists_resources",
+      "label": "Asks for the server's resources",
+      "status": "works"
+    },
+    {
+      "id": "connection.lists_resource_templates",
+      "label": "Asks for the server's resource templates",
+      "status": "works"
+    },
+    {
+      "id": "connection.lists_prompts",
+      "label": "Asks for the server's prompts",
+      "status": "works"
+    },
+    {
+      "id": "connection.runs_prompts",
+      "label": "Runs a prompt of the server's for a person",
+      "status": "works",
+      "value": "gives the model the prompt's text"
+    },
+    {
+      "id": "connection.attaches_resources",
+      "label": "Attaches a resource of the server's for a person",
+      "status": "works",
+      "value": "gives the model the resource's contents"
+    },
+    {
+      "id": "connection.attaches_template_resources",
+      "label": "Attaches a resource of a template's for a person",
+      "status": "fails",
+      "note": "the client did not ask the server for bitbucket://projects/VIEW/repos/ledger/pull-requests/1/diff after @bb:bitbucket://projects/VIEW/repos/ledger/pull-requests/1/diff Which files does this diff touch?"
+    },
+    {
+      "id": "connection.completes_arguments",
+      "label": "Offers a person the server's values for an argument",
+      "status": "not here",
+      "note": "the client never asks the server to complete an argument"
+    },
+    {
+      "id": "check_views.offered",
+      "label": "Model is offered the tool",
+      "status": "works",
+      "value": "mcp__bb__check_views"
+    },
+    {
+      "id": "check_views.called",
+      "label": "Model's call reaches the server",
+      "status": "works",
+      "value": "1 call(s)"
+    },
+    {
+      "id": "check_views.result_form",
+      "label": "What the model gets back",
+      "status": "works",
+      "value": "structuredContent"
+    },
+    {
+      "id": "check_views.view_read",
+      "label": "Client reads the view's page",
+      "status": "not here",
+      "value": "ui://bb/check",
+      "note": "the client never read a view's page"
+    },
+    {
+      "id": "check_views.view_drew",
+      "label": "View draws",
+      "status": "not here",
+      "note": "the client never read a view's page"
+    },
+    {
+      "id": "check_views.view_fits",
+      "label": "View fits the width in sight",
+      "status": "not here",
+      "note": "the client never read a view's page"
+    },
+    {
+      "id": "check_views.view_calls",
+      "label": "View's own calls reach the server",
+      "status": "not here",
+      "note": "the client never read a view's page"
+    },
+    {
+      "id": "check_views.expect.shown",
+      "label": "check_views says it was shown",
+      "status": "works",
+      "value": "false",
+      "note": "a client without views"
+    },
+    {
+      "id": "check_views.page_report",
+      "label": "View's report reaches the server",
+      "status": "not here",
+      "note": "the client never read a view's page; did not wait for the view's view_check call: the terminal draws no view"
+    },
+    {
+      "id": "diagnose.offered",
+      "label": "Model is offered the tool",
+      "status": "works",
+      "value": "mcp__bb__diagnose"
+    },
+    {
+      "id": "diagnose.called",
+      "label": "Model's call reaches the server",
+      "status": "works",
+      "value": "1 call(s)"
+    },
+    {
+      "id": "diagnose.result_form",
+      "label": "What the model gets back",
+      "status": "works",
+      "value": "structuredContent"
+    },
+    {
+      "id": "diagnose.expect.connection.reachable",
+      "label": "Bitbucket answered",
+      "status": "works",
+      "value": "true"
+    },
+    {
+      "id": "diagnose.expect.connection.credential",
+      "label": "the credential works",
+      "status": "works",
+      "value": "works"
+    },
+    {
+      "id": "pull_request.offered",
+      "label": "Model is offered the tool",
+      "status": "works",
+      "value": "mcp__bb__show"
+    },
+    {
+      "id": "pull_request.called",
+      "label": "Model's call reaches the server",
+      "status": "works",
+      "value": "1 call(s)"
+    },
+    {
+      "id": "pull_request.result_form",
+      "label": "What the model gets back",
+      "status": "works",
+      "value": "structuredContent"
+    },
+    {
+      "id": "pull_request.view_read",
+      "label": "Client reads the view's page",
+      "status": "not here",
+      "value": "ui://bb/view",
+      "note": "the client never read a view's page"
+    },
+    {
+      "id": "pull_request.view_drew",
+      "label": "View draws",
+      "status": "not here",
+      "note": "the client never read a view's page"
+    },
+    {
+      "id": "pull_request.view_fits",
+      "label": "View fits the width in sight",
+      "status": "not here",
+      "note": "the client never read a view's page"
+    },
+    {
+      "id": "pull_request.view_calls",
+      "label": "View's own calls reach the server",
+      "status": "not here",
+      "note": "the client never read a view's page"
+    },
+    {
+      "id": "pull_request.expect.shown",
+      "label": "show says it was shown",
+      "status": "works",
+      "value": "false",
+      "note": "a client without views"
+    },
+    {
+      "id": "pull_requests.offered",
+      "label": "Model is offered the tool",
+      "status": "works",
+      "value": "mcp__bb__show"
+    },
+    {
+      "id": "pull_requests.called",
+      "label": "Model's call reaches the server",
+      "status": "works",
+      "value": "1 call(s)"
+    },
+    {
+      "id": "pull_requests.result_form",
+      "label": "What the model gets back",
+      "status": "works",
+      "value": "structuredContent"
+    },
+    {
+      "id": "pull_requests.view_read",
+      "label": "Client reads the view's page",
+      "status": "not here",
+      "value": "ui://bb/view",
+      "note": "the client never read a view's page"
+    },
+    {
+      "id": "pull_requests.view_drew",
+      "label": "View draws",
+      "status": "not here",
+      "note": "the client never read a view's page"
+    },
+    {
+      "id": "pull_requests.view_fits",
+      "label": "View fits the width in sight",
+      "status": "not here",
+      "note": "the client never read a view's page"
+    },
+    {
+      "id": "pull_requests.view_calls",
+      "label": "View's own calls reach the server",
+      "status": "not here",
+      "note": "the client never read a view's page"
+    },
+    {
+      "id": "pull_requests.expect.shown",
+      "label": "show says it was shown",
+      "status": "works",
+      "value": "false",
+      "note": "a client without views"
+    },
+    {
+      "id": "diff.offered",
+      "label": "Model is offered the tool",
+      "status": "works",
+      "value": "mcp__bb__show"
+    },
+    {
+      "id": "diff.called",
+      "label": "Model's call reaches the server",
+      "status": "works",
+      "value": "1 call(s)"
+    },
+    {
+      "id": "diff.result_form",
+      "label": "What the model gets back",
+      "status": "works",
+      "value": "structuredContent"
+    },
+    {
+      "id": "diff.view_read",
+      "label": "Client reads the view's page",
+      "status": "not here",
+      "value": "ui://bb/view",
+      "note": "the client never read a view's page"
+    },
+    {
+      "id": "diff.view_drew",
+      "label": "View draws",
+      "status": "not here",
+      "note": "the client never read a view's page"
+    },
+    {
+      "id": "diff.view_fits",
+      "label": "View fits the width in sight",
+      "status": "not here",
+      "note": "the client never read a view's page"
+    },
+    {
+      "id": "diff.view_calls",
+      "label": "View's own calls reach the server",
+      "status": "not here",
+      "note": "the client never read a view's page"
+    },
+    {
+      "id": "diff.expect.shown",
+      "label": "show says it was shown",
+      "status": "works",
+      "value": "false",
+      "note": "a client without views"
+    },
+    {
+      "id": "pull_request_diff_press.offered",
+      "label": "Model is offered the tool",
+      "status": "works",
+      "value": "mcp__bb__show"
+    },
+    {
+      "id": "pull_request_diff_press.called",
+      "label": "Model's call reaches the server",
+      "status": "works",
+      "value": "1 call(s)"
+    },
+    {
+      "id": "pull_request_diff_press.answered",
+      "label": "Conversation finishes",
+      "status": "not here",
+      "value": "failed",
+      "note": "the client never read a view's page; cannot press Diff: the terminal draws no view"
+    },
+    {
+      "id": "pull_request_diff_press.result_form",
+      "label": "What the model gets back",
+      "status": "works",
+      "value": "structuredContent"
+    },
+    {
+      "id": "pull_request_diff_press.view_read",
+      "label": "Client reads the view's page",
+      "status": "not here",
+      "value": "ui://bb/view",
+      "note": "the client never read a view's page"
+    },
+    {
+      "id": "pull_request_diff_press.view_drew",
+      "label": "View draws",
+      "status": "not here",
+      "note": "the client never read a view's page"
+    },
+    {
+      "id": "pull_request_diff_press.view_fits",
+      "label": "View fits the width in sight",
+      "status": "not here",
+      "note": "the client never read a view's page"
+    },
+    {
+      "id": "pull_request_diff_press.view_calls",
+      "label": "View's own calls reach the server",
+      "status": "not here",
+      "note": "the client never read a view's page"
+    },
+    {
+      "id": "pull_request_diff_press.expect.shown",
+      "label": "show says it was shown",
+      "status": "works",
+      "value": "false",
+      "note": "a client without views"
+    },
+    {
+      "id": "check_views_presses.offered",
+      "label": "Model is offered the tool",
+      "status": "works",
+      "value": "mcp__bb__check_views"
+    },
+    {
+      "id": "check_views_presses.called",
+      "label": "Model's call reaches the server",
+      "status": "works",
+      "value": "1 call(s)"
+    },
+    {
+      "id": "check_views_presses.answered",
+      "label": "Conversation finishes",
+      "status": "not here",
+      "value": "failed",
+      "note": "the client never read a view's page; did not wait for the view's view_check call: the terminal draws no view; cannot press Technical details: the terminal draws no view"
+    },
+    {
+      "id": "check_views_presses.result_form",
+      "label": "What the model gets back",
+      "status": "works",
+      "value": "structuredContent"
+    },
+    {
+      "id": "check_views_presses.view_read",
+      "label": "Client reads the view's page",
+      "status": "not here",
+      "value": "ui://bb/check",
+      "note": "the client never read a view's page"
+    },
+    {
+      "id": "check_views_presses.view_drew",
+      "label": "View draws",
+      "status": "not here",
+      "note": "the client never read a view's page"
+    },
+    {
+      "id": "check_views_presses.view_fits",
+      "label": "View fits the width in sight",
+      "status": "not here",
+      "note": "the client never read a view's page"
+    },
+    {
+      "id": "check_views_presses.view_calls",
+      "label": "View's own calls reach the server",
+      "status": "not here",
+      "note": "the client never read a view's page"
+    },
+    {
+      "id": "check_views_presses.link.1",
+      "label": "Link opens: Links Press to try",
+      "status": "not here",
+      "note": "the client never read a view's page"
+    },
+    {
+      "id": "check_views_presses.link.2",
+      "label": "Link opens: ui/open-link, https to example.com",
+      "status": "not here",
+      "note": "the client never read a view's page"
+    },
+    {
+      "id": "check_views_presses.expect.shown",
+      "label": "check_views says it was shown",
+      "status": "works",
+      "value": "false",
+      "note": "a client without views"
+    },
+    {
+      "id": "check_views_presses.page_report",
+      "label": "View's report reaches the server",
+      "status": "not here",
+      "note": "the client never read a view's page; did not wait for the view's view_check call: the terminal draws no view; cannot press Technical details: the terminal draws no view"
+    },
+    {
+      "id": "confirmation.offered",
+      "label": "Model is offered the tool",
+      "status": "works",
+      "value": "mcp__bb__disable_auto_merge"
+    },
+    {
+      "id": "confirmation.called",
+      "label": "Model's call reaches the server",
+      "status": "works",
+      "value": "2 call(s)"
+    },
+    {
+      "id": "confirmation.question.1",
+      "label": "Question answered: accept",
+      "status": "works",
+      "value": "asks the person, answers accept"
+    },
+    {
+      "id": "confirmation.result_form",
+      "label": "What the model gets back",
+      "status": "works",
+      "value": "structuredContent"
+    },
+    {
+      "id": "review_prompt.prompt.1",
+      "label": "Prompt runs: review_pull_request",
+      "status": "works",
+      "value": "gives the model the prompt's text"
+    },
+    {
+      "id": "attach_pull_request.attach.1",
+      "label": "Resource attached: bitbucket://projects/VIEW/repos/ledger/pull-requests/1",
+      "status": "works",
+      "value": "gives the model the resource's contents"
+    },
+    {
+      "id": "attach_diff.template.1",
+      "label": "Template's resource attached: bitbucket://projects/VIEW/repos/ledger/pull-requests/1/diff",
+      "status": "fails",
+      "note": "the client did not ask the server for bitbucket://projects/VIEW/repos/ledger/pull-requests/1/diff after @bb:bitbucket://projects/VIEW/repos/ledger/pull-requests/1/diff Which files does this diff touch?"
+    },
+    {
+      "id": "attach_diff.completion.1",
+      "label": "Arguments completed: bitbucket://projects/{project}/repos/{repo}/pull-requests/{id}/diff",
+      "status": "not here",
+      "note": "the client never asks the server to complete an argument"
+    }
+  ]
+}
