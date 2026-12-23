@@ -5,12 +5,15 @@
 # installs a development licence itself, so BITBUCKET_LICENSE_KEY is not used
 # anywhere in this stack.
 #
-# Three flags are load-bearing:
+# Four flags are load-bearing:
 #
-#   --version                 read from the image so it always matches the base
-#                             image tag
-#   -Dbitbucket.data.version  the home the instance starts from, the same release
-#   -Dcontext.path=           serve at / rather than /bitbucket
+#   --version                   read from the image so it always matches the
+#                               base image tag
+#   -Dbitbucket.data.version    the home the instance starts from, the same
+#                               release
+#   -Dcontext.path=             serve at / rather than /bitbucket
+#   -DskipBanningDependencies   start without asking the network for anything
+#                               the Maven repository already holds
 #
 # On the second: AMPS restores a home -- database included -- from Atlassian's
 # bitbucket-it-resources for the data version, which the scaffolded project sets
@@ -24,6 +27,16 @@
 # which rejects it with "ContextPath must start with '/' and not end with '/'".
 # An empty context path is the value that works, and it matters because the live
 # suite asserts on unprefixed endpoint paths.
+#
+# On the fourth: atlas-run packages the scaffolded project before it starts the
+# product, and packaging runs AMPS's validate-banned-dependencies, which checks
+# the dependencies a plugin bundles. It looks up the newest version of three
+# Atlassian platform POMs, and on every start it asks each repository in the
+# SDK's Maven settings that lacks them, Maven Central among them, again. The
+# project bundles nothing, so the check has nothing to find. With it
+# skipped, an instance whose Maven repository already holds the product starts
+# without a single request, so a CI runner that Maven Central refuses starts as
+# fast as any other. docker/README.md describes the cache that fills it.
 set -euo pipefail
 
 BB_VERSION="$(cat /bitbucket-version)"
@@ -65,4 +78,5 @@ exec atlas-run \
     --product bitbucket \
     --version "${BB_VERSION}" \
     -Dbitbucket.data.version="${BB_VERSION}" \
-    -Dcontext.path=
+    -Dcontext.path= \
+    -DskipBanningDependencies=true

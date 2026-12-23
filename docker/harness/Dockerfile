@@ -88,7 +88,18 @@ WORKDIR /work
 # share their addresses with other jobs. A runner it refuses answers each
 # request 429, Maven waits 5, 10 and 15 seconds before giving up on it, and
 # the build stops making progress.
+#
+# The cache may hold the repository of an earlier release, so it can still
+# hold that release's product war. At 369MB for 11.0.0, the war is more than
+# a third of the repository, and only this release's war is ever read. The
+# others are removed so the repository, and the cache it is saved back to,
+# stays close to the size of one release.
 COPY maven-seed/ /root/.m2/repository/
+RUN wars=/root/.m2/repository/com/atlassian/bitbucket/server/bitbucket-webapp \
+    && if [ -d "${wars}" ]; then \
+        find "${wars}" -mindepth 1 -maxdepth 1 -type d ! -name "$(cat /bitbucket-version)" \
+            -exec rm -rf {} +; \
+    fi
 
 # AMPS drives everything from a plugin project. We never build or install a
 # plugin — the project exists only to give atlas-run a pom to read. Scaffolding
@@ -105,6 +116,11 @@ COPY maven-seed/ /root/.m2/repository/
 #
 # Nothing proposes a newer AMPS the way Dependabot proposes the base image.
 # Raise it when a release the stack cannot start needs one.
+#
+# archetypeCatalog=internal keeps the archetype plugin from fetching Maven
+# Central's catalog, which does not list Atlassian's archetype: it finds the
+# archetype in the repositories either way. That fetch is the only request
+# this step makes when the Maven repository above already holds everything.
 ARG AMPS_VERSION=9.14.0
 RUN atlas-create-bitbucket-plugin \
         --maven-plugin-version "${AMPS_VERSION}" \
@@ -112,7 +128,8 @@ RUN atlas-create-bitbucket-plugin \
         --group-id com.atlassian.bitbucket.harness \
         --version 1.0 \
         --package com.atlassian.bitbucket.harness \
-        --non-interactive
+        --non-interactive \
+        -DarchetypeCatalog=internal
 
 # Warm the largest artifact so a cold start is not dominated by one download.
 RUN /opt/atlassian-sdk/apache-maven-3.9.8/bin/mvn -q --batch-mode --no-transfer-progress \

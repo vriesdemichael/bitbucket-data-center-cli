@@ -89,11 +89,22 @@ request, so the build stops making progress.
 So CI keeps the repository in the Actions cache. Before `task stack:up`, the
 live suite's job and each client-test job restore it into
 `harness/maven-seed`, and the image build copies that folder into its own Maven
-repository before it downloads anything. A job that finds no cache entry copies
-the running instance's repository out after it starts, and saves it for the
-jobs after it. The cache key is a hash of `harness/Dockerfile` and
-`harness/start-bitbucket.sh`, so a change to either file starts from an empty
-repository once.
+repository before it downloads anything. The cache key is a hash of
+`harness/Dockerfile` and `harness/start-bitbucket.sh`. After a change to
+either file, a job that finds no entry for the new key starts from the newest
+entry saved for an older one, and downloads only what that entry lacks, such
+as a new release's product war. With no entry at all, it starts from an empty
+repository. Either way, it then copies the running instance's repository out
+and saves it under the new key for the jobs after it.
+
+The image removes every product war but its own release's from the repository
+it starts from, so the cache stays close to the size of one release. Smaller
+artifacts that an older release or AMPS version needed stay in it.
+
+From a full repository, the image builds and the instance starts without a
+single request. `start-bitbucket.sh` skips an AMPS check that would otherwise
+ask a dozen repositories for three Atlassian platform POMs on every start.
+Those repositories, Maven Central among them, do not have the POMs.
 
 In a checkout, `harness/maven-seed` holds only its `.gitignore`, so the image
 downloads what it needs, as it does without a cache.

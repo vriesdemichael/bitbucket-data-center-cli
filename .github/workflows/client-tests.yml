@@ -64,13 +64,16 @@ jobs:
       # The Maven repository the harness image starts from, kept between runs;
       # docker/harness/Dockerfile says why. The same key as the live suite's
       # in ci.yml, so whichever job runs first after a change to either file
-      # keeps what it downloaded for every job after it.
+      # keeps what it downloaded for every job after it. Until then, the job
+      # starts from the newest repository kept for an earlier version of the
+      # files, and downloads only what that one lacks.
       - name: Restore the Maven repository Bitbucket starts from
         id: maven-seed
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: docker/harness/maven-seed
           key: bitbucket-maven-${{ hashFiles('docker/harness/Dockerfile', 'docker/harness/start-bitbucket.sh') }}
+          restore-keys: bitbucket-maven-
 
       # The same instance the live suite runs against, on localhost:7990.
       - name: Start Bitbucket stack and enable basic auth
