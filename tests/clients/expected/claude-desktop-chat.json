@@ -572,8 +572,8 @@
       "id": "confirmation.result_form",
       "label": "What the model gets back",
       "status": "works",
-      "value": "other",
-      "note": "Tool call failed: disable_auto_merge asks the person to confirm it, and this cli"
+      "value": "text, the expected error",
+      "note": "disable_auto_merge asks the person to confirm it, and this client cannot show a "
     },
     {
       "id": "review_prompt.prompt.1",

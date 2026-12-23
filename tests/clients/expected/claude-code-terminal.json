@@ -62,13 +62,15 @@
       "id": "connection.attaches_template_resources",
       "label": "Attaches a resource of a template's for a person",
       "status": "fails",
-      "note": "the client did not ask the server for bitbucket://projects/VIEW/repos/ledger/pull-requests/1/diff after @bb:bitbucket://projects/VIEW/repos/ledger/pull-requests/1/diff Which files does this diff touch?"
+      "value": "gives the model the address alone",
+      "note": "the client did not ask the server for bitbucket://projects/VIEW/repos/ledger/pull-requests/1/diff"
     },
     {
       "id": "connection.completes_arguments",
       "label": "Offers a person the server's values for an argument",
-      "status": "not here",
-      "note": "the client never asks the server to complete an argument"
+      "status": "works",
+      "value": "offers the server's values",
+      "note": "the client asks for project as a variable of bitbucket://projects/{project}/repos/{repo}/files/{+path}{?at}, repo as a variable of bitbucket://projects/{project}/repos/{repo}/files/{+path}{?at}, id as a variable of bitbucket://projects/{project}/repos/{repo}/pull-requests/{id}"
     },
     {
       "id": "check_views.offered",
@@ -322,7 +324,6 @@
       "id": "pull_request_diff_press.answered",
       "label": "Conversation finishes",
       "status": "not here",
-      "value": "failed",
       "note": "the client never read a view's page; cannot press Diff: the terminal draws no view"
     },
     {
@@ -379,7 +380,6 @@
       "id": "check_views_presses.answered",
       "label": "Conversation finishes",
       "status": "not here",
-      "value": "failed",
       "note": "the client never read a view's page; did not wait for the view's view_check call: the terminal draws no view; cannot press Technical details: the terminal draws no view"
     },
     {
@@ -478,13 +478,15 @@
       "id": "attach_diff.template.1",
       "label": "Template's resource attached: bitbucket://projects/VIEW/repos/ledger/pull-requests/1/diff",
       "status": "fails",
-      "note": "the client did not ask the server for bitbucket://projects/VIEW/repos/ledger/pull-requests/1/diff after @bb:bitbucket://projects/VIEW/repos/ledger/pull-requests/1/diff Which files does this diff touch?"
+      "value": "gives the model the address alone",
+      "note": "the client did not ask the server for bitbucket://projects/VIEW/repos/ledger/pull-requests/1/diff"
     },
     {
       "id": "attach_diff.completion.1",
       "label": "Arguments completed: bitbucket://projects/{project}/repos/{repo}/pull-requests/{id}/diff",
-      "status": "not here",
-      "note": "the client never asks the server to complete an argument"
+      "status": "works",
+      "value": "offers the server's values",
+      "note": "the client asks for project as a variable of bitbucket://projects/{project}/repos/{repo}/files/{+path}{?at}, repo as a variable of bitbucket://projects/{project}/repos/{repo}/files/{+path}{?at}, id as a variable of bitbucket://projects/{project}/repos/{repo}/pull-requests/{id}"
     }
   ]
 }

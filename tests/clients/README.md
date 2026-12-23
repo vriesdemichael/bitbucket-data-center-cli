@@ -20,7 +20,7 @@ The scenarios open `VIEW/ledger` pull request 1, "Round amounts to cents", which
 
 `review_prompt` runs bb's `review_pull_request` prompt, and `attach_pull_request` and `attach_diff` attach bb's resources to a message: the pull request, which bb lists because the admin opened it, and its diff, through its template and bb's completions. Claude Code and Goose run a server's prompt, and only Claude Code's terminal attaches a resource, so these rows read `not here` in the other clients. The prompt's arguments hold no space, because both clients divide what the person types at each space.
 
-Goose fails `review_prompt`, for a reason outside bb. Goose refuses a prompt whose messages do not alternate between the person and the model. bb's prompt gives the instruction and each resource it embeds as separate messages from the person, which MCP allows. The row's note quotes what Goose wrote.
+Two of these rows fail, for reasons outside bb. Goose refuses a prompt whose messages do not alternate between the person and the model. bb's prompt gives the instruction and each resource it embeds as separate messages from the person, which MCP allows, and the row's note quotes what Goose wrote. Claude Code's terminal asks bb for each value of the diff's template and offers it to the person, but it does not read a resource that a template's address names. The model gets the diff's address alone, so `attach_diff` fails there.
 
 Each message is written as a person would type it, and the model answers in a sentence, so the screenshot that a run takes of each conversation can go in the docs as it is. The words are how the scripted model finds the call, so two messages that do different things never share their words.
 
