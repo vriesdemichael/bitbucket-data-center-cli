@@ -48,6 +48,30 @@
       "status": "not here"
     },
     {
+      "id": "connection.runs_prompts",
+      "label": "Runs a prompt of the server's for a person",
+      "status": "not here",
+      "note": "the client has no way to run a server's prompt, and never asks for the prompts"
+    },
+    {
+      "id": "connection.attaches_resources",
+      "label": "Attaches a resource of the server's for a person",
+      "status": "not here",
+      "note": "the client has no way for a person to attach a server's resource"
+    },
+    {
+      "id": "connection.attaches_template_resources",
+      "label": "Attaches a resource of a template's for a person",
+      "status": "not here",
+      "note": "the client has no way for a person to attach a server's resource"
+    },
+    {
+      "id": "connection.completes_arguments",
+      "label": "Offers a person the server's values for an argument",
+      "status": "not here",
+      "note": "the client has no way for a person to attach a server's resource"
+    },
+    {
       "id": "check_views.offered",
       "label": "Model is offered the tool",
       "status": "works",
@@ -75,18 +99,21 @@
       "id": "check_views.view_drew",
       "label": "View draws",
       "status": "works",
-      "value": "What this app lets bb's views do"
+      "value": "What this app lets bb's views do",
+      "note": "shows \"What this app lets bb's views do\""
     },
     {
       "id": "check_views.view_fits",
       "label": "View fits the width in sight",
-      "status": "works"
+      "status": "works",
+      "note": "225 of the frame's 225 px are in sight, and the content reaches 194 px"
     },
     {
       "id": "check_views.view_calls",
       "label": "View's own calls reach the server",
       "status": "works",
-      "value": "view_check"
+      "value": "view_check",
+      "note": "6 calls"
     },
     {
       "id": "check_views.expect.shown",
@@ -98,7 +125,8 @@
       "id": "host.info",
       "label": "Host, as the view meets it",
       "status": "works",
-      "value": "Visual Studio Code 1.150.0"
+      "value": "Visual Studio Code 1.150.0",
+      "note": "protocol 2026-01-26"
     },
     {
       "id": "host.declares.serverTools",
@@ -169,7 +197,8 @@
       "id": "host.meta_kib",
       "label": "Largest _meta a view's call carries",
       "status": "works",
-      "value": "4096 KiB"
+      "value": "4096 KiB",
+      "note": "the largest size tried"
     },
     {
       "id": "host.model_context",
@@ -245,17 +274,20 @@
       "id": "pull_request.view_drew",
       "label": "View draws",
       "status": "works",
-      "value": "VIEW/ledger"
+      "value": "VIEW/ledger",
+      "note": "shows \"Round amounts to cents\""
     },
     {
       "id": "pull_request.view_fits",
       "label": "View fits the width in sight",
-      "status": "works"
+      "status": "works",
+      "note": "225 of the frame's 225 px are in sight, and the content reaches 201 px"
     },
     {
       "id": "pull_request.view_calls",
       "label": "View's own calls reach the server",
-      "status": "untested"
+      "status": "untested",
+      "note": "the view made no call of its own"
     },
     {
       "id": "pull_request.expect.shown",
@@ -291,17 +323,20 @@
       "id": "pull_requests.view_drew",
       "label": "View draws",
       "status": "works",
-      "value": "Pull requests"
+      "value": "Pull requests",
+      "note": "shows \"Round amounts to cents\""
     },
     {
       "id": "pull_requests.view_fits",
       "label": "View fits the width in sight",
-      "status": "works"
+      "status": "works",
+      "note": "225 of the frame's 225 px are in sight, and the content reaches 209 px"
     },
     {
       "id": "pull_requests.view_calls",
       "label": "View's own calls reach the server",
-      "status": "untested"
+      "status": "untested",
+      "note": "the view made no call of its own"
     },
     {
       "id": "pull_requests.expect.shown",
@@ -337,17 +372,20 @@
       "id": "diff.view_drew",
       "label": "View draws",
       "status": "works",
-      "value": "VIEW/ledger"
+      "value": "VIEW/ledger",
+      "note": "shows \"money.py\""
     },
     {
       "id": "diff.view_fits",
       "label": "View fits the width in sight",
-      "status": "works"
+      "status": "works",
+      "note": "225 of the frame's 225 px are in sight, and the content reaches 209 px"
     },
     {
       "id": "diff.view_calls",
       "label": "View's own calls reach the server",
-      "status": "untested"
+      "status": "untested",
+      "note": "the view made no call of its own"
     },
     {
       "id": "diff.expect.shown",
@@ -383,18 +421,21 @@
       "id": "pull_request_diff_press.view_drew",
       "label": "View draws",
       "status": "works",
-      "value": "Back to the pull request"
+      "value": "Back to the pull request",
+      "note": "shows \"money.py\""
     },
     {
       "id": "pull_request_diff_press.view_fits",
       "label": "View fits the width in sight",
-      "status": "works"
+      "status": "works",
+      "note": "225 of the frame's 225 px are in sight, and the content reaches 209 px"
     },
     {
       "id": "pull_request_diff_press.view_calls",
       "label": "View's own calls reach the server",
       "status": "works",
-      "value": "refresh_view"
+      "value": "refresh_view",
+      "note": "1 call"
     },
     {
       "id": "pull_request_diff_press.expect.shown",
@@ -430,18 +471,21 @@
       "id": "check_views_presses.view_drew",
       "label": "View draws",
       "status": "works",
-      "value": "What this app lets bb's views do"
+      "value": "What this app lets bb's views do",
+      "note": "shows \"Technical details\""
     },
     {
       "id": "check_views_presses.view_fits",
       "label": "View fits the width in sight",
-      "status": "works"
+      "status": "works",
+      "note": "225 of the frame's 225 px are in sight, and the content reaches 194 px"
     },
     {
       "id": "check_views_presses.view_calls",
       "label": "View's own calls reach the server",
       "status": "works",
-      "value": "view_check"
+      "value": "view_check",
+      "note": "11 calls"
     },
     {
       "id": "check_views_presses.link.1",
@@ -453,7 +497,7 @@
       "id": "check_views_presses.link.2",
       "label": "Link opens: ui/open-link, https to example.com",
       "status": "works",
-      "value": "asks first, opens nothing once cancelled"
+      "value": "asks first, opens https://example.com/?bb-check"
     },
     {
       "id": "check_views_presses.expect.shown",
@@ -476,17 +520,19 @@
     {
       "id": "host.press.clipboard",
       "label": "A view writes the clipboard",
-      "status": "untested"
+      "status": "untested",
+      "note": "not pressed"
     },
     {
       "id": "host.press.message",
       "label": "A view's message reaches the chat",
-      "status": "not here"
+      "status": "not here",
+      "note": "the host refused it"
     },
     {
       "id": "host.press.link_other_scheme",
       "label": "A view's link opens, the other scheme",
-      "status": "not here"
+      "status": "works"
     },
     {
       "id": "confirmation.offered",
@@ -498,24 +544,43 @@
       "id": "confirmation.called",
       "label": "Model's call reaches the server",
       "status": "works",
-      "value": "1 call(s)"
-    },
-    {
-      "id": "confirmation.answered",
-      "label": "Conversation finishes",
-      "status": "fails",
-      "value": "timeout"
+      "value": "2 call(s)"
     },
     {
       "id": "confirmation.question.1",
       "label": "Question answered: accept",
-      "status": "untested",
-      "value": "asks the person"
+      "status": "works",
+      "value": "asks the person, answers accept"
     },
     {
       "id": "confirmation.result_form",
       "label": "What the model gets back",
-      "status": "untested"
+      "status": "works",
+      "value": "structuredContent"
+    },
+    {
+      "id": "review_prompt.prompt.1",
+      "label": "Prompt runs: review_pull_request",
+      "status": "not here",
+      "note": "the client has no way to run a server's prompt, and never asks for the prompts"
+    },
+    {
+      "id": "attach_pull_request.attach.1",
+      "label": "Resource attached: bitbucket://projects/VIEW/repos/ledger/pull-requests/1",
+      "status": "not here",
+      "note": "the client has no way for a person to attach a server's resource"
+    },
+    {
+      "id": "attach_diff.template.1",
+      "label": "Template's resource attached: bitbucket://projects/VIEW/repos/ledger/pull-requests/1/diff",
+      "status": "not here",
+      "note": "the client has no way for a person to attach a server's resource"
+    },
+    {
+      "id": "attach_diff.completion.1",
+      "label": "Arguments completed: bitbucket://projects/{project}/repos/{repo}/pull-requests/{id}/diff",
+      "status": "not here",
+      "note": "the client has no way for a person to attach a server's resource"
     }
   ]
 }

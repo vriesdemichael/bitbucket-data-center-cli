@@ -47,6 +47,30 @@
       "status": "works"
     },
     {
+      "id": "connection.runs_prompts",
+      "label": "Runs a prompt of the server's for a person",
+      "status": "works",
+      "value": "gives the model the prompt's text"
+    },
+    {
+      "id": "connection.attaches_resources",
+      "label": "Attaches a resource of the server's for a person",
+      "status": "not here",
+      "note": "the client has no way for a person to attach a server's resource"
+    },
+    {
+      "id": "connection.attaches_template_resources",
+      "label": "Attaches a resource of a template's for a person",
+      "status": "not here",
+      "note": "the client has no way for a person to attach a server's resource"
+    },
+    {
+      "id": "connection.completes_arguments",
+      "label": "Offers a person the server's values for an argument",
+      "status": "not here",
+      "note": "the client has no way for a person to attach a server's resource"
+    },
+    {
       "id": "check_views.offered",
       "label": "Model is offered the tool",
       "status": "works",
@@ -68,33 +92,39 @@
       "id": "check_views.view_read",
       "label": "Client reads the view's page",
       "status": "not here",
-      "value": "ui://bb/check"
+      "value": "ui://bb/check",
+      "note": "the client never read a view's page"
     },
     {
       "id": "check_views.view_drew",
       "label": "View draws",
-      "status": "not here"
+      "status": "not here",
+      "note": "the client never read a view's page"
     },
     {
       "id": "check_views.view_fits",
       "label": "View fits the width in sight",
-      "status": "not here"
+      "status": "not here",
+      "note": "the client never read a view's page"
     },
     {
       "id": "check_views.view_calls",
       "label": "View's own calls reach the server",
-      "status": "not here"
+      "status": "not here",
+      "note": "the client never read a view's page"
     },
     {
       "id": "check_views.expect.shown",
       "label": "check_views says it was shown",
       "status": "works",
-      "value": "false"
+      "value": "false",
+      "note": "a client without views"
     },
     {
       "id": "check_views.page_report",
       "label": "View's report reaches the server",
-      "status": "not here"
+      "status": "not here",
+      "note": "the client never read a view's page; did not wait for the view's view_check call: the CLI draws no view"
     },
     {
       "id": "diagnose.offered",
@@ -148,28 +178,33 @@
       "id": "pull_request.view_read",
       "label": "Client reads the view's page",
       "status": "not here",
-      "value": "ui://bb/view"
+      "value": "ui://bb/view",
+      "note": "the client never read a view's page"
     },
     {
       "id": "pull_request.view_drew",
       "label": "View draws",
-      "status": "not here"
+      "status": "not here",
+      "note": "the client never read a view's page"
     },
     {
       "id": "pull_request.view_fits",
       "label": "View fits the width in sight",
-      "status": "not here"
+      "status": "not here",
+      "note": "the client never read a view's page"
     },
     {
       "id": "pull_request.view_calls",
       "label": "View's own calls reach the server",
-      "status": "not here"
+      "status": "not here",
+      "note": "the client never read a view's page"
     },
     {
       "id": "pull_request.expect.shown",
       "label": "show says it was shown",
       "status": "works",
-      "value": "false"
+      "value": "false",
+      "note": "a client without views"
     },
     {
       "id": "pull_requests.offered",
@@ -193,28 +228,33 @@
       "id": "pull_requests.view_read",
       "label": "Client reads the view's page",
       "status": "not here",
-      "value": "ui://bb/view"
+      "value": "ui://bb/view",
+      "note": "the client never read a view's page"
     },
     {
       "id": "pull_requests.view_drew",
       "label": "View draws",
-      "status": "not here"
+      "status": "not here",
+      "note": "the client never read a view's page"
     },
     {
       "id": "pull_requests.view_fits",
       "label": "View fits the width in sight",
-      "status": "not here"
+      "status": "not here",
+      "note": "the client never read a view's page"
     },
     {
       "id": "pull_requests.view_calls",
       "label": "View's own calls reach the server",
-      "status": "not here"
+      "status": "not here",
+      "note": "the client never read a view's page"
     },
     {
       "id": "pull_requests.expect.shown",
       "label": "show says it was shown",
       "status": "works",
-      "value": "false"
+      "value": "false",
+      "note": "a client without views"
     },
     {
       "id": "diff.offered",
@@ -238,28 +278,33 @@
       "id": "diff.view_read",
       "label": "Client reads the view's page",
       "status": "not here",
-      "value": "ui://bb/view"
+      "value": "ui://bb/view",
+      "note": "the client never read a view's page"
     },
     {
       "id": "diff.view_drew",
       "label": "View draws",
-      "status": "not here"
+      "status": "not here",
+      "note": "the client never read a view's page"
     },
     {
       "id": "diff.view_fits",
       "label": "View fits the width in sight",
-      "status": "not here"
+      "status": "not here",
+      "note": "the client never read a view's page"
     },
     {
       "id": "diff.view_calls",
       "label": "View's own calls reach the server",
-      "status": "not here"
+      "status": "not here",
+      "note": "the client never read a view's page"
     },
     {
       "id": "diff.expect.shown",
       "label": "show says it was shown",
       "status": "works",
-      "value": "false"
+      "value": "false",
+      "note": "a client without views"
     },
     {
       "id": "pull_request_diff_press.offered",
@@ -277,7 +322,8 @@
       "id": "pull_request_diff_press.answered",
       "label": "Conversation finishes",
       "status": "not here",
-      "value": "failed"
+      "value": "failed",
+      "note": "the client never read a view's page; cannot press Diff: the CLI draws no view"
     },
     {
       "id": "pull_request_diff_press.result_form",
@@ -289,28 +335,33 @@
       "id": "pull_request_diff_press.view_read",
       "label": "Client reads the view's page",
       "status": "not here",
-      "value": "ui://bb/view"
+      "value": "ui://bb/view",
+      "note": "the client never read a view's page"
     },
     {
       "id": "pull_request_diff_press.view_drew",
       "label": "View draws",
-      "status": "not here"
+      "status": "not here",
+      "note": "the client never read a view's page"
     },
     {
       "id": "pull_request_diff_press.view_fits",
       "label": "View fits the width in sight",
-      "status": "not here"
+      "status": "not here",
+      "note": "the client never read a view's page"
     },
     {
       "id": "pull_request_diff_press.view_calls",
       "label": "View's own calls reach the server",
-      "status": "not here"
+      "status": "not here",
+      "note": "the client never read a view's page"
     },
     {
       "id": "pull_request_diff_press.expect.shown",
       "label": "show says it was shown",
       "status": "works",
-      "value": "false"
+      "value": "false",
+      "note": "a client without views"
     },
     {
       "id": "check_views_presses.offered",
@@ -328,7 +379,8 @@
       "id": "check_views_presses.answered",
       "label": "Conversation finishes",
       "status": "not here",
-      "value": "failed"
+      "value": "failed",
+      "note": "the client never read a view's page; did not wait for the view's view_check call: the CLI draws no view; cannot press Technical details: the CLI draws no view"
     },
     {
       "id": "check_views_presses.result_form",
@@ -340,43 +392,51 @@
       "id": "check_views_presses.view_read",
       "label": "Client reads the view's page",
       "status": "not here",
-      "value": "ui://bb/check"
+      "value": "ui://bb/check",
+      "note": "the client never read a view's page"
     },
     {
       "id": "check_views_presses.view_drew",
       "label": "View draws",
-      "status": "not here"
+      "status": "not here",
+      "note": "the client never read a view's page"
     },
     {
       "id": "check_views_presses.view_fits",
       "label": "View fits the width in sight",
-      "status": "not here"
+      "status": "not here",
+      "note": "the client never read a view's page"
     },
     {
       "id": "check_views_presses.view_calls",
       "label": "View's own calls reach the server",
-      "status": "not here"
+      "status": "not here",
+      "note": "the client never read a view's page"
     },
     {
       "id": "check_views_presses.link.1",
       "label": "Link opens: Links Press to try",
-      "status": "not here"
+      "status": "not here",
+      "note": "the client never read a view's page"
     },
     {
       "id": "check_views_presses.link.2",
       "label": "Link opens: ui/open-link, https to example.com",
-      "status": "not here"
+      "status": "not here",
+      "note": "the client never read a view's page"
     },
     {
       "id": "check_views_presses.expect.shown",
       "label": "check_views says it was shown",
       "status": "works",
-      "value": "false"
+      "value": "false",
+      "note": "a client without views"
     },
     {
       "id": "check_views_presses.page_report",
       "label": "View's report reaches the server",
-      "status": "not here"
+      "status": "not here",
+      "note": "the client never read a view's page; did not wait for the view's view_check call: the CLI draws no view; cannot press Technical details: the CLI draws no view"
     },
     {
       "id": "confirmation.offered",
@@ -394,13 +454,39 @@
       "id": "confirmation.question.1",
       "label": "Question answered: accept",
       "status": "not here",
-      "value": "answers cancel without asking"
+      "value": "answers cancel without asking",
+      "note": "claude -p runs without a person"
     },
     {
       "id": "confirmation.result_form",
       "label": "What the model gets back",
-      "status": "fails",
-      "value": "text"
+      "status": "works",
+      "value": "text, the expected error",
+      "note": "disable_auto_merge did not run: the person closed the confirmation without answe"
+    },
+    {
+      "id": "review_prompt.prompt.1",
+      "label": "Prompt runs: review_pull_request",
+      "status": "works",
+      "value": "gives the model the prompt's text"
+    },
+    {
+      "id": "attach_pull_request.attach.1",
+      "label": "Resource attached: bitbucket://projects/VIEW/repos/ledger/pull-requests/1",
+      "status": "not here",
+      "note": "the client has no way for a person to attach a server's resource"
+    },
+    {
+      "id": "attach_diff.template.1",
+      "label": "Template's resource attached: bitbucket://projects/VIEW/repos/ledger/pull-requests/1/diff",
+      "status": "not here",
+      "note": "the client has no way for a person to attach a server's resource"
+    },
+    {
+      "id": "attach_diff.completion.1",
+      "label": "Arguments completed: bitbucket://projects/{project}/repos/{repo}/pull-requests/{id}/diff",
+      "status": "not here",
+      "note": "the client has no way for a person to attach a server's resource"
     }
   ]
 }

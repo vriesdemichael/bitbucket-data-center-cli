@@ -20,6 +20,8 @@ The scenarios open `VIEW/ledger` pull request 1, "Round amounts to cents", which
 
 `review_prompt` runs bb's `review_pull_request` prompt, and `attach_pull_request` and `attach_diff` attach bb's resources to a message: the pull request, which bb lists because the admin opened it, and its diff, through its template and bb's completions. Claude Code and Goose run a server's prompt, and only Claude Code's terminal attaches a resource, so these rows read `not here` in the other clients. The prompt's arguments hold no space, because both clients divide what the person types at each space.
 
+Two of these rows fail, for reasons outside bb. Goose refuses a prompt whose messages do not alternate between the person and the model, and bb's prompt gives the instruction and each resource it embeds as a message of the person's, as MCP allows. In Claude Code's terminal, bb completes each value of the diff's template, but the harness's driver picks the pull request's id when the terminal offers it. That ends the mention at the pull request's own address, which bb's diff address starts with, so the terminal attaches the pull request and not its diff.
+
 Each message is written as a person would type it, and the model answers in a sentence, so the screenshot that a run takes of each conversation can go in the docs as it is. The words are how the scripted model finds the call, so two messages that do different things never share their words.
 
 Of the two presses that open a link, the Links tile answers the client's question with `cancel` and the https press with `open`, so both answers are tried. The links are pressed before Full screen, because Claude Desktop's Code tab offers no full screen and its scenario stops at that press.
