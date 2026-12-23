@@ -152,7 +152,10 @@
           "question": { "answer": "accept", "values": { "confirm": true } }
         } }
       ],
-      "expect_error": { "declined": "disable_auto_merge did not run: the person" }
+      "expect_error": {
+        "declined": "disable_auto_merge did not run: the person",
+        "without_form_questions": "disable_auto_merge asks the person to confirm it, and this client cannot show a confirmation"
+      }
     },
     {
       "name": "review_prompt",
