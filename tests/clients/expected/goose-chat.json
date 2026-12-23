@@ -51,7 +51,7 @@
       "id": "connection.runs_prompts",
       "label": "Runs a prompt of the server's for a person",
       "status": "fails",
-      "note": "the server gave the prompt, and no message to the model holds its text"
+      "note": "the server gave the prompt, and the client refused it: Expected Assistant message at position 1, but found User"
     },
     {
       "id": "connection.attaches_resources",
@@ -563,14 +563,14 @@
       "id": "review_prompt.prompt.1",
       "label": "Prompt runs: review_pull_request",
       "status": "fails",
-      "note": "the server gave the prompt, and no message to the model holds its text"
+      "note": "the server gave the prompt, and the client refused it: Expected Assistant message at position 1, but found User"
     },
     {
       "id": "review_prompt.answered",
       "label": "Conversation finishes",
       "status": "fails",
-      "value": "timeout",
-      "note": "timed out waiting for the answer to /prompt review_pull_request project=VIEW repo=ledger id=1"
+      "value": "failed",
+      "note": "Goose ended the turn without the model and said: Expected Assistant message at position 1, but found User"
     },
     {
       "id": "attach_pull_request.attach.1",

@@ -322,7 +322,6 @@
       "id": "pull_request_diff_press.answered",
       "label": "Conversation finishes",
       "status": "not here",
-      "value": "failed",
       "note": "the client never read a view's page; cannot press Diff: the CLI draws no view"
     },
     {
@@ -379,7 +378,6 @@
       "id": "check_views_presses.answered",
       "label": "Conversation finishes",
       "status": "not here",
-      "value": "failed",
       "note": "the client never read a view's page; did not wait for the view's view_check call: the CLI draws no view; cannot press Technical details: the CLI draws no view"
     },
     {
