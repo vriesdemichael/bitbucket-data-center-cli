@@ -460,7 +460,7 @@
       "label": "What the model gets back",
       "status": "works",
       "value": "text, the expected error",
-      "note": "disable_auto_merge did not run: the person closed the confirmation without answe"
+      "note": "disable_auto_merge did not run: the person closed the confirmation without answering. Do not call it again unless they ask"
     },
     {
       "id": "review_prompt.prompt.1",
