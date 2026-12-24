@@ -81,7 +81,13 @@ func checkResources(t *testing.T) map[string]json.RawMessage {
 // checks that need no press.
 func openCheck(t *testing.T, frames []viewhost.Frame) context.Context {
 	t.Helper()
-	page, err := viewhost.Page(checkPage(checkHostAddress, "1.2.3"), frames, viewhost.Options{SameOrigin: true})
+	return openCheckAt(t, checkHostAddress, frames)
+}
+
+// openCheckAt is openCheck for a Bitbucket at another address.
+func openCheckAt(t *testing.T, address string, frames []viewhost.Frame) context.Context {
+	t.Helper()
+	page, err := viewhost.Page(checkPage(address, "1.2.3"), frames, viewhost.Options{SameOrigin: true})
 	if err != nil {
 		t.Fatalf("render the host page: %v", err)
 	}
@@ -602,19 +608,41 @@ func TestATilePressTriesWhatTheHostOnlyVouchesFor(t *testing.T) {
 	})
 
 	// A link opens Bitbucket, as a view's links do, and the report does not say
-	// where.
+	// where. A host's answer is not a page that opened: Codex answers that it
+	// opened an http address and opens nothing. So the tile asks the person, and
+	// says works only on their word.
 	pressTile(t, ctx, 0, "links")
 	if opened := hostMessages(t, ctx, 0, "ui/open-link"); len(opened) != 1 || messageText(opened[0]) != checkHostAddress {
 		t.Errorf("the link opened = %v, want Bitbucket", opened)
 	}
-	if got := tiles(t, ctx, 0)["links"]; got != "works" {
-		t.Errorf("a link the host took leaves the tile saying %s", got)
+	if got := tiles(t, ctx, 0)["links"]; got != "asks" {
+		t.Errorf("a link the host took leaves the tile saying %s, want it to ask the person", got)
 	}
 	if strings.Contains(checkReportText(t, ctx, 0), "127.0.0.1") {
 		t.Error("the report names the address the link opened")
 	}
+	if text := frameText(t, ctx, 0); !strings.Contains(text, "Did Bitbucket open") || strings.Contains(text, "can do everything checked here") {
+		t.Errorf("a link the host took, before the person says, reads:\n%s", text)
+	}
+	click(t, ctx, 0, `[data-said="link-no"]`)
+	waitInFrame(t, ctx, 0, `JSON.parse(d.querySelector(".report-text").value).presses.link.person_says === false`, "what the person said about the link did not go into the report")
+	if got := tiles(t, ctx, 0)["links"]; got != "not_here" {
+		t.Errorf("a link the host took and the person saw nothing of leaves the tile saying %s", got)
+	}
+	var nothing string
+	inFrame(t, ctx, 0, `return d.querySelector('[data-panel="links"]').innerText;`, &nothing)
+	for _, want := range []string{"answered that it opened", "you saw nothing open", "A view shows the address, with Copy", "If no page opened"} {
+		if !strings.Contains(nothing, want) {
+			t.Errorf("a link the person saw nothing of opens to:\n%s\nwant %q", nothing, want)
+		}
+	}
+	if effects := effectsOf(t, ctx, 0); !strings.Contains(effects, "shows an http address to copy after each press") {
+		t.Errorf("a link the person saw nothing of reads:\n%s", effects)
+	}
 	click(t, ctx, 0, `[data-try-again="links"]`)
-	waitInFrame(t, ctx, 0, `window.parent.bbHost.frames[0].messages.filter((m) => m.method === "ui/open-link").length === 2`, "Try again did not try again")
+	waitInFrame(t, ctx, 0, `window.parent.bbHost.frames[0].messages.filter((m) => m.method === "ui/open-link").length === 2 && d.querySelector('[data-tile="links"]').dataset.state === "asks"`, "Try again did not try again and ask anew")
+	click(t, ctx, 0, `[data-said="link-yes"]`)
+	waitInFrame(t, ctx, 0, `d.querySelector('[data-tile="links"]').dataset.state === "works"`, "a link the person saw open did not leave the tile saying works")
 
 	// A message is labelled as a test, and only the person can say where it went.
 	pressTile(t, ctx, 0, "chat")
@@ -675,6 +703,8 @@ func TestATilePressTriesWhatTheHostOnlyVouchesFor(t *testing.T) {
 	if opened := hostMessages(t, ctx, 0, "ui/open-link"); len(opened) != 3 || messageText(opened[2]) != "https://example.com/?bb-check" {
 		t.Errorf("the links opened = %v; want https last, as this Bitbucket is http", opened)
 	}
+	click(t, ctx, 0, `[data-said="link_other_scheme-no"]`)
+	waitInFrame(t, ctx, 0, `JSON.parse(d.querySelector(".report-text").value).presses.link_other_scheme.person_says === false`, "what the person said about the other scheme's link did not go into the report")
 	pressNamed(0, "clipboard")
 	pressNamed(0, "window_open")
 	click(t, ctx, 0, `[data-said="window_open-no"]`)
@@ -704,33 +734,63 @@ func TestATilePressTriesWhatTheHostOnlyVouchesFor(t *testing.T) {
 	}
 }
 
+// Where Bitbucket is https, a view takes the host's answer, since every host
+// measured opens an https address. A person who saw nothing open is told that a
+// view's links will seem to do nothing, not promised an address a view never
+// shows.
+func TestALinkSeenNotToOpenOverHTTPSSaysWhatAViewDoes(t *testing.T) {
+	ctx := openCheckAt(t, "https://127.0.0.1:9", []viewhost.Frame{
+		{Title: "takes links", Mode: "inline", Fullscreen: true, Result: checkResult(t, true, true, true, viewsBuildID()), ToolResults: checkAnswers(t)},
+	})
+	pressTile(t, ctx, 0, "links")
+	click(t, ctx, 0, `[data-said="link-no"]`)
+	waitInFrame(t, ctx, 0, `d.querySelector('[data-tile="links"]').dataset.state === "not_here"`, "a link the person saw nothing of did not leave the tile saying not here")
+	var nothing string
+	inFrame(t, ctx, 0, `return d.querySelector('[data-panel="links"]').innerText;`, &nothing)
+	if !strings.Contains(nothing, "seem to do nothing") || strings.Contains(nothing, "A view shows the address, with Copy") || strings.Contains(nothing, "If no page opened") {
+		t.Errorf("an https link the person saw nothing of opens to:\n%s", nothing)
+	}
+	if effects := effectsOf(t, ctx, 0); !strings.Contains(effects, "takes the host's answer for an https address") {
+		t.Errorf("an https link the person saw nothing of reads:\n%s", effects)
+	}
+}
+
 // VS Code's chat panel gives a view 225 pixels. Everything the check shows there
-// stays within them: a tile's pictures of what a person gets instead, and
-// Technical details, where mcp-client-tests found a part out of sight.
+// stays within them: a tile's pictures of what a person gets instead, the
+// question a link the host took asks, and Technical details, where
+// mcp-client-tests found a part out of sight.
 func TestTheCheckFitsANarrowPanel(t *testing.T) {
-	ctx := openCheck(t, []viewhost.Frame{{
-		Title: "narrow", Mode: "inline", Width: 225, RefuseLinks: true,
-		Result:          checkResult(t, true, true, true, viewsBuildID()),
-		ToolResults:     checkAnswers(t),
-		ResourceResults: checkResources(t),
-	}})
+	narrow := func(title string, refuseLinks bool) viewhost.Frame {
+		return viewhost.Frame{
+			Title: title, Mode: "inline", Width: 225, RefuseLinks: refuseLinks,
+			Result:          checkResult(t, true, true, true, viewsBuildID()),
+			ToolResults:     checkAnswers(t),
+			ResourceResults: checkResources(t),
+		}
+	}
+	ctx := openCheck(t, []viewhost.Frame{narrow("narrow", true), narrow("narrow, takes links", false)})
 	inFrame(t, ctx, 0, `d.querySelector('[data-details="toggle"]').click(); return true;`, nil)
 	waitInFrame(t, ctx, 0, `!d.querySelector("#check-details").hidden`, "Technical details did not open")
-	// A refused link opens its tile on the pictures.
+	// A refused link opens its tile on the pictures, and a link the host took on
+	// the question.
 	pressTile(t, ctx, 0, "links")
+	pressTile(t, ctx, 1, "links")
+	waitInFrame(t, ctx, 1, `d.querySelector('[data-said="link-no"]')`, "a link the host took did not ask")
 
-	var out struct {
-		Width  int      `json:"width"`
-		Scroll int      `json:"scroll"`
-		Past   []string `json:"past"`
-	}
-	inFrame(t, ctx, 0, `const width = d.documentElement.clientWidth;
-		const past = [...d.querySelectorAll("body *")]
-			.filter((e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.right > width + 0.5; })
-			.map((e) => e.tagName.toLowerCase() + "." + e.className + " to " + Math.round(e.getBoundingClientRect().right));
-		return { width, scroll: d.documentElement.scrollWidth, past: past.slice(0, 10) };`, &out)
-	if out.Width != 225 || out.Scroll > out.Width || len(out.Past) > 0 {
-		t.Errorf("in a %d px panel the check is %d px wide; past its right edge: %v", out.Width, out.Scroll, out.Past)
+	for frame := range 2 {
+		var out struct {
+			Width  int      `json:"width"`
+			Scroll int      `json:"scroll"`
+			Past   []string `json:"past"`
+		}
+		inFrame(t, ctx, frame, `const width = d.documentElement.clientWidth;
+			const past = [...d.querySelectorAll("body *")]
+				.filter((e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.right > width + 0.5; })
+				.map((e) => e.tagName.toLowerCase() + "." + e.className + " to " + Math.round(e.getBoundingClientRect().right));
+			return { width, scroll: d.documentElement.scrollWidth, past: past.slice(0, 10) };`, &out)
+		if out.Width != 225 || out.Scroll > out.Width || len(out.Past) > 0 {
+			t.Errorf("frame %d: in a %d px panel the check is %d px wide; past its right edge: %v", frame, out.Width, out.Scroll, out.Past)
+		}
 	}
 
 	// Each finding of Technical details keeps room to be read, beside its name

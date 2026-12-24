@@ -185,7 +185,8 @@ const noViewsToCheck = "This client displays no views, so nothing was shown and 
 // checkShown is what check_views tells the model it put in front of the person.
 const checkShown = "Shown to the person: a check of what this client lets bb's views do, so that you and they can tell which parts work here. " +
 	"Most of it runs on its own. A link, full screen and sending to the chat are tried only when the person presses their tile: " +
-	"ask them to press each tile that says Press to try. The check's report reaches you where this client passes a view's context on, " +
+	"ask them to press each tile that says Press to try. Where the client answers that it opened the link, the Links tile asks them " +
+	"whether Bitbucket opened, since only they can see it. The check's report reaches you where this client passes a view's context on, " +
 	"and where it passes a view's calls to bb, diagnose has it under check_report. Elsewhere, ask the person to open Technical details " +
 	"under the check and copy the report to you."
 

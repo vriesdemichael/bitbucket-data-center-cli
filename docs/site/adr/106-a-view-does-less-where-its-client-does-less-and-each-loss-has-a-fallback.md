@@ -18,10 +18,11 @@ bb's views work in every client that renders MCP Apps, however little it passes 
 | **Theme and fonts** | The view looks like the app around it | Colours of its own for light and dark, and the system's font |
 | **A frame that follows its height** | The whole view, without scrolling | The view scrolls inside the frame |
 
-Four rules hold for every row.
+Five rules hold for every row.
 
 - **A host is taken at its word where it says no.** A capability it leaves out is never tried: the view draws the fallback from the start, with no button that cannot work. A host that lists its display modes without fullscreen is not asked for it; one that lists none is asked.
 - **A host that says yes and then refuses gets the fallback when it refuses.** Where the person pressed for the thing itself, the view says in one sentence that this client did not do it, and offers the way through Bitbucket or the address to copy. A refused fullscreen stands for the view's life, and fullscreen the host opened is the host's to close.
+- **Where a host's yes is known to hide a refusal, the fallback comes with the yes.** A host can answer that it opened an http address and open nothing, so after a press on an http link the view shows the address to copy, whatever the host answered, and says that it may not have opened. A host's yes to an https address stands, since every host measured opens one.
 - **A fallback changes nothing and asks nothing.** It never writes to Bitbucket and never tries again on its own what was refused.
 - **A fallback does not go by the client's name.** It follows what the host declares and answers.
 

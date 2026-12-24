@@ -141,11 +141,13 @@ of bb's views work in your client.
 
 It opens with a tile for each thing you would notice: **Drawing**, **Updates and
 actions**, **Links**, **Full screen** and **Ask in chat**. Each says **Works**,
-**Partly**, **Not here** or **Press to try**. **Drawing** is **Partly** where a view
-can draw only up to a size, so a long diff says it cannot be drawn. A link, full
-screen and sending to the chat are tried only on your press,
+**Partly**, **Not here**, **Press to try** or **Did it work?**. **Drawing** is
+**Partly** where a view can draw only up to a size, so a long diff says it cannot
+be drawn. A link, full screen and sending to the chat are tried only on your press,
 since an app acts on those only after a click, so press each tile that says
-**Press to try**. The agent cannot press them for you. A tile that says **Not
+**Press to try**. The agent cannot press them for you. Where your app answers
+that it opened the link, **Links** says **Did it work?** and asks whether
+Bitbucket opened, since only you can see it. A tile that says **Not
 here** or **Partly** opens to what you get instead, with a picture of a view where
 it works beside one as it looks in your app.
 

@@ -393,7 +393,7 @@ func diagnoseText(out DiagnoseOutput, checks bool) string {
 	switch {
 	case out.CheckReport != nil:
 		text.WriteString("\nWhat check_views last measured in this client is under check_report: read it to tell which parts of bb's views work here. " +
-			"A tile it reports as press_to_try waits for the person: ask them to press it on the check, then call diagnose again.")
+			"A tile it reports as press_to_try or asks waits for the person: ask them to press it, or to answer its question, on the check, then call diagnose again.")
 	case checks:
 		text.WriteString("\nWhat a view can do in this client shows in no request. When the person asks, check_views measures it.")
 	}

@@ -256,17 +256,31 @@ function textLink(label, url, bridge) {
 }
 
 // openLink asks the host to open a web page, and says so when it will not.
-// A host that opens no links is not asked.
+// A host that opens no links is not asked. A host's answer is not a page that
+// opened: Codex answers that it opened an http address and opens nothing, so an
+// http address is shown to open by hand whatever the host answers. Every host
+// measured opens an https address, so one the host took shows nothing more.
 function openLink(bridge, url) {
   if (!isWebURL(url)) return;
   if (!view.opensLinks) {
-    linkRefused(url);
+    linkShown(url, "none");
     return;
   }
   bridge.openLink(url).then((result) => {
-    if (result && result.isError) linkRefused(url);
-  }, () => linkRefused(url));
+    if (result && result.isError) linkShown(url, "refused");
+    else if (new URL(url).protocol === "http:") linkShown(url, "unconfirmed");
+  }, () => linkShown(url, "refused"));
 }
+
+// LINK_WORDS are what a view says above a link it shows to open by hand: where
+// the host opens no links, where it refused this one, and where it took an http
+// address, which a host may take and open nothing. The client check draws them
+// as a view says them.
+const LINK_WORDS = {
+  none: "This client does not open links.",
+  refused: "This client did not open the link.",
+  unconfirmed: "If no page opened, open the address yourself. Some clients answer that they opened an http address and open nothing.",
+};
 
 function isWebURL(value) {
   if (typeof value !== "string") return false;

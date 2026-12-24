@@ -144,6 +144,8 @@ func fixtureFrames(t *testing.T) []viewhost.Frame {
 			Result: fixtureResult(t, viewPayload{Kind: showKindPullRequest, PullRequest: &plainCard, Avatars: avatars})},
 		{Title: "card in a host that opens no links", Mode: "inline", Fullscreen: true, OpensNoLinks: true, Arguments: arguments,
 			Result: fixtureResult(t, viewPayload{Kind: showKindPullRequest, PullRequest: &card, Avatars: avatars})},
+		{Title: "card on http, in a host that takes its links", Mode: "inline", Fullscreen: true, Arguments: arguments,
+			Result: fixtureResult(t, viewPayload{Kind: showKindPullRequest, PullRequest: &plainCard, Avatars: avatars})},
 	}
 }
 
@@ -153,6 +155,7 @@ const (
 	fixtureUnsaidInline
 	fixtureRefusesLinks
 	fixtureOpensNoLinks
+	fixtureTakesPlainLinks
 )
 
 // plainCardURL is a Bitbucket served over plain http, as a local one often
@@ -205,6 +208,36 @@ func TestLinksTheHostRefusesAreShown(t *testing.T) {
 	}
 	if asked := hostMessages(t, ctx, fixtureOpensNoLinks, "ui/open-link"); len(asked) != 0 {
 		t.Errorf("the view asked a host that opens no links to open one: %v", asked)
+	}
+}
+
+// A host may answer that it opened an http address and open nothing, as Codex
+// 26.1204 does, so a view shows such an address to open by hand whatever the
+// host answered, without saying the host refused it. An https address the host
+// took shows nothing more, since every host measured opens one.
+func TestAnHTTPLinkIsShownEvenWhereTheHostTakesIt(t *testing.T) {
+	ctx := browser(t, fixtureFrames(t))
+
+	clickButton(t, ctx, fixtureTakesPlainLinks, "Open in Bitbucket")
+	shown, err := chromedp.Run(ctx, chromedp.Poll[string](fmt.Sprintf(`(() => { const n = window.bbHost.frames[%d].iframe.contentDocument.querySelector(".link-notice"); return n ? n.textContent : ""; })()`, fixtureTakesPlainLinks),
+		chromedp.WithPollingTimeout(5*time.Second)))
+	if err != nil || !strings.Contains(shown, plainCardURL) || !strings.Contains(shown, "If no page opened") || !strings.Contains(shown, "Copy") {
+		t.Errorf("an http link the host took reads %q, want its address shown to open by hand: %v", shown, err)
+	}
+	if strings.Contains(shown, "did not open") || strings.Contains(shown, "does not open") {
+		t.Errorf("an http link the host took reads %q, which says the host refused it", shown)
+	}
+	if opened := hostMessages(t, ctx, fixtureTakesPlainLinks, "ui/open-link"); len(opened) != 1 || messageText(opened[0]) != plainCardURL {
+		t.Errorf("the view asked the host to open %v, want %s once", opened, plainCardURL)
+	}
+
+	clickButton(t, ctx, 0, "Open in Bitbucket")
+	waitInFrame(t, ctx, 0, `window.parent.bbHost.frames[0].messages.some((m) => m.method === "ui/open-link")`, "the https link was not opened")
+	chromedp.Do(ctx, chromedp.Sleep(200*time.Millisecond))
+	var notice bool
+	inFrame(t, ctx, 0, `return d.querySelector(".link-notice") !== null;`, &notice)
+	if notice {
+		t.Error("an https link the host took shows its address as well")
 	}
 }
 

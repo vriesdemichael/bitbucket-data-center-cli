@@ -180,7 +180,9 @@ and draft state are edited the same way.
   crafted file keeps one busy for seconds. `--highlight-templates` highlights
   that code too, and no view waits for it.
 - A link opens in Bitbucket, in your browser, through the client; a client that
-  will not open links shows you the address to copy. A button, such as
+  will not open links shows you the address to copy. An `http` link shows you
+  its address to copy as well, because some clients answer that they opened
+  an `http` address and open nothing. A button, such as
   **Reply** or **Approve**, calls a tool, as the agent does.
 - Clients differ in what they let a view do, as
   [When your client does less](#when-your-client-does-less) sets out.
@@ -254,6 +256,7 @@ or **Save** fails, the form offers the same ways beside the error.
 | Takes no context for the agent | Offers no **Add to chat context** |
 | Takes no messages | Offers no **Ask about this** |
 | Opens no links, or refuses one | Shows you the address to copy |
+| Answers that it opened an `http` link | Shows you the address to copy as well, since a client can answer so and open nothing |
 | Caps a view's height | Scrolls inside its frame, with a scrollbar |
 | Keeps a page for a whole session | Says of a view from another version of bb to ask for it again, and if that message comes back, to start a new conversation |
 
