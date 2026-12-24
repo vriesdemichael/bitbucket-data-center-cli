@@ -29,7 +29,8 @@
 .tile[data-state="works"] .tile-state { color: var(--bb-success); }
 .tile[data-state="partly"] .tile-state { color: var(--bb-warning); }
 .tile[data-state="not_here"] .tile-state { color: var(--bb-danger); }
-.tile[data-state="press_to_try"] .tile-state { color: var(--bb-info); }
+.tile[data-state="press_to_try"] .tile-state,
+.tile[data-state="asks"] .tile-state { color: var(--bb-info); }
 .tile[data-state="checking"] .tile-state { color: var(--bb-text-faint); }
 
 .tile-panel { display: grid; gap: 8px; padding: 10px 12px; border: 1px solid var(--bb-border); border-radius: var(--bb-radius); }

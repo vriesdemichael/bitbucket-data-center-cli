@@ -101,6 +101,14 @@ const TILES = {
   links: {
     name: "Links",
     press: "link",
+    // Whether a page opened only the person sees: a host can answer that it
+    // opened an http address and open nothing.
+    asks: {
+      said: "This app answered that it opened Bitbucket's address. Some apps answer so and open nothing, and only you can see which this is.",
+      question: "Did Bitbucket open, in your browser or in this app?",
+      yes: "It opened",
+      no: "Nothing opened",
+    },
     works: "A link in a view opens in your browser.",
     without: "A view shows the address, with Copy, for you to open yourself.",
   },
@@ -123,6 +131,7 @@ const STATE_WORDS = {
   partly: "Partly",
   not_here: "Not here",
   press_to_try: "Press to try",
+  asks: "Did it work?",
   checking: "Checking",
 };
 
@@ -131,6 +140,7 @@ const STATE_ICONS = {
   partly: "buildUnknown",
   not_here: "buildCancelled",
   press_to_try: "arrow",
+  asks: "buildUnknown",
   checking: "buildInProgress",
 };
 
@@ -159,11 +169,11 @@ function tileState(name) {
       if (!report.tools_call) return "checking";
       return callsWork() ? "works" : "not_here";
     case "links":
-      return tried("link", Boolean(declared.openLinks));
+      return tried(name, Boolean(declared.openLinks));
     case "fullscreen":
-      return tried("fullscreen", offersFullscreen());
+      return tried(name, offersFullscreen());
     case "chat":
-      return tried("message", Boolean(declared.message));
+      return tried(name, Boolean(declared.message));
   }
   return "checking";
 }
@@ -188,12 +198,16 @@ function drawing(declared) {
 }
 
 // tried is a thing the host only vouches for: press to try until a press worked
-// or failed.
-function tried(press, offered) {
+// or failed. Where only the person sees whether it worked, a press the host
+// took asks them, and their word decides.
+function tried(name, offered) {
   if (!offered) return "not_here";
-  const done = report.presses[press];
+  const done = report.presses[TILES[name].press];
   if (!done) return "press_to_try";
-  return done.took ? "works" : "not_here";
+  if (!done.took) return "not_here";
+  if (!TILES[name].asks) return "works";
+  if (done.person_says === undefined) return "asks";
+  return done.person_says ? "works" : "not_here";
 }
 
 // The check's sentences call the client this app. A host's name for itself is
@@ -207,6 +221,7 @@ function headline(states) {
   const values = Object.values(states);
   if (state.running || values.includes("checking")) return "Checking what this app lets bb's views do…";
   if (values.includes("not_here") || values.includes("partly")) return "In this app, bb's views do less than they can. Press a tile that says Not here or Partly to see what you get instead.";
+  if (values.includes("asks")) return "Nothing was found missing so far. Answer the question under the tile that asks: only you can see whether it worked.";
   if (values.includes("press_to_try")) return "Nothing was found missing so far. Press each tile that says Press to try: only your press tries it.";
   return "In this app, bb's views can do everything checked here.";
 }
@@ -250,6 +265,12 @@ function effects() {
   }
   if (initialized && !declared.openLinks) {
     out.push("The host declares no openLinks: a link in a view is shown to copy.");
+  }
+  const link = report.presses.link;
+  if (declared.openLinks && link && link.took && link.person_says === false) {
+    out.push("The host answered that it opened Bitbucket's address, and the person saw nothing open. " + (SETTINGS.scheme === "http"
+      ? "A view shows an http address to copy after each press, so its links can still be opened by hand."
+      : "A view takes the host's answer for an https address, so its links seem to do nothing here."));
   }
   if (report.tool_result.arrived && !report.tool_result.meta && !(report.server && report.server.shown === false)) {
     out.push("The host passed check_views' answer on without the data a view draws from." + droppedRead(declared));
@@ -613,6 +634,7 @@ const TRIES = {
 const PRESSES = {
   link_other_scheme: {
     label: () => "ui/open-link, " + (SETTINGS.scheme === "http" ? "https" : "http") + " to example.com",
+    asks: "Did a page open?",
     run: () => outcome(bridge.openLink(SETTINGS.scheme === "http" ? LINK_HTTPS : LINK_HTTP)),
   },
   window_open: {
@@ -762,9 +784,13 @@ const PICTURES = {
     works: () => el("div", { class: "mini-window" },
       el("div", { class: "mini-bar mono" }, "bitbucket.example.com"),
       el("div", { class: "mini-title" }, EXAMPLE_TITLE)),
-    here: () => el("div", { class: "notice link-notice" },
-      el("p", {}, "This client does not open links."),
-      el("div", { class: "link-row" }, el("span", { class: "mono link-address" }, EXAMPLE_ADDRESS), fake("Copy", "ghost"))),
+    here: () => {
+      const why = linkWhy();
+      if (!why) return miniCard(el("div", { class: "mini-actions" }, fake("Open in Bitbucket", "ghost")));
+      return el("div", { class: "notice link-notice" },
+        el("p", {}, LINK_WORDS[why]),
+        el("div", { class: "link-row" }, el("span", { class: "mono link-address" }, SETTINGS.scheme === "http" ? EXAMPLE_ADDRESS.replace("https:", "http:") : EXAMPLE_ADDRESS), fake("Copy", "ghost")));
+    },
   },
   fullscreen: {
     works: () => el("div", { class: "mini-screen" },
@@ -782,6 +808,15 @@ const PICTURES = {
     here: () => el("div", {}, miniDiff(true), miniSelection(false, Boolean(capabilities().updateModelContext))),
   },
 };
+
+// linkWhy is what a view in this app says above Bitbucket's address after a
+// press, as a key of LINK_WORDS, or null where a view shows the address nowhere.
+function linkWhy() {
+  if (!capabilities().openLinks) return "none";
+  const done = report.presses.link;
+  if (done && !done.took) return "refused";
+  return SETTINGS.scheme === "http" ? "unconfirmed" : null;
+}
 
 function pictures(name) {
   return el("div", { class: "pictures", "aria-hidden": "true", inert: true },
@@ -804,6 +839,7 @@ function tileButton(name, tileState) {
 
 // whyNot says what was found, in this app, for a tile that is not here.
 function whyNot(name, done) {
+  if (done && done.took) return "This app answered that it opened Bitbucket's address, and you saw nothing open. It may have asked you first: you can try again.";
   if (done) return "This app did not take the press. It may have asked you first, or turn it down for now: you can try again.";
   const declared = capabilities();
   const neverAsked = "This app does not say it does this, so bb's views never ask it.";
@@ -822,6 +858,14 @@ function whyNot(name, done) {
       return "This app lists its display modes without full screen, so bb's views never ask for it.";
   }
   return neverAsked;
+}
+
+// instead is what a person gets where a tile is not here. A view takes a host's
+// answer for an https address, so where the host took Bitbucket's and nothing
+// opened, a view shows no address either.
+function instead(name) {
+  if (name === "links" && !linkWhy()) return "bb's views take this app's answer for an https address, so their links will seem to do nothing here. The agent can give you an address to open yourself.";
+  return TILES[name].without;
 }
 
 // panel is what a tile means, opened under the tiles.
@@ -843,9 +887,14 @@ function panel(name, tileState) {
     parts.push(el("p", {}, "This app passes the answer on without what a view draws, so a view reads it with a call of its own, which kept up to " +
       report.meta_size.view_call_largest_kib + " KiB here. A larger view, such as a long diff, says it cannot be drawn, and the agent answers in words."));
     parts.push(pictures(name));
+  } else if (tileState === "asks") {
+    parts.push(el("p", {}, tile.asks.said), el("div", { class: "press-row" },
+      el("span", {}, tile.asks.question),
+      el("button", { type: "button", class: "button ghost", "data-said": tile.press + "-yes", "data-focus": "said-" + tile.press + "-yes", onclick: () => said(tile.press, true) }, tile.asks.yes),
+      el("button", { type: "button", class: "button ghost", "data-said": tile.press + "-no", "data-focus": "said-" + tile.press + "-no", onclick: () => said(tile.press, false) }, tile.asks.no)));
   } else {
     parts.push(el("p", {}, whyNot(name, done)));
-    parts.push(el("p", {}, "Instead: " + tile.without));
+    parts.push(el("p", {}, "Instead: " + instead(name)));
     parts.push(pictures(name));
   }
   if (name === "chat" && done && done.took && done.person_says === undefined) {

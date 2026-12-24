@@ -43,9 +43,10 @@ const view = {
   grantedFullscreen: false,
   ownFullscreen: false,
   expanded: false,
-  // refusedLink is a link the host would not open, shown to open by hand, and
-  // opensLinks whether the host said it opens links at all.
-  refusedLink: null,
+  // shownLink is a link the host would not open, or may not have opened, shown
+  // to open by hand with why, and opensLinks whether the host said it opens
+  // links at all.
+  shownLink: null,
   opensLinks: true,
   locale: undefined,
   filter: "all",
@@ -386,16 +387,17 @@ function expandWords() {
   return view.grantedFullscreen ? "Full screen" : "Expand";
 }
 
-// linkRefused shows a link the host would not open, so the person can open it
-// by hand, rather than a click that seems to do nothing.
-function linkRefused(url) {
-  view.refusedLink = url;
+// linkShown shows a link the host would not open, or may not have opened, so the
+// person can open it by hand, rather than a click that seems to do nothing. why
+// is a key of LINK_WORDS.
+function linkShown(url, why) {
+  view.shownLink = { url, why };
   render();
 }
 
 function linkNotice() {
-  const url = view.refusedLink;
-  if (!url) return null;
+  if (!view.shownLink) return null;
+  const { url, why } = view.shownLink;
   const address = el("span", { class: "mono link-address" }, url);
   const copy = el("button", { type: "button", class: "button ghost" }, "Copy");
   copy.addEventListener("click", () => {
@@ -413,11 +415,11 @@ function linkNotice() {
     }
   });
   return el("div", { class: "notice link-notice", role: "status" },
-    el("p", {}, view.opensLinks ? "This client did not open the link." : "This client does not open links."),
+    el("p", {}, LINK_WORDS[why]),
     el("div", { class: "link-row" },
       address,
       copy,
-      el("button", { type: "button", class: "button ghost", onclick: () => { view.refusedLink = null; render(); } }, "Dismiss")));
+      el("button", { type: "button", class: "button ghost", onclick: () => { view.shownLink = null; render(); } }, "Dismiss")));
 }
 
 // NARROW_WIDTH is the widest a screen is that has no room for the overview's
