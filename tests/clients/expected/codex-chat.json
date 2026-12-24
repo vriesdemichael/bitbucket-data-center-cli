@@ -499,7 +499,7 @@
       "id": "check_views_presses.link.1",
       "label": "Link opens: Links Press to try",
       "status": "not here",
-      "value": "does not ask, opens it where the run cannot see",
+      "value": "does not ask, opens nothing",
       "note": "there was no question to cancel"
     },
     {
