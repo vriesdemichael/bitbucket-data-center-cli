@@ -8,13 +8,13 @@ require (
 	github.com/alecthomas/chroma/v2 v2.27.0
 	github.com/charmbracelet/lipgloss v1.1.1
 	github.com/chromedp/cdproto v0.162.7
-	github.com/chromedp/chromedp v0.24.9
+	github.com/chromedp/chromedp v0.25.0
 	github.com/go-openapi/runtime v0.36.0
 	github.com/google/jsonschema-go v0.4.4
 	github.com/joho/godotenv v1.5.1
 	github.com/modelcontextprotocol/go-sdk v1.9.1
 	github.com/muesli/termenv v0.16.0
-	github.com/oapi-codegen/runtime v1.10.0
+	github.com/oapi-codegen/runtime v1.10.1
 	github.com/santhosh-tekuri/jsonschema/v6 v6.0.3
 	github.com/sigstore/protobuf-specs v0.5.3-0.20261112181914-a84bc5ff572a
 	github.com/sigstore/rekor v1.6.6
@@ -55,7 +55,7 @@ require (
 	github.com/go-logr/stdr v1.2.2 // indirect
 	github.com/go-openapi/analysis v1.0.5 // indirect
 	github.com/go-openapi/core/json v0.0.5 // indirect
-	github.com/go-openapi/errors v0.22.9 // indirect
+	github.com/go-openapi/errors v0.23.0 // indirect
 	github.com/go-openapi/go-yaml v0.0.8 // indirect
 	github.com/go-openapi/jsonpointer v1.0.4 // indirect
 	github.com/go-openapi/jsonreference v1.0.4 // indirect
@@ -100,7 +100,7 @@ require (
 	github.com/theupdateframework/go-tuf/v2 v2.6.0 // indirect
 	github.com/transparency-dev/formats v0.1.1 // indirect
 	github.com/transparency-dev/merkle v0.0.2 // indirect
-	github.com/xo/terminfo v1.3.1 // indirect
+	github.com/xo/terminfo v1.3.2 // indirect
 	github.com/yosida95/uritemplate/v3 v3.0.2 // indirect
 	github.com/youmark/pkcs8 v0.0.0-20240726163527-a2c0da244d78 // indirect
 	go.opentelemetry.io/auto/sdk v1.2.2 // indirect
